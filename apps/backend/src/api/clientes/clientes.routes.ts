@@ -22,7 +22,7 @@ router.post(
   controller.createClienteHandler,
 );
 
-// PUT /api/inventario/clientes/:id - Actualizar un cliente existente
+// PATCH /api/inventario/clientes/:id - Actualizar un cliente existente
 router.patch(
   "/:id",
   validateRequest(actualizarClienteSchema),

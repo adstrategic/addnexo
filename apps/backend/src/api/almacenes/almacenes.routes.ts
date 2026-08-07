@@ -22,7 +22,7 @@ router.post(
   controller.createAlmacenHandler,
 );
 
-// PUT /api/v1/almacenes/:id - Update warehouse
+// PATCH /api/v1/almacenes/:id - Update warehouse
 router.patch(
   "/:id",
   validateRequest(actualizarAlmacenSchema),

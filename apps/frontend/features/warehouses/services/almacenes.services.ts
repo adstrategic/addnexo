@@ -66,7 +66,7 @@ async function updateAlmacen(
   dto: UpdateAlmacenDto,
 ): Promise<AlmacenResponse> {
   try {
-    const { data } = await apiClient.put<AlmacenResponse>(
+    const { data } = await apiClient.patch<AlmacenResponse>(
       `${BASE_URL}/${id}`,
       dto,
     );
@@ -80,7 +80,6 @@ async function deleteAlmacen(id: number): Promise<void> {
   try {
     await apiClient.delete(`${BASE_URL}/${id}`);
   } catch (error) {
-    console.error(error);
     handleApiError(error);
   }
 }

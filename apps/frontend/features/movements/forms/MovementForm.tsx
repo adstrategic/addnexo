@@ -300,6 +300,20 @@ export function MovementForm({
                 </Field>
               )}
             />
+
+            <Controller
+              control={form.control}
+              name="MVTipoMovimientoId"
+              render={({ field, fieldState }) => (
+                <TipoMovimientoSelector
+                  field={field}
+                  fieldState={fieldState}
+                  initialTipoMovimiento={tipoMovimientoSeleccionado ?? null}
+                  onTipoMovimientoSelect={setTipoSeleccionado}
+                />
+              )}
+            />
+
             {esEntrada && (
               <Controller
                 control={form.control}
@@ -323,18 +337,7 @@ export function MovementForm({
                 )}
               />
             )}
-            <Controller
-              control={form.control}
-              name="MVTipoMovimientoId"
-              render={({ field, fieldState }) => (
-                <TipoMovimientoSelector
-                  field={field}
-                  fieldState={fieldState}
-                  initialTipoMovimiento={tipoMovimientoSeleccionado ?? null}
-                  onTipoMovimientoSelect={setTipoSeleccionado}
-                />
-              )}
-            />
+
             <Controller
               control={form.control}
               name="almacenId"

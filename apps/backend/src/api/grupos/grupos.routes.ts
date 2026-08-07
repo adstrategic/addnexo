@@ -29,7 +29,7 @@ router.post(
   controller.createGrupoHandler,
 );
 
-// PUT /api/v1/grupos/:id - Actualizar un grupo existente
+// PATCH /api/v1/grupos/:id - Actualizar un grupo existente
 router.patch(
   "/:id",
   validateRequest(actualizarGrupoSchema),

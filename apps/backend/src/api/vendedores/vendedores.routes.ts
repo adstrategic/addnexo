@@ -22,7 +22,7 @@ router.post(
   controller.createVendedorHandler,
 );
 
-// PUT /api/inventario/vendedores/:id - Actualizar un vendedor existente
+// PATCH /api/inventario/vendedores/:id - Actualizar un vendedor existente
 router.patch(
   "/:id",
   validateRequest(actualizarVendedorSchema),

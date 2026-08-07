@@ -22,7 +22,7 @@ router.post(
   controller.createUnidadHandler,
 );
 
-// PUT /api/v1/unidades/:id - Actualizar una unidad
+// PATCH /api/v1/unidades/:id - Actualizar una unidad
 router.patch(
   "/:id",
   validateRequest(actualizarUnidadMedidaSchema),

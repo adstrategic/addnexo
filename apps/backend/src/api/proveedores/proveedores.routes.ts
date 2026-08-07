@@ -22,7 +22,7 @@ router.post(
   controller.createProveedorHandler,
 );
 
-// PUT /api/v1/proveedores/:id - Actualizar un proveedor existente
+// PATCH /api/v1/proveedores/:id - Actualizar un proveedor existente
 router.patch(
   "/:id",
   validateRequest(actualizarProveedorSchema.body),

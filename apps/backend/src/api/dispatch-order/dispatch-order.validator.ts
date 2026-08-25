@@ -44,8 +44,8 @@ export const listDispatchOrdersSchema = z.object({
     .optional(),
   clienteId: z.coerce.number().int().positive().optional(),
   vendedorId: z.coerce.number().int().positive().optional(),
-  fechaDesde: z.coerce.date().optional(),
-  fechaHasta: z.coerce.date().optional(),
+  dateFrom: z.coerce.date().optional(),
+  dateTo: z.coerce.date().optional(),
 });
 
 // Esquema para obtener dispatch order por ID

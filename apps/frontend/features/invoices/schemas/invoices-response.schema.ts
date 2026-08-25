@@ -3,17 +3,11 @@ import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { cityResponseSchema } from "@/features/geography";
 import { TipoPropositoMovkar } from "@/features/movement-types";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
-import { fixedDateFromPrisma } from "@/lib/date";
+import { prismaDateOnlySchema } from "@/lib/date.schema";
 import { z } from "zod";
 
-/**
- * Parse a Prisma `@db.Date` field (date-only, serialized at UTC midnight) into a
- * local Date for the same calendar day, avoiding the off-by-one shift that
- * `new Date(...)` introduces in timezones behind UTC.
- */
-const prismaDate = z
-  .string()
-  .transform((val) => fixedDateFromPrisma(new Date(val)));
+/** Shared `@db.Date` → local calendar `Date` transform. */
+const prismaDate = prismaDateOnlySchema;
 
 /** Invoice lifecycle status (Prisma `EstadoFactura`). */
 export const estadoInvoiceSchema = z.enum([

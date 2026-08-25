@@ -28,6 +28,7 @@ import {
   sendDispatchOrderDispatchedClientEmailBatch,
   sendDispatchOrderEmailBatch,
 } from "../../lib/email.service.js";
+import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import {
   emailDispatchDispatchedQueue,
   outboxProcessQueue,
@@ -85,9 +86,9 @@ interface CalculatedTotals {
 
 interface ListDispatchOrdersOptions {
   clienteId?: number;
+  dateFrom?: Date;
+  dateTo?: Date;
   estado?: EstadoDispatchOrder;
-  fechaDesde?: Date;
-  fechaHasta?: Date;
   limit: number;
   organizationId: string;
   page: number;
@@ -109,8 +110,8 @@ export const listDispatchOrders = async (
     estado,
     clienteId,
     vendedorId,
-    fechaDesde,
-    fechaHasta,
+    dateFrom,
+    dateTo,
     organizationId,
   } = options;
 
@@ -132,13 +133,13 @@ export const listDispatchOrders = async (
     where.DOGVendedorId = vendedorId;
   }
 
-  if (fechaDesde || fechaHasta) {
+  if (dateFrom || dateTo) {
     where.DOGFechaCreado = {};
-    if (fechaDesde) {
-      where.DOGFechaCreado.gte = fechaDesde;
+    if (dateFrom) {
+      where.DOGFechaCreado.gte = dateFrom;
     }
-    if (fechaHasta) {
-      where.DOGFechaCreado.lte = fechaHasta;
+    if (dateTo) {
+      where.DOGFechaCreado.lte = dateTo;
     }
   }
 
@@ -365,30 +366,11 @@ const obtenerTipoMovimientoDispatchOrder = async (
   return tipoMovimiento;
 };
 
-/**
- * Obtiene el primer almacén de la organización
- */
-const obtenerAlmacenParaFactura = async (
+/** Local alias for the shared single-warehouse resolver. */
+const obtenerAlmacenParaFactura = (
   organizationId: string,
   tx: Prisma.TransactionClient,
-) => {
-  const almacen = await tx.almacen.findFirst({
-    where: {
-      ALOrganizationId: organizationId,
-    },
-    orderBy: {
-      ALOrgSecuencia: "asc",
-    },
-  });
-
-  if (!almacen) {
-    throw new EntityValidationError(
-      "No warehouse registered for the organization was found. Please register at least one warehouse.",
-    );
-  }
-
-  return almacen;
-};
+) => getDefaultWarehouse(tx, organizationId);
 
 /**
  * Calculates all order totals from items
@@ -1005,252 +987,250 @@ export const emitInvoice = async (
   const targetPeriod = periodFromDate(fechaEmision);
   await assertPriorPeriodsClosed(organizationId, targetPeriod);
 
-  const { outboxEventId } = await prisma.$transaction(
-    async (tx) => {
-      // 1. Buscar dispatch order
-      const dispatchOrder = await tx.dispatchOrderG.findUnique({
-        where: {
-          DOGOrganizationId_DOGOrgSecuencia: {
-            DOGOrganizationId: organizationId,
-            DOGOrgSecuencia: sequence,
-          },
+  const { outboxEventId } = await prisma.$transaction(async (tx) => {
+    // 1. Buscar dispatch order
+    const dispatchOrder = await tx.dispatchOrderG.findUnique({
+      where: {
+        DOGOrganizationId_DOGOrgSecuencia: {
+          DOGOrganizationId: organizationId,
+          DOGOrgSecuencia: sequence,
         },
-        include: {
-          dispatchOrderU: {
-            include: {
-              invcaruni: true,
-            },
-            orderBy: [
-              { invcaruni: { CKDescripcion: "asc" } },
-              { DOULote: "asc" },
-              { DOUId: "asc" },
-            ],
+      },
+      include: {
+        dispatchOrderU: {
+          include: {
+            invcaruni: true,
           },
+          orderBy: [
+            { invcaruni: { CKDescripcion: "asc" } },
+            { DOULote: "asc" },
+            { DOUId: "asc" },
+          ],
+        },
+      },
+    });
+
+    if (!dispatchOrder) {
+      throw new EntityNotFoundError("Dispatch order not found");
+    }
+
+    // 2. Validar que esté en DRAFT
+    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
+      throw new EntityValidationError("Dispatch order is already emitted");
+    }
+
+    const { dispatchOrderU, ...updateHeaderData } = data;
+
+    if (
+      !dispatchOrder.dispatchOrderU ||
+      dispatchOrder.dispatchOrderU.length === 0
+    ) {
+      throw new EntityValidationError("Dispatch order has no items");
+    }
+
+    if (
+      dispatchOrder.dispatchOrderU.some(
+        (item) => Number(item.DOUVrUnitario) === 0,
+      )
+    ) {
+      throw new EntityValidationError("Unit price cannot be 0");
+    }
+
+    // 3. Validar que todos los items tengan DOULote asignado
+    for (const item of dispatchOrder.dispatchOrderU) {
+      if (!item.DOULote) {
+        throw new EntityValidationError(
+          `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned. All items must have a lot before emitting.`,
+        );
+      }
+    }
+
+    // 4. Obtener datos necesarios para movimientos de inventario
+    const tipoMovimientoFactura = await obtenerTipoMovimientoFactura(
+      organizationId,
+      tx,
+    );
+    const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+
+    // Snapshot final de pesos antes de emitir.
+    await recalculateDispatchOrderTotals(tx, {
+      dispatchOrderGId: dispatchOrder.DOGId,
+      dispatchOrderNro: dispatchOrder.DOGNro,
+      organizationId,
+      updateWeightSnapshots: true,
+    });
+
+    // 5. Cambiar estado a EMITTED y actualizar fecha de emisión
+    const dispatchOrderEmitida = await tx.dispatchOrderG.update({
+      where: {
+        DOGOrganizationId_DOGOrgSecuencia: {
+          DOGOrganizationId: organizationId,
+          DOGOrgSecuencia: sequence,
+        },
+      },
+      data: {
+        ...updateHeaderData,
+        DOGEstado: EstadoDispatchOrder.EMITTED,
+        DOGFechaEmision: fechaEmision,
+        DOGEmittedPdfNeedsWarehouseRefresh: false,
+      },
+      include: {
+        dispatchOrderU: {
+          include: {
+            invcaruni: true,
+          },
+          orderBy: [
+            { invcaruni: { CKDescripcion: "asc" } },
+            { DOULote: "asc" },
+            { DOUId: "asc" },
+          ],
+        },
+      },
+    });
+
+    // 6. Crear movimientos de inventario (Movkar) para cada item
+    // Como cada item ya tiene DOULote asignado, siempre se trata como modo manual
+    for (const item of dispatchOrderEmitida.dispatchOrderU) {
+      // Validar que el item tenga DOULote
+      if (!item.DOULote) {
+        throw new EntityValidationError(
+          `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned`,
+        );
+      }
+
+      // Calcular MVImpuesto: solo si DOUTieneImpuesto es true, usar CKIva del producto
+      const mvImpuesto = item.DOUTieneImpuesto
+        ? Number(item.invcaruni.CKIva)
+        : 0;
+
+      // Validar stock del lote específico
+      const kardex = await tx.kardex.findFirst({
+        where: {
+          KOrganizationId: organizationId,
+          KInvcaruniId: item.DOUInvcaruniId,
+          KAlmacenId: almacen.ALId,
         },
       });
 
-      if (!dispatchOrder) {
-        throw new EntityNotFoundError("Dispatch order not found");
+      if (!kardex) {
+        throw new EntityNotFoundError(
+          `No kardex found for product ${item.invcaruni.CKDescripcion}`,
+        );
       }
 
-      // 2. Validar que esté en DRAFT
-      if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
-        throw new EntityValidationError("Dispatch order is already emitted");
+      // Validar que el lote existe y tiene suficiente stock
+      const kardexLote = await tx.kardexLote.findFirst({
+        where: {
+          KLKardexId: kardex.KId,
+          KLLote: item.DOULote,
+          KLNroDocumento: item.DOUNroDocumento,
+          KLOrganizationId: organizationId,
+        },
+      });
+
+      if (!kardexLote) {
+        throw new EntityNotFoundError(
+          `Lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}) not found for product ${item.invcaruni.CKDescripcion}`,
+        );
       }
 
-      const { dispatchOrderU, ...updateHeaderData } = data;
-
-      if (
-        !dispatchOrder.dispatchOrderU ||
-        dispatchOrder.dispatchOrderU.length === 0
-      ) {
-        throw new EntityValidationError("Dispatch order has no items");
-      }
-
-      if (
-        dispatchOrder.dispatchOrderU.some(
-          (item) => Number(item.DOUVrUnitario) === 0,
-        )
-      ) {
-        throw new EntityValidationError("Unit price cannot be 0");
-      }
-
-      // 3. Validar que todos los items tengan DOULote asignado
-      for (const item of dispatchOrder.dispatchOrderU) {
-        if (!item.DOULote) {
-          throw new EntityValidationError(
-            `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned. All items must have a lot before emitting.`,
-          );
-        }
-      }
-
-      // 4. Obtener datos necesarios para movimientos de inventario
-      const tipoMovimientoFactura = await obtenerTipoMovimientoFactura(
+      // Calculate available stock considering reservations
+      // Exclude reservations from this dispatch order since they will be consumed upon emission
+      const reservedQty = await getReservedQuantityByLote(
+        kardexLote.KLId,
         organizationId,
         tx,
+        dispatchOrder.DOGId, // excludeDispatchOrderGId - exclude all reservations from this dispatch order
       );
-      const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
-
-      // Snapshot final de pesos antes de emitir.
-      await recalculateDispatchOrderTotals(tx, {
-        dispatchOrderGId: dispatchOrder.DOGId,
-        dispatchOrderNro: dispatchOrder.DOGNro,
-        organizationId,
-        updateWeightSnapshots: true,
-      });
-
-      // 5. Cambiar estado a EMITTED y actualizar fecha de emisión
-      const dispatchOrderEmitida = await tx.dispatchOrderG.update({
-        where: {
-          DOGOrganizationId_DOGOrgSecuencia: {
-            DOGOrganizationId: organizationId,
-            DOGOrgSecuencia: sequence,
-          },
-        },
-        data: {
-          ...updateHeaderData,
-          DOGEstado: EstadoDispatchOrder.EMITTED,
-          DOGFechaEmision: fechaEmision,
-          DOGEmittedPdfNeedsWarehouseRefresh: false,
-        },
-        include: {
-          dispatchOrderU: {
-            include: {
-              invcaruni: true,
-            },
-            orderBy: [
-              { invcaruni: { CKDescripcion: "asc" } },
-              { DOULote: "asc" },
-              { DOUId: "asc" },
-            ],
-          },
-        },
-      });
-
-      // 6. Crear movimientos de inventario (Movkar) para cada item
-      // Como cada item ya tiene DOULote asignado, siempre se trata como modo manual
-      for (const item of dispatchOrderEmitida.dispatchOrderU) {
-        // Validar que el item tenga DOULote
-        if (!item.DOULote) {
-          throw new EntityValidationError(
-            `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned`,
-          );
-        }
-
-        // Calcular MVImpuesto: solo si DOUTieneImpuesto es true, usar CKIva del producto
-        const mvImpuesto = item.DOUTieneImpuesto
-          ? Number(item.invcaruni.CKIva)
-          : 0;
-
-        // Validar stock del lote específico
-        const kardex = await tx.kardex.findFirst({
-          where: {
-            KOrganizationId: organizationId,
-            KInvcaruniId: item.DOUInvcaruniId,
-            KAlmacenId: almacen.ALId,
-          },
-        });
-
-        if (!kardex) {
-          throw new EntityNotFoundError(
-            `No kardex found for product ${item.invcaruni.CKDescripcion}`,
-          );
-        }
-
-        // Validar que el lote existe y tiene suficiente stock
-        const kardexLote = await tx.kardexLote.findFirst({
-          where: {
-            KLKardexId: kardex.KId,
-            KLLote: item.DOULote,
-            KLNroDocumento: item.DOUNroDocumento,
-            KLOrganizationId: organizationId,
-          },
-        });
-
-        if (!kardexLote) {
-          throw new EntityNotFoundError(
-            `Lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}) not found for product ${item.invcaruni.CKDescripcion}`,
-          );
-        }
-
-        // Calculate available stock considering reservations
-        // Exclude reservations from this dispatch order since they will be consumed upon emission
-        const reservedQty = await getReservedQuantityByLote(
-          kardexLote.KLId,
-          organizationId,
-          tx,
-          dispatchOrder.DOGId, // excludeDispatchOrderGId - exclude all reservations from this dispatch order
+      const onHand = Number(kardexLote.KLExistenciaFin);
+      const existenciaDisponible = onHand - reservedQty;
+      if (Number(item.DOUCantidad) > existenciaDisponible) {
+        throw new EntityValidationError(
+          `Insufficient stock in lot ${item.DOULote} for product ${item.invcaruni.CKDescripcion}: on-hand ${onHand}, reserved ${reservedQty}, available ${existenciaDisponible}`,
         );
-        const onHand = Number(kardexLote.KLExistenciaFin);
-        const existenciaDisponible = onHand - reservedQty;
-        if (Number(item.DOUCantidad) > existenciaDisponible) {
-          throw new EntityValidationError(
-            `Insufficient stock in lot ${item.DOULote} for product ${item.invcaruni.CKDescripcion}: on-hand ${onHand}, reserved ${reservedQty}, available ${existenciaDisponible}`,
-          );
-        }
-
-        const costoPromedio = await obtenerCostoPromedioProducto(
-          organizationId,
-          item.DOUInvcaruniId,
-          almacen.ALId,
-          tx,
-        );
-
-        await tx.dispatchOrderU.update({
-          where: { DOUId: item.DOUId },
-          data: { DOUCostoPromedio: costoPromedio.costoPromedio },
-        });
-
-        try {
-          // Crear movimiento en modo manual usando el lote del item
-          await crearMovimientoConTx(
-            tx,
-            {
-              MVTipoMovimientoId: tipoMovimientoFactura.TId,
-              MVCantidad: Number(item.DOUCantidad),
-              MVClienteId: dispatchOrderEmitida.DOGClienteId,
-              MVProveedorId: null,
-              MVNroDocumento: dispatchOrderEmitida.DOGNro.toString(),
-              MVFecha: fechaEmision,
-              MVCostoPrecio: Number(item.DOUVrUnitario),
-              MVCostoSalida: costoPromedio.costoPromedio,
-              MVDescuento: Number(item.DOUDescuento),
-              MVImpuesto: mvImpuesto,
-              MVEsCostoTemporalCero: false,
-              modoSalida: "manual", // Siempre manual porque cada item ya tiene su lote
-              lotesManual: [
-                {
-                  lote: item.DOULote,
-                  nroDocumento: item.DOUNroDocumento,
-                  cantidad: Number(item.DOUCantidad),
-                },
-              ],
-              // kardexLoteId: 1, // Valor dummy requerido por el validador
-              invcaruniId: item.DOUInvcaruniId,
-              almacenId: almacen.ALId,
-              organizationId: organizationId,
-              ciudadId: dispatchOrderEmitida.DOGCiudadId,
-            },
-            dispatchOrderEmitida.usuario,
-            false,
-            targetPeriod,
-          );
-        } catch (error: unknown) {
-          const msg = error instanceof Error ? error.message : String(error);
-          throw new InternalError(
-            `Error creating inventory movement for product ${item.invcaruni.CKDescripcion}: ${msg}`,
-          );
-        }
       }
 
-      // Consume all reservations for this dispatch order
-      await consumeReservationsForDispatchOrder(
-        dispatchOrder.DOGId,
+      const costoPromedio = await obtenerCostoPromedioProducto(
         organizationId,
+        item.DOUInvcaruniId,
+        almacen.ALId,
         tx,
       );
 
-      // Create outbox event for async processing (PDF, S3, Email)
-      const outboxEvent = await tx.outboxEvent.create({
-        data: {
-          organizationId: organizationId,
-          eventType: "DISPATCH_ORDER_EMITTED",
-          aggregateType: "DISPATCH_ORDER",
-          aggregateId: dispatchOrderEmitida.DOGId,
-          payload: {
-            secuencia: dispatchOrderEmitida.DOGOrgSecuencia,
-            nro: dispatchOrderEmitida.DOGNro,
-            usuario: dispatchOrderEmitida.usuario,
+      await tx.dispatchOrderU.update({
+        where: { DOUId: item.DOUId },
+        data: { DOUCostoPromedio: costoPromedio.costoPromedio },
+      });
+
+      try {
+        // Crear movimiento en modo manual usando el lote del item
+        await crearMovimientoConTx(
+          tx,
+          {
+            MVTipoMovimientoId: tipoMovimientoFactura.TId,
+            MVCantidad: Number(item.DOUCantidad),
+            MVClienteId: dispatchOrderEmitida.DOGClienteId,
+            MVProveedorId: null,
+            MVNroDocumento: dispatchOrderEmitida.DOGNro.toString(),
+            MVFecha: fechaEmision,
+            MVCostoPrecio: Number(item.DOUVrUnitario),
+            MVCostoSalida: costoPromedio.costoPromedio,
+            MVDescuento: Number(item.DOUDescuento),
+            MVImpuesto: mvImpuesto,
+            MVEsCostoTemporalCero: false,
+            modoSalida: "manual", // Siempre manual porque cada item ya tiene su lote
+            lotesManual: [
+              {
+                lote: item.DOULote,
+                nroDocumento: item.DOUNroDocumento,
+                cantidad: Number(item.DOUCantidad),
+              },
+            ],
+            // kardexLoteId: 1, // Valor dummy requerido por el validador
+            invcaruniId: item.DOUInvcaruniId,
+            almacenId: almacen.ALId,
             organizationId: organizationId,
+            ciudadId: dispatchOrderEmitida.DOGCiudadId,
           },
-          status: "PENDING",
-          maxAttempts: 3,
-        },
-      });
+          dispatchOrderEmitida.usuario,
+          false,
+          targetPeriod,
+        );
+      } catch (error: unknown) {
+        const msg = error instanceof Error ? error.message : String(error);
+        throw new InternalError(
+          `Error creating inventory movement for product ${item.invcaruni.CKDescripcion}: ${msg}`,
+        );
+      }
+    }
 
-      return { outboxEventId: outboxEvent.id };
-    },
-  );
+    // Consume all reservations for this dispatch order
+    await consumeReservationsForDispatchOrder(
+      dispatchOrder.DOGId,
+      organizationId,
+      tx,
+    );
+
+    // Create outbox event for async processing (PDF, S3, Email)
+    const outboxEvent = await tx.outboxEvent.create({
+      data: {
+        organizationId: organizationId,
+        eventType: "DISPATCH_ORDER_EMITTED",
+        aggregateType: "DISPATCH_ORDER",
+        aggregateId: dispatchOrderEmitida.DOGId,
+        payload: {
+          secuencia: dispatchOrderEmitida.DOGOrgSecuencia,
+          nro: dispatchOrderEmitida.DOGNro,
+          usuario: dispatchOrderEmitida.usuario,
+          organizationId: organizationId,
+        },
+        status: "PENDING",
+        maxAttempts: 3,
+      },
+    });
+
+    return { outboxEventId: outboxEvent.id };
+  });
 
   outboxProcessQueue
     .add("process-dispatch-order-emitted", { eventId: outboxEventId })

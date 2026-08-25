@@ -49,8 +49,8 @@ async function list(
         estado: params?.estado,
         clienteId: params?.clienteId,
         vendedorId: params?.vendedorId,
-        fechaDesde: params?.fechaDesde,
-        fechaHasta: params?.fechaHasta,
+        dateFrom: params?.dateFrom,
+        dateTo: params?.dateTo,
       },
     });
     return dispatchOrderListResponseSchema.parse(data);

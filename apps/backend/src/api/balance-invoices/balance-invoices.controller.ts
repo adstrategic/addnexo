@@ -22,9 +22,9 @@ export const listSaldosFacturasHandler = async (
     {},
     {
       clienteId?: string;
+      dateFrom?: string;
+      dateTo?: string;
       estado?: EstadoFactura;
-      fechaDesde?: string;
-      fechaHasta?: string;
       page?: string;
       search?: string;
       vendedorId?: string;
@@ -40,8 +40,8 @@ export const listSaldosFacturasHandler = async (
     estado,
     clienteId,
     vendedorId,
-    fechaDesde,
-    fechaHasta,
+    dateFrom,
+    dateTo,
   } = req.query;
   const limit = 10;
 
@@ -52,8 +52,8 @@ export const listSaldosFacturasHandler = async (
     estado,
     clienteId: clienteId ? Number(clienteId) : undefined,
     vendedorId: vendedorId ? Number(vendedorId) : undefined,
-    fechaDesde: fechaDesde ? new Date(fechaDesde) : undefined,
-    fechaHasta: fechaHasta ? new Date(fechaHasta) : undefined,
+    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
+    dateTo: dateTo ? new Date(dateTo) : undefined,
     organizationId,
   });
 

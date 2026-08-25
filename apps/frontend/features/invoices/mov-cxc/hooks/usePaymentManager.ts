@@ -11,7 +11,7 @@ import type { TipoPago } from "../../schemas/invoices-response.schema";
 import { useRegistrarPago } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/dateUtils";
+import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
 
 interface UsePaymentManagerOptions {
   onAfterSubmit?: () => void;

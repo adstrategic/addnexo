@@ -217,16 +217,16 @@ export async function createReservation(
 
 // List reservations with filters
 export async function listReservations(options: {
-  page: number;
-  limit: number;
-  search?: string;
-  estado?: EstadoReserva;
-  productId?: number;
-  dispatchOrderUId?: number;
-  dispatchOrderId?: number;
   dateFrom?: Date;
   dateTo?: Date;
+  dispatchOrderId?: number;
+  dispatchOrderUId?: number;
+  estado?: EstadoReserva;
+  limit: number;
   organizationId: string;
+  page: number;
+  productId?: number;
+  search?: string;
 }) {
   const {
     page,
@@ -248,7 +248,7 @@ export async function listReservations(options: {
   };
 
   if (estado) {
-    where.IREstado = estado as EstadoReserva;
+    where.IREstado = estado;
   }
 
   if (productId) {

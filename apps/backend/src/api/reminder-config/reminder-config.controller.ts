@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
-import { type TypedRequest } from "zod-express-middleware";
+
 import { prisma } from "@repo/db";
+
 import { getContext } from "../../middleware/context.middleware.js";
 import {
   UpdateReminderConfigBody,
@@ -26,8 +27,8 @@ export const getReminderConfigHandler = async (req: Request, res: Response) => {
     statementScheduledRemindersEnabled:
       organization.statementScheduledRemindersEnabled,
     statementClientScope: organization.statementClientScope as
-      | "overdue"
-      | "balance",
+      | "balance"
+      | "overdue",
   });
 };
 
@@ -59,6 +60,6 @@ export const updateReminderConfigHandler = async (
   res.status(200).json({
     statementScheduledRemindersEnabled:
       updated.statementScheduledRemindersEnabled,
-    statementClientScope: updated.statementClientScope as "overdue" | "balance",
+    statementClientScope: updated.statementClientScope as "balance" | "overdue",
   });
 };

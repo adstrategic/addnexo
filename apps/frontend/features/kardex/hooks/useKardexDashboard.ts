@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
+import { fromPrismaDateOnly, toDateParam } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 import type {
   InventoryDashboardQuery,
@@ -79,7 +80,7 @@ const mapMovementsToTransactions = (
     lote: mov.MVLote,
     documentNumber:
       mov.MVLoteNroDocumento || mov.dashboardPurchaseOrInvoiceRef || "-",
-    date: new Date(mov.MVFecha).toISOString().slice(0, 10),
+    date: toDateParam(fromPrismaDateOnly(mov.MVFecha)),
     productId: `${mov.invcaruni.CKCodigo}|${mov.invcaruni.CKDescripcion}`,
     productDescription: mov.invcaruni.CKDescripcion || "-",
     csmSppl: mov.dashboardPartner,

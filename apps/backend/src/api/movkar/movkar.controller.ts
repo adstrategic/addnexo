@@ -172,7 +172,7 @@ export const actualizarCostoCeroHandler = async (
   req: Request<{ id: string }, unknown, ActualizarCostoCeroDto>,
   res: Response,
 ) => {
-  const { organizationId } = getContext(req);
+  const { organizationId, mes, ano } = getContext(req);
   const movimientoId = Number(req.params.id);
 
   if (isNaN(movimientoId) || movimientoId <= 0) {
@@ -183,10 +183,16 @@ export const actualizarCostoCeroHandler = async (
 
   const { nuevoCosto } = req.body;
 
-  const resultado = await service.actualizarCostoEntradaCero(
+  // Corrects an entry's cost and chronologically replays its period, which also
+  // re-costs exits already made from that stock. Supersedes the old
+  // "resolve a temporary zero cost" flow, which only handled entries flagged
+  // MVEsCostoTemporalCero and refused out-of-order corrections.
+  const resultado = await service.actualizarCostoEntrada(
     organizationId,
     movimientoId,
     nuevoCosto,
+    mes,
+    ano,
   );
 
   res.status(200).json({

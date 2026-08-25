@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import type { PaymentFormData } from "../schemas/mov-cxc-schema";
-import { toDateOnly } from "@/lib/dateUtils";
+import { toDateOnly } from "@/lib/date";
 import { NumericFormat } from "react-number-format";
 import { numericFormatSelectAllIfZero } from "@/lib/numeric-format";
 import { BankSelector } from "@/components/shared/selectors/BankSelector";

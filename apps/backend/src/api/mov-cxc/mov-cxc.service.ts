@@ -4,16 +4,17 @@ import {
   type Prisma,
   type TipoPropositoMovkar,
 } from "@repo/db";
+
 import { EntityNotFoundError } from "../../errors/EntityErrors.js";
 
 interface ListMovCXCOptions {
-  page: number;
-  limit: number;
-  search?: string;
   dateFrom?: Date;
   dateTo?: Date;
   estado?: EstadoFactura;
+  limit: number;
   organizationId: string;
+  page: number;
+  search?: string;
   tipoProposito: TipoPropositoMovkar[];
 }
 

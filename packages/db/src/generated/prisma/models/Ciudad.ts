@@ -226,6 +226,7 @@ export type CiudadWhereInput = {
   KardexDet?: Prisma.KardexDetListRelationFilter
   Facturag?: Prisma.FacturagListRelationFilter
   dispatchOrderGs?: Prisma.DispatchOrderGListRelationFilter
+  purchaseOrderGs?: Prisma.PurchaseOrderGListRelationFilter
 }
 
 export type CiudadOrderByWithRelationInput = {
@@ -247,6 +248,7 @@ export type CiudadOrderByWithRelationInput = {
   KardexDet?: Prisma.KardexDetOrderByRelationAggregateInput
   Facturag?: Prisma.FacturagOrderByRelationAggregateInput
   dispatchOrderGs?: Prisma.DispatchOrderGOrderByRelationAggregateInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGOrderByRelationAggregateInput
 }
 
 export type CiudadWhereUniqueInput = Prisma.AtLeast<{
@@ -272,6 +274,7 @@ export type CiudadWhereUniqueInput = Prisma.AtLeast<{
   KardexDet?: Prisma.KardexDetListRelationFilter
   Facturag?: Prisma.FacturagListRelationFilter
   dispatchOrderGs?: Prisma.DispatchOrderGListRelationFilter
+  purchaseOrderGs?: Prisma.PurchaseOrderGListRelationFilter
 }, "id" | "nombre_estadoId">
 
 export type CiudadOrderByWithAggregationInput = {
@@ -312,6 +315,7 @@ export type CiudadCreateInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateInput = {
@@ -331,6 +335,7 @@ export type CiudadUncheckedCreateInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUpdateInput = {
@@ -349,6 +354,7 @@ export type CiudadUpdateInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateInput = {
@@ -368,6 +374,7 @@ export type CiudadUncheckedUpdateInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateManyInput = {
@@ -437,6 +444,11 @@ export type CiudadSumOrderByAggregateInput = {
 export type CiudadScalarRelationFilter = {
   is?: Prisma.CiudadWhereInput
   isNot?: Prisma.CiudadWhereInput
+}
+
+export type CiudadNullableScalarRelationFilter = {
+  is?: Prisma.CiudadWhereInput | null
+  isNot?: Prisma.CiudadWhereInput | null
 }
 
 export type CiudadCreateNestedManyWithoutOrganizationInput = {
@@ -691,6 +703,22 @@ export type CiudadUpdateOneRequiredWithoutFacturagNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CiudadUpdateToOneWithWhereWithoutFacturagInput, Prisma.CiudadUpdateWithoutFacturagInput>, Prisma.CiudadUncheckedUpdateWithoutFacturagInput>
 }
 
+export type CiudadCreateNestedOneWithoutPurchaseOrderGsInput = {
+  create?: Prisma.XOR<Prisma.CiudadCreateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedCreateWithoutPurchaseOrderGsInput>
+  connectOrCreate?: Prisma.CiudadCreateOrConnectWithoutPurchaseOrderGsInput
+  connect?: Prisma.CiudadWhereUniqueInput
+}
+
+export type CiudadUpdateOneWithoutPurchaseOrderGsNestedInput = {
+  create?: Prisma.XOR<Prisma.CiudadCreateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedCreateWithoutPurchaseOrderGsInput>
+  connectOrCreate?: Prisma.CiudadCreateOrConnectWithoutPurchaseOrderGsInput
+  upsert?: Prisma.CiudadUpsertWithoutPurchaseOrderGsInput
+  disconnect?: Prisma.CiudadWhereInput | boolean
+  delete?: Prisma.CiudadWhereInput | boolean
+  connect?: Prisma.CiudadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CiudadUpdateToOneWithWhereWithoutPurchaseOrderGsInput, Prisma.CiudadUpdateWithoutPurchaseOrderGsInput>, Prisma.CiudadUncheckedUpdateWithoutPurchaseOrderGsInput>
+}
+
 export type CiudadCreateWithoutOrganizationInput = {
   nombre: string
   estado: Prisma.EstadoCreateNestedOneWithoutCiudadesInput
@@ -706,6 +734,7 @@ export type CiudadCreateWithoutOrganizationInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutOrganizationInput = {
@@ -724,6 +753,7 @@ export type CiudadUncheckedCreateWithoutOrganizationInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutOrganizationInput = {
@@ -777,6 +807,7 @@ export type CiudadCreateWithoutEstadoInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutEstadoInput = {
@@ -795,6 +826,7 @@ export type CiudadUncheckedCreateWithoutEstadoInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutEstadoInput = {
@@ -838,6 +870,7 @@ export type CiudadCreateWithoutActivatedOrganizationCiudadInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutActivatedOrganizationCiudadInput = {
@@ -856,6 +889,7 @@ export type CiudadUncheckedCreateWithoutActivatedOrganizationCiudadInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutActivatedOrganizationCiudadInput = {
@@ -889,6 +923,7 @@ export type CiudadUpdateWithoutActivatedOrganizationCiudadInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutActivatedOrganizationCiudadInput = {
@@ -907,6 +942,7 @@ export type CiudadUncheckedUpdateWithoutActivatedOrganizationCiudadInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutAcumuladosInput = {
@@ -924,6 +960,7 @@ export type CiudadCreateWithoutAcumuladosInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutAcumuladosInput = {
@@ -942,6 +979,7 @@ export type CiudadUncheckedCreateWithoutAcumuladosInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutAcumuladosInput = {
@@ -975,6 +1013,7 @@ export type CiudadUpdateWithoutAcumuladosInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutAcumuladosInput = {
@@ -993,6 +1032,7 @@ export type CiudadUncheckedUpdateWithoutAcumuladosInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutAlmacenInput = {
@@ -1010,6 +1050,7 @@ export type CiudadCreateWithoutAlmacenInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutAlmacenInput = {
@@ -1028,6 +1069,7 @@ export type CiudadUncheckedCreateWithoutAlmacenInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutAlmacenInput = {
@@ -1061,6 +1103,7 @@ export type CiudadUpdateWithoutAlmacenInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutAlmacenInput = {
@@ -1079,6 +1122,7 @@ export type CiudadUncheckedUpdateWithoutAlmacenInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutKardexLoteInput = {
@@ -1096,6 +1140,7 @@ export type CiudadCreateWithoutKardexLoteInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutKardexLoteInput = {
@@ -1114,6 +1159,7 @@ export type CiudadUncheckedCreateWithoutKardexLoteInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutKardexLoteInput = {
@@ -1147,6 +1193,7 @@ export type CiudadUpdateWithoutKardexLoteInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutKardexLoteInput = {
@@ -1165,6 +1212,7 @@ export type CiudadUncheckedUpdateWithoutKardexLoteInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutKardexDetInput = {
@@ -1182,6 +1230,7 @@ export type CiudadCreateWithoutKardexDetInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutKardexDetInput = {
@@ -1200,6 +1249,7 @@ export type CiudadUncheckedCreateWithoutKardexDetInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutKardexDetInput = {
@@ -1233,6 +1283,7 @@ export type CiudadUpdateWithoutKardexDetInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutKardexDetInput = {
@@ -1251,6 +1302,7 @@ export type CiudadUncheckedUpdateWithoutKardexDetInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutMovkarInput = {
@@ -1268,6 +1320,7 @@ export type CiudadCreateWithoutMovkarInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutMovkarInput = {
@@ -1286,6 +1339,7 @@ export type CiudadUncheckedCreateWithoutMovkarInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutMovkarInput = {
@@ -1319,6 +1373,7 @@ export type CiudadUpdateWithoutMovkarInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutMovkarInput = {
@@ -1337,6 +1392,7 @@ export type CiudadUncheckedUpdateWithoutMovkarInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutMprovedInput = {
@@ -1354,6 +1410,7 @@ export type CiudadCreateWithoutMprovedInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutMprovedInput = {
@@ -1372,6 +1429,7 @@ export type CiudadUncheckedCreateWithoutMprovedInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutMprovedInput = {
@@ -1405,6 +1463,7 @@ export type CiudadUpdateWithoutMprovedInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutMprovedInput = {
@@ -1423,6 +1482,7 @@ export type CiudadUncheckedUpdateWithoutMprovedInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutComprasProveedorInput = {
@@ -1440,6 +1500,7 @@ export type CiudadCreateWithoutComprasProveedorInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutComprasProveedorInput = {
@@ -1458,6 +1519,7 @@ export type CiudadUncheckedCreateWithoutComprasProveedorInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutComprasProveedorInput = {
@@ -1491,6 +1553,7 @@ export type CiudadUpdateWithoutComprasProveedorInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutComprasProveedorInput = {
@@ -1509,6 +1572,7 @@ export type CiudadUncheckedUpdateWithoutComprasProveedorInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutPcltegInput = {
@@ -1526,6 +1590,7 @@ export type CiudadCreateWithoutPcltegInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutPcltegInput = {
@@ -1544,6 +1609,7 @@ export type CiudadUncheckedCreateWithoutPcltegInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutPcltegInput = {
@@ -1577,6 +1643,7 @@ export type CiudadUpdateWithoutPcltegInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutPcltegInput = {
@@ -1595,6 +1662,7 @@ export type CiudadUncheckedUpdateWithoutPcltegInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutClientesInput = {
@@ -1612,6 +1680,7 @@ export type CiudadCreateWithoutClientesInput = {
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutClientesInput = {
@@ -1630,6 +1699,7 @@ export type CiudadUncheckedCreateWithoutClientesInput = {
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutClientesInput = {
@@ -1663,6 +1733,7 @@ export type CiudadUpdateWithoutClientesInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutClientesInput = {
@@ -1681,6 +1752,7 @@ export type CiudadUncheckedUpdateWithoutClientesInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutDispatchOrderGsInput = {
@@ -1698,6 +1770,7 @@ export type CiudadCreateWithoutDispatchOrderGsInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutCiudadInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutDispatchOrderGsInput = {
@@ -1716,6 +1789,7 @@ export type CiudadUncheckedCreateWithoutDispatchOrderGsInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutCiudadInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutDispatchOrderGsInput = {
@@ -1749,6 +1823,7 @@ export type CiudadUpdateWithoutDispatchOrderGsInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutCiudadNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutDispatchOrderGsInput = {
@@ -1767,6 +1842,7 @@ export type CiudadUncheckedUpdateWithoutDispatchOrderGsInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutCiudadNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadCreateWithoutFacturagInput = {
@@ -1784,6 +1860,7 @@ export type CiudadCreateWithoutFacturagInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutCiudadInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadUncheckedCreateWithoutFacturagInput = {
@@ -1802,6 +1879,7 @@ export type CiudadUncheckedCreateWithoutFacturagInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutCiudadInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutCiudadInput
 }
 
 export type CiudadCreateOrConnectWithoutFacturagInput = {
@@ -1835,6 +1913,7 @@ export type CiudadUpdateWithoutFacturagInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutCiudadNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutFacturagInput = {
@@ -1852,6 +1931,97 @@ export type CiudadUncheckedUpdateWithoutFacturagInput = {
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutCiudadNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutCiudadNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+}
+
+export type CiudadCreateWithoutPurchaseOrderGsInput = {
+  nombre: string
+  estado: Prisma.EstadoCreateNestedOneWithoutCiudadesInput
+  Organization?: Prisma.OrganizationCreateNestedOneWithoutCiudadInput
+  acumulados?: Prisma.AcumuladoCiudadCreateNestedManyWithoutCiudadInput
+  Mproved?: Prisma.MprovedCreateNestedManyWithoutCiudadInput
+  clientes?: Prisma.CltemaeCreateNestedManyWithoutCiudadInput
+  Pclteg?: Prisma.PcltegCreateNestedManyWithoutCiudadInput
+  comprasProveedor?: Prisma.ProvedCreateNestedManyWithoutCiudadInput
+  ActivatedOrganizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutCiudadInput
+  Almacen?: Prisma.AlmacenCreateNestedManyWithoutCiudadInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutCiudadInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutCiudadInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutCiudadInput
+  Facturag?: Prisma.FacturagCreateNestedManyWithoutCiudadInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutCiudadInput
+}
+
+export type CiudadUncheckedCreateWithoutPurchaseOrderGsInput = {
+  id?: number
+  organizationId?: string | null
+  estadoId: number
+  nombre: string
+  acumulados?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutCiudadInput
+  Mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutCiudadInput
+  clientes?: Prisma.CltemaeUncheckedCreateNestedManyWithoutCiudadInput
+  Pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutCiudadInput
+  comprasProveedor?: Prisma.ProvedUncheckedCreateNestedManyWithoutCiudadInput
+  ActivatedOrganizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutCiudadInput
+  Almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutCiudadInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutCiudadInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutCiudadInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutCiudadInput
+  Facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutCiudadInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutCiudadInput
+}
+
+export type CiudadCreateOrConnectWithoutPurchaseOrderGsInput = {
+  where: Prisma.CiudadWhereUniqueInput
+  create: Prisma.XOR<Prisma.CiudadCreateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedCreateWithoutPurchaseOrderGsInput>
+}
+
+export type CiudadUpsertWithoutPurchaseOrderGsInput = {
+  update: Prisma.XOR<Prisma.CiudadUpdateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedUpdateWithoutPurchaseOrderGsInput>
+  create: Prisma.XOR<Prisma.CiudadCreateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedCreateWithoutPurchaseOrderGsInput>
+  where?: Prisma.CiudadWhereInput
+}
+
+export type CiudadUpdateToOneWithWhereWithoutPurchaseOrderGsInput = {
+  where?: Prisma.CiudadWhereInput
+  data: Prisma.XOR<Prisma.CiudadUpdateWithoutPurchaseOrderGsInput, Prisma.CiudadUncheckedUpdateWithoutPurchaseOrderGsInput>
+}
+
+export type CiudadUpdateWithoutPurchaseOrderGsInput = {
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  estado?: Prisma.EstadoUpdateOneRequiredWithoutCiudadesNestedInput
+  Organization?: Prisma.OrganizationUpdateOneWithoutCiudadNestedInput
+  acumulados?: Prisma.AcumuladoCiudadUpdateManyWithoutCiudadNestedInput
+  Mproved?: Prisma.MprovedUpdateManyWithoutCiudadNestedInput
+  clientes?: Prisma.CltemaeUpdateManyWithoutCiudadNestedInput
+  Pclteg?: Prisma.PcltegUpdateManyWithoutCiudadNestedInput
+  comprasProveedor?: Prisma.ProvedUpdateManyWithoutCiudadNestedInput
+  ActivatedOrganizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutCiudadNestedInput
+  Almacen?: Prisma.AlmacenUpdateManyWithoutCiudadNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutCiudadNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutCiudadNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
+  Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+}
+
+export type CiudadUncheckedUpdateWithoutPurchaseOrderGsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  estadoId?: Prisma.IntFieldUpdateOperationsInput | number
+  nombre?: Prisma.StringFieldUpdateOperationsInput | string
+  acumulados?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutCiudadNestedInput
+  Mproved?: Prisma.MprovedUncheckedUpdateManyWithoutCiudadNestedInput
+  clientes?: Prisma.CltemaeUncheckedUpdateManyWithoutCiudadNestedInput
+  Pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutCiudadNestedInput
+  comprasProveedor?: Prisma.ProvedUncheckedUpdateManyWithoutCiudadNestedInput
+  ActivatedOrganizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutCiudadNestedInput
+  Almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutCiudadNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutCiudadNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutCiudadNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
+  Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
@@ -1876,6 +2046,7 @@ export type CiudadUpdateWithoutOrganizationInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutOrganizationInput = {
@@ -1894,6 +2065,7 @@ export type CiudadUncheckedUpdateWithoutOrganizationInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1923,6 +2095,7 @@ export type CiudadUpdateWithoutEstadoInput = {
   KardexDet?: Prisma.KardexDetUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateWithoutEstadoInput = {
@@ -1941,6 +2114,7 @@ export type CiudadUncheckedUpdateWithoutEstadoInput = {
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutCiudadNestedInput
   Facturag?: Prisma.FacturagUncheckedUpdateManyWithoutCiudadNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutCiudadNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutCiudadNestedInput
 }
 
 export type CiudadUncheckedUpdateManyWithoutEstadoInput = {
@@ -1967,6 +2141,7 @@ export type CiudadCountOutputType = {
   KardexDet: number
   Facturag: number
   dispatchOrderGs: number
+  purchaseOrderGs: number
 }
 
 export type CiudadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1982,6 +2157,7 @@ export type CiudadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   KardexDet?: boolean | CiudadCountOutputTypeCountKardexDetArgs
   Facturag?: boolean | CiudadCountOutputTypeCountFacturagArgs
   dispatchOrderGs?: boolean | CiudadCountOutputTypeCountDispatchOrderGsArgs
+  purchaseOrderGs?: boolean | CiudadCountOutputTypeCountPurchaseOrderGsArgs
 }
 
 /**
@@ -2078,6 +2254,13 @@ export type CiudadCountOutputTypeCountDispatchOrderGsArgs<ExtArgs extends runtim
   where?: Prisma.DispatchOrderGWhereInput
 }
 
+/**
+ * CiudadCountOutputType without action
+ */
+export type CiudadCountOutputTypeCountPurchaseOrderGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderGWhereInput
+}
+
 
 export type CiudadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2098,6 +2281,7 @@ export type CiudadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   KardexDet?: boolean | Prisma.Ciudad$KardexDetArgs<ExtArgs>
   Facturag?: boolean | Prisma.Ciudad$FacturagArgs<ExtArgs>
   dispatchOrderGs?: boolean | Prisma.Ciudad$dispatchOrderGsArgs<ExtArgs>
+  purchaseOrderGs?: boolean | Prisma.Ciudad$purchaseOrderGsArgs<ExtArgs>
   _count?: boolean | Prisma.CiudadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ciudad"]>
 
@@ -2142,6 +2326,7 @@ export type CiudadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   KardexDet?: boolean | Prisma.Ciudad$KardexDetArgs<ExtArgs>
   Facturag?: boolean | Prisma.Ciudad$FacturagArgs<ExtArgs>
   dispatchOrderGs?: boolean | Prisma.Ciudad$dispatchOrderGsArgs<ExtArgs>
+  purchaseOrderGs?: boolean | Prisma.Ciudad$purchaseOrderGsArgs<ExtArgs>
   _count?: boolean | Prisma.CiudadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CiudadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2170,6 +2355,7 @@ export type $CiudadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     KardexDet: Prisma.$KardexDetPayload<ExtArgs>[]
     Facturag: Prisma.$FacturagPayload<ExtArgs>[]
     dispatchOrderGs: Prisma.$DispatchOrderGPayload<ExtArgs>[]
+    purchaseOrderGs: Prisma.$PurchaseOrderGPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2584,6 +2770,7 @@ export interface Prisma__CiudadClient<T, Null = never, ExtArgs extends runtime.T
   KardexDet<T extends Prisma.Ciudad$KardexDetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ciudad$KardexDetArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexDetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Facturag<T extends Prisma.Ciudad$FacturagArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ciudad$FacturagArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispatchOrderGs<T extends Prisma.Ciudad$dispatchOrderGsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ciudad$dispatchOrderGsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchOrderGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrderGs<T extends Prisma.Ciudad$purchaseOrderGsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Ciudad$purchaseOrderGsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3317,6 +3504,30 @@ export type Ciudad$dispatchOrderGsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.DispatchOrderGScalarFieldEnum | Prisma.DispatchOrderGScalarFieldEnum[]
+}
+
+/**
+ * Ciudad.purchaseOrderGs
+ */
+export type Ciudad$purchaseOrderGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderG
+   */
+  select?: Prisma.PurchaseOrderGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderG
+   */
+  omit?: Prisma.PurchaseOrderGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderGInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderGWhereInput
+  orderBy?: Prisma.PurchaseOrderGOrderByWithRelationInput | Prisma.PurchaseOrderGOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderGScalarFieldEnum | Prisma.PurchaseOrderGScalarFieldEnum[]
 }
 
 /**

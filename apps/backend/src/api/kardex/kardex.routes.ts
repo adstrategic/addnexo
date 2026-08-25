@@ -1,10 +1,11 @@
 import { Router } from "express";
+
 import { validateRequest } from "../../core/validateRequest.js";
-import {
-  updateKardexSettingsSchema,
-  getLotesDisponiblesSchema,
-} from "./kardex.validator.js";
 import * as controller from "./kardex.controller.js";
+import {
+  getLotesDisponiblesSchema,
+  updateKardexSettingsSchema,
+} from "./kardex.validator.js";
 
 const router: Router = Router();
 

@@ -25,7 +25,8 @@ export const TipoPropositoMovkar = {
   NOTA_CREDITO: 'NOTA_CREDITO',
   NOTA_CREDITO_CON_DEVOLUCION: 'NOTA_CREDITO_CON_DEVOLUCION',
   NOTA_DEBITO: 'NOTA_DEBITO',
-  ABONO: 'ABONO'
+  ABONO: 'ABONO',
+  PURCHASE_ORDER: 'PURCHASE_ORDER'
 } as const
 
 export type TipoPropositoMovkar = (typeof TipoPropositoMovkar)[keyof typeof TipoPropositoMovkar]
@@ -90,7 +91,8 @@ export type OutboxStatus = (typeof OutboxStatus)[keyof typeof OutboxStatus]
 
 export const OutboxEventType = {
   INVOICE_CREATED: 'INVOICE_CREATED',
-  DISPATCH_ORDER_EMITTED: 'DISPATCH_ORDER_EMITTED'
+  DISPATCH_ORDER_EMITTED: 'DISPATCH_ORDER_EMITTED',
+  PURCHASE_ORDER_ISSUED: 'PURCHASE_ORDER_ISSUED'
 } as const
 
 export type OutboxEventType = (typeof OutboxEventType)[keyof typeof OutboxEventType]
@@ -98,7 +100,8 @@ export type OutboxEventType = (typeof OutboxEventType)[keyof typeof OutboxEventT
 
 export const AggregateType = {
   FACTURA: 'FACTURA',
-  DISPATCH_ORDER: 'DISPATCH_ORDER'
+  DISPATCH_ORDER: 'DISPATCH_ORDER',
+  PURCHASE_ORDER: 'PURCHASE_ORDER'
 } as const
 
 export type AggregateType = (typeof AggregateType)[keyof typeof AggregateType]
@@ -125,3 +128,45 @@ export const TipoPago = {
 } as const
 
 export type TipoPago = (typeof TipoPago)[keyof typeof TipoPago]
+
+
+export const EstadoPurchaseOrder = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED'
+} as const
+
+export type EstadoPurchaseOrder = (typeof EstadoPurchaseOrder)[keyof typeof EstadoPurchaseOrder]
+
+
+export const TipoPurchaseOrder = {
+  MAIN: 'MAIN',
+  SECONDARY: 'SECONDARY'
+} as const
+
+export type TipoPurchaseOrder = (typeof TipoPurchaseOrder)[keyof typeof TipoPurchaseOrder]
+
+
+export const EstadoPayableInvoice = {
+  ACTIVE: 'ACTIVE',
+  PAID: 'PAID',
+  VOIDED: 'VOIDED'
+} as const
+
+export type EstadoPayableInvoice = (typeof EstadoPayableInvoice)[keyof typeof EstadoPayableInvoice]
+
+
+export const EstadoPackageList = {
+  PENDING_INVOICE: 'PENDING_INVOICE',
+  INVOICED: 'INVOICED'
+} as const
+
+export type EstadoPackageList = (typeof EstadoPackageList)[keyof typeof EstadoPackageList]
+
+
+export const MovCXPType = {
+  PAYMENT: 'PAYMENT',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  DEBIT_NOTE: 'DEBIT_NOTE'
+} as const
+
+export type MovCXPType = (typeof MovCXPType)[keyof typeof MovCXPType]

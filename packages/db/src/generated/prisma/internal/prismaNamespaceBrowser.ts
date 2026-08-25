@@ -119,7 +119,21 @@ export const ModelName = {
   LiquidacionesResumen: 'LiquidacionesResumen',
   SalesAc: 'SalesAc',
   PeriodoCierre: 'PeriodoCierre',
-  PeriodoActivo: 'PeriodoActivo'
+  PeriodoActivo: 'PeriodoActivo',
+  CatalogoGastos: 'CatalogoGastos',
+  PurchaseOrderG: 'PurchaseOrderG',
+  PurchaseOrderU: 'PurchaseOrderU',
+  PackageListG: 'PackageListG',
+  PackageListU: 'PackageListU',
+  PayableInvoiceG: 'PayableInvoiceG',
+  PayableInvoiceU: 'PayableInvoiceU',
+  CostVariance: 'CostVariance',
+  PayableInvoicePurchaseOrder: 'PayableInvoicePurchaseOrder',
+  MovCXP: 'MovCXP',
+  WalletPaymentCXP: 'WalletPaymentCXP',
+  CreditCardPaymentCXP: 'CreditCardPaymentCXP',
+  TransferPaymentCXP: 'TransferPaymentCXP',
+  CheckPaymentCXP: 'CheckPaymentCXP'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -418,10 +432,12 @@ export const KardexScalarFieldEnum = {
   KOrganizationId: 'KOrganizationId',
   KAlmacenId: 'KAlmacenId',
   KExistenciaInicial: 'KExistenciaInicial',
+  KValorInicial: 'KValorInicial',
   KEntradas: 'KEntradas',
   KValorEntradas: 'KValorEntradas',
   KSalidas: 'KSalidas',
   KValorSalidas: 'KValorSalidas',
+  KValorAjustes: 'KValorAjustes',
   KExistenciaFin: 'KExistenciaFin',
   KCostoUltimo: 'KCostoUltimo',
   KCostoPromedio: 'KCostoPromedio',
@@ -1413,6 +1429,252 @@ export const PeriodoActivoScalarFieldEnum = {
 } as const
 
 export type PeriodoActivoScalarFieldEnum = (typeof PeriodoActivoScalarFieldEnum)[keyof typeof PeriodoActivoScalarFieldEnum]
+
+
+export const CatalogoGastosScalarFieldEnum = {
+  CGId: 'CGId',
+  CGOrganizationId: 'CGOrganizationId',
+  CGOrgSecuencia: 'CGOrgSecuencia',
+  CGDescripcion: 'CGDescripcion',
+  CGPrecioPublico: 'CGPrecioPublico',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type CatalogoGastosScalarFieldEnum = (typeof CatalogoGastosScalarFieldEnum)[keyof typeof CatalogoGastosScalarFieldEnum]
+
+
+export const PurchaseOrderGScalarFieldEnum = {
+  POGId: 'POGId',
+  POGOrganizationId: 'POGOrganizationId',
+  POGProveedorId: 'POGProveedorId',
+  POGCiudadId: 'POGCiudadId',
+  POGNro: 'POGNro',
+  POGOrgSecuencia: 'POGOrgSecuencia',
+  POGTipo: 'POGTipo',
+  POGParentPurchaseOrderId: 'POGParentPurchaseOrderId',
+  POGEstado: 'POGEstado',
+  POGFechaCreado: 'POGFechaCreado',
+  POGFechaEmision: 'POGFechaEmision',
+  POGTelefono1: 'POGTelefono1',
+  POGCorreo1: 'POGCorreo1',
+  POGCorreo2: 'POGCorreo2',
+  POGContacto: 'POGContacto',
+  POGObservaciones: 'POGObservaciones',
+  POGFechaEnvio: 'POGFechaEnvio',
+  POGTerminosPago: 'POGTerminosPago',
+  POGTerminoVenta: 'POGTerminoVenta',
+  POGTerminosNegociacion: 'POGTerminosNegociacion',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PurchaseOrderGScalarFieldEnum = (typeof PurchaseOrderGScalarFieldEnum)[keyof typeof PurchaseOrderGScalarFieldEnum]
+
+
+export const PurchaseOrderUScalarFieldEnum = {
+  POUId: 'POUId',
+  POUOrganizationId: 'POUOrganizationId',
+  POUPurchaseOrderGId: 'POUPurchaseOrderGId',
+  POUInvcaruniId: 'POUInvcaruniId',
+  POUCatalogoGastosId: 'POUCatalogoGastosId',
+  POUNro: 'POUNro',
+  POUDescripcion: 'POUDescripcion',
+  POUCantidad: 'POUCantidad',
+  POUValorUnitario: 'POUValorUnitario',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PurchaseOrderUScalarFieldEnum = (typeof PurchaseOrderUScalarFieldEnum)[keyof typeof PurchaseOrderUScalarFieldEnum]
+
+
+export const PackageListGScalarFieldEnum = {
+  PLGId: 'PLGId',
+  PLGOrganizationId: 'PLGOrganizationId',
+  PLGPurchaseOrderGId: 'PLGPurchaseOrderGId',
+  PLGPayableInvoiceId: 'PLGPayableInvoiceId',
+  PLGNro: 'PLGNro',
+  PLGOrgSecuencia: 'PLGOrgSecuencia',
+  PLGEstado: 'PLGEstado',
+  PLGFechaRecepcion: 'PLGFechaRecepcion',
+  PLGObservaciones: 'PLGObservaciones',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PackageListGScalarFieldEnum = (typeof PackageListGScalarFieldEnum)[keyof typeof PackageListGScalarFieldEnum]
+
+
+export const PackageListUScalarFieldEnum = {
+  PLUId: 'PLUId',
+  PLUOrganizationId: 'PLUOrganizationId',
+  PLUPackageListGId: 'PLUPackageListGId',
+  PLUPurchaseOrderUId: 'PLUPurchaseOrderUId',
+  PLUInvcaruniId: 'PLUInvcaruniId',
+  PLUNro: 'PLUNro',
+  PLUDescripcion: 'PLUDescripcion',
+  PLUCantidad: 'PLUCantidad',
+  PLUMovkarId: 'PLUMovkarId',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PackageListUScalarFieldEnum = (typeof PackageListUScalarFieldEnum)[keyof typeof PackageListUScalarFieldEnum]
+
+
+export const PayableInvoiceGScalarFieldEnum = {
+  PIGId: 'PIGId',
+  PIGOrganizationId: 'PIGOrganizationId',
+  PIGPurchaseOrderGId: 'PIGPurchaseOrderGId',
+  PIGProveedorId: 'PIGProveedorId',
+  PIGNro: 'PIGNro',
+  PIGOrgSecuencia: 'PIGOrgSecuencia',
+  PIGNroFactura: 'PIGNroFactura',
+  PIGValorTotalNeto: 'PIGValorTotalNeto',
+  PIGValorTotalBruto: 'PIGValorTotalBruto',
+  PIGTotalIVA: 'PIGTotalIVA',
+  PIGSaldo: 'PIGSaldo',
+  PIGEstado: 'PIGEstado',
+  PIGFechaCreado: 'PIGFechaCreado',
+  PIGFechaVencimiento: 'PIGFechaVencimiento',
+  PIGFechaPago: 'PIGFechaPago',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PayableInvoiceGScalarFieldEnum = (typeof PayableInvoiceGScalarFieldEnum)[keyof typeof PayableInvoiceGScalarFieldEnum]
+
+
+export const PayableInvoiceUScalarFieldEnum = {
+  PIUId: 'PIUId',
+  PIUOrganizationId: 'PIUOrganizationId',
+  PIUPayableInvoiceId: 'PIUPayableInvoiceId',
+  PIUPurchaseOrderUId: 'PIUPurchaseOrderUId',
+  PIUInvcaruniId: 'PIUInvcaruniId',
+  catalogoGastosCGId: 'catalogoGastosCGId',
+  PIUNro: 'PIUNro',
+  PIUDescripcion: 'PIUDescripcion',
+  PIUCantidadPedida: 'PIUCantidadPedida',
+  PIUCantidadRecibida: 'PIUCantidadRecibida',
+  PIUVrUnitario: 'PIUVrUnitario',
+  PIUVrNeto: 'PIUVrNeto',
+  PIUVrBruto: 'PIUVrBruto',
+  PIUMovkarId: 'PIUMovkarId',
+  PIUPackageListUId: 'PIUPackageListUId',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PayableInvoiceUScalarFieldEnum = (typeof PayableInvoiceUScalarFieldEnum)[keyof typeof PayableInvoiceUScalarFieldEnum]
+
+
+export const CostVarianceScalarFieldEnum = {
+  CVId: 'CVId',
+  CVOrganizationId: 'CVOrganizationId',
+  CVInvcaruniId: 'CVInvcaruniId',
+  CVAlmacenId: 'CVAlmacenId',
+  CVMes: 'CVMes',
+  CVAno: 'CVAno',
+  CVFecha: 'CVFecha',
+  CVValorInventario: 'CVValorInventario',
+  CVValorGasto: 'CVValorGasto',
+  CVCantidadEnMano: 'CVCantidadEnMano',
+  CVCantidadRecibida: 'CVCantidadRecibida',
+  CVPayableInvoiceUId: 'CVPayableInvoiceUId',
+  CVMovkarId: 'CVMovkarId',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type CostVarianceScalarFieldEnum = (typeof CostVarianceScalarFieldEnum)[keyof typeof CostVarianceScalarFieldEnum]
+
+
+export const PayableInvoicePurchaseOrderScalarFieldEnum = {
+  PPOId: 'PPOId',
+  PPOOrganizationId: 'PPOOrganizationId',
+  PPOPayableInvoiceId: 'PPOPayableInvoiceId',
+  PPOPurchaseOrderGId: 'PPOPurchaseOrderGId',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type PayableInvoicePurchaseOrderScalarFieldEnum = (typeof PayableInvoicePurchaseOrderScalarFieldEnum)[keyof typeof PayableInvoicePurchaseOrderScalarFieldEnum]
+
+
+export const MovCXPScalarFieldEnum = {
+  MCPId: 'MCPId',
+  MCPOrganizationId: 'MCPOrganizationId',
+  MCPPayableInvoiceId: 'MCPPayableInvoiceId',
+  MCPMovementType: 'MCPMovementType',
+  MCPNro: 'MCPNro',
+  MCPNroDocumento: 'MCPNroDocumento',
+  MCPDescripcion: 'MCPDescripcion',
+  MCPValor: 'MCPValor',
+  MCPTipoPago: 'MCPTipoPago',
+  MCPFecha: 'MCPFecha',
+  MCPSecuencia: 'MCPSecuencia',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type MovCXPScalarFieldEnum = (typeof MovCXPScalarFieldEnum)[keyof typeof MovCXPScalarFieldEnum]
+
+
+export const WalletPaymentCXPScalarFieldEnum = {
+  WPId: 'WPId',
+  WPMovCXPId: 'WPMovCXPId',
+  WPOrganizationId: 'WPOrganizationId',
+  WPBancoId: 'WPBancoId',
+  WPNombreWallet: 'WPNombreWallet',
+  WPTelefonoOClave: 'WPTelefonoOClave',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type WalletPaymentCXPScalarFieldEnum = (typeof WalletPaymentCXPScalarFieldEnum)[keyof typeof WalletPaymentCXPScalarFieldEnum]
+
+
+export const CreditCardPaymentCXPScalarFieldEnum = {
+  CCPId: 'CCPId',
+  CCPMovCXPId: 'CCPMovCXPId',
+  CCPOrganizationId: 'CCPOrganizationId',
+  CCPBancoId: 'CCPBancoId',
+  CCPMarca: 'CCPMarca',
+  CCPUltimos4Digitos: 'CCPUltimos4Digitos',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type CreditCardPaymentCXPScalarFieldEnum = (typeof CreditCardPaymentCXPScalarFieldEnum)[keyof typeof CreditCardPaymentCXPScalarFieldEnum]
+
+
+export const TransferPaymentCXPScalarFieldEnum = {
+  TPId: 'TPId',
+  TPMovCXPId: 'TPMovCXPId',
+  TPOrganizationId: 'TPOrganizationId',
+  TPBancoId: 'TPBancoId',
+  TPTipoCuenta: 'TPTipoCuenta',
+  TPNumeroCuenta: 'TPNumeroCuenta',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type TransferPaymentCXPScalarFieldEnum = (typeof TransferPaymentCXPScalarFieldEnum)[keyof typeof TransferPaymentCXPScalarFieldEnum]
+
+
+export const CheckPaymentCXPScalarFieldEnum = {
+  CHPId: 'CHPId',
+  CHPMovCXPId: 'CHPMovCXPId',
+  CHPOrganizationId: 'CHPOrganizationId',
+  CHPBancoId: 'CHPBancoId',
+  CHPNumeroCheque: 'CHPNumeroCheque',
+  CHPFechaCheque: 'CHPFechaCheque',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type CheckPaymentCXPScalarFieldEnum = (typeof CheckPaymentCXPScalarFieldEnum)[keyof typeof CheckPaymentCXPScalarFieldEnum]
 
 
 export const SortOrder = {

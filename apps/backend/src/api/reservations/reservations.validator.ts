@@ -37,8 +37,8 @@ export const listReservationsSchema = z.object({
   productoId: z.coerce.number().int().positive().optional(),
   dispatchOrderUId: z.coerce.number().int().positive().optional(),
   dispatchOrderId: z.coerce.number().int().positive().optional(),
-  fechaDesde: z.coerce.date().optional(),
-  fechaHasta: z.coerce.date().optional(),
+  dateFrom: z.coerce.date().optional(),
+  dateTo: z.coerce.date().optional(),
 });
 
 // Schema for getting reservation by ID

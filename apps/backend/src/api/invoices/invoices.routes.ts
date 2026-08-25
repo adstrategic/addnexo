@@ -1,5 +1,6 @@
 import { Router } from "express";
 
+import { validateRequest } from "../../core/validateRequest.js";
 import { getDocumentByIdSchema } from "../documents/documents.validator.js";
 import * as controller from "./invoices.controller.js";
 import {
@@ -14,7 +15,6 @@ import {
   registrarPagoSchema,
   sendStatementSchema,
 } from "./invoices.validator.js";
-import { validateRequest } from "../../core/validateRequest.js";
 
 const router: Router = Router();
 

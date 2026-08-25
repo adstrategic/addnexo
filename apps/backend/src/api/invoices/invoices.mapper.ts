@@ -14,7 +14,7 @@ type FacturaGLike = Parameters<typeof mapFacturagToApi>[0] & {
 
 /** Map a sales invoice header (+ relations) for API/JSON responses. */
 export function mapFacturaGToApi<T extends FacturaGLike>(factura: T): T {
-  const mapped = mapFacturagToApi(factura) as T;
+  const mapped = mapFacturagToApi(factura);
 
   if (Array.isArray(mapped.movCXC)) {
     mapped.movCXC = mapped.movCXC.map(mapMovCXCToApi);

@@ -31,10 +31,12 @@ export type KardexAvgAggregateOutputType = {
   KInvcaruniId: number | null
   KAlmacenId: number | null
   KExistenciaInicial: runtime.Decimal | null
+  KValorInicial: runtime.Decimal | null
   KEntradas: runtime.Decimal | null
   KValorEntradas: runtime.Decimal | null
   KSalidas: runtime.Decimal | null
   KValorSalidas: runtime.Decimal | null
+  KValorAjustes: runtime.Decimal | null
   KExistenciaFin: runtime.Decimal | null
   KCostoUltimo: runtime.Decimal | null
   KCostoPromedio: runtime.Decimal | null
@@ -54,10 +56,12 @@ export type KardexSumAggregateOutputType = {
   KInvcaruniId: number | null
   KAlmacenId: number | null
   KExistenciaInicial: runtime.Decimal | null
+  KValorInicial: runtime.Decimal | null
   KEntradas: runtime.Decimal | null
   KValorEntradas: runtime.Decimal | null
   KSalidas: runtime.Decimal | null
   KValorSalidas: runtime.Decimal | null
+  KValorAjustes: runtime.Decimal | null
   KExistenciaFin: runtime.Decimal | null
   KCostoUltimo: runtime.Decimal | null
   KCostoPromedio: runtime.Decimal | null
@@ -78,10 +82,12 @@ export type KardexMinAggregateOutputType = {
   KOrganizationId: string | null
   KAlmacenId: number | null
   KExistenciaInicial: runtime.Decimal | null
+  KValorInicial: runtime.Decimal | null
   KEntradas: runtime.Decimal | null
   KValorEntradas: runtime.Decimal | null
   KSalidas: runtime.Decimal | null
   KValorSalidas: runtime.Decimal | null
+  KValorAjustes: runtime.Decimal | null
   KExistenciaFin: runtime.Decimal | null
   KCostoUltimo: runtime.Decimal | null
   KCostoPromedio: runtime.Decimal | null
@@ -107,10 +113,12 @@ export type KardexMaxAggregateOutputType = {
   KOrganizationId: string | null
   KAlmacenId: number | null
   KExistenciaInicial: runtime.Decimal | null
+  KValorInicial: runtime.Decimal | null
   KEntradas: runtime.Decimal | null
   KValorEntradas: runtime.Decimal | null
   KSalidas: runtime.Decimal | null
   KValorSalidas: runtime.Decimal | null
+  KValorAjustes: runtime.Decimal | null
   KExistenciaFin: runtime.Decimal | null
   KCostoUltimo: runtime.Decimal | null
   KCostoPromedio: runtime.Decimal | null
@@ -136,10 +144,12 @@ export type KardexCountAggregateOutputType = {
   KOrganizationId: number
   KAlmacenId: number
   KExistenciaInicial: number
+  KValorInicial: number
   KEntradas: number
   KValorEntradas: number
   KSalidas: number
   KValorSalidas: number
+  KValorAjustes: number
   KExistenciaFin: number
   KCostoUltimo: number
   KCostoPromedio: number
@@ -166,10 +176,12 @@ export type KardexAvgAggregateInputType = {
   KInvcaruniId?: true
   KAlmacenId?: true
   KExistenciaInicial?: true
+  KValorInicial?: true
   KEntradas?: true
   KValorEntradas?: true
   KSalidas?: true
   KValorSalidas?: true
+  KValorAjustes?: true
   KExistenciaFin?: true
   KCostoUltimo?: true
   KCostoPromedio?: true
@@ -189,10 +201,12 @@ export type KardexSumAggregateInputType = {
   KInvcaruniId?: true
   KAlmacenId?: true
   KExistenciaInicial?: true
+  KValorInicial?: true
   KEntradas?: true
   KValorEntradas?: true
   KSalidas?: true
   KValorSalidas?: true
+  KValorAjustes?: true
   KExistenciaFin?: true
   KCostoUltimo?: true
   KCostoPromedio?: true
@@ -213,10 +227,12 @@ export type KardexMinAggregateInputType = {
   KOrganizationId?: true
   KAlmacenId?: true
   KExistenciaInicial?: true
+  KValorInicial?: true
   KEntradas?: true
   KValorEntradas?: true
   KSalidas?: true
   KValorSalidas?: true
+  KValorAjustes?: true
   KExistenciaFin?: true
   KCostoUltimo?: true
   KCostoPromedio?: true
@@ -242,10 +258,12 @@ export type KardexMaxAggregateInputType = {
   KOrganizationId?: true
   KAlmacenId?: true
   KExistenciaInicial?: true
+  KValorInicial?: true
   KEntradas?: true
   KValorEntradas?: true
   KSalidas?: true
   KValorSalidas?: true
+  KValorAjustes?: true
   KExistenciaFin?: true
   KCostoUltimo?: true
   KCostoPromedio?: true
@@ -271,10 +289,12 @@ export type KardexCountAggregateInputType = {
   KOrganizationId?: true
   KAlmacenId?: true
   KExistenciaInicial?: true
+  KValorInicial?: true
   KEntradas?: true
   KValorEntradas?: true
   KSalidas?: true
   KValorSalidas?: true
+  KValorAjustes?: true
   KExistenciaFin?: true
   KCostoUltimo?: true
   KCostoPromedio?: true
@@ -387,10 +407,12 @@ export type KardexGroupByOutputType = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial: runtime.Decimal
+  KValorInicial: runtime.Decimal
   KEntradas: runtime.Decimal
   KValorEntradas: runtime.Decimal
   KSalidas: runtime.Decimal
   KValorSalidas: runtime.Decimal
+  KValorAjustes: runtime.Decimal
   KExistenciaFin: runtime.Decimal
   KCostoUltimo: runtime.Decimal
   KCostoPromedio: runtime.Decimal
@@ -439,10 +461,12 @@ export type KardexWhereInput = {
   KOrganizationId?: Prisma.StringFilter<"Kardex"> | string
   KAlmacenId?: Prisma.IntFilter<"Kardex"> | number
   KExistenciaInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -475,10 +499,12 @@ export type KardexOrderByWithRelationInput = {
   KOrganizationId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -516,10 +542,12 @@ export type KardexWhereUniqueInput = Prisma.AtLeast<{
   KOrganizationId?: Prisma.StringFilter<"Kardex"> | string
   KAlmacenId?: Prisma.IntFilter<"Kardex"> | number
   KExistenciaInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -552,10 +580,12 @@ export type KardexOrderByWithAggregationInput = {
   KOrganizationId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -589,10 +619,12 @@ export type KardexScalarWhereWithAggregatesInput = {
   KOrganizationId?: Prisma.StringWithAggregatesFilter<"Kardex"> | string
   KAlmacenId?: Prisma.IntWithAggregatesFilter<"Kardex"> | number
   KExistenciaInicial?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalWithAggregatesFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -614,10 +646,12 @@ export type KardexScalarWhereWithAggregatesInput = {
 
 export type KardexCreateInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -650,10 +684,12 @@ export type KardexUncheckedCreateInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -679,10 +715,12 @@ export type KardexUncheckedCreateInput = {
 
 export type KardexUpdateInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -715,10 +753,12 @@ export type KardexUncheckedUpdateInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -748,10 +788,12 @@ export type KardexCreateManyInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -773,10 +815,12 @@ export type KardexCreateManyInput = {
 
 export type KardexUpdateManyMutationInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -802,10 +846,12 @@ export type KardexUncheckedUpdateManyInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -854,10 +900,12 @@ export type KardexCountOrderByAggregateInput = {
   KOrganizationId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -882,10 +930,12 @@ export type KardexAvgOrderByAggregateInput = {
   KInvcaruniId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -906,10 +956,12 @@ export type KardexMaxOrderByAggregateInput = {
   KOrganizationId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -935,10 +987,12 @@ export type KardexMinOrderByAggregateInput = {
   KOrganizationId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -963,10 +1017,12 @@ export type KardexSumOrderByAggregateInput = {
   KInvcaruniId?: Prisma.SortOrder
   KAlmacenId?: Prisma.SortOrder
   KExistenciaInicial?: Prisma.SortOrder
+  KValorInicial?: Prisma.SortOrder
   KEntradas?: Prisma.SortOrder
   KValorEntradas?: Prisma.SortOrder
   KSalidas?: Prisma.SortOrder
   KValorSalidas?: Prisma.SortOrder
+  KValorAjustes?: Prisma.SortOrder
   KExistenciaFin?: Prisma.SortOrder
   KCostoUltimo?: Prisma.SortOrder
   KCostoPromedio?: Prisma.SortOrder
@@ -1178,10 +1234,12 @@ export type KardexUpdateOneRequiredWithoutPaproveeNestedInput = {
 
 export type KardexCreateWithoutOrganizationInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1212,10 +1270,12 @@ export type KardexUncheckedCreateWithoutOrganizationInput = {
   KInvcaruniId: number
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1274,10 +1334,12 @@ export type KardexScalarWhereInput = {
   KOrganizationId?: Prisma.StringFilter<"Kardex"> | string
   KAlmacenId?: Prisma.IntFilter<"Kardex"> | number
   KExistenciaInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFilter<"Kardex"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1299,10 +1361,12 @@ export type KardexScalarWhereInput = {
 
 export type KardexCreateWithoutAlmacenInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1333,10 +1397,12 @@ export type KardexUncheckedCreateWithoutAlmacenInput = {
   KInvcaruniId: number
   KOrganizationId: string
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1388,10 +1454,12 @@ export type KardexUpdateManyWithWhereWithoutAlmacenInput = {
 
 export type KardexCreateWithoutInvcaruniInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1422,10 +1490,12 @@ export type KardexUncheckedCreateWithoutInvcaruniInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1477,10 +1547,12 @@ export type KardexUpdateManyWithWhereWithoutInvcaruniInput = {
 
 export type KardexCreateWithoutKardexLotesInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1512,10 +1584,12 @@ export type KardexUncheckedCreateWithoutKardexLotesInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1556,10 +1630,12 @@ export type KardexUpdateToOneWithWhereWithoutKardexLotesInput = {
 
 export type KardexUpdateWithoutKardexLotesInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1591,10 +1667,12 @@ export type KardexUncheckedUpdateWithoutKardexLotesInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1619,10 +1697,12 @@ export type KardexUncheckedUpdateWithoutKardexLotesInput = {
 
 export type KardexCreateWithoutRotadoInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1654,10 +1734,12 @@ export type KardexUncheckedCreateWithoutRotadoInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1698,10 +1780,12 @@ export type KardexUpdateToOneWithWhereWithoutRotadoInput = {
 
 export type KardexUpdateWithoutRotadoInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1733,10 +1817,12 @@ export type KardexUncheckedUpdateWithoutRotadoInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1761,10 +1847,12 @@ export type KardexUncheckedUpdateWithoutRotadoInput = {
 
 export type KardexCreateWithoutKarrevInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1796,10 +1884,12 @@ export type KardexUncheckedCreateWithoutKarrevInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1840,10 +1930,12 @@ export type KardexUpdateToOneWithWhereWithoutKarrevInput = {
 
 export type KardexUpdateWithoutKarrevInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1875,10 +1967,12 @@ export type KardexUncheckedUpdateWithoutKarrevInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1903,10 +1997,12 @@ export type KardexUncheckedUpdateWithoutKarrevInput = {
 
 export type KardexCreateWithoutPaproveeInput = {
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1938,10 +2034,12 @@ export type KardexUncheckedCreateWithoutPaproveeInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1982,10 +2080,12 @@ export type KardexUpdateToOneWithWhereWithoutPaproveeInput = {
 
 export type KardexUpdateWithoutPaproveeInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2017,10 +2117,12 @@ export type KardexUncheckedUpdateWithoutPaproveeInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2048,10 +2150,12 @@ export type KardexCreateManyOrganizationInput = {
   KInvcaruniId: number
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2073,10 +2177,12 @@ export type KardexCreateManyOrganizationInput = {
 
 export type KardexUpdateWithoutOrganizationInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2107,10 +2213,12 @@ export type KardexUncheckedUpdateWithoutOrganizationInput = {
   KInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2139,10 +2247,12 @@ export type KardexUncheckedUpdateManyWithoutOrganizationInput = {
   KInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2167,10 +2277,12 @@ export type KardexCreateManyAlmacenInput = {
   KInvcaruniId: number
   KOrganizationId: string
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2192,10 +2304,12 @@ export type KardexCreateManyAlmacenInput = {
 
 export type KardexUpdateWithoutAlmacenInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2226,10 +2340,12 @@ export type KardexUncheckedUpdateWithoutAlmacenInput = {
   KInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2258,10 +2374,12 @@ export type KardexUncheckedUpdateManyWithoutAlmacenInput = {
   KInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2286,10 +2404,12 @@ export type KardexCreateManyInvcaruniInput = {
   KOrganizationId: string
   KAlmacenId: number
   KExistenciaInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2311,10 +2431,12 @@ export type KardexCreateManyInvcaruniInput = {
 
 export type KardexUpdateWithoutInvcaruniInput = {
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2345,10 +2467,12 @@ export type KardexUncheckedUpdateWithoutInvcaruniInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2377,10 +2501,12 @@ export type KardexUncheckedUpdateManyWithoutInvcaruniInput = {
   KOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   KAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
   KExistenciaInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorInicial?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorEntradas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KValorSalidas?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  KValorAjustes?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KExistenciaFin?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   KCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2464,10 +2590,12 @@ export type KardexSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   KOrganizationId?: boolean
   KAlmacenId?: boolean
   KExistenciaInicial?: boolean
+  KValorInicial?: boolean
   KEntradas?: boolean
   KValorEntradas?: boolean
   KSalidas?: boolean
   KValorSalidas?: boolean
+  KValorAjustes?: boolean
   KExistenciaFin?: boolean
   KCostoUltimo?: boolean
   KCostoPromedio?: boolean
@@ -2501,10 +2629,12 @@ export type KardexSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   KOrganizationId?: boolean
   KAlmacenId?: boolean
   KExistenciaInicial?: boolean
+  KValorInicial?: boolean
   KEntradas?: boolean
   KValorEntradas?: boolean
   KSalidas?: boolean
   KValorSalidas?: boolean
+  KValorAjustes?: boolean
   KExistenciaFin?: boolean
   KCostoUltimo?: boolean
   KCostoPromedio?: boolean
@@ -2533,10 +2663,12 @@ export type KardexSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   KOrganizationId?: boolean
   KAlmacenId?: boolean
   KExistenciaInicial?: boolean
+  KValorInicial?: boolean
   KEntradas?: boolean
   KValorEntradas?: boolean
   KSalidas?: boolean
   KValorSalidas?: boolean
+  KValorAjustes?: boolean
   KExistenciaFin?: boolean
   KCostoUltimo?: boolean
   KCostoPromedio?: boolean
@@ -2565,10 +2697,12 @@ export type KardexSelectScalar = {
   KOrganizationId?: boolean
   KAlmacenId?: boolean
   KExistenciaInicial?: boolean
+  KValorInicial?: boolean
   KEntradas?: boolean
   KValorEntradas?: boolean
   KSalidas?: boolean
   KValorSalidas?: boolean
+  KValorAjustes?: boolean
   KExistenciaFin?: boolean
   KCostoUltimo?: boolean
   KCostoPromedio?: boolean
@@ -2588,7 +2722,7 @@ export type KardexSelectScalar = {
   usuario?: boolean
 }
 
-export type KardexOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"KId" | "KInvcaruniId" | "KOrganizationId" | "KAlmacenId" | "KExistenciaInicial" | "KEntradas" | "KValorEntradas" | "KSalidas" | "KValorSalidas" | "KExistenciaFin" | "KCostoUltimo" | "KCostoPromedio" | "KLValorCostoUltimo" | "KLValorCostoPromedio" | "KFechaUltimoConteo" | "KUltimoConteo" | "KMes" | "KAno" | "KExistenciaMin" | "KExistenciaMax" | "KTiempoReposicion" | "KNroTarjeta" | "KUltimoDetalle" | "KOrgSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["kardex"]>
+export type KardexOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"KId" | "KInvcaruniId" | "KOrganizationId" | "KAlmacenId" | "KExistenciaInicial" | "KValorInicial" | "KEntradas" | "KValorEntradas" | "KSalidas" | "KValorSalidas" | "KValorAjustes" | "KExistenciaFin" | "KCostoUltimo" | "KCostoPromedio" | "KLValorCostoUltimo" | "KLValorCostoPromedio" | "KFechaUltimoConteo" | "KUltimoConteo" | "KMes" | "KAno" | "KExistenciaMin" | "KExistenciaMax" | "KTiempoReposicion" | "KNroTarjeta" | "KUltimoDetalle" | "KOrgSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["kardex"]>
 export type KardexInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -2627,10 +2761,12 @@ export type $KardexPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     KOrganizationId: string
     KAlmacenId: number
     KExistenciaInicial: runtime.Decimal
+    KValorInicial: runtime.Decimal
     KEntradas: runtime.Decimal
     KValorEntradas: runtime.Decimal
     KSalidas: runtime.Decimal
     KValorSalidas: runtime.Decimal
+    KValorAjustes: runtime.Decimal
     KExistenciaFin: runtime.Decimal
     KCostoUltimo: runtime.Decimal
     KCostoPromedio: runtime.Decimal
@@ -3083,10 +3219,12 @@ export interface KardexFieldRefs {
   readonly KOrganizationId: Prisma.FieldRef<"Kardex", 'String'>
   readonly KAlmacenId: Prisma.FieldRef<"Kardex", 'Int'>
   readonly KExistenciaInicial: Prisma.FieldRef<"Kardex", 'Decimal'>
+  readonly KValorInicial: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KEntradas: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KValorEntradas: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KSalidas: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KValorSalidas: Prisma.FieldRef<"Kardex", 'Decimal'>
+  readonly KValorAjustes: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KExistenciaFin: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KCostoUltimo: Prisma.FieldRef<"Kardex", 'Decimal'>
   readonly KCostoPromedio: Prisma.FieldRef<"Kardex", 'Decimal'>

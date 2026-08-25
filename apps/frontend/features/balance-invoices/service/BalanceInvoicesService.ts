@@ -33,8 +33,8 @@ async function obtenerFacturas(params?: {
   estado?: string;
   clienteId?: number;
   vendedorId?: number;
-  fechaDesde?: string;
-  fechaHasta?: string;
+  dateFrom?: string;
+  dateTo?: string;
 }): Promise<ServerFacturasResponse> {
   try {
     const { data } = await apiClient.get(BASE_URL, {
@@ -45,8 +45,8 @@ async function obtenerFacturas(params?: {
         estado: params?.estado,
         clienteId: params?.clienteId,
         vendedorId: params?.vendedorId,
-        fechaDesde: params?.fechaDesde,
-        fechaHasta: params?.fechaHasta,
+        dateFrom: params?.dateFrom,
+        dateTo: params?.dateTo,
       },
     });
     return balanceInvoiceListResponseSchema.parse(data);

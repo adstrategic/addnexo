@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { toDateOnly } from "@/lib/dateUtils";
+import { toDateOnly } from "@/lib/date";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import type { CreditNoteFormData } from "../schemas/mov-cxc-schema";
 import { NumericFormat } from "react-number-format";

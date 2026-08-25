@@ -20,13 +20,13 @@ export interface InvoicePdfPayload {
     number: string;
     purchaseOrder?: string;
   };
-  items: Array<{
+  items: {
     amount: number;
     description: string;
     index: number;
     quantity: number;
     unitPrice: number;
-  }>;
+  }[];
   pacaTerms: string;
   totals: {
     discount: number;
@@ -43,18 +43,55 @@ export interface DispatchOrderPdfPayload {
   };
   dispatchOrderNumber: string;
   issueDate: string;
-  items: Array<{
+  items: {
     lot: string;
     product: string;
     quantity: number;
     totalWeightKg: number;
-  }>;
+  }[];
   pacaTerms: string;
   pickUpAddress: string;
   purchaseOrderRef?: string;
   totalQuantity: number;
   totalWeightKg: number;
   vendorName: string;
+}
+
+export interface PurchaseOrderPdfPayload {
+  company: {
+    address: string;
+    contact: string;
+    dumsNo: string;
+    email: string;
+    logoDataUrl: string;
+    name: string;
+    pacaNo: string;
+    phone: string;
+  };
+  footerNote: string;
+  items: {
+    amount: number;
+    description: string;
+    index: number;
+    quantity: number;
+    unitPrice: number;
+  }[];
+  orderDate: string;
+  purchaseOrderNumber: string;
+  /** Free-text negotiated terms; blank entries are dropped from the PDF. */
+  terms: {
+    negotiation: string;
+    payment: string;
+    sale: string;
+    ship: string;
+  };
+  total: number;
+  vendor: {
+    contact: string;
+    email: string;
+    name: string;
+    phone: string;
+  };
 }
 
 export interface StatementPdfPayload {
@@ -68,13 +105,13 @@ export interface StatementPdfPayload {
     pacaNo: string;
     phone: string;
   };
-  rows: Array<{
+  rows: {
     amount: number;
     dueDate: string;
     invoiceNumber: string;
     isPastDue: boolean;
     issueDate: string;
-  }>;
+  }[];
   statementDate: string;
   total: number;
 }

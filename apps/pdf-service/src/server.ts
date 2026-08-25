@@ -3,10 +3,12 @@ import express, { type Request, type Response } from "express";
 
 import { generateInvoicePdf } from "./invoice-pdf.js";
 import { generateDispatchOrderPdf } from "./dispatch-order-pdf.js";
+import { generatePurchaseOrderPdf } from "./purchase-order-pdf.js";
 import { generateStatementPdf } from "./statement-pdf.js";
 import {
   dispatchOrderPdfPayloadSchema,
   invoicePdfPayloadSchema,
+  purchaseOrderPdfPayloadSchema,
   statementPdfPayloadSchema,
 } from "./schema.js";
 import { requirePdfServiceSecret } from "./validate-secret.js";
@@ -103,6 +105,37 @@ app.post(
       res.send(pdfBuffer);
     } catch (err) {
       console.error("Statement PDF generation failed:", err);
+      res.status(500).json({
+        error: "Failed to generate PDF",
+        message: err instanceof Error ? err.message : "Unknown error",
+      });
+    }
+  },
+);
+
+app.post(
+  "/generate-purchase-order",
+  requirePdfServiceSecret,
+  async (req: Request, res: Response) => {
+    const parsed = purchaseOrderPdfPayloadSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({
+        details: parsed.error.flatten(),
+        error: "Invalid payload",
+      });
+      return;
+    }
+
+    try {
+      const pdfBuffer = await generatePurchaseOrderPdf(parsed.data);
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="purchase-order-${parsed.data.purchaseOrderNumber}.pdf"`,
+      );
+      res.send(pdfBuffer);
+    } catch (err) {
+      console.error("Purchase order PDF generation failed:", err);
       res.status(500).json({
         error: "Failed to generate PDF",
         message: err instanceof Error ? err.message : "Unknown error",

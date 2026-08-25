@@ -1,24 +1,25 @@
 import { Worker } from "bullmq";
 
-import { processSingleOutboxEvent } from "../workers/outbox-worker.js";
+import type {
+  EmailDispatchDispatchedJobData,
+  EmailStatementJobData,
+  OutboxProcessJobData,
+} from "./queues.js";
+
+import { notifyClientDispatchedWithEmitPdfFromS3 } from "../api/dispatch-order/dispatch-order.service.js";
 import {
   clientHasOutstandingBalanceInvoices,
   getStatementData,
 } from "../api/invoices/invoices.service.js";
 import { generateStatementPDF } from "../api/invoices/pdf/statement-pdf.service.js";
 import { sendStatementEmail } from "../lib/email.service.js";
-import { notifyClientDispatchedWithEmitPdfFromS3 } from "../api/dispatch-order/dispatch-order.service.js";
 import {
   sendAuthOrganizationInvitationEmail,
   sendAuthResetPasswordEmail,
 } from "../lib/email.service.js";
+import { processSingleOutboxEvent } from "../workers/outbox-worker.js";
 import { createAuthEmailJobProcessor } from "./auth-email.processor.js";
 import { getWorkerConnectionOptions } from "./connection.js";
-import type {
-  OutboxProcessJobData,
-  EmailStatementJobData,
-  EmailDispatchDispatchedJobData,
-} from "./queues.js";
 import { type AuthEmailJobData } from "./queues.js";
 
 const connection = getWorkerConnectionOptions();
@@ -161,9 +162,9 @@ export function startAuthEmailWorker(): Worker<AuthEmailJobData> {
 
 export function startWorkers(): {
   authEmailWorker: Worker<AuthEmailJobData>;
+  dispatchDispatchedEmailWorker: Worker<EmailDispatchDispatchedJobData>;
   outboxWorker: Worker<OutboxProcessJobData>;
   statementEmailWorker: Worker<EmailStatementJobData>;
-  dispatchDispatchedEmailWorker: Worker<EmailDispatchDispatchedJobData>;
 } {
   const authEmailWorker = startAuthEmailWorker();
   const outboxWorker = startOutboxWorker();

@@ -146,6 +146,9 @@ export function DispatchOrderItemRow({
   const [priceWarning, setPriceWarning] = useState<string | null>(null);
   const formatWeightKg = useCallback((value: number) => value.toFixed(2), []);
 
+  /** Which autosave field currently has focus — used to avoid overwriting mid-type. */
+  const focusedFieldRef = useRef<"DOUCantidad" | "DOUVrUnitario" | null>(null);
+
   // Mutations
   const addItemMutation = useAddDispatchOrderItem();
   const updateItemMutation = useUpdateDispatchOrderItem();
@@ -186,6 +189,59 @@ export function DispatchOrderItemRow({
       setPriceWarning(null);
     }
   }, [itemExistsInDb, existingItem?.DOUVrUnitario, costoPromedio, index]);
+
+  /**
+   * Sync DOUCantidad / DOUVrUnitario from the React Query cache into the form,
+   * but never overwrite the field the user is currently focused on. Covers both
+   * optimistic confirm (server items written to cache) and rollback (snapshot
+   * restored) without stealing caret/focus.
+   */
+  useEffect(() => {
+    if (!itemExistsInDb || !existingItem) return;
+
+    if (
+      focusedFieldRef.current !== "DOUCantidad" &&
+      existingItem.DOUCantidad !== undefined &&
+      Number(cantidad) !== Number(existingItem.DOUCantidad)
+    ) {
+      setValue(`dispatchOrderU.${index}.DOUCantidad`, existingItem.DOUCantidad, {
+        shouldDirty: false,
+      });
+    }
+
+    if (
+      focusedFieldRef.current !== "DOUVrUnitario" &&
+      existingItem.DOUVrUnitario !== undefined &&
+      Number(precioUnitario) !== Number(existingItem.DOUVrUnitario)
+    ) {
+      setValue(
+        `dispatchOrderU.${index}.DOUVrUnitario`,
+        existingItem.DOUVrUnitario,
+        { shouldDirty: false },
+      );
+    }
+  }, [
+    itemExistsInDb,
+    existingItem?.DOUCantidad,
+    existingItem?.DOUVrUnitario,
+    cantidad,
+    precioUnitario,
+    index,
+    setValue,
+    existingItem,
+  ]);
+
+  const reconcileFieldFromCache = useCallback(
+    (fieldName: "DOUCantidad" | "DOUVrUnitario") => {
+      if (!existingItem) return;
+      const serverValue = existingItem[fieldName];
+      if (serverValue === undefined) return;
+      setValue(`dispatchOrderU.${index}.${fieldName}`, serverValue, {
+        shouldDirty: false,
+      });
+    },
+    [existingItem, index, setValue],
+  );
 
   // Store selected product info for manual mode (needed when lot is selected later)
   const selectedProductRef = useRef<{
@@ -478,9 +534,8 @@ export function DispatchOrderItemRow({
 
         form.clearErrors(`dispatchOrderU.${index}.${fieldName}` as any);
 
-        await queryClient.invalidateQueries({
-          queryKey: dispatchOrderKeys.detail(secuencia),
-        });
+        // Cache is updated optimistically by useUpdateDispatchOrderItem —
+        // no detail invalidation (would reseed the form and steal focus).
       } catch (error: any) {
         // Land the error on the field the server attributed it to (e.g. an
         // insufficient-stock error carries `fields: { DOUCantidad }`), falling
@@ -511,7 +566,6 @@ export function DispatchOrderItemRow({
       updateItemMutation,
       orderId,
       secuencia,
-      queryClient,
       form,
       index,
     ],
@@ -706,8 +760,25 @@ export function DispatchOrderItemRow({
                     onValueChange={(values) => {
                       field.onChange(values.floatValue ?? null);
                     }}
+                    onFocus={() => {
+                      focusedFieldRef.current = "DOUCantidad";
+                    }}
+                    onBlur={() => {
+                      focusedFieldRef.current = null;
+                      field.onBlur();
+                      // Only pull cache after a rejected save; otherwise a pending
+                      // debounced edit would be wiped before it fires.
+                      const state = form.getFieldState(
+                        `dispatchOrderU.${index}.DOUCantidad`,
+                      );
+                      if (state.error?.type === "server") {
+                        reconcileFieldFromCache("DOUCantidad");
+                        form.clearErrors(
+                          `dispatchOrderU.${index}.DOUCantidad`,
+                        );
+                      }
+                    }}
                     placeholder="0,00"
-                    disabled={isFieldUpdating("DOUCantidad")}
                     thousandSeparator="."
                     decimalSeparator=","
                     decimalScale={2}
@@ -743,8 +814,23 @@ export function DispatchOrderItemRow({
                     onValueChange={(values) => {
                       field.onChange(values.floatValue ?? null);
                     }}
+                    onFocus={() => {
+                      focusedFieldRef.current = "DOUVrUnitario";
+                    }}
+                    onBlur={() => {
+                      focusedFieldRef.current = null;
+                      field.onBlur();
+                      const state = form.getFieldState(
+                        `dispatchOrderU.${index}.DOUVrUnitario`,
+                      );
+                      if (state.error?.type === "server") {
+                        reconcileFieldFromCache("DOUVrUnitario");
+                        form.clearErrors(
+                          `dispatchOrderU.${index}.DOUVrUnitario`,
+                        );
+                      }
+                    }}
                     placeholder="0,00"
-                    disabled={isFieldUpdating("DOUVrUnitario")}
                     thousandSeparator="."
                     decimalSeparator=","
                     decimalScale={2}

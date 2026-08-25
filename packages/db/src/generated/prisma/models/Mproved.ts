@@ -318,6 +318,8 @@ export type MprovedWhereInput = {
   paprovee?: Prisma.PaproveeListRelationFilter
   mprovedAcum?: Prisma.MprovedAcumListRelationFilter
   movkar?: Prisma.MovkarListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderGListRelationFilter
+  payableInvoices?: Prisma.PayableInvoiceGListRelationFilter
 }
 
 export type MprovedOrderByWithRelationInput = {
@@ -343,6 +345,8 @@ export type MprovedOrderByWithRelationInput = {
   paprovee?: Prisma.PaproveeOrderByRelationAggregateInput
   mprovedAcum?: Prisma.MprovedAcumOrderByRelationAggregateInput
   movkar?: Prisma.MovkarOrderByRelationAggregateInput
+  purchaseOrders?: Prisma.PurchaseOrderGOrderByRelationAggregateInput
+  payableInvoices?: Prisma.PayableInvoiceGOrderByRelationAggregateInput
 }
 
 export type MprovedWhereUniqueInput = Prisma.AtLeast<{
@@ -373,6 +377,8 @@ export type MprovedWhereUniqueInput = Prisma.AtLeast<{
   paprovee?: Prisma.PaproveeListRelationFilter
   mprovedAcum?: Prisma.MprovedAcumListRelationFilter
   movkar?: Prisma.MovkarListRelationFilter
+  purchaseOrders?: Prisma.PurchaseOrderGListRelationFilter
+  payableInvoices?: Prisma.PayableInvoiceGListRelationFilter
 }, "MPId" | "MPNro_MPOrganizationId" | "MPOrganizationId_MPOrgSecuencia">
 
 export type MprovedOrderByWithAggregationInput = {
@@ -441,6 +447,8 @@ export type MprovedCreateInput = {
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateInput = {
@@ -464,6 +472,8 @@ export type MprovedUncheckedCreateInput = {
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUpdateInput = {
@@ -486,6 +496,8 @@ export type MprovedUpdateInput = {
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateInput = {
@@ -509,6 +521,8 @@ export type MprovedUncheckedUpdateInput = {
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedCreateManyInput = {
@@ -806,6 +820,34 @@ export type MprovedUpdateOneRequiredWithoutPaproveeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MprovedUpdateToOneWithWhereWithoutPaproveeInput, Prisma.MprovedUpdateWithoutPaproveeInput>, Prisma.MprovedUncheckedUpdateWithoutPaproveeInput>
 }
 
+export type MprovedCreateNestedOneWithoutPurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.MprovedCreateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.MprovedCreateOrConnectWithoutPurchaseOrdersInput
+  connect?: Prisma.MprovedWhereUniqueInput
+}
+
+export type MprovedUpdateOneRequiredWithoutPurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.MprovedCreateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedCreateWithoutPurchaseOrdersInput>
+  connectOrCreate?: Prisma.MprovedCreateOrConnectWithoutPurchaseOrdersInput
+  upsert?: Prisma.MprovedUpsertWithoutPurchaseOrdersInput
+  connect?: Prisma.MprovedWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MprovedUpdateToOneWithWhereWithoutPurchaseOrdersInput, Prisma.MprovedUpdateWithoutPurchaseOrdersInput>, Prisma.MprovedUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type MprovedCreateNestedOneWithoutPayableInvoicesInput = {
+  create?: Prisma.XOR<Prisma.MprovedCreateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedCreateWithoutPayableInvoicesInput>
+  connectOrCreate?: Prisma.MprovedCreateOrConnectWithoutPayableInvoicesInput
+  connect?: Prisma.MprovedWhereUniqueInput
+}
+
+export type MprovedUpdateOneRequiredWithoutPayableInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.MprovedCreateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedCreateWithoutPayableInvoicesInput>
+  connectOrCreate?: Prisma.MprovedCreateOrConnectWithoutPayableInvoicesInput
+  upsert?: Prisma.MprovedUpsertWithoutPayableInvoicesInput
+  connect?: Prisma.MprovedWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MprovedUpdateToOneWithWhereWithoutPayableInvoicesInput, Prisma.MprovedUpdateWithoutPayableInvoicesInput>, Prisma.MprovedUncheckedUpdateWithoutPayableInvoicesInput>
+}
+
 export type MprovedCreateWithoutOrganizationInput = {
   MPNro: string
   MPDescripcion: string
@@ -825,6 +867,8 @@ export type MprovedCreateWithoutOrganizationInput = {
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutOrganizationInput = {
@@ -847,6 +891,8 @@ export type MprovedUncheckedCreateWithoutOrganizationInput = {
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutOrganizationInput = {
@@ -916,6 +962,8 @@ export type MprovedCreateWithoutCiudadInput = {
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutCiudadInput = {
@@ -938,6 +986,8 @@ export type MprovedUncheckedCreateWithoutCiudadInput = {
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutCiudadInput = {
@@ -985,6 +1035,8 @@ export type MprovedCreateWithoutMovkarInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutMprovedInput
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutMovkarInput = {
@@ -1007,6 +1059,8 @@ export type MprovedUncheckedCreateWithoutMovkarInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutMprovedInput
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutMovkarInput = {
@@ -1044,6 +1098,8 @@ export type MprovedUpdateWithoutMovkarInput = {
   proved?: Prisma.ProvedUpdateManyWithoutMprovedNestedInput
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutMovkarInput = {
@@ -1066,6 +1122,8 @@ export type MprovedUncheckedUpdateWithoutMovkarInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutMprovedNestedInput
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedCreateWithoutMprovedAcumInput = {
@@ -1087,6 +1145,8 @@ export type MprovedCreateWithoutMprovedAcumInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutMprovedInput
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutMprovedAcumInput = {
@@ -1109,6 +1169,8 @@ export type MprovedUncheckedCreateWithoutMprovedAcumInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutMprovedInput
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutMprovedAcumInput = {
@@ -1146,6 +1208,8 @@ export type MprovedUpdateWithoutMprovedAcumInput = {
   proved?: Prisma.ProvedUpdateManyWithoutMprovedNestedInput
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutMprovedAcumInput = {
@@ -1168,6 +1232,8 @@ export type MprovedUncheckedUpdateWithoutMprovedAcumInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutMprovedNestedInput
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedCreateWithoutProvedInput = {
@@ -1189,6 +1255,8 @@ export type MprovedCreateWithoutProvedInput = {
   paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutProvedInput = {
@@ -1211,6 +1279,8 @@ export type MprovedUncheckedCreateWithoutProvedInput = {
   paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutProvedInput = {
@@ -1248,6 +1318,8 @@ export type MprovedUpdateWithoutProvedInput = {
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutProvedInput = {
@@ -1270,6 +1342,8 @@ export type MprovedUncheckedUpdateWithoutProvedInput = {
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedCreateWithoutPaproveeInput = {
@@ -1291,6 +1365,8 @@ export type MprovedCreateWithoutPaproveeInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedUncheckedCreateWithoutPaproveeInput = {
@@ -1313,6 +1389,8 @@ export type MprovedUncheckedCreateWithoutPaproveeInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutMprovedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
 }
 
 export type MprovedCreateOrConnectWithoutPaproveeInput = {
@@ -1350,6 +1428,8 @@ export type MprovedUpdateWithoutPaproveeInput = {
   proved?: Prisma.ProvedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutPaproveeInput = {
@@ -1372,6 +1452,228 @@ export type MprovedUncheckedUpdateWithoutPaproveeInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
+}
+
+export type MprovedCreateWithoutPurchaseOrdersInput = {
+  MPNro: string
+  MPDescripcion: string
+  MPResponsable: string
+  MPDireccion: string
+  MPTelefono1: string
+  MPTelefono2?: string | null
+  MPCorreo1: string
+  MPCorreo2?: string | null
+  MPRetencion: string
+  MPFechaCreado?: Date | string
+  MPOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  ciudad: Prisma.CiudadCreateNestedOneWithoutMprovedInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutMprovedInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutMprovedInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
+  movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGCreateNestedManyWithoutMprovedInput
+}
+
+export type MprovedUncheckedCreateWithoutPurchaseOrdersInput = {
+  MPId?: number
+  MPOrganizationId: string
+  MPCiudadId: number
+  MPNro: string
+  MPDescripcion: string
+  MPResponsable: string
+  MPDireccion: string
+  MPTelefono1: string
+  MPTelefono2?: string | null
+  MPCorreo1: string
+  MPCorreo2?: string | null
+  MPRetencion: string
+  MPFechaCreado?: Date | string
+  MPOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutMprovedInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
+  movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutMprovedInput
+}
+
+export type MprovedCreateOrConnectWithoutPurchaseOrdersInput = {
+  where: Prisma.MprovedWhereUniqueInput
+  create: Prisma.XOR<Prisma.MprovedCreateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedCreateWithoutPurchaseOrdersInput>
+}
+
+export type MprovedUpsertWithoutPurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.MprovedUpdateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedUpdateWithoutPurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.MprovedCreateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedCreateWithoutPurchaseOrdersInput>
+  where?: Prisma.MprovedWhereInput
+}
+
+export type MprovedUpdateToOneWithWhereWithoutPurchaseOrdersInput = {
+  where?: Prisma.MprovedWhereInput
+  data: Prisma.XOR<Prisma.MprovedUpdateWithoutPurchaseOrdersInput, Prisma.MprovedUncheckedUpdateWithoutPurchaseOrdersInput>
+}
+
+export type MprovedUpdateWithoutPurchaseOrdersInput = {
+  MPNro?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPRetencion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MPOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMprovedNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutMprovedNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutMprovedNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
+  movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
+}
+
+export type MprovedUncheckedUpdateWithoutPurchaseOrdersInput = {
+  MPId?: Prisma.IntFieldUpdateOperationsInput | number
+  MPOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCiudadId?: Prisma.IntFieldUpdateOperationsInput | number
+  MPNro?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPRetencion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MPOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutMprovedNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
+  movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
+}
+
+export type MprovedCreateWithoutPayableInvoicesInput = {
+  MPNro: string
+  MPDescripcion: string
+  MPResponsable: string
+  MPDireccion: string
+  MPTelefono1: string
+  MPTelefono2?: string | null
+  MPCorreo1: string
+  MPCorreo2?: string | null
+  MPRetencion: string
+  MPFechaCreado?: Date | string
+  MPOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  ciudad: Prisma.CiudadCreateNestedOneWithoutMprovedInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutMprovedInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutMprovedInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutMprovedInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutMprovedInput
+  movkar?: Prisma.MovkarCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGCreateNestedManyWithoutMprovedInput
+}
+
+export type MprovedUncheckedCreateWithoutPayableInvoicesInput = {
+  MPId?: number
+  MPOrganizationId: string
+  MPCiudadId: number
+  MPNro: string
+  MPDescripcion: string
+  MPResponsable: string
+  MPDireccion: string
+  MPTelefono1: string
+  MPTelefono2?: string | null
+  MPCorreo1: string
+  MPCorreo2?: string | null
+  MPRetencion: string
+  MPFechaCreado?: Date | string
+  MPOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutMprovedInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutMprovedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutMprovedInput
+  movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutMprovedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutMprovedInput
+}
+
+export type MprovedCreateOrConnectWithoutPayableInvoicesInput = {
+  where: Prisma.MprovedWhereUniqueInput
+  create: Prisma.XOR<Prisma.MprovedCreateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedCreateWithoutPayableInvoicesInput>
+}
+
+export type MprovedUpsertWithoutPayableInvoicesInput = {
+  update: Prisma.XOR<Prisma.MprovedUpdateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedUpdateWithoutPayableInvoicesInput>
+  create: Prisma.XOR<Prisma.MprovedCreateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedCreateWithoutPayableInvoicesInput>
+  where?: Prisma.MprovedWhereInput
+}
+
+export type MprovedUpdateToOneWithWhereWithoutPayableInvoicesInput = {
+  where?: Prisma.MprovedWhereInput
+  data: Prisma.XOR<Prisma.MprovedUpdateWithoutPayableInvoicesInput, Prisma.MprovedUncheckedUpdateWithoutPayableInvoicesInput>
+}
+
+export type MprovedUpdateWithoutPayableInvoicesInput = {
+  MPNro?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPRetencion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MPOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMprovedNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutMprovedNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutMprovedNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
+  movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+}
+
+export type MprovedUncheckedUpdateWithoutPayableInvoicesInput = {
+  MPId?: Prisma.IntFieldUpdateOperationsInput | number
+  MPOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCiudadId?: Prisma.IntFieldUpdateOperationsInput | number
+  MPNro?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  MPDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPTelefono2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
+  MPCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  MPRetencion?: Prisma.StringFieldUpdateOperationsInput | string
+  MPFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MPOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutMprovedNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
+  movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedCreateManyOrganizationInput = {
@@ -1411,6 +1713,8 @@ export type MprovedUpdateWithoutOrganizationInput = {
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutOrganizationInput = {
@@ -1433,6 +1737,8 @@ export type MprovedUncheckedUpdateWithoutOrganizationInput = {
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1490,6 +1796,8 @@ export type MprovedUpdateWithoutCiudadInput = {
   paprovee?: Prisma.PaproveeUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateWithoutCiudadInput = {
@@ -1512,6 +1820,8 @@ export type MprovedUncheckedUpdateWithoutCiudadInput = {
   paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutMprovedNestedInput
   mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutMprovedNestedInput
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutMprovedNestedInput
+  purchaseOrders?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutMprovedNestedInput
+  payableInvoices?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutMprovedNestedInput
 }
 
 export type MprovedUncheckedUpdateManyWithoutCiudadInput = {
@@ -1542,6 +1852,8 @@ export type MprovedCountOutputType = {
   paprovee: number
   mprovedAcum: number
   movkar: number
+  purchaseOrders: number
+  payableInvoices: number
 }
 
 export type MprovedCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1549,6 +1861,8 @@ export type MprovedCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   paprovee?: boolean | MprovedCountOutputTypeCountPaproveeArgs
   mprovedAcum?: boolean | MprovedCountOutputTypeCountMprovedAcumArgs
   movkar?: boolean | MprovedCountOutputTypeCountMovkarArgs
+  purchaseOrders?: boolean | MprovedCountOutputTypeCountPurchaseOrdersArgs
+  payableInvoices?: boolean | MprovedCountOutputTypeCountPayableInvoicesArgs
 }
 
 /**
@@ -1589,6 +1903,20 @@ export type MprovedCountOutputTypeCountMovkarArgs<ExtArgs extends runtime.Types.
   where?: Prisma.MovkarWhereInput
 }
 
+/**
+ * MprovedCountOutputType without action
+ */
+export type MprovedCountOutputTypeCountPurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderGWhereInput
+}
+
+/**
+ * MprovedCountOutputType without action
+ */
+export type MprovedCountOutputTypeCountPayableInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayableInvoiceGWhereInput
+}
+
 
 export type MprovedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   MPId?: boolean
@@ -1613,6 +1941,8 @@ export type MprovedSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   paprovee?: boolean | Prisma.Mproved$paproveeArgs<ExtArgs>
   mprovedAcum?: boolean | Prisma.Mproved$mprovedAcumArgs<ExtArgs>
   movkar?: boolean | Prisma.Mproved$movkarArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Mproved$purchaseOrdersArgs<ExtArgs>
+  payableInvoices?: boolean | Prisma.Mproved$payableInvoicesArgs<ExtArgs>
   _count?: boolean | Prisma.MprovedCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mproved"]>
 
@@ -1685,6 +2015,8 @@ export type MprovedInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   paprovee?: boolean | Prisma.Mproved$paproveeArgs<ExtArgs>
   mprovedAcum?: boolean | Prisma.Mproved$mprovedAcumArgs<ExtArgs>
   movkar?: boolean | Prisma.Mproved$movkarArgs<ExtArgs>
+  purchaseOrders?: boolean | Prisma.Mproved$purchaseOrdersArgs<ExtArgs>
+  payableInvoices?: boolean | Prisma.Mproved$payableInvoicesArgs<ExtArgs>
   _count?: boolean | Prisma.MprovedCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MprovedIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1705,6 +2037,8 @@ export type $MprovedPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     paprovee: Prisma.$PaproveePayload<ExtArgs>[]
     mprovedAcum: Prisma.$MprovedAcumPayload<ExtArgs>[]
     movkar: Prisma.$MovkarPayload<ExtArgs>[]
+    purchaseOrders: Prisma.$PurchaseOrderGPayload<ExtArgs>[]
+    payableInvoices: Prisma.$PayableInvoiceGPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     MPId: number
@@ -2123,6 +2457,8 @@ export interface Prisma__MprovedClient<T, Null = never, ExtArgs extends runtime.
   paprovee<T extends Prisma.Mproved$paproveeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mproved$paproveeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaproveePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   mprovedAcum<T extends Prisma.Mproved$mprovedAcumArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mproved$mprovedAcumArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MprovedAcumPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   movkar<T extends Prisma.Mproved$movkarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mproved$movkarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovkarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrders<T extends Prisma.Mproved$purchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mproved$purchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payableInvoices<T extends Prisma.Mproved$payableInvoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Mproved$payableInvoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableInvoiceGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2657,6 +2993,54 @@ export type Mproved$movkarArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.MovkarScalarFieldEnum | Prisma.MovkarScalarFieldEnum[]
+}
+
+/**
+ * Mproved.purchaseOrders
+ */
+export type Mproved$purchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderG
+   */
+  select?: Prisma.PurchaseOrderGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderG
+   */
+  omit?: Prisma.PurchaseOrderGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderGInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderGWhereInput
+  orderBy?: Prisma.PurchaseOrderGOrderByWithRelationInput | Prisma.PurchaseOrderGOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderGScalarFieldEnum | Prisma.PurchaseOrderGScalarFieldEnum[]
+}
+
+/**
+ * Mproved.payableInvoices
+ */
+export type Mproved$payableInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayableInvoiceG
+   */
+  select?: Prisma.PayableInvoiceGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayableInvoiceG
+   */
+  omit?: Prisma.PayableInvoiceGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayableInvoiceGInclude<ExtArgs> | null
+  where?: Prisma.PayableInvoiceGWhereInput
+  orderBy?: Prisma.PayableInvoiceGOrderByWithRelationInput | Prisma.PayableInvoiceGOrderByWithRelationInput[]
+  cursor?: Prisma.PayableInvoiceGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayableInvoiceGScalarFieldEnum | Prisma.PayableInvoiceGScalarFieldEnum[]
 }
 
 /**

@@ -54,8 +54,8 @@ export const listSaldosFacturas = async (
     estado,
     clienteId,
     vendedorId,
-    fechaDesde,
-    fechaHasta,
+    dateFrom,
+    dateTo,
     organizationId,
   } = options;
 
@@ -78,13 +78,13 @@ export const listSaldosFacturas = async (
     where.FGVendedorId = vendedorId;
   }
 
-  if (fechaDesde || fechaHasta) {
+  if (dateFrom || dateTo) {
     where.FGFechaCreado = {};
-    if (fechaDesde) {
-      where.FGFechaCreado.gte = fechaDesde;
+    if (dateFrom) {
+      where.FGFechaCreado.gte = dateFrom;
     }
-    if (fechaHasta) {
-      where.FGFechaCreado.lte = fechaHasta;
+    if (dateTo) {
+      where.FGFechaCreado.lte = dateTo;
     }
   }
 

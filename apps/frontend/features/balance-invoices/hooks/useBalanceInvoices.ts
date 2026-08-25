@@ -27,8 +27,8 @@ export function useBalanceInvoices(params?: {
   estado?: EstadoFacturaValue;
   clienteId?: number;
   vendedorId?: number;
-  fechaDesde?: string;
-  fechaHasta?: string;
+  dateFrom?: string;
+  dateTo?: string;
   search?: string;
   enabled?: boolean;
 }) {

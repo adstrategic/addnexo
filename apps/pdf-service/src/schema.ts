@@ -94,3 +94,46 @@ export const statementPdfPayloadSchema = z.object({
 });
 
 export type StatementPdfPayload = z.infer<typeof statementPdfPayloadSchema>;
+
+export const purchaseOrderPdfPayloadSchema = z.object({
+  company: z.object({
+    address: z.string(),
+    contact: z.string(),
+    dumsNo: z.string(),
+    email: z.string(),
+    logoDataUrl: z.string(),
+    name: z.string(),
+    pacaNo: z.string(),
+    phone: z.string(),
+  }),
+  footerNote: z.string(),
+  items: z.array(
+    z.object({
+      amount: z.number(),
+      description: z.string(),
+      index: z.number(),
+      quantity: z.number(),
+      unitPrice: z.number(),
+    }),
+  ),
+  orderDate: z.string(),
+  purchaseOrderNumber: z.string(),
+  // Free-text negotiated terms; blank entries are dropped from the rendered PDF.
+  terms: z.object({
+    negotiation: z.string(),
+    payment: z.string(),
+    sale: z.string(),
+    ship: z.string(),
+  }),
+  total: z.number(),
+  vendor: z.object({
+    contact: z.string(),
+    email: z.string(),
+    name: z.string(),
+    phone: z.string(),
+  }),
+});
+
+export type PurchaseOrderPdfPayload = z.infer<
+  typeof purchaseOrderPdfPayloadSchema
+>;

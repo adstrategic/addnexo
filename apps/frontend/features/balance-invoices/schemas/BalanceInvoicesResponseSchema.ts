@@ -2,19 +2,14 @@ import { paginationMetaSchema } from "@/lib/api/types";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
 import { cityResponseSchema } from "@/features/geography/schemas/cities.schema";
-import { fixedDateFromPrisma } from "@/lib/date";
+import {
+  prismaDateOnlySchema,
+  prismaDateTimeNullableSchema,
+} from "@/lib/date.schema";
 import { z } from "zod";
 
-/**
- * Parse a Prisma `@db.Date` field (date-only, serialized at UTC midnight) into a
- * local Date for the same calendar day, avoiding the off-by-one shift that
- * `new Date(...)` introduces in timezones behind UTC.
- */
-const prismaDate = z
-  .union([z.string(), z.date()])
-  .transform((val) =>
-    val instanceof Date ? fixedDateFromPrisma(val) : fixedDateFromPrisma(new Date(val)),
-  );
+/** Shared `@db.Date` → local calendar `Date` transform. */
+const prismaDate = prismaDateOnlySchema;
 
 export const estadoFacturaSchema = z.enum([
   "DRAFT",
@@ -88,7 +83,7 @@ export const balanceInvoiceResponseSchema = z
     FGFechaCreado: prismaDate,
     FGFechaVencimiento: prismaDate,
     // Full timestamp (not @db.Date), so no calendar-day normalization needed.
-    FGFechaPago: z.union([z.string(), z.date()]).nullable().optional(),
+    FGFechaPago: prismaDateTimeNullableSchema,
     FGFacturaDeSaldo: z.boolean().optional(),
     facturau: z.array(balanceInvoiceItemResponseSchema).default([]),
     cltemae: clientResponseSchema,

@@ -2,9 +2,13 @@ import type { UseFormSetError } from "react-hook-form";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
+import { useOptimisticMutation } from "@/hooks/useOptimisticMutation";
 import { invoiceKeys } from "@/features/invoices/services/invoices.api";
 import { dispatchOrdersService } from "../service/dispatch-orders.service";
-import type { ListDispatchOrdersParams } from "../schemas/dispatch-order-response.schema";
+import type {
+  DispatchOrderResponse,
+  ListDispatchOrdersParams,
+} from "../schemas/dispatch-order-response.schema";
 import type {
   CreateDispatchOrderHeaderData,
   UpdateDispatchOrderData,
@@ -152,27 +156,53 @@ export function useAddDispatchOrderItem() {
   });
 }
 
+type UpdateDispatchOrderItemVariables = {
+  orderId: number;
+  itemId: number;
+  secuencia: number;
+  updateData: Parameters<typeof dispatchOrdersService.updateItem>[2];
+};
+
 export function useUpdateDispatchOrderItem() {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useOptimisticMutation({
     mutationFn: ({
       orderId,
       itemId,
-      secuencia,
       updateData,
-    }: {
-      orderId: number;
-      itemId: number;
-      secuencia: number;
-      updateData: Parameters<typeof dispatchOrdersService.updateItem>[2];
-    }) => dispatchOrdersService.updateItem(orderId, itemId, updateData),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: dispatchOrderKeys.detail(variables.secuencia),
-      });
+    }: UpdateDispatchOrderItemVariables) =>
+      dispatchOrdersService.updateItem(orderId, itemId, updateData),
+    optimistic: [
+      {
+        queryKey: (vars) => dispatchOrderKeys.detail(vars.secuencia),
+        apply: (previous, vars) => {
+          const prev = previous as DispatchOrderResponse | undefined;
+          if (!prev?.dispatchOrderU) return previous;
+          return {
+            ...prev,
+            dispatchOrderU: prev.dispatchOrderU.map((item) =>
+              item.DOUId === vars.itemId
+                ? { ...item, ...vars.updateData }
+                : item,
+            ),
+          };
+        },
+      },
+    ],
+    onSuccess: (data, vars) => {
+      queryClient.setQueryData(
+        dispatchOrderKeys.detail(vars.secuencia),
+        (prev: DispatchOrderResponse | undefined) => {
+          if (!prev) return prev;
+          return { ...prev, dispatchOrderU: data.items };
+        },
+      );
     },
-    onError: (err) => handleMutationError(err),
+    // List only — detail is already patched; invalidating it would refetch and
+    // reseed the items form while the user is still typing.
+    invalidateKeys: () => [dispatchOrderKeys.lists()],
+    // Field-level errors (toast + form.setError) are handled in the row catch.
   });
 }
 

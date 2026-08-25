@@ -1,5 +1,6 @@
 import { EstadoFactura, TipoPago } from "@repo/db";
 import { z } from "zod";
+
 import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
@@ -11,8 +12,8 @@ export const listSaldosFacturasSchema = z.object({
   estado: z.enum(EstadoFactura).optional(),
   clienteId: z.coerce.number().int().positive().optional(),
   vendedorId: z.coerce.number().int().positive().optional(),
-  fechaDesde: z.coerce.date().optional(),
-  fechaHasta: z.coerce.date().optional(),
+  dateFrom: z.coerce.date().optional(),
+  dateTo: z.coerce.date().optional(),
 });
 
 // Esquema para obtener factura por ID

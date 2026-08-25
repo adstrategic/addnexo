@@ -140,6 +140,22 @@ model Organization {
   registroInvitaciones  RegistroInvitacion[]
   businessEmailSendLogs BusinessEmailSendLog[]
 
+  // Purchasing chain: purchase order -> package list -> payable invoice
+  catalogoGastos               CatalogoGastos[]
+  purchaseOrderGs              PurchaseOrderG[]
+  purchaseOrderUs              PurchaseOrderU[]
+  packageListGs                PackageListG[]
+  packageListUs                PackageListU[]
+  payableInvoiceGs             PayableInvoiceG[]
+  payableInvoiceUs             PayableInvoiceU[]
+  payableInvoicePurchaseOrders PayableInvoicePurchaseOrder[]
+  costVariances                CostVariance[]
+  movCXP                       MovCXP[]
+  walletPaymentsCXP            WalletPaymentCXP[]
+  creditCardPaymentsCXP        CreditCardPaymentCXP[]
+  transferPaymentsCXP          TransferPaymentCXP[]
+  checkPaymentsCXP             CheckPaymentCXP[]
+
   periodosCierres PeriodoCierre[]
   periodosActivos PeriodoActivo[]
 

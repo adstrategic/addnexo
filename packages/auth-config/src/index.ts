@@ -31,6 +31,12 @@ export const statement = {
     "void",
   ],
   invoice: ["create", "read", "update", "delete", "emit", "void"],
+  // Package lists have no resource of their own: registering a reception needs
+  // to read its purchase order anyway, so they are gated on `purchaseOrder`
+  // (read for GETs, update for the reception POST). Same for the expense
+  // catalog, which exists only to classify SECONDARY purchase-order lines.
+  purchaseOrder: ["create", "read", "update", "delete", "issue", "void"],
+  payableInvoice: ["create", "read", "update", "delete", "void"],
 } as const;
 
 export const ac = createAccessControl(statement);
@@ -64,6 +70,8 @@ export const admin = ac.newRole({
     "void",
   ],
   invoice: ["create", "read", "update", "delete", "emit", "void"],
+  purchaseOrder: ["create", "read", "update", "delete", "issue", "void"],
+  payableInvoice: ["create", "read", "update", "delete", "void"],
 });
 
 export const warehouse_manager = ac.newRole({
@@ -72,6 +80,11 @@ export const warehouse_manager = ac.newRole({
   invitation: ["read"],
   dispatchOrder: ["create", "update", "read", "dispatch"],
   invoice: [],
+  // Receiving goods is warehouse-floor work: `update` is what the package-list
+  // reception endpoint checks. Note this also exposes the purchase order's
+  // negotiated supplier prices to this role.
+  purchaseOrder: ["read", "update"],
+  payableInvoice: [],
 });
 
 export const roles = {

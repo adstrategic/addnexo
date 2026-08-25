@@ -27,9 +27,9 @@ export const listDispatchOrdersHandler = async (
     {},
     {
       clienteId?: string;
+      dateFrom?: string;
+      dateTo?: string;
       estado?: EstadoDispatchOrder;
-      fechaDesde?: string;
-      fechaHasta?: string;
       page?: string;
       search?: string;
       vendedorId?: string;
@@ -39,15 +39,8 @@ export const listDispatchOrdersHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const {
-    page,
-    search,
-    estado,
-    clienteId,
-    vendedorId,
-    fechaDesde,
-    fechaHasta,
-  } = req.query;
+  const { page, search, estado, clienteId, vendedorId, dateFrom, dateTo } =
+    req.query;
   const limit = 10;
 
   const { dispatchOrders, total } = await service.listDispatchOrders({
@@ -57,8 +50,8 @@ export const listDispatchOrdersHandler = async (
     estado,
     clienteId: clienteId !== undefined ? Number(clienteId) : undefined,
     vendedorId: vendedorId !== undefined ? Number(vendedorId) : undefined,
-    fechaDesde: fechaDesde ? new Date(fechaDesde) : undefined,
-    fechaHasta: fechaHasta ? new Date(fechaHasta) : undefined,
+    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
+    dateTo: dateTo ? new Date(dateTo) : undefined,
     organizationId,
   });
 

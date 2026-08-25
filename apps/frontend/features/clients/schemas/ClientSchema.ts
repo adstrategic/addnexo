@@ -1,5 +1,5 @@
 import { paginationMetaSchema } from "@/lib/api/types";
-import { fixedDateFromPrisma } from "@/lib/date";
+import { prismaDateOnlySchema } from "@/lib/date.schema";
 import { nullableOptional } from "@/lib/utils";
 import { z } from "zod";
 
@@ -105,9 +105,7 @@ export const clientResponseSchema = z.object({
   CCorreo2: z.email().nullable(),
   CDiasParaVencerFactura: z.number().int(),
   CRecordatorioPostVencido: z.number().int(),
-  CFechaIngreso: z
-    .string()
-    .transform((val) => fixedDateFromPrisma(new Date(val))),
+  CFechaIngreso: prismaDateOnlySchema,
   CCupoAutorizado: z.number(),
   CAbonos: z.number(),
   creadoOModificado: z.string(),

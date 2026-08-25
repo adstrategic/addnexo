@@ -83,11 +83,11 @@ function buildProveedoresSearchWhere(
 }
 
 export const listProveedores = async (options: {
+  countryId?: number;
   limit: number;
   organizationId: string;
   page: number;
   search?: string;
-  countryId?: number;
 }) => {
   const { page, limit, organizationId, search, countryId } = options;
 

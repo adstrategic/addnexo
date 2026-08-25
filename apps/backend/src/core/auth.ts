@@ -5,11 +5,11 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { organization } from "better-auth/plugins/organization";
 
-import { envVars } from "./envVars.js";
 import {
   enqueueInvitationEmailJob,
   enqueueResetPasswordEmailJob,
 } from "../queue/auth-email.jobs.js";
+import { envVars } from "./envVars.js";
 
 const APP_NAME = "ADDNEXO";
 const isDevelopment = process.env.NODE_ENV === "development";

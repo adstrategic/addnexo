@@ -7,19 +7,11 @@ import {
   tipoPagoSchema,
 } from "@/features/invoices/schemas/invoices-response.schema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
-import { fixedDateFromPrisma } from "@/lib/date";
+import { prismaDateOnlyNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 
-const nullableApiDate = z
-  .union([z.string(), z.date(), z.null()])
-  .optional()
-  .nullable()
-  .transform((val) => {
-    if (val == null) return undefined;
-    return val instanceof Date
-      ? fixedDateFromPrisma(val)
-      : fixedDateFromPrisma(new Date(val));
-  });
+/** `MCFecha` and `CHPFechaCheque` are Prisma `@db.Date` calendar fields. */
+const nullableApiDate = prismaDateOnlyNullableSchema;
 
 const movCxcWalletPaymentSchema = z
   .object({

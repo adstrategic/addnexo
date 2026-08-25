@@ -90,7 +90,7 @@ export const searchCiudadesHandler = async (req: Request, res: Response) => {
 // --- Handler de Búsqueda de Estados ---
 export const searchPaisesHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
-  const { q, id } = req.query as { q?: string; id?: string };
+  const { q, id } = req.query as { id?: string; q?: string; };
 
   if (id) {
     const pais = await service.getPaisById(Number(id), organizationId);

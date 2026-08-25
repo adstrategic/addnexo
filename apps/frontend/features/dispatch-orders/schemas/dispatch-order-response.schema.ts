@@ -1,15 +1,13 @@
 import { paginationMetaSchema } from "@/lib/api/types";
-import { fixedDateFromPrisma } from "@/lib/date";
+import {
+  prismaDateOnlySchema,
+  prismaDateTimeNullableSchema,
+} from "@/lib/date.schema";
 import { z } from "zod";
 import { dispatchOrderHeaderSchema } from "./dispatch-order-schema";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
 import { cityResponseSchema } from "@/features/geography/schemas/cities.schema";
-
-const nullableApiDate = z
-  .union([z.string(), z.date(), z.null()])
-  .optional()
-  .nullable();
 
 const invcaruniRelationSchema = z
   .object({
@@ -52,7 +50,8 @@ export const dispatchOrderItemResponseSchema = z
     DOUVrBruto: z.coerce.number().optional(),
     DOUVrNeto: z.coerce.number().optional(),
     DOUDetalle: z.string(),
-    creadoOModificado: nullableApiDate,
+    // Audit instant (Prisma `DateTime`, not `@db.Date`) — keep the timestamp.
+    creadoOModificado: prismaDateTimeNullableSchema,
     invcaruni: invcaruniRelationSchema,
     tipoMovimiento: z.record(z.string(), z.unknown()).optional(),
   })
@@ -65,8 +64,8 @@ export const listDispatchOrdersParamsSchema = z.object({
   estado: dispatchOrderEstadoSchema.optional(),
   clienteId: z.coerce.number().int().optional(),
   vendedorId: z.coerce.number().int().optional(),
-  fechaDesde: z.string().optional(),
-  fechaHasta: z.string().optional(),
+  dateFrom: z.string().optional(),
+  dateTo: z.string().optional(),
 });
 
 /** Full dispatch order from list/detail/mutation APIs */
@@ -81,18 +80,14 @@ export const dispatchOrderResponseSchema = dispatchOrderHeaderSchema
     DOGTotalDescuento: z.number().optional(),
     DOGTotalIVA: z.number().optional(),
     DOGPesoTotalKg: z.number().optional(),
-    DOGFechaEmision: nullableApiDate,
-    DOGFechaDespacho: nullableApiDate,
-    DOGFechaVencimiento: nullableApiDate,
-    DOGFechaFacturacion: nullableApiDate,
+    // Lifecycle instants (Prisma `DateTime`, not `@db.Date`) — keep the timestamp.
+    DOGFechaEmision: prismaDateTimeNullableSchema,
+    DOGFechaDespacho: prismaDateTimeNullableSchema,
+    DOGFechaVencimiento: prismaDateTimeNullableSchema,
+    DOGFechaFacturacion: prismaDateTimeNullableSchema,
     DOGEmittedPdfNeedsWarehouseRefresh: z.boolean().optional(),
-    DOGFechaCreado: z
-      .union([z.string(), z.date()])
-      .transform((val) =>
-        val instanceof Date
-          ? fixedDateFromPrisma(val)
-          : fixedDateFromPrisma(new Date(val)),
-      ),
+    // Calendar day (Prisma `@db.Date`) — normalize to a local `Date`.
+    DOGFechaCreado: prismaDateOnlySchema,
     cltemae: clientResponseSchema,
     vendedor: vendorResponseSchema,
     ciudad: cityResponseSchema.optional(),

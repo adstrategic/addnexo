@@ -386,3 +386,73 @@ export type PeriodoCierre = Prisma.PeriodoCierreModel
  * Se usa para filtrar todos los datos de inventario por el período de trabajo elegido.
  */
 export type PeriodoActivo = Prisma.PeriodoActivoModel
+/**
+ * Model CatalogoGastos
+ * 
+ */
+export type CatalogoGastos = Prisma.CatalogoGastosModel
+/**
+ * Model PurchaseOrderG
+ * 
+ */
+export type PurchaseOrderG = Prisma.PurchaseOrderGModel
+/**
+ * Model PurchaseOrderU
+ * 
+ */
+export type PurchaseOrderU = Prisma.PurchaseOrderUModel
+/**
+ * Model PackageListG
+ * 
+ */
+export type PackageListG = Prisma.PackageListGModel
+/**
+ * Model PackageListU
+ * 
+ */
+export type PackageListU = Prisma.PackageListUModel
+/**
+ * Model PayableInvoiceG
+ * 
+ */
+export type PayableInvoiceG = Prisma.PayableInvoiceGModel
+/**
+ * Model PayableInvoiceU
+ * 
+ */
+export type PayableInvoiceU = Prisma.PayableInvoiceUModel
+/**
+ * Model CostVariance
+ * 
+ */
+export type CostVariance = Prisma.CostVarianceModel
+/**
+ * Model PayableInvoicePurchaseOrder
+ * 
+ */
+export type PayableInvoicePurchaseOrder = Prisma.PayableInvoicePurchaseOrderModel
+/**
+ * Model MovCXP
+ * 
+ */
+export type MovCXP = Prisma.MovCXPModel
+/**
+ * Model WalletPaymentCXP
+ * 
+ */
+export type WalletPaymentCXP = Prisma.WalletPaymentCXPModel
+/**
+ * Model CreditCardPaymentCXP
+ * 
+ */
+export type CreditCardPaymentCXP = Prisma.CreditCardPaymentCXPModel
+/**
+ * Model TransferPaymentCXP
+ * 
+ */
+export type TransferPaymentCXP = Prisma.TransferPaymentCXPModel
+/**
+ * Model CheckPaymentCXP
+ * 
+ */
+export type CheckPaymentCXP = Prisma.CheckPaymentCXPModel

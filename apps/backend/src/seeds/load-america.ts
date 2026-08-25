@@ -1,5 +1,4 @@
 import "dotenv/config";
-
 import { prisma } from "@repo/db";
 import { parse } from "csv-parse";
 import fs from "fs";

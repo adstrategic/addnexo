@@ -18,6 +18,7 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import { sumReturnsByOriginalItemId } from "../dispatch-order/dispatch-order.utils.js";
 import {
@@ -39,9 +40,9 @@ interface ListFacturasOptions {
   dateTo?: Date;
   estado?: EstadoFactura;
   limit: number;
+  organizationId: string;
   page: number;
   search?: string;
-  organizationId: string;
   vendedorId?: number;
 }
 
@@ -68,7 +69,7 @@ export const listFacturas = async (options: ListFacturasOptions) => {
   };
 
   if (estado) {
-    where.FGEstado = estado as EstadoFactura;
+    where.FGEstado = estado;
   }
 
   if (clienteId) {
@@ -430,30 +431,11 @@ const obtenerTipoMovimientoFacturaDevolucion = async (
   return tipoMovimiento;
 };
 
-/**
- * Obtiene el primer almacén de la organización
- */
-const obtenerAlmacenParaFactura = async (
+/** Local alias for the shared single-warehouse resolver. */
+const obtenerAlmacenParaFactura = (
   organizationId: string,
   tx: Prisma.TransactionClient,
-) => {
-  const almacen = await tx.almacen.findFirst({
-    where: {
-      ALOrganizationId: organizationId,
-    },
-    orderBy: {
-      ALOrgSecuencia: "asc",
-    },
-  });
-
-  if (!almacen) {
-    throw new EntityValidationError(
-      "No warehouse registered for the organization was found. Please register at least one warehouse.",
-    );
-  }
-
-  return almacen;
-};
+) => getDefaultWarehouse(tx, organizationId);
 
 // ===== CREACIÓN Y ACTUALIZACIÓN =====
 

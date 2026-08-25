@@ -13,8 +13,9 @@ export default defineConfig(...backendConfig, {
     "perfectionist/sort-modules": "off",
     "perfectionist/sort-objects": "off",
 
-    "@typescript-eslint/restrict-template-expressions": {
-      allow: ["number"],
-    },
+    "@typescript-eslint/restrict-template-expressions": [
+      "error",
+      { allow: ["number"] },
+    ],
   },
 });

@@ -3,11 +3,13 @@ import { DocumentType, type OutboxEvent, OutboxStatus, prisma } from "@repo/db";
 import { generateDispatchOrderPDF } from "../api/dispatch-order/pdf/dispatch-order-pdf.service.js";
 import { uploadDocumentBuffer } from "../api/documents/documents.service.js";
 import { generateInvoicePDF } from "../api/invoices/pdf/invoice-pdf.service.js";
+import { generatePurchaseOrderPDF } from "../api/purchase-order/pdf/purchase-order-pdf.service.js";
 import {
   type BatchEmailResult,
   sendAdminInvoiceFailureNotification,
   sendDispatchOrderEmailBatch,
   sendInvoiceEmailBatch,
+  sendPurchaseOrderEmailBatch,
 } from "../lib/email.service.js";
 import {
   filterPendingEmails,
@@ -128,6 +130,9 @@ async function handleEvent(event: OutboxEvent) {
         break;
       case "INVOICE_CREATED":
         await processInvoiceCreated(event);
+        break;
+      case "PURCHASE_ORDER_ISSUED":
+        await processPurchaseOrderIssued(event);
         break;
       default:
         throw new Error(`Unknown event type: ${String(event.eventType)}`);
@@ -409,6 +414,142 @@ async function processDispatchOrderEmitted(event: OutboxEvent) {
         data: {
           emailSent: (existingResults.sent?.length ?? 0) > 0,
           emailSkipped: hasNoWarehouseManagers || allPermanentlyFailed,
+          emailResults: {
+            ...existingResults,
+            adminNotified: existingResults.adminNotified ?? false,
+          },
+        },
+      });
+    }
+  }
+}
+
+/**
+ * Generates the purchase order PDF, archives it, and emails it to the supplier.
+ *
+ * Recipients come from the purchase order itself (POGCorreo1/POGCorreo2), which
+ * default from the supplier but are editable per order — unlike the dispatch
+ * flow, which notifies internal warehouse managers.
+ *
+ * The s3Uploaded / emailSent / emailSkipped guards are per EVENT, not per
+ * purchase order. That is what makes re-issue work: it creates a fresh event, so
+ * the PDF is archived as a new version and the email always goes out again.
+ */
+async function processPurchaseOrderIssued(event: OutboxEvent) {
+  const { nro, secuencia, usuario } = event.payload as {
+    nro: number;
+    organizationId: string;
+    secuencia: number;
+    usuario: string;
+  };
+
+  // Step 1: Generate the PDF from the CURRENT items.
+  const pdfBuffer: Buffer = await generatePurchaseOrderPDF(
+    secuencia,
+    event.organizationId,
+  );
+
+  // Step 2: Archive to S3 (if not done).
+  if (!event.s3Uploaded) {
+    await uploadDocumentBuffer(
+      pdfBuffer,
+      `purchase-order-${String(nro)}.pdf`,
+      DocumentType.PURCHASE_ORDER,
+      event.aggregateId,
+      event.organizationId,
+      usuario,
+    );
+    await prisma.outboxEvent.update({
+      where: { id: event.id },
+      data: { s3Uploaded: true },
+    });
+  }
+
+  // Step 3: Email the supplier (if not done and not skipped).
+  if (!event.emailSent && !event.emailSkipped) {
+    const purchaseOrder = await prisma.purchaseOrderG.findUnique({
+      where: { POGId: event.aggregateId },
+      select: { POGCorreo1: true, POGCorreo2: true },
+    });
+
+    const supplierEmails = normalizeDispatchRecipientEmails(
+      [purchaseOrder?.POGCorreo1, purchaseOrder?.POGCorreo2].filter(
+        (email): email is string => Boolean(email),
+      ),
+    );
+
+    const organization = await prisma.organization.findUnique({
+      where: { id: event.organizationId },
+      select: { name: true },
+    });
+
+    // emailResults is a nullable Json column, so the cast has to admit null —
+    // otherwise the ?? below looks dead to the type checker.
+    const existingResults: EmailResults =
+      (event.emailResults as EmailResults | null) ?? {};
+    const emails = filterPendingEmails(supplierEmails, existingResults);
+
+    if (emails.length > 0) {
+      const result: BatchEmailResult = await sendPurchaseOrderEmailBatch(
+        emails,
+        nro,
+        organization?.name,
+        pdfBuffer,
+      );
+
+      const mergedSent = [...(existingResults.sent ?? []), ...result.success];
+      const mergedPermanentFailed = [
+        ...(existingResults.permanentFailed ?? []),
+        ...result.permanentFailures,
+      ];
+
+      // Transient failures must retry, so store partial progress and throw:
+      // the retry picks up only the addresses that have not gone out yet.
+      if (result.transientFailures.length > 0) {
+        await prisma.outboxEvent.update({
+          where: { id: event.id },
+          data: {
+            emailResults: {
+              sent: mergedSent,
+              permanentFailed: mergedPermanentFailed,
+              adminNotified: existingResults.adminNotified ?? false,
+            },
+          },
+        });
+
+        throw new Error(
+          `Transient email failures: ${result.transientFailures
+            .map((f) => `${f.email} (${f.error})`)
+            .join(", ")}`,
+        );
+      }
+
+      await prisma.outboxEvent.update({
+        where: { id: event.id },
+        data: {
+          emailSent: mergedSent.length > 0,
+          emailSkipped:
+            mergedSent.length === 0 && mergedPermanentFailed.length > 0,
+          emailResults: {
+            sent: mergedSent,
+            permanentFailed: mergedPermanentFailed,
+            adminNotified: existingResults.adminNotified ?? false,
+          },
+        },
+      });
+    } else {
+      // Nothing left to send: either the order carries no usable address, or
+      // every address was already handled on a previous attempt.
+      const hasNoRecipients = supplierEmails.length === 0;
+      const allPermanentlyFailed =
+        (existingResults.permanentFailed?.length ?? 0) > 0 &&
+        (existingResults.sent?.length ?? 0) === 0;
+
+      await prisma.outboxEvent.update({
+        where: { id: event.id },
+        data: {
+          emailSent: (existingResults.sent?.length ?? 0) > 0,
+          emailSkipped: hasNoRecipients || allPermanentlyFailed,
           emailResults: {
             ...existingResults,
             adminNotified: existingResults.adminNotified ?? false,

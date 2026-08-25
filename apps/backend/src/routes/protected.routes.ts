@@ -3,6 +3,7 @@ import { Router } from "express";
 import almacenesRoutes from "../api/almacenes/almacenes.routes.js";
 import balanceInvoicesRoutes from "../api/balance-invoices/balance-invoices.routes.js";
 import banksRoutes from "../api/banks/banks.routes.js";
+import catalogoGastosRoutes from "../api/catalogo-gastos/catalogo-gastos.routes.js";
 import catalogoRoutes from "../api/catalogo/catalogo.routes.js";
 import clientsRoutes from "../api/clientes/clientes.routes.js";
 import dashboardRoutes from "../api/dashboard/dashboard.routes.js";
@@ -11,9 +12,15 @@ import documentsRoutes from "../api/documents/documents.routes.js";
 import geographyRoutes from "../api/geography/geography.routes.js";
 import gruposRoutes from "../api/grupos/grupos.routes.js";
 import invoicesRoutes from "../api/invoices/invoices.routes.js";
+import kardexRoutes from "../api/kardex/kardex.routes.js";
+import movCxcRoutes from "../api/mov-cxc/mov-cxc.routes.js";
 import movkarRoutes from "../api/movkar/movkar.routes.js";
+import packageListRoutes from "../api/package-list/package-list.routes.js";
+import payableInvoiceRoutes from "../api/payable-invoice/payable-invoice.routes.js";
 import periodRoutes from "../api/period/period.routes.js";
 import suppliersRoutes from "../api/proveedores/proveedores.routes.js";
+import purchaseOrderRoutes from "../api/purchase-order/purchase-order.routes.js";
+import reminderConfigRoutes from "../api/reminder-config/reminder-config.routes.js";
 import movementTypesRoutes from "../api/tmovkar/tmovkar.routes.js";
 import unidadesRoutes from "../api/unidades/unidades.routes.js";
 import vendorsRoutes from "../api/vendedores/vendedores.routes.js";
@@ -23,9 +30,6 @@ import {
   requireSession,
 } from "../middleware/auth.middleware.js";
 import { contextMiddleware } from "../middleware/context.middleware.js";
-import kardexRoutes from "../api/kardex/kardex.routes.js";
-import reminderConfigRoutes from "../api/reminder-config/reminder-config.routes.js";
-import movCxcRoutes from "../api/mov-cxc/mov-cxc.routes.js";
 
 export const apiRouter: Router = Router();
 
@@ -74,6 +78,23 @@ apiRouter.use("/documents", requireRole(["admin"]), documentsRoutes);
 apiRouter.use("/banks", requireRole(["admin"]), banksRoutes);
 apiRouter.use("/mov-cxc", requireRole(["admin"]), movCxcRoutes);
 apiRouter.use("/kardex", requireRole(["admin"]), kardexRoutes);
+
+// Purchasing chain. warehouse_manager reaches purchase orders and package lists
+// because registering a reception is warehouse-floor work; the action-level
+// split is enforced per-verb with requirePermission inside each router.
+// Payable invoices are admin-only — they create the accounts-payable balance.
+apiRouter.use("/expense-catalog", requireRole(["admin"]), catalogoGastosRoutes);
+apiRouter.use(
+  "/purchase-orders",
+  requireRole(["admin", "warehouse_manager"]),
+  purchaseOrderRoutes,
+);
+apiRouter.use(
+  "/package-lists",
+  requireRole(["admin", "warehouse_manager"]),
+  packageListRoutes,
+);
+apiRouter.use("/payable-invoices", requireRole(["admin"]), payableInvoiceRoutes);
 
 apiRouter.get("/", (req, res) => {
   res.json({ message: "API v1 is running" });

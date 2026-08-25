@@ -1,14 +1,19 @@
 import type { Request, Response } from "express";
-import * as service from "./mov-cxc.service.js";
-import { getContext } from "../../middleware/context.middleware.js";
+
 import { EstadoFactura, TipoPropositoMovkar } from "@repo/db";
 
+import { getContext } from "../../middleware/context.middleware.js";
+import * as service from "./mov-cxc.service.js";
+
+// Express constrains its query generic to ParsedQs, which requires an implicit
+// index signature. Interfaces do not get one; type aliases do.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 type ListCreditNotesQuery = {
-  page: string;
-  search?: string;
   dateFrom?: string;
   dateTo?: string;
   estado?: EstadoFactura;
+  page: string;
+  search?: string;
 };
 
 /**
@@ -20,7 +25,7 @@ export const listCreditNotesHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const { page = 1, search, dateFrom, dateTo, estado } = req.query;
+  const { page, search, dateFrom, dateTo, estado } = req.query;
   const limit = 10;
 
   const { movimientos, total } = await service.listMovCXC({
@@ -48,12 +53,15 @@ export const listCreditNotesHandler = async (
   });
 };
 
+// Express constrains its query generic to ParsedQs, which requires an implicit
+// index signature. Interfaces do not get one; type aliases do.
+// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
 type ListDebitNotesQuery = {
-  page: string;
-  search?: string;
   dateFrom?: string;
   dateTo?: string;
   estado?: EstadoFactura;
+  page: string;
+  search?: string;
 };
 /**
  * Handler para listar debit notes con paginación y filtros
@@ -64,7 +72,7 @@ export const listDebitNotesHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const { page = 1, search, dateFrom, dateTo, estado } = req.query;
+  const { page, search, dateFrom, dateTo, estado } = req.query;
   const limit = 10;
 
   const { movimientos, total } = await service.listMovCXC({

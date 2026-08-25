@@ -54,6 +54,23 @@ export function useDispatchOrderItemsForm({
       return;
     }
 
+    // Reseed only when the set of persisted items changed (added/removed). Pure
+    // value edits (per-field autosave) also update the detail cache, but
+    // rebuilding the field array on those would reset the row the user is
+    // actively editing and steal input focus. Value reconciliation for
+    // Cantidad/VrUnitario is handled focus-aware in the row instead.
+    const currentServerIds = currentRows
+      .map((row) => row.DOUId)
+      .filter((id): id is number => id != null);
+
+    const sameServerItemSet =
+      currentServerIds.length === serverMap.size &&
+      currentServerIds.every((id) => serverMap.has(id));
+
+    if (sameServerItemSet) {
+      return;
+    }
+
     let merged = currentRows.filter(
       (row) => row.DOUId == null || serverMap.has(row.DOUId),
     );

@@ -1,10 +1,11 @@
 import type {
   DispatchOrderPdfPayload,
   InvoicePdfPayload,
+  PurchaseOrderPdfPayload,
   StatementPdfPayload,
 } from "./pdf-contracts.js";
 
-function getPdfServiceConfig(): { url: string; key: string } {
+function getPdfServiceConfig(): { key: string; url: string; } {
   const url = process.env.PDF_SERVICE_URL;
   // Shared secret with the pdf-service; it validates the x-pdf-service-key
   // header against its own PDF_SERVICE_SECRET, so both sides read the same var.
@@ -57,4 +58,10 @@ export function requestStatementPdf(
   payload: StatementPdfPayload,
 ): Promise<Buffer> {
   return postToPdfService("/generate-statement", payload);
+}
+
+export function requestPurchaseOrderPdf(
+  payload: PurchaseOrderPdfPayload,
+): Promise<Buffer> {
+  return postToPdfService("/generate-purchase-order", payload);
 }

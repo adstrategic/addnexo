@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+
 import { BUSINESS_TZ } from "./business-dates.js";
 
 const STATEMENT_TEMPLATE_ALIAS =
@@ -32,9 +33,9 @@ const resend = {
 
 // Types for batch email results
 export interface BatchEmailResult {
+  permanentFailures: { email: string; error: string }[];
   success: string[];
-  permanentFailures: Array<{ email: string; error: string }>;
-  transientFailures: Array<{ email: string; error: string }>;
+  transientFailures: { email: string; error: string }[];
 }
 
 // Error classification helper
@@ -355,10 +356,10 @@ function formatStatementAmount(total: number): string {
 }
 
 function buildStatementTemplateVariables(options: {
-  toEmail: string;
-  clientName: string;
   amount: number;
+  clientName: string;
   sentAt?: Date;
+  toEmail: string;
 }) {
   const { toEmail, clientName, amount, sentAt = new Date() } = options;
   const email = toEmail.trim();
@@ -385,11 +386,11 @@ function statementPdfFilename(
 }
 
 async function sendStatementEmailWithTemplate(options: {
-  toEmail: string;
-  clientName: string;
   amount: number;
-  pdfBuffer: Buffer;
   bcc?: string[];
+  clientName: string;
+  pdfBuffer: Buffer;
+  toEmail: string;
 }): Promise<void> {
   if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
     // Throw (instead of silent return) so the queue job fails visibly rather
@@ -604,8 +605,8 @@ export async function sendInvoiceDueTodayEmailBatch(
     const results = await Promise.allSettled(emailPromises);
 
     const success: string[] = [];
-    const permanentFailures: Array<{ email: string; error: string }> = [];
-    const transientFailures: Array<{ email: string; error: string }> = [];
+    const permanentFailures: { email: string; error: string }[] = [];
+    const transientFailures: { email: string; error: string }[] = [];
 
     for (const result of results) {
       if (result.status === "fulfilled") {
@@ -615,8 +616,8 @@ export async function sendInvoiceDueTodayEmailBatch(
         } else {
           const errorResult = emailResult as {
             email: string;
-            success: false;
             error: any;
+            success: false;
           };
           if (isTransientError(errorResult.error)) {
             transientFailures.push({
@@ -741,8 +742,8 @@ export async function sendInvoiceEmailBatch(
 
     // Process results
     const success: string[] = [];
-    const permanentFailures: Array<{ email: string; error: string }> = [];
-    const transientFailures: Array<{ email: string; error: string }> = [];
+    const permanentFailures: { email: string; error: string }[] = [];
+    const transientFailures: { email: string; error: string }[] = [];
 
     for (const result of results) {
       if (result.status === "fulfilled") {
@@ -753,8 +754,8 @@ export async function sendInvoiceEmailBatch(
           // Type guard: if success is false, error must exist
           const errorResult = emailResult as {
             email: string;
-            success: false;
             error: any;
+            success: false;
           };
           // Classify the error
           if (isTransientError(errorResult.error)) {
@@ -950,8 +951,8 @@ export async function sendDispatchOrderDispatchedClientEmailBatch(
     const results = await Promise.allSettled(emailPromises);
 
     const success: string[] = [];
-    const permanentFailures: Array<{ email: string; error: string }> = [];
-    const transientFailures: Array<{ email: string; error: string }> = [];
+    const permanentFailures: { email: string; error: string }[] = [];
+    const transientFailures: { email: string; error: string }[] = [];
 
     for (const result of results) {
       if (result.status === "fulfilled") {
@@ -961,8 +962,8 @@ export async function sendDispatchOrderDispatchedClientEmailBatch(
         } else {
           const errorResult = emailResult as {
             email: string;
-            success: false;
             error: any;
+            success: false;
           };
           if (isTransientError(errorResult.error)) {
             transientFailures.push({
@@ -1095,8 +1096,8 @@ export async function sendDispatchOrderEmailBatch(
 
     // Process results
     const success: string[] = [];
-    const permanentFailures: Array<{ email: string; error: string }> = [];
-    const transientFailures: Array<{ email: string; error: string }> = [];
+    const permanentFailures: { email: string; error: string }[] = [];
+    const transientFailures: { email: string; error: string }[] = [];
 
     for (const result of results) {
       if (result.status === "fulfilled") {
@@ -1107,8 +1108,8 @@ export async function sendDispatchOrderEmailBatch(
           // Type guard: if success is false, error must exist
           const errorResult = emailResult as {
             email: string;
-            success: false;
             error: any;
+            success: false;
           };
           // Classify the error
           if (isTransientError(errorResult.error)) {
@@ -1236,8 +1237,8 @@ export async function sendPurchaseOrderEmailBatch(
     const results = await Promise.allSettled(emailPromises);
 
     const success: string[] = [];
-    const permanentFailures: Array<{ email: string; error: string }> = [];
-    const transientFailures: Array<{ email: string; error: string }> = [];
+    const permanentFailures: { email: string; error: string }[] = [];
+    const transientFailures: { email: string; error: string }[] = [];
 
     for (const result of results) {
       if (result.status === "fulfilled") {
@@ -1247,8 +1248,8 @@ export async function sendPurchaseOrderEmailBatch(
         } else {
           const errorResult = emailResult as {
             email: string;
-            success: false;
             error: any;
+            success: false;
           };
           if (isTransientError(errorResult.error)) {
             transientFailures.push({
@@ -1305,7 +1306,7 @@ export async function sendPurchaseOrderEmailBatch(
 export async function sendAdminInvoiceFailureNotification(
   invoiceNumber: number,
   clienteNombre: string,
-  failedEmails: Array<{ email: string; error: string }>,
+  failedEmails: { email: string; error: string }[],
   organizationId?: string,
 ): Promise<void> {
   if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {

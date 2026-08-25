@@ -11,9 +11,9 @@ export const listProveedoresHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
   const { page = 1, search, countryId } = req.query as {
+    countryId?: string;
     page?: string;
     search?: string;
-    countryId?: string;
   };
   const limit = 10;
   const parsedCountryId = countryId ? Number(countryId) : undefined;

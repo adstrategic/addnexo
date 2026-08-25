@@ -279,6 +279,7 @@ export type AlmacenWhereInput = {
   Movkar?: Prisma.MovkarListRelationFilter
   KardexLote?: Prisma.KardexLoteListRelationFilter
   KardexDet?: Prisma.KardexDetListRelationFilter
+  costVariances?: Prisma.CostVarianceListRelationFilter
 }
 
 export type AlmacenOrderByWithRelationInput = {
@@ -300,6 +301,7 @@ export type AlmacenOrderByWithRelationInput = {
   Movkar?: Prisma.MovkarOrderByRelationAggregateInput
   KardexLote?: Prisma.KardexLoteOrderByRelationAggregateInput
   KardexDet?: Prisma.KardexDetOrderByRelationAggregateInput
+  costVariances?: Prisma.CostVarianceOrderByRelationAggregateInput
 }
 
 export type AlmacenWhereUniqueInput = Prisma.AtLeast<{
@@ -325,6 +327,7 @@ export type AlmacenWhereUniqueInput = Prisma.AtLeast<{
   Movkar?: Prisma.MovkarListRelationFilter
   KardexLote?: Prisma.KardexLoteListRelationFilter
   KardexDet?: Prisma.KardexDetListRelationFilter
+  costVariances?: Prisma.CostVarianceListRelationFilter
 }, "ALId" | "ALOrganizationId_ALOrgSecuencia">
 
 export type AlmacenOrderByWithAggregationInput = {
@@ -379,6 +382,7 @@ export type AlmacenCreateInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateInput = {
@@ -398,6 +402,7 @@ export type AlmacenUncheckedCreateInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUpdateInput = {
@@ -416,6 +421,7 @@ export type AlmacenUpdateInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateInput = {
@@ -435,6 +441,7 @@ export type AlmacenUncheckedUpdateInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenCreateManyInput = {
@@ -704,6 +711,20 @@ export type AlmacenUpdateOneRequiredWithoutMovkarNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AlmacenUpdateToOneWithWhereWithoutMovkarInput, Prisma.AlmacenUpdateWithoutMovkarInput>, Prisma.AlmacenUncheckedUpdateWithoutMovkarInput>
 }
 
+export type AlmacenCreateNestedOneWithoutCostVariancesInput = {
+  create?: Prisma.XOR<Prisma.AlmacenCreateWithoutCostVariancesInput, Prisma.AlmacenUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.AlmacenCreateOrConnectWithoutCostVariancesInput
+  connect?: Prisma.AlmacenWhereUniqueInput
+}
+
+export type AlmacenUpdateOneRequiredWithoutCostVariancesNestedInput = {
+  create?: Prisma.XOR<Prisma.AlmacenCreateWithoutCostVariancesInput, Prisma.AlmacenUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.AlmacenCreateOrConnectWithoutCostVariancesInput
+  upsert?: Prisma.AlmacenUpsertWithoutCostVariancesInput
+  connect?: Prisma.AlmacenWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AlmacenUpdateToOneWithWhereWithoutCostVariancesInput, Prisma.AlmacenUpdateWithoutCostVariancesInput>, Prisma.AlmacenUncheckedUpdateWithoutCostVariancesInput>
+}
+
 export type AlmacenCreateWithoutOrganizationInput = {
   ALNombre: string
   ALResponsable: string
@@ -719,6 +740,7 @@ export type AlmacenCreateWithoutOrganizationInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutOrganizationInput = {
@@ -737,6 +759,7 @@ export type AlmacenUncheckedCreateWithoutOrganizationInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutOrganizationInput = {
@@ -797,6 +820,7 @@ export type AlmacenCreateWithoutCiudadInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutCiudadInput = {
@@ -815,6 +839,7 @@ export type AlmacenUncheckedCreateWithoutCiudadInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutCiudadInput = {
@@ -858,6 +883,7 @@ export type AlmacenCreateWithoutPdsucuInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutPdsucuInput = {
@@ -876,6 +902,7 @@ export type AlmacenUncheckedCreateWithoutPdsucuInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutPdsucuInput = {
@@ -909,6 +936,7 @@ export type AlmacenUpdateWithoutPdsucuInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutPdsucuInput = {
@@ -927,6 +955,7 @@ export type AlmacenUncheckedUpdateWithoutPdsucuInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenCreateWithoutKardexInput = {
@@ -944,6 +973,7 @@ export type AlmacenCreateWithoutKardexInput = {
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutKardexInput = {
@@ -962,6 +992,7 @@ export type AlmacenUncheckedCreateWithoutKardexInput = {
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutKardexInput = {
@@ -995,6 +1026,7 @@ export type AlmacenUpdateWithoutKardexInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutKardexInput = {
@@ -1013,6 +1045,7 @@ export type AlmacenUncheckedUpdateWithoutKardexInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenCreateWithoutKardexLoteInput = {
@@ -1030,6 +1063,7 @@ export type AlmacenCreateWithoutKardexLoteInput = {
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutAlmacenInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutKardexLoteInput = {
@@ -1048,6 +1082,7 @@ export type AlmacenUncheckedCreateWithoutKardexLoteInput = {
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutAlmacenInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutKardexLoteInput = {
@@ -1081,6 +1116,7 @@ export type AlmacenUpdateWithoutKardexLoteInput = {
   pdsucu?: Prisma.PdsucuUpdateManyWithoutAlmacenNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutKardexLoteInput = {
@@ -1099,6 +1135,7 @@ export type AlmacenUncheckedUpdateWithoutKardexLoteInput = {
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutAlmacenNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenCreateWithoutKardexDetInput = {
@@ -1116,6 +1153,7 @@ export type AlmacenCreateWithoutKardexDetInput = {
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutAlmacenInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutKardexDetInput = {
@@ -1134,6 +1172,7 @@ export type AlmacenUncheckedCreateWithoutKardexDetInput = {
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutAlmacenInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutKardexDetInput = {
@@ -1167,6 +1206,7 @@ export type AlmacenUpdateWithoutKardexDetInput = {
   pdsucu?: Prisma.PdsucuUpdateManyWithoutAlmacenNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutKardexDetInput = {
@@ -1185,6 +1225,7 @@ export type AlmacenUncheckedUpdateWithoutKardexDetInput = {
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutAlmacenNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenCreateWithoutMovkarInput = {
@@ -1202,6 +1243,7 @@ export type AlmacenCreateWithoutMovkarInput = {
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenUncheckedCreateWithoutMovkarInput = {
@@ -1220,6 +1262,7 @@ export type AlmacenUncheckedCreateWithoutMovkarInput = {
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutAlmacenInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutAlmacenInput
 }
 
 export type AlmacenCreateOrConnectWithoutMovkarInput = {
@@ -1253,6 +1296,7 @@ export type AlmacenUpdateWithoutMovkarInput = {
   pdsucu?: Prisma.PdsucuUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutMovkarInput = {
@@ -1269,6 +1313,97 @@ export type AlmacenUncheckedUpdateWithoutMovkarInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutAlmacenNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutAlmacenNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
+}
+
+export type AlmacenCreateWithoutCostVariancesInput = {
+  ALNombre: string
+  ALResponsable: string
+  ALDireccion: string
+  ALTelefono: string
+  ALCuentaContable?: string
+  ALOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutAlmacenInput
+  ciudad: Prisma.CiudadCreateNestedOneWithoutAlmacenInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutAlmacenInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutAlmacenInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutAlmacenInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutAlmacenInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutAlmacenInput
+}
+
+export type AlmacenUncheckedCreateWithoutCostVariancesInput = {
+  ALId?: number
+  ALOrganizationId: string
+  ALCiudadId: number
+  ALNombre: string
+  ALResponsable: string
+  ALDireccion: string
+  ALTelefono: string
+  ALCuentaContable?: string
+  ALOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutAlmacenInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutAlmacenInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutAlmacenInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutAlmacenInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutAlmacenInput
+}
+
+export type AlmacenCreateOrConnectWithoutCostVariancesInput = {
+  where: Prisma.AlmacenWhereUniqueInput
+  create: Prisma.XOR<Prisma.AlmacenCreateWithoutCostVariancesInput, Prisma.AlmacenUncheckedCreateWithoutCostVariancesInput>
+}
+
+export type AlmacenUpsertWithoutCostVariancesInput = {
+  update: Prisma.XOR<Prisma.AlmacenUpdateWithoutCostVariancesInput, Prisma.AlmacenUncheckedUpdateWithoutCostVariancesInput>
+  create: Prisma.XOR<Prisma.AlmacenCreateWithoutCostVariancesInput, Prisma.AlmacenUncheckedCreateWithoutCostVariancesInput>
+  where?: Prisma.AlmacenWhereInput
+}
+
+export type AlmacenUpdateToOneWithWhereWithoutCostVariancesInput = {
+  where?: Prisma.AlmacenWhereInput
+  data: Prisma.XOR<Prisma.AlmacenUpdateWithoutCostVariancesInput, Prisma.AlmacenUncheckedUpdateWithoutCostVariancesInput>
+}
+
+export type AlmacenUpdateWithoutCostVariancesInput = {
+  ALNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ALResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  ALDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  ALTelefono?: Prisma.StringFieldUpdateOperationsInput | string
+  ALCuentaContable?: Prisma.StringFieldUpdateOperationsInput | string
+  ALOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutAlmacenNestedInput
+  ciudad?: Prisma.CiudadUpdateOneRequiredWithoutAlmacenNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutAlmacenNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutAlmacenNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+}
+
+export type AlmacenUncheckedUpdateWithoutCostVariancesInput = {
+  ALId?: Prisma.IntFieldUpdateOperationsInput | number
+  ALOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  ALCiudadId?: Prisma.IntFieldUpdateOperationsInput | number
+  ALNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  ALResponsable?: Prisma.StringFieldUpdateOperationsInput | string
+  ALDireccion?: Prisma.StringFieldUpdateOperationsInput | string
+  ALTelefono?: Prisma.StringFieldUpdateOperationsInput | string
+  ALCuentaContable?: Prisma.StringFieldUpdateOperationsInput | string
+  ALOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutAlmacenNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutAlmacenNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
 }
@@ -1301,6 +1436,7 @@ export type AlmacenUpdateWithoutOrganizationInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutOrganizationInput = {
@@ -1319,6 +1455,7 @@ export type AlmacenUncheckedUpdateWithoutOrganizationInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1362,6 +1499,7 @@ export type AlmacenUpdateWithoutCiudadInput = {
   Movkar?: Prisma.MovkarUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateWithoutCiudadInput = {
@@ -1380,6 +1518,7 @@ export type AlmacenUncheckedUpdateWithoutCiudadInput = {
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutAlmacenNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutAlmacenNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutAlmacenNestedInput
 }
 
 export type AlmacenUncheckedUpdateManyWithoutCiudadInput = {
@@ -1406,6 +1545,7 @@ export type AlmacenCountOutputType = {
   Movkar: number
   KardexLote: number
   KardexDet: number
+  costVariances: number
 }
 
 export type AlmacenCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1414,6 +1554,7 @@ export type AlmacenCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   Movkar?: boolean | AlmacenCountOutputTypeCountMovkarArgs
   KardexLote?: boolean | AlmacenCountOutputTypeCountKardexLoteArgs
   KardexDet?: boolean | AlmacenCountOutputTypeCountKardexDetArgs
+  costVariances?: boolean | AlmacenCountOutputTypeCountCostVariancesArgs
 }
 
 /**
@@ -1461,6 +1602,13 @@ export type AlmacenCountOutputTypeCountKardexDetArgs<ExtArgs extends runtime.Typ
   where?: Prisma.KardexDetWhereInput
 }
 
+/**
+ * AlmacenCountOutputType without action
+ */
+export type AlmacenCountOutputTypeCountCostVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostVarianceWhereInput
+}
+
 
 export type AlmacenSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   ALId?: boolean
@@ -1481,6 +1629,7 @@ export type AlmacenSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   Movkar?: boolean | Prisma.Almacen$MovkarArgs<ExtArgs>
   KardexLote?: boolean | Prisma.Almacen$KardexLoteArgs<ExtArgs>
   KardexDet?: boolean | Prisma.Almacen$KardexDetArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Almacen$costVariancesArgs<ExtArgs>
   _count?: boolean | Prisma.AlmacenCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["almacen"]>
 
@@ -1539,6 +1688,7 @@ export type AlmacenInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   Movkar?: boolean | Prisma.Almacen$MovkarArgs<ExtArgs>
   KardexLote?: boolean | Prisma.Almacen$KardexLoteArgs<ExtArgs>
   KardexDet?: boolean | Prisma.Almacen$KardexDetArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Almacen$costVariancesArgs<ExtArgs>
   _count?: boolean | Prisma.AlmacenCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AlmacenIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1560,6 +1710,7 @@ export type $AlmacenPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     Movkar: Prisma.$MovkarPayload<ExtArgs>[]
     KardexLote: Prisma.$KardexLotePayload<ExtArgs>[]
     KardexDet: Prisma.$KardexDetPayload<ExtArgs>[]
+    costVariances: Prisma.$CostVariancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     ALId: number
@@ -1974,6 +2125,7 @@ export interface Prisma__AlmacenClient<T, Null = never, ExtArgs extends runtime.
   Movkar<T extends Prisma.Almacen$MovkarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Almacen$MovkarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovkarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   KardexLote<T extends Prisma.Almacen$KardexLoteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Almacen$KardexLoteArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexLotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   KardexDet<T extends Prisma.Almacen$KardexDetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Almacen$KardexDetArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexDetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  costVariances<T extends Prisma.Almacen$costVariancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Almacen$costVariancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostVariancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2527,6 +2679,30 @@ export type Almacen$KardexDetArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.KardexDetScalarFieldEnum | Prisma.KardexDetScalarFieldEnum[]
+}
+
+/**
+ * Almacen.costVariances
+ */
+export type Almacen$costVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostVariance
+   */
+  select?: Prisma.CostVarianceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostVariance
+   */
+  omit?: Prisma.CostVarianceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostVarianceInclude<ExtArgs> | null
+  where?: Prisma.CostVarianceWhereInput
+  orderBy?: Prisma.CostVarianceOrderByWithRelationInput | Prisma.CostVarianceOrderByWithRelationInput[]
+  cursor?: Prisma.CostVarianceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostVarianceScalarFieldEnum | Prisma.CostVarianceScalarFieldEnum[]
 }
 
 /**

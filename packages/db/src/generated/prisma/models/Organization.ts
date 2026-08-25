@@ -255,6 +255,20 @@ export type OrganizationWhereInput = {
   banks?: Prisma.BankListRelationFilter
   registroInvitaciones?: Prisma.RegistroInvitacionListRelationFilter
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogListRelationFilter
+  catalogoGastos?: Prisma.CatalogoGastosListRelationFilter
+  purchaseOrderGs?: Prisma.PurchaseOrderGListRelationFilter
+  purchaseOrderUs?: Prisma.PurchaseOrderUListRelationFilter
+  packageListGs?: Prisma.PackageListGListRelationFilter
+  packageListUs?: Prisma.PackageListUListRelationFilter
+  payableInvoiceGs?: Prisma.PayableInvoiceGListRelationFilter
+  payableInvoiceUs?: Prisma.PayableInvoiceUListRelationFilter
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderListRelationFilter
+  costVariances?: Prisma.CostVarianceListRelationFilter
+  movCXP?: Prisma.MovCXPListRelationFilter
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPListRelationFilter
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPListRelationFilter
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPListRelationFilter
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPListRelationFilter
   periodosCierres?: Prisma.PeriodoCierreListRelationFilter
   periodosActivos?: Prisma.PeriodoActivoListRelationFilter
 }
@@ -317,6 +331,20 @@ export type OrganizationOrderByWithRelationInput = {
   banks?: Prisma.BankOrderByRelationAggregateInput
   registroInvitaciones?: Prisma.RegistroInvitacionOrderByRelationAggregateInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogOrderByRelationAggregateInput
+  catalogoGastos?: Prisma.CatalogoGastosOrderByRelationAggregateInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGOrderByRelationAggregateInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUOrderByRelationAggregateInput
+  packageListGs?: Prisma.PackageListGOrderByRelationAggregateInput
+  packageListUs?: Prisma.PackageListUOrderByRelationAggregateInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGOrderByRelationAggregateInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUOrderByRelationAggregateInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderOrderByRelationAggregateInput
+  costVariances?: Prisma.CostVarianceOrderByRelationAggregateInput
+  movCXP?: Prisma.MovCXPOrderByRelationAggregateInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPOrderByRelationAggregateInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPOrderByRelationAggregateInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPOrderByRelationAggregateInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPOrderByRelationAggregateInput
   periodosCierres?: Prisma.PeriodoCierreOrderByRelationAggregateInput
   periodosActivos?: Prisma.PeriodoActivoOrderByRelationAggregateInput
 }
@@ -382,6 +410,20 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   banks?: Prisma.BankListRelationFilter
   registroInvitaciones?: Prisma.RegistroInvitacionListRelationFilter
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogListRelationFilter
+  catalogoGastos?: Prisma.CatalogoGastosListRelationFilter
+  purchaseOrderGs?: Prisma.PurchaseOrderGListRelationFilter
+  purchaseOrderUs?: Prisma.PurchaseOrderUListRelationFilter
+  packageListGs?: Prisma.PackageListGListRelationFilter
+  packageListUs?: Prisma.PackageListUListRelationFilter
+  payableInvoiceGs?: Prisma.PayableInvoiceGListRelationFilter
+  payableInvoiceUs?: Prisma.PayableInvoiceUListRelationFilter
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderListRelationFilter
+  costVariances?: Prisma.CostVarianceListRelationFilter
+  movCXP?: Prisma.MovCXPListRelationFilter
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPListRelationFilter
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPListRelationFilter
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPListRelationFilter
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPListRelationFilter
   periodosCierres?: Prisma.PeriodoCierreListRelationFilter
   periodosActivos?: Prisma.PeriodoActivoListRelationFilter
 }, "id" | "slug">
@@ -472,6 +514,20 @@ export type OrganizationCreateInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -534,6 +590,20 @@ export type OrganizationUncheckedCreateInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -596,6 +666,20 @@ export type OrganizationUpdateInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -658,6 +742,20 @@ export type OrganizationUncheckedUpdateInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -1462,6 +1560,202 @@ export type OrganizationUpdateOneRequiredWithoutPeriodosActivosNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPeriodosActivosInput, Prisma.OrganizationUpdateWithoutPeriodosActivosInput>, Prisma.OrganizationUncheckedUpdateWithoutPeriodosActivosInput>
 }
 
+export type OrganizationCreateNestedOneWithoutCatalogoGastosInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedCreateWithoutCatalogoGastosInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCatalogoGastosInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCatalogoGastosNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedCreateWithoutCatalogoGastosInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCatalogoGastosInput
+  upsert?: Prisma.OrganizationUpsertWithoutCatalogoGastosInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCatalogoGastosInput, Prisma.OrganizationUpdateWithoutCatalogoGastosInput>, Prisma.OrganizationUncheckedUpdateWithoutCatalogoGastosInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPurchaseOrderGsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrderGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrderGsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPurchaseOrderGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseOrderGsInput, Prisma.OrganizationUpdateWithoutPurchaseOrderGsInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderGsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPurchaseOrderUsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrderUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPurchaseOrderUsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPurchaseOrderUsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPurchaseOrderUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPurchaseOrderUsInput, Prisma.OrganizationUpdateWithoutPurchaseOrderUsInput>, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderUsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPackageListGsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListGsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPackageListGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPackageListGsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListGsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPackageListGsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPackageListGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPackageListGsInput, Prisma.OrganizationUpdateWithoutPackageListGsInput>, Prisma.OrganizationUncheckedUpdateWithoutPackageListGsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPackageListUsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListUsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPackageListUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPackageListUsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListUsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPackageListUsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPackageListUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPackageListUsInput, Prisma.OrganizationUpdateWithoutPackageListUsInput>, Prisma.OrganizationUncheckedUpdateWithoutPackageListUsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPayableInvoiceGsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoiceGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPayableInvoiceGsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceGsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoiceGsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPayableInvoiceGsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPayableInvoiceGsInput, Prisma.OrganizationUpdateWithoutPayableInvoiceGsInput>, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceGsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPayableInvoiceUsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoiceUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPayableInvoiceUsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceUsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoiceUsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPayableInvoiceUsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPayableInvoiceUsInput, Prisma.OrganizationUpdateWithoutPayableInvoiceUsInput>, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceUsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCostVariancesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCostVariancesInput, Prisma.OrganizationUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCostVariancesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCostVariancesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCostVariancesInput, Prisma.OrganizationUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCostVariancesInput
+  upsert?: Prisma.OrganizationUpsertWithoutCostVariancesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCostVariancesInput, Prisma.OrganizationUpdateWithoutCostVariancesInput>, Prisma.OrganizationUncheckedUpdateWithoutCostVariancesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPayableInvoicePurchaseOrdersInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoicePurchaseOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPayableInvoicePurchaseOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPayableInvoicePurchaseOrdersInput
+  upsert?: Prisma.OrganizationUpsertWithoutPayableInvoicePurchaseOrdersInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUpdateWithoutPayableInvoicePurchaseOrdersInput>, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoicePurchaseOrdersInput>
+}
+
+export type OrganizationCreateNestedOneWithoutMovCXPInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutMovCXPInput, Prisma.OrganizationUncheckedCreateWithoutMovCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutMovCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutMovCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutMovCXPInput, Prisma.OrganizationUncheckedCreateWithoutMovCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutMovCXPInput
+  upsert?: Prisma.OrganizationUpsertWithoutMovCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutMovCXPInput, Prisma.OrganizationUpdateWithoutMovCXPInput>, Prisma.OrganizationUncheckedUpdateWithoutMovCXPInput>
+}
+
+export type OrganizationCreateNestedOneWithoutWalletPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWalletPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutWalletPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWalletPaymentsCXPInput
+  upsert?: Prisma.OrganizationUpsertWithoutWalletPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutWalletPaymentsCXPInput, Prisma.OrganizationUpdateWithoutWalletPaymentsCXPInput>, Prisma.OrganizationUncheckedUpdateWithoutWalletPaymentsCXPInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCreditCardPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditCardPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCreditCardPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCreditCardPaymentsCXPInput
+  upsert?: Prisma.OrganizationUpsertWithoutCreditCardPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUpdateWithoutCreditCardPaymentsCXPInput>, Prisma.OrganizationUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type OrganizationCreateNestedOneWithoutTransferPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTransferPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutTransferPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutTransferPaymentsCXPInput
+  upsert?: Prisma.OrganizationUpsertWithoutTransferPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutTransferPaymentsCXPInput, Prisma.OrganizationUpdateWithoutTransferPaymentsCXPInput>, Prisma.OrganizationUncheckedUpdateWithoutTransferPaymentsCXPInput>
+}
+
+export type OrganizationCreateNestedOneWithoutCheckPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCheckPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutCheckPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutCheckPaymentsCXPInput
+  upsert?: Prisma.OrganizationUpsertWithoutCheckPaymentsCXPInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCheckPaymentsCXPInput, Prisma.OrganizationUpdateWithoutCheckPaymentsCXPInput>, Prisma.OrganizationUncheckedUpdateWithoutCheckPaymentsCXPInput>
+}
+
 export type OrganizationCreateWithoutMembersInput = {
   id: string
   name: string
@@ -1519,6 +1813,20 @@ export type OrganizationCreateWithoutMembersInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -1580,6 +1888,20 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -1657,6 +1979,20 @@ export type OrganizationUpdateWithoutMembersInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -1718,6 +2054,20 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -1779,6 +2129,20 @@ export type OrganizationCreateWithoutInvitationsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -1840,6 +2204,20 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -1917,6 +2295,20 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -1978,6 +2370,20 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -2039,6 +2445,20 @@ export type OrganizationCreateWithoutPaisInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -2100,6 +2520,20 @@ export type OrganizationUncheckedCreateWithoutPaisInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -2177,6 +2611,20 @@ export type OrganizationUpdateWithoutPaisInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -2238,6 +2686,20 @@ export type OrganizationUncheckedUpdateWithoutPaisInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -2299,6 +2761,20 @@ export type OrganizationCreateWithoutEstadoInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -2360,6 +2836,20 @@ export type OrganizationUncheckedCreateWithoutEstadoInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -2437,6 +2927,20 @@ export type OrganizationUpdateWithoutEstadoInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -2498,6 +3002,20 @@ export type OrganizationUncheckedUpdateWithoutEstadoInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -2559,6 +3077,20 @@ export type OrganizationCreateWithoutCiudadInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -2620,6 +3152,20 @@ export type OrganizationUncheckedCreateWithoutCiudadInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -2697,6 +3243,20 @@ export type OrganizationUpdateWithoutCiudadInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -2758,6 +3318,20 @@ export type OrganizationUncheckedUpdateWithoutCiudadInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -2819,6 +3393,20 @@ export type OrganizationCreateWithoutOrganizationCiudadInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -2880,6 +3468,20 @@ export type OrganizationUncheckedCreateWithoutOrganizationCiudadInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -2957,6 +3559,20 @@ export type OrganizationUpdateWithoutOrganizationCiudadInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -3018,6 +3634,20 @@ export type OrganizationUncheckedUpdateWithoutOrganizationCiudadInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -3079,6 +3709,20 @@ export type OrganizationCreateWithoutAcumuladoPaisInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -3140,6 +3784,20 @@ export type OrganizationUncheckedCreateWithoutAcumuladoPaisInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -3217,6 +3875,20 @@ export type OrganizationUpdateWithoutAcumuladoPaisInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -3278,6 +3950,20 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoPaisInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -3339,6 +4025,20 @@ export type OrganizationCreateWithoutAcumuladoEstadoInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -3400,6 +4100,20 @@ export type OrganizationUncheckedCreateWithoutAcumuladoEstadoInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -3477,6 +4191,20 @@ export type OrganizationUpdateWithoutAcumuladoEstadoInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -3538,6 +4266,20 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoEstadoInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -3599,6 +4341,20 @@ export type OrganizationCreateWithoutAcumuladoCiudadInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -3660,6 +4416,20 @@ export type OrganizationUncheckedCreateWithoutAcumuladoCiudadInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -3737,6 +4507,20 @@ export type OrganizationUpdateWithoutAcumuladoCiudadInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -3798,6 +4582,20 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoCiudadInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -3859,6 +4657,20 @@ export type OrganizationCreateWithoutUnidadMedidaInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -3920,6 +4732,20 @@ export type OrganizationUncheckedCreateWithoutUnidadMedidaInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -3997,6 +4823,20 @@ export type OrganizationUpdateWithoutUnidadMedidaInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -4058,6 +4898,20 @@ export type OrganizationUncheckedUpdateWithoutUnidadMedidaInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -4119,6 +4973,20 @@ export type OrganizationCreateWithoutClaseAlmacenInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -4180,6 +5048,20 @@ export type OrganizationUncheckedCreateWithoutClaseAlmacenInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -4257,6 +5139,20 @@ export type OrganizationUpdateWithoutClaseAlmacenInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -4318,6 +5214,20 @@ export type OrganizationUncheckedUpdateWithoutClaseAlmacenInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -4379,6 +5289,20 @@ export type OrganizationCreateWithoutAlmacenInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -4440,6 +5364,20 @@ export type OrganizationUncheckedCreateWithoutAlmacenInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -4517,6 +5455,20 @@ export type OrganizationUpdateWithoutAlmacenInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -4578,6 +5530,20 @@ export type OrganizationUncheckedUpdateWithoutAlmacenInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -4639,6 +5605,20 @@ export type OrganizationCreateWithoutPdsucuInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -4700,6 +5680,20 @@ export type OrganizationUncheckedCreateWithoutPdsucuInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -4777,6 +5771,20 @@ export type OrganizationUpdateWithoutPdsucuInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -4838,6 +5846,20 @@ export type OrganizationUncheckedUpdateWithoutPdsucuInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -4899,6 +5921,20 @@ export type OrganizationCreateWithoutInvcaruniInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -4960,6 +5996,20 @@ export type OrganizationUncheckedCreateWithoutInvcaruniInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -5037,6 +6087,20 @@ export type OrganizationUpdateWithoutInvcaruniInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -5098,6 +6162,20 @@ export type OrganizationUncheckedUpdateWithoutInvcaruniInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -5159,6 +6237,20 @@ export type OrganizationCreateWithoutInvgruposInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -5220,6 +6312,20 @@ export type OrganizationUncheckedCreateWithoutInvgruposInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -5297,6 +6403,20 @@ export type OrganizationUpdateWithoutInvgruposInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -5358,6 +6478,20 @@ export type OrganizationUncheckedUpdateWithoutInvgruposInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -5419,6 +6553,20 @@ export type OrganizationCreateWithoutKardexInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -5480,6 +6628,20 @@ export type OrganizationUncheckedCreateWithoutKardexInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -5557,6 +6719,20 @@ export type OrganizationUpdateWithoutKardexInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -5618,6 +6794,20 @@ export type OrganizationUncheckedUpdateWithoutKardexInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -5679,6 +6869,20 @@ export type OrganizationCreateWithoutKardexLoteInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -5740,6 +6944,20 @@ export type OrganizationUncheckedCreateWithoutKardexLoteInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -5817,6 +7035,20 @@ export type OrganizationUpdateWithoutKardexLoteInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -5878,6 +7110,20 @@ export type OrganizationUncheckedUpdateWithoutKardexLoteInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -5939,6 +7185,20 @@ export type OrganizationCreateWithoutKardexDetInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -6000,6 +7260,20 @@ export type OrganizationUncheckedCreateWithoutKardexDetInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -6077,6 +7351,20 @@ export type OrganizationUpdateWithoutKardexDetInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -6138,6 +7426,20 @@ export type OrganizationUncheckedUpdateWithoutKardexDetInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -6199,6 +7501,20 @@ export type OrganizationCreateWithoutMovkarInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -6260,6 +7576,20 @@ export type OrganizationUncheckedCreateWithoutMovkarInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -6337,6 +7667,20 @@ export type OrganizationUpdateWithoutMovkarInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -6398,6 +7742,20 @@ export type OrganizationUncheckedUpdateWithoutMovkarInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -6459,6 +7817,20 @@ export type OrganizationCreateWithoutTmovkarInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -6520,6 +7892,20 @@ export type OrganizationUncheckedCreateWithoutTmovkarInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -6597,6 +7983,20 @@ export type OrganizationUpdateWithoutTmovkarInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -6658,6 +8058,20 @@ export type OrganizationUncheckedUpdateWithoutTmovkarInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -6719,6 +8133,20 @@ export type OrganizationCreateWithoutRotadoInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -6780,6 +8208,20 @@ export type OrganizationUncheckedCreateWithoutRotadoInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -6857,6 +8299,20 @@ export type OrganizationUpdateWithoutRotadoInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -6918,6 +8374,20 @@ export type OrganizationUncheckedUpdateWithoutRotadoInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -6979,6 +8449,20 @@ export type OrganizationCreateWithoutKarrevInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -7040,6 +8524,20 @@ export type OrganizationUncheckedCreateWithoutKarrevInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -7117,6 +8615,20 @@ export type OrganizationUpdateWithoutKarrevInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -7178,6 +8690,20 @@ export type OrganizationUncheckedUpdateWithoutKarrevInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -7239,6 +8765,20 @@ export type OrganizationCreateWithoutMprovedAcumInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -7300,6 +8840,20 @@ export type OrganizationUncheckedCreateWithoutMprovedAcumInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -7377,6 +8931,20 @@ export type OrganizationUpdateWithoutMprovedAcumInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -7438,6 +9006,20 @@ export type OrganizationUncheckedUpdateWithoutMprovedAcumInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -7499,6 +9081,20 @@ export type OrganizationCreateWithoutMprovedInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -7560,6 +9156,20 @@ export type OrganizationUncheckedCreateWithoutMprovedInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -7637,6 +9247,20 @@ export type OrganizationUpdateWithoutMprovedInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -7698,6 +9322,20 @@ export type OrganizationUncheckedUpdateWithoutMprovedInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -7759,6 +9397,20 @@ export type OrganizationCreateWithoutProvedInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -7820,6 +9472,20 @@ export type OrganizationUncheckedCreateWithoutProvedInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -7897,6 +9563,20 @@ export type OrganizationUpdateWithoutProvedInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -7958,6 +9638,20 @@ export type OrganizationUncheckedUpdateWithoutProvedInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -8019,6 +9713,20 @@ export type OrganizationCreateWithoutPaproveeInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -8080,6 +9788,20 @@ export type OrganizationUncheckedCreateWithoutPaproveeInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -8157,6 +9879,20 @@ export type OrganizationUpdateWithoutPaproveeInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -8218,6 +9954,20 @@ export type OrganizationUncheckedUpdateWithoutPaproveeInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -8279,6 +10029,20 @@ export type OrganizationCreateWithoutPclteuInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -8340,6 +10104,20 @@ export type OrganizationUncheckedCreateWithoutPclteuInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -8417,6 +10195,20 @@ export type OrganizationUpdateWithoutPclteuInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -8478,6 +10270,20 @@ export type OrganizationUncheckedUpdateWithoutPclteuInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -8539,6 +10345,20 @@ export type OrganizationCreateWithoutPcltegInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -8600,6 +10420,20 @@ export type OrganizationUncheckedCreateWithoutPcltegInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -8677,6 +10511,20 @@ export type OrganizationUpdateWithoutPcltegInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -8738,6 +10586,20 @@ export type OrganizationUncheckedUpdateWithoutPcltegInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -8799,6 +10661,20 @@ export type OrganizationCreateWithoutVendedorInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -8860,6 +10736,20 @@ export type OrganizationUncheckedCreateWithoutVendedorInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -8937,6 +10827,20 @@ export type OrganizationUpdateWithoutVendedorInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -8998,6 +10902,20 @@ export type OrganizationUncheckedUpdateWithoutVendedorInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -9059,6 +10977,20 @@ export type OrganizationCreateWithoutCltemaeInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -9120,6 +11052,20 @@ export type OrganizationUncheckedCreateWithoutCltemaeInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -9197,6 +11143,20 @@ export type OrganizationUpdateWithoutCltemaeInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -9258,6 +11218,20 @@ export type OrganizationUncheckedUpdateWithoutCltemaeInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -9319,6 +11293,20 @@ export type OrganizationCreateWithoutRegistroInvitacionesInput = {
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -9380,6 +11368,20 @@ export type OrganizationUncheckedCreateWithoutRegistroInvitacionesInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -9457,6 +11459,20 @@ export type OrganizationUpdateWithoutRegistroInvitacionesInput = {
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -9518,6 +11534,20 @@ export type OrganizationUncheckedUpdateWithoutRegistroInvitacionesInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -9579,6 +11609,20 @@ export type OrganizationCreateWithoutBusinessEmailSendLogsInput = {
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -9640,6 +11684,20 @@ export type OrganizationUncheckedCreateWithoutBusinessEmailSendLogsInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -9717,6 +11775,20 @@ export type OrganizationUpdateWithoutBusinessEmailSendLogsInput = {
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -9778,6 +11850,20 @@ export type OrganizationUncheckedUpdateWithoutBusinessEmailSendLogsInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -9839,6 +11925,20 @@ export type OrganizationCreateWithoutKardexFacturacionInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -9900,6 +12000,20 @@ export type OrganizationUncheckedCreateWithoutKardexFacturacionInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -9977,6 +12091,20 @@ export type OrganizationUpdateWithoutKardexFacturacionInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -10038,6 +12166,20 @@ export type OrganizationUncheckedUpdateWithoutKardexFacturacionInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -10099,6 +12241,20 @@ export type OrganizationCreateWithoutDocumentsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -10160,6 +12316,20 @@ export type OrganizationUncheckedCreateWithoutDocumentsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -10237,6 +12407,20 @@ export type OrganizationUpdateWithoutDocumentsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -10298,6 +12482,20 @@ export type OrganizationUncheckedUpdateWithoutDocumentsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -10359,6 +12557,20 @@ export type OrganizationCreateWithoutOutboxEventsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -10420,6 +12632,20 @@ export type OrganizationUncheckedCreateWithoutOutboxEventsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -10497,6 +12723,20 @@ export type OrganizationUpdateWithoutOutboxEventsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -10558,6 +12798,20 @@ export type OrganizationUncheckedUpdateWithoutOutboxEventsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -10619,6 +12873,20 @@ export type OrganizationCreateWithoutDispatchOrderGsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -10680,6 +12948,20 @@ export type OrganizationUncheckedCreateWithoutDispatchOrderGsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -10757,6 +13039,20 @@ export type OrganizationUpdateWithoutDispatchOrderGsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -10818,6 +13114,20 @@ export type OrganizationUncheckedUpdateWithoutDispatchOrderGsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -10879,6 +13189,20 @@ export type OrganizationCreateWithoutDispatchOrderUsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -10940,6 +13264,20 @@ export type OrganizationUncheckedCreateWithoutDispatchOrderUsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -11017,6 +13355,20 @@ export type OrganizationUpdateWithoutDispatchOrderUsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -11078,6 +13430,20 @@ export type OrganizationUncheckedUpdateWithoutDispatchOrderUsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -11139,6 +13505,20 @@ export type OrganizationCreateWithoutReservationConfigInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -11200,6 +13580,20 @@ export type OrganizationUncheckedCreateWithoutReservationConfigInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -11277,6 +13671,20 @@ export type OrganizationUpdateWithoutReservationConfigInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -11338,6 +13746,20 @@ export type OrganizationUncheckedUpdateWithoutReservationConfigInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -11399,6 +13821,20 @@ export type OrganizationCreateWithoutInventoryReservationsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -11460,6 +13896,20 @@ export type OrganizationUncheckedCreateWithoutInventoryReservationsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -11537,6 +13987,20 @@ export type OrganizationUpdateWithoutInventoryReservationsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -11598,6 +14062,20 @@ export type OrganizationUncheckedUpdateWithoutInventoryReservationsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -11659,6 +14137,20 @@ export type OrganizationCreateWithoutFacturagInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -11720,6 +14212,20 @@ export type OrganizationUncheckedCreateWithoutFacturagInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -11797,6 +14303,20 @@ export type OrganizationUpdateWithoutFacturagInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -11858,6 +14378,20 @@ export type OrganizationUncheckedUpdateWithoutFacturagInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -11919,6 +14453,20 @@ export type OrganizationCreateWithoutMovCXCInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -11980,6 +14528,20 @@ export type OrganizationUncheckedCreateWithoutMovCXCInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -12057,6 +14619,20 @@ export type OrganizationUpdateWithoutMovCXCInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -12118,6 +14694,20 @@ export type OrganizationUncheckedUpdateWithoutMovCXCInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -12179,6 +14769,20 @@ export type OrganizationCreateWithoutBanksInput = {
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -12240,6 +14844,20 @@ export type OrganizationUncheckedCreateWithoutBanksInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -12317,6 +14935,20 @@ export type OrganizationUpdateWithoutBanksInput = {
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -12378,6 +15010,20 @@ export type OrganizationUncheckedUpdateWithoutBanksInput = {
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -12439,6 +15085,20 @@ export type OrganizationCreateWithoutWalletPaymentsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -12500,6 +15160,20 @@ export type OrganizationUncheckedCreateWithoutWalletPaymentsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -12577,6 +15251,20 @@ export type OrganizationUpdateWithoutWalletPaymentsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -12638,6 +15326,20 @@ export type OrganizationUncheckedUpdateWithoutWalletPaymentsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -12699,6 +15401,20 @@ export type OrganizationCreateWithoutCreditCardPaymentsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -12760,6 +15476,20 @@ export type OrganizationUncheckedCreateWithoutCreditCardPaymentsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -12837,6 +15567,20 @@ export type OrganizationUpdateWithoutCreditCardPaymentsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -12898,6 +15642,20 @@ export type OrganizationUncheckedUpdateWithoutCreditCardPaymentsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -12959,6 +15717,20 @@ export type OrganizationCreateWithoutTransferPaymentsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -13020,6 +15792,20 @@ export type OrganizationUncheckedCreateWithoutTransferPaymentsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -13097,6 +15883,20 @@ export type OrganizationUpdateWithoutTransferPaymentsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -13158,6 +15958,20 @@ export type OrganizationUncheckedUpdateWithoutTransferPaymentsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -13219,6 +16033,20 @@ export type OrganizationCreateWithoutCheckPaymentsInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -13280,6 +16108,20 @@ export type OrganizationUncheckedCreateWithoutCheckPaymentsInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -13357,6 +16199,20 @@ export type OrganizationUpdateWithoutCheckPaymentsInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -13418,6 +16274,20 @@ export type OrganizationUncheckedUpdateWithoutCheckPaymentsInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -13479,6 +16349,20 @@ export type OrganizationCreateWithoutFacturauInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -13540,6 +16424,20 @@ export type OrganizationUncheckedCreateWithoutFacturauInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -13617,6 +16515,20 @@ export type OrganizationUpdateWithoutFacturauInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -13678,6 +16590,20 @@ export type OrganizationUncheckedUpdateWithoutFacturauInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -13739,6 +16665,20 @@ export type OrganizationCreateWithoutRcltegInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -13800,6 +16740,20 @@ export type OrganizationUncheckedCreateWithoutRcltegInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -13877,6 +16831,20 @@ export type OrganizationUpdateWithoutRcltegInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -13938,6 +16906,20 @@ export type OrganizationUncheckedUpdateWithoutRcltegInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -13999,6 +16981,20 @@ export type OrganizationCreateWithoutRclteuInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
@@ -14060,6 +17056,20 @@ export type OrganizationUncheckedCreateWithoutRclteuInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
@@ -14137,6 +17147,20 @@ export type OrganizationUpdateWithoutRclteuInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
@@ -14198,6 +17222,20 @@ export type OrganizationUncheckedUpdateWithoutRclteuInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
@@ -14260,6 +17298,20 @@ export type OrganizationCreateWithoutPeriodosCierresInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
 }
 
@@ -14321,6 +17373,20 @@ export type OrganizationUncheckedCreateWithoutPeriodosCierresInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
@@ -14398,6 +17464,20 @@ export type OrganizationUpdateWithoutPeriodosCierresInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
 }
 
@@ -14459,6 +17539,20 @@ export type OrganizationUncheckedUpdateWithoutPeriodosCierresInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
@@ -14520,6 +17614,20 @@ export type OrganizationCreateWithoutPeriodosActivosInput = {
   banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
 }
 
@@ -14581,6 +17689,20 @@ export type OrganizationUncheckedCreateWithoutPeriodosActivosInput = {
   banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
@@ -14658,6 +17780,20 @@ export type OrganizationUpdateWithoutPeriodosActivosInput = {
   banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
 }
 
@@ -14719,7 +17855,4445 @@ export type OrganizationUncheckedUpdateWithoutPeriodosActivosInput = {
   banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
   registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
   businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
   periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCatalogoGastosInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCatalogoGastosInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCatalogoGastosInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedCreateWithoutCatalogoGastosInput>
+}
+
+export type OrganizationUpsertWithoutCatalogoGastosInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedUpdateWithoutCatalogoGastosInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedCreateWithoutCatalogoGastosInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCatalogoGastosInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCatalogoGastosInput, Prisma.OrganizationUncheckedUpdateWithoutCatalogoGastosInput>
+}
+
+export type OrganizationUpdateWithoutCatalogoGastosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCatalogoGastosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPurchaseOrderGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPurchaseOrderGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPurchaseOrderGsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderGsInput>
+}
+
+export type OrganizationUpsertWithoutPurchaseOrderGsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderGsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderGsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPurchaseOrderGsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrderGsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderGsInput>
+}
+
+export type OrganizationUpdateWithoutPurchaseOrderGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPurchaseOrderGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPurchaseOrderUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPurchaseOrderUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPurchaseOrderUsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderUsInput>
+}
+
+export type OrganizationUpsertWithoutPurchaseOrderUsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderUsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedCreateWithoutPurchaseOrderUsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPurchaseOrderUsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPurchaseOrderUsInput, Prisma.OrganizationUncheckedUpdateWithoutPurchaseOrderUsInput>
+}
+
+export type OrganizationUpdateWithoutPurchaseOrderUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPurchaseOrderUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPackageListGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPackageListGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPackageListGsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListGsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListGsInput>
+}
+
+export type OrganizationUpsertWithoutPackageListGsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPackageListGsInput, Prisma.OrganizationUncheckedUpdateWithoutPackageListGsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListGsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListGsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPackageListGsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPackageListGsInput, Prisma.OrganizationUncheckedUpdateWithoutPackageListGsInput>
+}
+
+export type OrganizationUpdateWithoutPackageListGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPackageListGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPackageListUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPackageListUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPackageListUsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListUsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListUsInput>
+}
+
+export type OrganizationUpsertWithoutPackageListUsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPackageListUsInput, Prisma.OrganizationUncheckedUpdateWithoutPackageListUsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPackageListUsInput, Prisma.OrganizationUncheckedCreateWithoutPackageListUsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPackageListUsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPackageListUsInput, Prisma.OrganizationUncheckedUpdateWithoutPackageListUsInput>
+}
+
+export type OrganizationUpdateWithoutPackageListUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPackageListUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPayableInvoiceGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPayableInvoiceGsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPayableInvoiceGsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceGsInput>
+}
+
+export type OrganizationUpsertWithoutPayableInvoiceGsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceGsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceGsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPayableInvoiceGsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoiceGsInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceGsInput>
+}
+
+export type OrganizationUpdateWithoutPayableInvoiceGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPayableInvoiceGsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPayableInvoiceUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPayableInvoiceUsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPayableInvoiceUsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceUsInput>
+}
+
+export type OrganizationUpsertWithoutPayableInvoiceUsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceUsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoiceUsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPayableInvoiceUsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoiceUsInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoiceUsInput>
+}
+
+export type OrganizationUpdateWithoutPayableInvoiceUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPayableInvoiceUsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCostVariancesInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCostVariancesInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCostVariancesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCostVariancesInput, Prisma.OrganizationUncheckedCreateWithoutCostVariancesInput>
+}
+
+export type OrganizationUpsertWithoutCostVariancesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCostVariancesInput, Prisma.OrganizationUncheckedUpdateWithoutCostVariancesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCostVariancesInput, Prisma.OrganizationUncheckedCreateWithoutCostVariancesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCostVariancesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCostVariancesInput, Prisma.OrganizationUncheckedUpdateWithoutCostVariancesInput>
+}
+
+export type OrganizationUpdateWithoutCostVariancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCostVariancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPayableInvoicePurchaseOrdersInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput>
+}
+
+export type OrganizationUpsertWithoutPayableInvoicePurchaseOrdersInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoicePurchaseOrdersInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPayableInvoicePurchaseOrdersInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPayableInvoicePurchaseOrdersInput, Prisma.OrganizationUncheckedUpdateWithoutPayableInvoicePurchaseOrdersInput>
+}
+
+export type OrganizationUpdateWithoutPayableInvoicePurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPayableInvoicePurchaseOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutMovCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutMovCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutMovCXPInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutMovCXPInput, Prisma.OrganizationUncheckedCreateWithoutMovCXPInput>
+}
+
+export type OrganizationUpsertWithoutMovCXPInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutMovCXPInput, Prisma.OrganizationUncheckedUpdateWithoutMovCXPInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutMovCXPInput, Prisma.OrganizationUncheckedCreateWithoutMovCXPInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutMovCXPInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutMovCXPInput, Prisma.OrganizationUncheckedUpdateWithoutMovCXPInput>
+}
+
+export type OrganizationUpdateWithoutMovCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutMovCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutWalletPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutWalletPaymentsCXPInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput>
+}
+
+export type OrganizationUpsertWithoutWalletPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutWalletPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutWalletPaymentsCXPInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWalletPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutWalletPaymentsCXPInput>
+}
+
+export type OrganizationUpdateWithoutWalletPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutWalletPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCreditCardPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCreditCardPaymentsCXPInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type OrganizationUpsertWithoutCreditCardPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCreditCardPaymentsCXPInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCreditCardPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type OrganizationUpdateWithoutCreditCardPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCreditCardPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutTransferPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutTransferPaymentsCXPInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput>
+}
+
+export type OrganizationUpsertWithoutTransferPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutTransferPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutTransferPaymentsCXPInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutTransferPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutTransferPaymentsCXPInput>
+}
+
+export type OrganizationUpdateWithoutTransferPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutTransferPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutCheckPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutCheckPaymentsCXPInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput>
+}
+
+export type OrganizationUpsertWithoutCheckPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutCheckPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutCheckPaymentsCXPInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutCheckPaymentsCXPInput, Prisma.OrganizationUncheckedUpdateWithoutCheckPaymentsCXPInput>
+}
+
+export type OrganizationUpdateWithoutCheckPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutCheckPaymentsCXPInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -14776,6 +22350,20 @@ export type OrganizationCountOutputType = {
   banks: number
   registroInvitaciones: number
   businessEmailSendLogs: number
+  catalogoGastos: number
+  purchaseOrderGs: number
+  purchaseOrderUs: number
+  packageListGs: number
+  packageListUs: number
+  payableInvoiceGs: number
+  payableInvoiceUs: number
+  payableInvoicePurchaseOrders: number
+  costVariances: number
+  movCXP: number
+  walletPaymentsCXP: number
+  creditCardPaymentsCXP: number
+  transferPaymentsCXP: number
+  checkPaymentsCXP: number
   periodosCierres: number
   periodosActivos: number
 }
@@ -14829,6 +22417,20 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   banks?: boolean | OrganizationCountOutputTypeCountBanksArgs
   registroInvitaciones?: boolean | OrganizationCountOutputTypeCountRegistroInvitacionesArgs
   businessEmailSendLogs?: boolean | OrganizationCountOutputTypeCountBusinessEmailSendLogsArgs
+  catalogoGastos?: boolean | OrganizationCountOutputTypeCountCatalogoGastosArgs
+  purchaseOrderGs?: boolean | OrganizationCountOutputTypeCountPurchaseOrderGsArgs
+  purchaseOrderUs?: boolean | OrganizationCountOutputTypeCountPurchaseOrderUsArgs
+  packageListGs?: boolean | OrganizationCountOutputTypeCountPackageListGsArgs
+  packageListUs?: boolean | OrganizationCountOutputTypeCountPackageListUsArgs
+  payableInvoiceGs?: boolean | OrganizationCountOutputTypeCountPayableInvoiceGsArgs
+  payableInvoiceUs?: boolean | OrganizationCountOutputTypeCountPayableInvoiceUsArgs
+  payableInvoicePurchaseOrders?: boolean | OrganizationCountOutputTypeCountPayableInvoicePurchaseOrdersArgs
+  costVariances?: boolean | OrganizationCountOutputTypeCountCostVariancesArgs
+  movCXP?: boolean | OrganizationCountOutputTypeCountMovCXPArgs
+  walletPaymentsCXP?: boolean | OrganizationCountOutputTypeCountWalletPaymentsCXPArgs
+  creditCardPaymentsCXP?: boolean | OrganizationCountOutputTypeCountCreditCardPaymentsCXPArgs
+  transferPaymentsCXP?: boolean | OrganizationCountOutputTypeCountTransferPaymentsCXPArgs
+  checkPaymentsCXP?: boolean | OrganizationCountOutputTypeCountCheckPaymentsCXPArgs
   periodosCierres?: boolean | OrganizationCountOutputTypeCountPeriodosCierresArgs
   periodosActivos?: boolean | OrganizationCountOutputTypeCountPeriodosActivosArgs
 }
@@ -15182,6 +22784,104 @@ export type OrganizationCountOutputTypeCountBusinessEmailSendLogsArgs<ExtArgs ex
 /**
  * OrganizationCountOutputType without action
  */
+export type OrganizationCountOutputTypeCountCatalogoGastosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CatalogoGastosWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPurchaseOrderGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderGWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPurchaseOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PurchaseOrderUWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPackageListGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PackageListGWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPackageListUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PackageListUWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPayableInvoiceGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayableInvoiceGWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPayableInvoiceUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayableInvoiceUWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPayableInvoicePurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PayableInvoicePurchaseOrderWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCostVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostVarianceWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountMovCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MovCXPWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountWalletPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WalletPaymentCXPWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCreditCardPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditCardPaymentCXPWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountTransferPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransferPaymentCXPWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountCheckPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CheckPaymentCXPWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
 export type OrganizationCountOutputTypeCountPeriodosCierresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PeriodoCierreWhereInput
 }
@@ -15252,6 +22952,20 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   banks?: boolean | Prisma.Organization$banksArgs<ExtArgs>
   registroInvitaciones?: boolean | Prisma.Organization$registroInvitacionesArgs<ExtArgs>
   businessEmailSendLogs?: boolean | Prisma.Organization$businessEmailSendLogsArgs<ExtArgs>
+  catalogoGastos?: boolean | Prisma.Organization$catalogoGastosArgs<ExtArgs>
+  purchaseOrderGs?: boolean | Prisma.Organization$purchaseOrderGsArgs<ExtArgs>
+  purchaseOrderUs?: boolean | Prisma.Organization$purchaseOrderUsArgs<ExtArgs>
+  packageListGs?: boolean | Prisma.Organization$packageListGsArgs<ExtArgs>
+  packageListUs?: boolean | Prisma.Organization$packageListUsArgs<ExtArgs>
+  payableInvoiceGs?: boolean | Prisma.Organization$payableInvoiceGsArgs<ExtArgs>
+  payableInvoiceUs?: boolean | Prisma.Organization$payableInvoiceUsArgs<ExtArgs>
+  payableInvoicePurchaseOrders?: boolean | Prisma.Organization$payableInvoicePurchaseOrdersArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Organization$costVariancesArgs<ExtArgs>
+  movCXP?: boolean | Prisma.Organization$movCXPArgs<ExtArgs>
+  walletPaymentsCXP?: boolean | Prisma.Organization$walletPaymentsCXPArgs<ExtArgs>
+  creditCardPaymentsCXP?: boolean | Prisma.Organization$creditCardPaymentsCXPArgs<ExtArgs>
+  transferPaymentsCXP?: boolean | Prisma.Organization$transferPaymentsCXPArgs<ExtArgs>
+  checkPaymentsCXP?: boolean | Prisma.Organization$checkPaymentsCXPArgs<ExtArgs>
   periodosCierres?: boolean | Prisma.Organization$periodosCierresArgs<ExtArgs>
   periodosActivos?: boolean | Prisma.Organization$periodosActivosArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
@@ -15341,6 +23055,20 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   banks?: boolean | Prisma.Organization$banksArgs<ExtArgs>
   registroInvitaciones?: boolean | Prisma.Organization$registroInvitacionesArgs<ExtArgs>
   businessEmailSendLogs?: boolean | Prisma.Organization$businessEmailSendLogsArgs<ExtArgs>
+  catalogoGastos?: boolean | Prisma.Organization$catalogoGastosArgs<ExtArgs>
+  purchaseOrderGs?: boolean | Prisma.Organization$purchaseOrderGsArgs<ExtArgs>
+  purchaseOrderUs?: boolean | Prisma.Organization$purchaseOrderUsArgs<ExtArgs>
+  packageListGs?: boolean | Prisma.Organization$packageListGsArgs<ExtArgs>
+  packageListUs?: boolean | Prisma.Organization$packageListUsArgs<ExtArgs>
+  payableInvoiceGs?: boolean | Prisma.Organization$payableInvoiceGsArgs<ExtArgs>
+  payableInvoiceUs?: boolean | Prisma.Organization$payableInvoiceUsArgs<ExtArgs>
+  payableInvoicePurchaseOrders?: boolean | Prisma.Organization$payableInvoicePurchaseOrdersArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Organization$costVariancesArgs<ExtArgs>
+  movCXP?: boolean | Prisma.Organization$movCXPArgs<ExtArgs>
+  walletPaymentsCXP?: boolean | Prisma.Organization$walletPaymentsCXPArgs<ExtArgs>
+  creditCardPaymentsCXP?: boolean | Prisma.Organization$creditCardPaymentsCXPArgs<ExtArgs>
+  transferPaymentsCXP?: boolean | Prisma.Organization$transferPaymentsCXPArgs<ExtArgs>
+  checkPaymentsCXP?: boolean | Prisma.Organization$checkPaymentsCXPArgs<ExtArgs>
   periodosCierres?: boolean | Prisma.Organization$periodosCierresArgs<ExtArgs>
   periodosActivos?: boolean | Prisma.Organization$periodosActivosArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
@@ -15400,6 +23128,20 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     banks: Prisma.$BankPayload<ExtArgs>[]
     registroInvitaciones: Prisma.$RegistroInvitacionPayload<ExtArgs>[]
     businessEmailSendLogs: Prisma.$BusinessEmailSendLogPayload<ExtArgs>[]
+    catalogoGastos: Prisma.$CatalogoGastosPayload<ExtArgs>[]
+    purchaseOrderGs: Prisma.$PurchaseOrderGPayload<ExtArgs>[]
+    purchaseOrderUs: Prisma.$PurchaseOrderUPayload<ExtArgs>[]
+    packageListGs: Prisma.$PackageListGPayload<ExtArgs>[]
+    packageListUs: Prisma.$PackageListUPayload<ExtArgs>[]
+    payableInvoiceGs: Prisma.$PayableInvoiceGPayload<ExtArgs>[]
+    payableInvoiceUs: Prisma.$PayableInvoiceUPayload<ExtArgs>[]
+    payableInvoicePurchaseOrders: Prisma.$PayableInvoicePurchaseOrderPayload<ExtArgs>[]
+    costVariances: Prisma.$CostVariancePayload<ExtArgs>[]
+    movCXP: Prisma.$MovCXPPayload<ExtArgs>[]
+    walletPaymentsCXP: Prisma.$WalletPaymentCXPPayload<ExtArgs>[]
+    creditCardPaymentsCXP: Prisma.$CreditCardPaymentCXPPayload<ExtArgs>[]
+    transferPaymentsCXP: Prisma.$TransferPaymentCXPPayload<ExtArgs>[]
+    checkPaymentsCXP: Prisma.$CheckPaymentCXPPayload<ExtArgs>[]
     periodosCierres: Prisma.$PeriodoCierrePayload<ExtArgs>[]
     periodosActivos: Prisma.$PeriodoActivoPayload<ExtArgs>[]
   }
@@ -15855,6 +23597,20 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   banks<T extends Prisma.Organization$banksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$banksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   registroInvitaciones<T extends Prisma.Organization$registroInvitacionesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$registroInvitacionesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RegistroInvitacionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   businessEmailSendLogs<T extends Prisma.Organization$businessEmailSendLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$businessEmailSendLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BusinessEmailSendLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  catalogoGastos<T extends Prisma.Organization$catalogoGastosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$catalogoGastosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CatalogoGastosPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrderGs<T extends Prisma.Organization$purchaseOrderGsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseOrderGsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  purchaseOrderUs<T extends Prisma.Organization$purchaseOrderUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$purchaseOrderUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  packageListGs<T extends Prisma.Organization$packageListGsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$packageListGsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageListGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  packageListUs<T extends Prisma.Organization$packageListUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$packageListUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PackageListUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payableInvoiceGs<T extends Prisma.Organization$payableInvoiceGsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payableInvoiceGsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableInvoiceGPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payableInvoiceUs<T extends Prisma.Organization$payableInvoiceUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payableInvoiceUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableInvoiceUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  payableInvoicePurchaseOrders<T extends Prisma.Organization$payableInvoicePurchaseOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$payableInvoicePurchaseOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableInvoicePurchaseOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  costVariances<T extends Prisma.Organization$costVariancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$costVariancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostVariancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  movCXP<T extends Prisma.Organization$movCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$movCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  walletPaymentsCXP<T extends Prisma.Organization$walletPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$walletPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditCardPaymentsCXP<T extends Prisma.Organization$creditCardPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$creditCardPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditCardPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transferPaymentsCXP<T extends Prisma.Organization$transferPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$transferPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransferPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checkPaymentsCXP<T extends Prisma.Organization$checkPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$checkPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   periodosCierres<T extends Prisma.Organization$periodosCierresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$periodosCierresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeriodoCierrePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   periodosActivos<T extends Prisma.Organization$periodosActivosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$periodosActivosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PeriodoActivoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -17450,6 +25206,342 @@ export type Organization$businessEmailSendLogsArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.BusinessEmailSendLogScalarFieldEnum | Prisma.BusinessEmailSendLogScalarFieldEnum[]
+}
+
+/**
+ * Organization.catalogoGastos
+ */
+export type Organization$catalogoGastosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CatalogoGastos
+   */
+  select?: Prisma.CatalogoGastosSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CatalogoGastos
+   */
+  omit?: Prisma.CatalogoGastosOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CatalogoGastosInclude<ExtArgs> | null
+  where?: Prisma.CatalogoGastosWhereInput
+  orderBy?: Prisma.CatalogoGastosOrderByWithRelationInput | Prisma.CatalogoGastosOrderByWithRelationInput[]
+  cursor?: Prisma.CatalogoGastosWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CatalogoGastosScalarFieldEnum | Prisma.CatalogoGastosScalarFieldEnum[]
+}
+
+/**
+ * Organization.purchaseOrderGs
+ */
+export type Organization$purchaseOrderGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderG
+   */
+  select?: Prisma.PurchaseOrderGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderG
+   */
+  omit?: Prisma.PurchaseOrderGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderGInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderGWhereInput
+  orderBy?: Prisma.PurchaseOrderGOrderByWithRelationInput | Prisma.PurchaseOrderGOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderGScalarFieldEnum | Prisma.PurchaseOrderGScalarFieldEnum[]
+}
+
+/**
+ * Organization.purchaseOrderUs
+ */
+export type Organization$purchaseOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PurchaseOrderU
+   */
+  select?: Prisma.PurchaseOrderUSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PurchaseOrderU
+   */
+  omit?: Prisma.PurchaseOrderUOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PurchaseOrderUInclude<ExtArgs> | null
+  where?: Prisma.PurchaseOrderUWhereInput
+  orderBy?: Prisma.PurchaseOrderUOrderByWithRelationInput | Prisma.PurchaseOrderUOrderByWithRelationInput[]
+  cursor?: Prisma.PurchaseOrderUWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PurchaseOrderUScalarFieldEnum | Prisma.PurchaseOrderUScalarFieldEnum[]
+}
+
+/**
+ * Organization.packageListGs
+ */
+export type Organization$packageListGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PackageListG
+   */
+  select?: Prisma.PackageListGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PackageListG
+   */
+  omit?: Prisma.PackageListGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PackageListGInclude<ExtArgs> | null
+  where?: Prisma.PackageListGWhereInput
+  orderBy?: Prisma.PackageListGOrderByWithRelationInput | Prisma.PackageListGOrderByWithRelationInput[]
+  cursor?: Prisma.PackageListGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PackageListGScalarFieldEnum | Prisma.PackageListGScalarFieldEnum[]
+}
+
+/**
+ * Organization.packageListUs
+ */
+export type Organization$packageListUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PackageListU
+   */
+  select?: Prisma.PackageListUSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PackageListU
+   */
+  omit?: Prisma.PackageListUOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PackageListUInclude<ExtArgs> | null
+  where?: Prisma.PackageListUWhereInput
+  orderBy?: Prisma.PackageListUOrderByWithRelationInput | Prisma.PackageListUOrderByWithRelationInput[]
+  cursor?: Prisma.PackageListUWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PackageListUScalarFieldEnum | Prisma.PackageListUScalarFieldEnum[]
+}
+
+/**
+ * Organization.payableInvoiceGs
+ */
+export type Organization$payableInvoiceGsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayableInvoiceG
+   */
+  select?: Prisma.PayableInvoiceGSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayableInvoiceG
+   */
+  omit?: Prisma.PayableInvoiceGOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayableInvoiceGInclude<ExtArgs> | null
+  where?: Prisma.PayableInvoiceGWhereInput
+  orderBy?: Prisma.PayableInvoiceGOrderByWithRelationInput | Prisma.PayableInvoiceGOrderByWithRelationInput[]
+  cursor?: Prisma.PayableInvoiceGWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayableInvoiceGScalarFieldEnum | Prisma.PayableInvoiceGScalarFieldEnum[]
+}
+
+/**
+ * Organization.payableInvoiceUs
+ */
+export type Organization$payableInvoiceUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayableInvoiceU
+   */
+  select?: Prisma.PayableInvoiceUSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayableInvoiceU
+   */
+  omit?: Prisma.PayableInvoiceUOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayableInvoiceUInclude<ExtArgs> | null
+  where?: Prisma.PayableInvoiceUWhereInput
+  orderBy?: Prisma.PayableInvoiceUOrderByWithRelationInput | Prisma.PayableInvoiceUOrderByWithRelationInput[]
+  cursor?: Prisma.PayableInvoiceUWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayableInvoiceUScalarFieldEnum | Prisma.PayableInvoiceUScalarFieldEnum[]
+}
+
+/**
+ * Organization.payableInvoicePurchaseOrders
+ */
+export type Organization$payableInvoicePurchaseOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PayableInvoicePurchaseOrder
+   */
+  select?: Prisma.PayableInvoicePurchaseOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PayableInvoicePurchaseOrder
+   */
+  omit?: Prisma.PayableInvoicePurchaseOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PayableInvoicePurchaseOrderInclude<ExtArgs> | null
+  where?: Prisma.PayableInvoicePurchaseOrderWhereInput
+  orderBy?: Prisma.PayableInvoicePurchaseOrderOrderByWithRelationInput | Prisma.PayableInvoicePurchaseOrderOrderByWithRelationInput[]
+  cursor?: Prisma.PayableInvoicePurchaseOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PayableInvoicePurchaseOrderScalarFieldEnum | Prisma.PayableInvoicePurchaseOrderScalarFieldEnum[]
+}
+
+/**
+ * Organization.costVariances
+ */
+export type Organization$costVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostVariance
+   */
+  select?: Prisma.CostVarianceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostVariance
+   */
+  omit?: Prisma.CostVarianceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostVarianceInclude<ExtArgs> | null
+  where?: Prisma.CostVarianceWhereInput
+  orderBy?: Prisma.CostVarianceOrderByWithRelationInput | Prisma.CostVarianceOrderByWithRelationInput[]
+  cursor?: Prisma.CostVarianceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostVarianceScalarFieldEnum | Prisma.CostVarianceScalarFieldEnum[]
+}
+
+/**
+ * Organization.movCXP
+ */
+export type Organization$movCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MovCXP
+   */
+  select?: Prisma.MovCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MovCXP
+   */
+  omit?: Prisma.MovCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MovCXPInclude<ExtArgs> | null
+  where?: Prisma.MovCXPWhereInput
+  orderBy?: Prisma.MovCXPOrderByWithRelationInput | Prisma.MovCXPOrderByWithRelationInput[]
+  cursor?: Prisma.MovCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MovCXPScalarFieldEnum | Prisma.MovCXPScalarFieldEnum[]
+}
+
+/**
+ * Organization.walletPaymentsCXP
+ */
+export type Organization$walletPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WalletPaymentCXP
+   */
+  select?: Prisma.WalletPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WalletPaymentCXP
+   */
+  omit?: Prisma.WalletPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WalletPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.WalletPaymentCXPWhereInput
+  orderBy?: Prisma.WalletPaymentCXPOrderByWithRelationInput | Prisma.WalletPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.WalletPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WalletPaymentCXPScalarFieldEnum | Prisma.WalletPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Organization.creditCardPaymentsCXP
+ */
+export type Organization$creditCardPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditCardPaymentCXP
+   */
+  select?: Prisma.CreditCardPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditCardPaymentCXP
+   */
+  omit?: Prisma.CreditCardPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditCardPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.CreditCardPaymentCXPWhereInput
+  orderBy?: Prisma.CreditCardPaymentCXPOrderByWithRelationInput | Prisma.CreditCardPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.CreditCardPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditCardPaymentCXPScalarFieldEnum | Prisma.CreditCardPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Organization.transferPaymentsCXP
+ */
+export type Organization$transferPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransferPaymentCXP
+   */
+  select?: Prisma.TransferPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TransferPaymentCXP
+   */
+  omit?: Prisma.TransferPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransferPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.TransferPaymentCXPWhereInput
+  orderBy?: Prisma.TransferPaymentCXPOrderByWithRelationInput | Prisma.TransferPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.TransferPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransferPaymentCXPScalarFieldEnum | Prisma.TransferPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Organization.checkPaymentsCXP
+ */
+export type Organization$checkPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CheckPaymentCXP
+   */
+  select?: Prisma.CheckPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CheckPaymentCXP
+   */
+  omit?: Prisma.CheckPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CheckPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.CheckPaymentCXPWhereInput
+  orderBy?: Prisma.CheckPaymentCXPOrderByWithRelationInput | Prisma.CheckPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.CheckPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CheckPaymentCXPScalarFieldEnum | Prisma.CheckPaymentCXPScalarFieldEnum[]
 }
 
 /**

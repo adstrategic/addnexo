@@ -233,6 +233,10 @@ export type BankWhereInput = {
   creditCardPayments?: Prisma.CreditCardPaymentListRelationFilter
   transferPayments?: Prisma.TransferPaymentListRelationFilter
   checkPayments?: Prisma.CheckPaymentListRelationFilter
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPListRelationFilter
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPListRelationFilter
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPListRelationFilter
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPListRelationFilter
 }
 
 export type BankOrderByWithRelationInput = {
@@ -247,6 +251,10 @@ export type BankOrderByWithRelationInput = {
   creditCardPayments?: Prisma.CreditCardPaymentOrderByRelationAggregateInput
   transferPayments?: Prisma.TransferPaymentOrderByRelationAggregateInput
   checkPayments?: Prisma.CheckPaymentOrderByRelationAggregateInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPOrderByRelationAggregateInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPOrderByRelationAggregateInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPOrderByRelationAggregateInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPOrderByRelationAggregateInput
 }
 
 export type BankWhereUniqueInput = Prisma.AtLeast<{
@@ -266,6 +274,10 @@ export type BankWhereUniqueInput = Prisma.AtLeast<{
   creditCardPayments?: Prisma.CreditCardPaymentListRelationFilter
   transferPayments?: Prisma.TransferPaymentListRelationFilter
   checkPayments?: Prisma.CheckPaymentListRelationFilter
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPListRelationFilter
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPListRelationFilter
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPListRelationFilter
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPListRelationFilter
 }, "BId" | "BOrganizationId_BNombre" | "BOrganizationId_BOrgSecuencia">
 
 export type BankOrderByWithAggregationInput = {
@@ -304,6 +316,10 @@ export type BankCreateInput = {
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateInput = {
@@ -317,6 +333,10 @@ export type BankUncheckedCreateInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankUpdateInput = {
@@ -329,6 +349,10 @@ export type BankUpdateInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateInput = {
@@ -342,6 +366,10 @@ export type BankUncheckedUpdateInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankCreateManyInput = {
@@ -529,6 +557,62 @@ export type BankUpdateOneRequiredWithoutCheckPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutCheckPaymentsInput, Prisma.BankUpdateWithoutCheckPaymentsInput>, Prisma.BankUncheckedUpdateWithoutCheckPaymentsInput>
 }
 
+export type BankCreateNestedOneWithoutWalletPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutWalletPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutWalletPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+}
+
+export type BankUpdateOneRequiredWithoutWalletPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutWalletPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutWalletPaymentsCXPInput
+  upsert?: Prisma.BankUpsertWithoutWalletPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutWalletPaymentsCXPInput, Prisma.BankUpdateWithoutWalletPaymentsCXPInput>, Prisma.BankUncheckedUpdateWithoutWalletPaymentsCXPInput>
+}
+
+export type BankCreateNestedOneWithoutCreditCardPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutCreditCardPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+}
+
+export type BankUpdateOneRequiredWithoutCreditCardPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutCreditCardPaymentsCXPInput
+  upsert?: Prisma.BankUpsertWithoutCreditCardPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutCreditCardPaymentsCXPInput, Prisma.BankUpdateWithoutCreditCardPaymentsCXPInput>, Prisma.BankUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type BankCreateNestedOneWithoutTransferPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutTransferPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutTransferPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+}
+
+export type BankUpdateOneRequiredWithoutTransferPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutTransferPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutTransferPaymentsCXPInput
+  upsert?: Prisma.BankUpsertWithoutTransferPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutTransferPaymentsCXPInput, Prisma.BankUpdateWithoutTransferPaymentsCXPInput>, Prisma.BankUncheckedUpdateWithoutTransferPaymentsCXPInput>
+}
+
+export type BankCreateNestedOneWithoutCheckPaymentsCXPInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCheckPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutCheckPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+}
+
+export type BankUpdateOneRequiredWithoutCheckPaymentsCXPNestedInput = {
+  create?: Prisma.XOR<Prisma.BankCreateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCheckPaymentsCXPInput>
+  connectOrCreate?: Prisma.BankCreateOrConnectWithoutCheckPaymentsCXPInput
+  upsert?: Prisma.BankUpsertWithoutCheckPaymentsCXPInput
+  connect?: Prisma.BankWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BankUpdateToOneWithWhereWithoutCheckPaymentsCXPInput, Prisma.BankUpdateWithoutCheckPaymentsCXPInput>, Prisma.BankUncheckedUpdateWithoutCheckPaymentsCXPInput>
+}
+
 export type BankCreateWithoutOrganizationInput = {
   BNombre: string
   BOrgSecuencia: number
@@ -538,6 +622,10 @@ export type BankCreateWithoutOrganizationInput = {
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateWithoutOrganizationInput = {
@@ -550,6 +638,10 @@ export type BankUncheckedCreateWithoutOrganizationInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankCreateOrConnectWithoutOrganizationInput = {
@@ -599,6 +691,10 @@ export type BankCreateWithoutWalletPaymentsInput = {
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateWithoutWalletPaymentsInput = {
@@ -611,6 +707,10 @@ export type BankUncheckedCreateWithoutWalletPaymentsInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankCreateOrConnectWithoutWalletPaymentsInput = {
@@ -638,6 +738,10 @@ export type BankUpdateWithoutWalletPaymentsInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateWithoutWalletPaymentsInput = {
@@ -650,6 +754,10 @@ export type BankUncheckedUpdateWithoutWalletPaymentsInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankCreateWithoutCreditCardPaymentsInput = {
@@ -661,6 +769,10 @@ export type BankCreateWithoutCreditCardPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateWithoutCreditCardPaymentsInput = {
@@ -673,6 +785,10 @@ export type BankUncheckedCreateWithoutCreditCardPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankCreateOrConnectWithoutCreditCardPaymentsInput = {
@@ -700,6 +816,10 @@ export type BankUpdateWithoutCreditCardPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateWithoutCreditCardPaymentsInput = {
@@ -712,6 +832,10 @@ export type BankUncheckedUpdateWithoutCreditCardPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankCreateWithoutTransferPaymentsInput = {
@@ -723,6 +847,10 @@ export type BankCreateWithoutTransferPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateWithoutTransferPaymentsInput = {
@@ -735,6 +863,10 @@ export type BankUncheckedCreateWithoutTransferPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
   checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankCreateOrConnectWithoutTransferPaymentsInput = {
@@ -762,6 +894,10 @@ export type BankUpdateWithoutTransferPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateWithoutTransferPaymentsInput = {
@@ -774,6 +910,10 @@ export type BankUncheckedUpdateWithoutTransferPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankCreateWithoutCheckPaymentsInput = {
@@ -785,6 +925,10 @@ export type BankCreateWithoutCheckPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
 }
 
 export type BankUncheckedCreateWithoutCheckPaymentsInput = {
@@ -797,6 +941,10 @@ export type BankUncheckedCreateWithoutCheckPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
   transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
 }
 
 export type BankCreateOrConnectWithoutCheckPaymentsInput = {
@@ -824,6 +972,10 @@ export type BankUpdateWithoutCheckPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateWithoutCheckPaymentsInput = {
@@ -836,6 +988,322 @@ export type BankUncheckedUpdateWithoutCheckPaymentsInput = {
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+}
+
+export type BankCreateWithoutWalletPaymentsCXPInput = {
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBanksInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
+}
+
+export type BankUncheckedCreateWithoutWalletPaymentsCXPInput = {
+  BId?: number
+  BOrganizationId: string
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+}
+
+export type BankCreateOrConnectWithoutWalletPaymentsCXPInput = {
+  where: Prisma.BankWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankCreateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutWalletPaymentsCXPInput>
+}
+
+export type BankUpsertWithoutWalletPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.BankUpdateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutWalletPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutWalletPaymentsCXPInput>
+  where?: Prisma.BankWhereInput
+}
+
+export type BankUpdateToOneWithWhereWithoutWalletPaymentsCXPInput = {
+  where?: Prisma.BankWhereInput
+  data: Prisma.XOR<Prisma.BankUpdateWithoutWalletPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutWalletPaymentsCXPInput>
+}
+
+export type BankUpdateWithoutWalletPaymentsCXPInput = {
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBanksNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
+}
+
+export type BankUncheckedUpdateWithoutWalletPaymentsCXPInput = {
+  BId?: Prisma.IntFieldUpdateOperationsInput | number
+  BOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+}
+
+export type BankCreateWithoutCreditCardPaymentsCXPInput = {
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBanksInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
+}
+
+export type BankUncheckedCreateWithoutCreditCardPaymentsCXPInput = {
+  BId?: number
+  BOrganizationId: string
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+}
+
+export type BankCreateOrConnectWithoutCreditCardPaymentsCXPInput = {
+  where: Prisma.BankWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankCreateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type BankUpsertWithoutCreditCardPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.BankUpdateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCreditCardPaymentsCXPInput>
+  where?: Prisma.BankWhereInput
+}
+
+export type BankUpdateToOneWithWhereWithoutCreditCardPaymentsCXPInput = {
+  where?: Prisma.BankWhereInput
+  data: Prisma.XOR<Prisma.BankUpdateWithoutCreditCardPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutCreditCardPaymentsCXPInput>
+}
+
+export type BankUpdateWithoutCreditCardPaymentsCXPInput = {
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBanksNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
+}
+
+export type BankUncheckedUpdateWithoutCreditCardPaymentsCXPInput = {
+  BId?: Prisma.IntFieldUpdateOperationsInput | number
+  BOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+}
+
+export type BankCreateWithoutTransferPaymentsCXPInput = {
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBanksInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutBankInput
+}
+
+export type BankUncheckedCreateWithoutTransferPaymentsCXPInput = {
+  BId?: number
+  BOrganizationId: string
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+}
+
+export type BankCreateOrConnectWithoutTransferPaymentsCXPInput = {
+  where: Prisma.BankWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankCreateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutTransferPaymentsCXPInput>
+}
+
+export type BankUpsertWithoutTransferPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.BankUpdateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutTransferPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutTransferPaymentsCXPInput>
+  where?: Prisma.BankWhereInput
+}
+
+export type BankUpdateToOneWithWhereWithoutTransferPaymentsCXPInput = {
+  where?: Prisma.BankWhereInput
+  data: Prisma.XOR<Prisma.BankUpdateWithoutTransferPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutTransferPaymentsCXPInput>
+}
+
+export type BankUpdateWithoutTransferPaymentsCXPInput = {
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBanksNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
+}
+
+export type BankUncheckedUpdateWithoutTransferPaymentsCXPInput = {
+  BId?: Prisma.IntFieldUpdateOperationsInput | number
+  BOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+}
+
+export type BankCreateWithoutCheckPaymentsCXPInput = {
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBanksInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutBankInput
+}
+
+export type BankUncheckedCreateWithoutCheckPaymentsCXPInput = {
+  BId?: number
+  BOrganizationId: string
+  BNombre: string
+  BOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutBankInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutBankInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutBankInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutBankInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutBankInput
+}
+
+export type BankCreateOrConnectWithoutCheckPaymentsCXPInput = {
+  where: Prisma.BankWhereUniqueInput
+  create: Prisma.XOR<Prisma.BankCreateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCheckPaymentsCXPInput>
+}
+
+export type BankUpsertWithoutCheckPaymentsCXPInput = {
+  update: Prisma.XOR<Prisma.BankUpdateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutCheckPaymentsCXPInput>
+  create: Prisma.XOR<Prisma.BankCreateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedCreateWithoutCheckPaymentsCXPInput>
+  where?: Prisma.BankWhereInput
+}
+
+export type BankUpdateToOneWithWhereWithoutCheckPaymentsCXPInput = {
+  where?: Prisma.BankWhereInput
+  data: Prisma.XOR<Prisma.BankUpdateWithoutCheckPaymentsCXPInput, Prisma.BankUncheckedUpdateWithoutCheckPaymentsCXPInput>
+}
+
+export type BankUpdateWithoutCheckPaymentsCXPInput = {
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBanksNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+}
+
+export type BankUncheckedUpdateWithoutCheckPaymentsCXPInput = {
+  BId?: Prisma.IntFieldUpdateOperationsInput | number
+  BOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  BNombre?: Prisma.StringFieldUpdateOperationsInput | string
+  BOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankCreateManyOrganizationInput = {
@@ -855,6 +1323,10 @@ export type BankUpdateWithoutOrganizationInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateWithoutOrganizationInput = {
@@ -867,6 +1339,10 @@ export type BankUncheckedUpdateWithoutOrganizationInput = {
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutBankNestedInput
   transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutBankNestedInput
   checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutBankNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutBankNestedInput
 }
 
 export type BankUncheckedUpdateManyWithoutOrganizationInput = {
@@ -887,6 +1363,10 @@ export type BankCountOutputType = {
   creditCardPayments: number
   transferPayments: number
   checkPayments: number
+  walletPaymentsCXP: number
+  creditCardPaymentsCXP: number
+  transferPaymentsCXP: number
+  checkPaymentsCXP: number
 }
 
 export type BankCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -894,6 +1374,10 @@ export type BankCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   creditCardPayments?: boolean | BankCountOutputTypeCountCreditCardPaymentsArgs
   transferPayments?: boolean | BankCountOutputTypeCountTransferPaymentsArgs
   checkPayments?: boolean | BankCountOutputTypeCountCheckPaymentsArgs
+  walletPaymentsCXP?: boolean | BankCountOutputTypeCountWalletPaymentsCXPArgs
+  creditCardPaymentsCXP?: boolean | BankCountOutputTypeCountCreditCardPaymentsCXPArgs
+  transferPaymentsCXP?: boolean | BankCountOutputTypeCountTransferPaymentsCXPArgs
+  checkPaymentsCXP?: boolean | BankCountOutputTypeCountCheckPaymentsCXPArgs
 }
 
 /**
@@ -934,6 +1418,34 @@ export type BankCountOutputTypeCountCheckPaymentsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.CheckPaymentWhereInput
 }
 
+/**
+ * BankCountOutputType without action
+ */
+export type BankCountOutputTypeCountWalletPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WalletPaymentCXPWhereInput
+}
+
+/**
+ * BankCountOutputType without action
+ */
+export type BankCountOutputTypeCountCreditCardPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CreditCardPaymentCXPWhereInput
+}
+
+/**
+ * BankCountOutputType without action
+ */
+export type BankCountOutputTypeCountTransferPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransferPaymentCXPWhereInput
+}
+
+/**
+ * BankCountOutputType without action
+ */
+export type BankCountOutputTypeCountCheckPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CheckPaymentCXPWhereInput
+}
+
 
 export type BankSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   BId?: boolean
@@ -947,6 +1459,10 @@ export type BankSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   creditCardPayments?: boolean | Prisma.Bank$creditCardPaymentsArgs<ExtArgs>
   transferPayments?: boolean | Prisma.Bank$transferPaymentsArgs<ExtArgs>
   checkPayments?: boolean | Prisma.Bank$checkPaymentsArgs<ExtArgs>
+  walletPaymentsCXP?: boolean | Prisma.Bank$walletPaymentsCXPArgs<ExtArgs>
+  creditCardPaymentsCXP?: boolean | Prisma.Bank$creditCardPaymentsCXPArgs<ExtArgs>
+  transferPaymentsCXP?: boolean | Prisma.Bank$transferPaymentsCXPArgs<ExtArgs>
+  checkPaymentsCXP?: boolean | Prisma.Bank$checkPaymentsCXPArgs<ExtArgs>
   _count?: boolean | Prisma.BankCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bank"]>
 
@@ -986,6 +1502,10 @@ export type BankInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   creditCardPayments?: boolean | Prisma.Bank$creditCardPaymentsArgs<ExtArgs>
   transferPayments?: boolean | Prisma.Bank$transferPaymentsArgs<ExtArgs>
   checkPayments?: boolean | Prisma.Bank$checkPaymentsArgs<ExtArgs>
+  walletPaymentsCXP?: boolean | Prisma.Bank$walletPaymentsCXPArgs<ExtArgs>
+  creditCardPaymentsCXP?: boolean | Prisma.Bank$creditCardPaymentsCXPArgs<ExtArgs>
+  transferPaymentsCXP?: boolean | Prisma.Bank$transferPaymentsCXPArgs<ExtArgs>
+  checkPaymentsCXP?: boolean | Prisma.Bank$checkPaymentsCXPArgs<ExtArgs>
   _count?: boolean | Prisma.BankCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BankIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1003,6 +1523,10 @@ export type $BankPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     creditCardPayments: Prisma.$CreditCardPaymentPayload<ExtArgs>[]
     transferPayments: Prisma.$TransferPaymentPayload<ExtArgs>[]
     checkPayments: Prisma.$CheckPaymentPayload<ExtArgs>[]
+    walletPaymentsCXP: Prisma.$WalletPaymentCXPPayload<ExtArgs>[]
+    creditCardPaymentsCXP: Prisma.$CreditCardPaymentCXPPayload<ExtArgs>[]
+    transferPaymentsCXP: Prisma.$TransferPaymentCXPPayload<ExtArgs>[]
+    checkPaymentsCXP: Prisma.$CheckPaymentCXPPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     BId: number
@@ -1410,6 +1934,10 @@ export interface Prisma__BankClient<T, Null = never, ExtArgs extends runtime.Typ
   creditCardPayments<T extends Prisma.Bank$creditCardPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$creditCardPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditCardPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   transferPayments<T extends Prisma.Bank$transferPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$transferPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransferPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   checkPayments<T extends Prisma.Bank$checkPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$checkPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  walletPaymentsCXP<T extends Prisma.Bank$walletPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$walletPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  creditCardPaymentsCXP<T extends Prisma.Bank$creditCardPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$creditCardPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditCardPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  transferPaymentsCXP<T extends Prisma.Bank$transferPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$transferPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransferPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checkPaymentsCXP<T extends Prisma.Bank$checkPaymentsCXPArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Bank$checkPaymentsCXPArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CheckPaymentCXPPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1934,6 +2462,102 @@ export type Bank$checkPaymentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.CheckPaymentScalarFieldEnum | Prisma.CheckPaymentScalarFieldEnum[]
+}
+
+/**
+ * Bank.walletPaymentsCXP
+ */
+export type Bank$walletPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WalletPaymentCXP
+   */
+  select?: Prisma.WalletPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WalletPaymentCXP
+   */
+  omit?: Prisma.WalletPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WalletPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.WalletPaymentCXPWhereInput
+  orderBy?: Prisma.WalletPaymentCXPOrderByWithRelationInput | Prisma.WalletPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.WalletPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WalletPaymentCXPScalarFieldEnum | Prisma.WalletPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Bank.creditCardPaymentsCXP
+ */
+export type Bank$creditCardPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditCardPaymentCXP
+   */
+  select?: Prisma.CreditCardPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditCardPaymentCXP
+   */
+  omit?: Prisma.CreditCardPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CreditCardPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.CreditCardPaymentCXPWhereInput
+  orderBy?: Prisma.CreditCardPaymentCXPOrderByWithRelationInput | Prisma.CreditCardPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.CreditCardPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CreditCardPaymentCXPScalarFieldEnum | Prisma.CreditCardPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Bank.transferPaymentsCXP
+ */
+export type Bank$transferPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransferPaymentCXP
+   */
+  select?: Prisma.TransferPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TransferPaymentCXP
+   */
+  omit?: Prisma.TransferPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransferPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.TransferPaymentCXPWhereInput
+  orderBy?: Prisma.TransferPaymentCXPOrderByWithRelationInput | Prisma.TransferPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.TransferPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransferPaymentCXPScalarFieldEnum | Prisma.TransferPaymentCXPScalarFieldEnum[]
+}
+
+/**
+ * Bank.checkPaymentsCXP
+ */
+export type Bank$checkPaymentsCXPArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CheckPaymentCXP
+   */
+  select?: Prisma.CheckPaymentCXPSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CheckPaymentCXP
+   */
+  omit?: Prisma.CheckPaymentCXPOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CheckPaymentCXPInclude<ExtArgs> | null
+  where?: Prisma.CheckPaymentCXPWhereInput
+  orderBy?: Prisma.CheckPaymentCXPOrderByWithRelationInput | Prisma.CheckPaymentCXPOrderByWithRelationInput[]
+  cursor?: Prisma.CheckPaymentCXPWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CheckPaymentCXPScalarFieldEnum | Prisma.CheckPaymentCXPScalarFieldEnum[]
 }
 
 /**

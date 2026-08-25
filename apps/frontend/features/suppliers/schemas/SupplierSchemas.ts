@@ -1,5 +1,4 @@
 import { paginationMetaSchema } from "@/lib/api/types";
-import { fixedDateFromPrisma } from "@/lib/date";
 import { nullableOptional } from "@/lib/utils";
 import { z } from "zod";
 

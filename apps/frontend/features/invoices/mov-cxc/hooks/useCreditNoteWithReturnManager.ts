@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaCreditoConDevolucion } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/dateUtils";
+import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
 
 interface UseCreditNoteWithReturnManagerOptions {
   onAfterSubmit?: () => void;

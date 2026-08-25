@@ -24,7 +24,7 @@ const productoInclude = {
 
 function buildTextSearchFilter(
   search: string | undefined,
-): Prisma.InvcaruniWhereInput | null {
+): null | Prisma.InvcaruniWhereInput {
   if (!search?.trim()) return null;
   return {
     OR: [
@@ -184,7 +184,7 @@ export const updateProducto = async (
     },
   });
 
-  if (!productoActual || productoActual.CKOrganizationId !== organizationId) {
+  if (productoActual?.CKOrganizationId !== organizationId) {
     throw new EntityNotFoundError(
       "Product not found or does not belong to the organization.",
     );
@@ -265,7 +265,7 @@ export const deleteProducto = async (id: number, organizationId: string) => {
     select: { CKOrganizationId: true },
   });
 
-  if (!producto || producto.CKOrganizationId !== organizationId) {
+  if (producto?.CKOrganizationId !== organizationId) {
     throw new EntityNotFoundError(
       "Product not found or does not belong to the organization.",
     );

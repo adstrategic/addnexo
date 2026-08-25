@@ -1,7 +1,8 @@
 import { Router } from "express";
+
+import { validateRequest } from "../../core/validateRequest.js";
 import * as controller from "./reminder-config.controller.js";
 import { updateReminderConfigSchema } from "./reminder-config.validator.js";
-import { validateRequest } from "../../core/validateRequest.js";
 
 const router: Router = Router();
 

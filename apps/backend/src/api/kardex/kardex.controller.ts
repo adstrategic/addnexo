@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
-import * as service from "./kardex.service.js";
+
 import { getContext } from "../../middleware/context.middleware.js";
+import * as service from "./kardex.service.js";
 
 export const listKardexHandler = async (req: Request, res: Response) => {
   const { organizationId, mes, ano } = getContext(req);

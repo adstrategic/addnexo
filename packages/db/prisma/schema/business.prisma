@@ -64,6 +64,7 @@ model Ciudad {
   KardexDet                   KardexDet[]
   Facturag                    Facturag[]
   dispatchOrderGs             DispatchOrderG[]
+  purchaseOrderGs             PurchaseOrderG[]
 
   @@unique([nombre, estadoId], name: "nombre_estadoId")
   @@map("ciudades")
@@ -226,6 +227,8 @@ model Almacen {
   KardexLote KardexLote[]
   KardexDet  KardexDet[]
 
+  costVariances CostVariance[]
+
   // @@unique([organizationId, codigo])
   @@unique([ALOrganizationId, ALOrgSecuencia])
   @@map("almacenes")
@@ -304,6 +307,10 @@ model Invcaruni {
   KardexDet             KardexDet[]
   dispatchOrderUs       DispatchOrderU[]
   inventoryReservations InventoryReservation[]
+  purchaseOrderUs       PurchaseOrderU[]
+  payableInvoiceUs      PayableInvoiceU[]
+  packageListUs         PackageListU[]
+  costVariances         CostVariance[]
 
   // @@unique([CKGrupo, CKCodigo])
   @@unique([CKOrganizationId, CKGrupoId, CKCodigo])
@@ -347,10 +354,19 @@ model Kardex {
   KAlmacenId      Int
 
   KExistenciaInicial   Decimal   @default(0) @db.Decimal(9, 2)
+  // Value of the opening stock, carried forward exactly by the month-end close.
+  // The costing pool is KValorInicial + KValorEntradas - KValorSalidas +
+  // KValorAjustes; without this term a period that opens with stock values that
+  // stock at zero and collapses the average on its first entry.
+  KValorInicial        Decimal   @default(0) @db.Decimal(13, 2)
   KEntradas            Decimal   @default(0) @db.Decimal(7, 2)
   KValorEntradas       Decimal   @default(0) @db.Decimal(9, 2)
   KSalidas             Decimal   @default(0) @db.Decimal(7, 2)
   KValorSalidas        Decimal   @default(0) @db.Decimal(9, 2)
+  // Value-only corrections absorbed by this period (CostVariance). Tracked apart
+  // from KValorEntradas because no goods arrived: reporting it as an input would
+  // show value against zero units.
+  KValorAjustes        Decimal   @default(0) @db.Decimal(13, 2)
   KExistenciaFin       Decimal   @default(0) @db.Decimal(9, 2)
   KCostoUltimo         Decimal   @default(0) @db.Decimal(9, 2)
   KCostoPromedio       Decimal   @default(0) @db.Decimal(9, 2)
@@ -505,7 +521,11 @@ model Movkar {
   MVSecuencial          Int
   MVFecha               DateTime @db.Date
   MVNroDocumento        String
-  MVCantidad            Decimal  @db.Decimal(7, 0)
+  // 2 decimals, matching every sibling quantity column (KEntradas, KDSalidas,
+  // DOUCantidad, FUCantidad, PLUCantidad). Fractional receptions must survive
+  // into the kardex or the payable invoice reconciles against a quantity the
+  // movement never recorded.
+  MVCantidad            Decimal  @db.Decimal(9, 2)
   MVCostoSalida         Decimal? @db.Decimal(9, 2)
   MVCostoUltimo         Decimal  @db.Decimal(9, 2)
   MVCostoPrecio         Decimal  @db.Decimal(9, 2)
@@ -527,6 +547,8 @@ model Movkar {
   invcaruni    Invcaruni    @relation(fields: [MVInvcaruniId], references: [CKId])
   almacen      Almacen      @relation(fields: [MVAlmacenId], references: [ALId])
   ciudad       Ciudad       @relation(fields: [MVCiudadId], references: [id])
+
+  costVariances CostVariance[]
 
   // NOTA: MVSecuencial único por organización ya garantiza unicidad total
   // No necesitamos constraint operacional adicional - Performance optimizado
@@ -554,6 +576,9 @@ enum TipoPropositoMovkar {
   NOTA_CREDITO_CON_DEVOLUCION
   NOTA_DEBITO
   ABONO
+  // Inbound entry created when a package list (physical reception) is registered
+  // against a MAIN purchase order. Costed at the PO's negotiated unit price.
+  PURCHASE_ORDER
 
   @@schema("business")
 }
@@ -712,6 +737,9 @@ model Mproved {
   paprovee    Paprovee[]
   mprovedAcum MprovedAcum[]
   movkar      Movkar[]
+
+  purchaseOrders  PurchaseOrderG[]
+  payableInvoices PayableInvoiceG[]
 
   @@unique([MPNro, MPOrganizationId])
   @@unique([MPOrganizationId, MPOrgSecuencia])
@@ -1102,6 +1130,7 @@ enum OutboxStatus {
 enum OutboxEventType {
   INVOICE_CREATED
   DISPATCH_ORDER_EMITTED
+  PURCHASE_ORDER_ISSUED
 
   @@schema("business")
 }
@@ -1109,6 +1138,7 @@ enum OutboxEventType {
 enum AggregateType {
   FACTURA
   DISPATCH_ORDER
+  PURCHASE_ORDER
 
   @@schema("business")
 }
@@ -1485,6 +1515,11 @@ model Bank {
   creditCardPayments CreditCardPayment[]
   transferPayments   TransferPayment[]
   checkPayments      CheckPayment[]
+
+  walletPaymentsCXP     WalletPaymentCXP[]
+  creditCardPaymentsCXP CreditCardPaymentCXP[]
+  transferPaymentsCXP   TransferPaymentCXP[]
+  checkPaymentsCXP      CheckPaymentCXP[]
 
   @@unique([BOrganizationId, BNombre])
   @@unique([BOrganizationId, BOrgSecuencia])
@@ -2036,5 +2071,552 @@ model PeriodoActivo {
 
   @@unique([userId, organizationId])
   @@map("periodos_activos")
+  @@schema("business")
+}
+
+// ============================================
+// MÓDULO: CATÁLOGO DE GASTOS
+// Expense catalog. Classifies SECONDARY purchase-order lines (freight, customs,
+// inspection...) and the payable-invoice lines that price them.
+// ============================================
+
+model CatalogoGastos {
+  CGId             Int    @id @default(autoincrement())
+  CGOrganizationId String
+  CGOrgSecuencia   Int
+
+  CGDescripcion   String  @db.VarChar(40)
+  CGPrecioPublico Decimal @db.Decimal(9, 2)
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  organization Organization @relation(fields: [CGOrganizationId], references: [id])
+
+  purchaseOrderUs  PurchaseOrderU[]
+  payableInvoiceUs PayableInvoiceU[]
+
+  @@unique([CGOrganizationId, CGOrgSecuencia])
+  @@index([CGOrganizationId, CGDescripcion])
+  @@map("catalogo_gastos")
+  @@schema("business")
+}
+
+// ============================================
+// MÓDULO: ÓRDENES DE COMPRA (PURCHASE ORDERS)
+//
+// The chain is: PO issued -> goods arrive (package list, costed at the PO's
+// negotiated price) -> supplier invoice arrives (confirms or corrects that
+// price, and creates the payable).
+//
+// The core design decision: goods enter inventory at the purchase order's
+// negotiated unit price AT THE MOMENT THEY PHYSICALLY ARRIVE — not at zero
+// cost, and not when the invoice shows up. Inventory is therefore valued
+// correctly from day one, and the payable invoice is a reconciliation rather
+// than the costing event. In the common case (the supplier bills what was
+// negotiated) the invoice does no cost work at all.
+// ============================================
+
+enum EstadoPurchaseOrder {
+  DRAFT
+  ISSUED
+
+  @@schema("business")
+}
+
+enum TipoPurchaseOrder {
+  MAIN // Physical goods (catalog products); receivable via package lists
+  SECONDARY // Services attached to a MAIN order — freight, customs, inspection
+
+  @@schema("business")
+}
+
+enum EstadoPayableInvoice {
+  ACTIVE
+  PAID
+  VOIDED
+
+  @@schema("business")
+}
+
+enum EstadoPackageList {
+  PENDING_INVOICE // Received and costed at the PO price; awaiting the supplier invoice
+  INVOICED // Covered by a payable invoice
+
+  @@schema("business")
+}
+
+// Purchase Order Header — mirror (opposite) of DispatchOrderG. No costs on the PO.
+model PurchaseOrderG {
+  POGId             Int    @id @default(autoincrement())
+  POGOrganizationId String
+  POGProveedorId    Int
+  POGCiudadId       Int? // Required before a package list can be received
+
+  // Numeración
+  POGNro          Int // Business document number; also the kardex LOT of its receptions
+  POGOrgSecuencia Int // Internal, org-wide; this is what URLs use
+
+  // Tipo y jerarquía
+  POGTipo                  TipoPurchaseOrder
+  POGParentPurchaseOrderId Int? // Required when SECONDARY (the related MAIN PO)
+
+  // Estado y ciclo de vida
+  POGEstado       EstadoPurchaseOrder @default(DRAFT)
+  POGFechaCreado  DateTime
+  POGFechaEmision DateTime?
+
+  // Contacto del proveedor (email editable por PO)
+  POGTelefono1     String?
+  POGCorreo1       String
+  POGCorreo2       String?
+  POGContacto      String? @db.VarChar(100)
+  POGObservaciones String? @db.VarChar(255)
+
+  // Terminos negociados, texto libre — se imprimen en el PDF de la orden
+  POGFechaEnvio          String? @db.VarChar(150) // "Ship Date": cronograma en prosa, no una fecha
+  POGTerminosPago        String? @db.VarChar(50)
+  POGTerminoVenta        String? @db.VarChar(50)
+  POGTerminosNegociacion String? @db.VarChar(50)
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization Organization @relation(fields: [POGOrganizationId], references: [id])
+  mproved      Mproved      @relation(fields: [POGProveedorId], references: [MPId])
+  ciudad       Ciudad?      @relation(fields: [POGCiudadId], references: [id])
+
+  parent   PurchaseOrderG?  @relation("PurchaseOrderHierarchy", fields: [POGParentPurchaseOrderId], references: [POGId])
+  children PurchaseOrderG[] @relation("PurchaseOrderHierarchy")
+
+  purchaseOrderU  PurchaseOrderU[]
+  payableInvoices PayableInvoiceG[] // Direct link (SECONDARY only); MAIN invoices link via packageLists/invoiceLinks
+  packageLists    PackageListG[]
+  invoiceLinks    PayableInvoicePurchaseOrder[]
+
+  @@unique([POGOrganizationId, POGOrgSecuencia])
+  @@unique([POGOrganizationId, POGNro])
+  @@index([POGEstado])
+  @@index([POGOrganizationId, POGEstado])
+  @@index([POGOrganizationId, POGTipo])
+  @@map("purchase_order_g")
+  @@schema("business")
+}
+
+// Purchase Order Items — mirror of DispatchOrderU, with the negotiated price
+// agreed with the supplier before the payable invoice arrives.
+model PurchaseOrderU {
+  POUId               Int    @id @default(autoincrement())
+  POUOrganizationId   String
+  POUPurchaseOrderGId Int
+  POUInvcaruniId      Int? // Catalog product (MAIN); null for SECONDARY service lines
+  POUCatalogoGastosId Int? // Expense-catalog item (SECONDARY); null for MAIN product lines
+
+  POUNro           Int
+  POUDescripcion   String   @db.VarChar(100)
+  POUCantidad      Decimal? @db.Decimal(9, 2) // Ordered quantity (MAIN only)
+  // The negotiated unit price. This IS the inventory cost: a package list's
+  // kardex entry is created at this value, which is why items lock once the
+  // first reception exists.
+  POUValorUnitario Decimal? @db.Decimal(11, 2)
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [POUOrganizationId], references: [id])
+  purchaseOrderG PurchaseOrderG  @relation(fields: [POUPurchaseOrderGId], references: [POGId], onDelete: Cascade)
+  invcaruni      Invcaruni?      @relation(fields: [POUInvcaruniId], references: [CKId])
+  catalogoGastos CatalogoGastos? @relation(fields: [POUCatalogoGastosId], references: [CGId])
+
+  payableInvoiceU PayableInvoiceU[]
+  packageListU    PackageListU[]
+
+  @@index([POUOrganizationId, POUPurchaseOrderGId])
+  @@map("purchase_order_u")
+  @@schema("business")
+}
+
+// Package List — physical reception against a MAIN purchase order.
+// Creates NORMALLY COSTED kardex entries at the PO's negotiated unit price, so
+// the weighted average is correct from the moment stock arrives. Exactly ONE
+// payable invoice later confirms or corrects that price
+// (PENDING_INVOICE -> INVOICED). It is the atomic invoicing unit: you cannot
+// invoice half a package list, nor split one across two invoices.
+model PackageListG {
+  PLGId               Int    @id @default(autoincrement())
+  PLGOrganizationId   String
+  PLGPurchaseOrderGId Int
+  PLGPayableInvoiceId Int? // Set when INVOICED (at most one invoice)
+
+  // Taken from the physical document, which is not always numeric
+  // (e.g. "PL-2026-04A"). Org-wide unique because it is the kardex lot's
+  // document key — two receptions sharing a number would collide into one lot.
+  PLGNro          String @db.VarChar(50)
+  PLGOrgSecuencia Int
+
+  PLGEstado         EstadoPackageList @default(PENDING_INVOICE)
+  PLGFechaRecepcion DateTime
+  PLGObservaciones  String?           @db.VarChar(255)
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization     @relation(fields: [PLGOrganizationId], references: [id])
+  purchaseOrderG PurchaseOrderG   @relation(fields: [PLGPurchaseOrderGId], references: [POGId])
+  payableInvoice PayableInvoiceG? @relation(fields: [PLGPayableInvoiceId], references: [PIGId])
+
+  packageListU PackageListU[]
+
+  @@unique([PLGOrganizationId, PLGOrgSecuencia])
+  @@unique([PLGOrganizationId, PLGNro])
+  @@index([PLGOrganizationId, PLGEstado])
+  @@index([PLGPurchaseOrderGId, PLGEstado])
+  @@map("package_list_g")
+  @@schema("business")
+}
+
+// Package List Items — received quantity per product, linked to the costed
+// Movkar entry it created (the entry the invoice later confirms or corrects).
+model PackageListU {
+  PLUId               Int    @id @default(autoincrement())
+  PLUOrganizationId   String
+  PLUPackageListGId   Int
+  PLUPurchaseOrderUId Int? // Source PO line
+  PLUInvcaruniId      Int // Product (package lists are MAIN-only)
+
+  PLUNro         Int
+  PLUDescripcion String  @db.VarChar(100)
+  PLUCantidad    Decimal @db.Decimal(9, 2) // Received quantity (may exceed the ordered qty)
+  // The costed entry movement created on reception. A packing list carries no
+  // prices of its own — the cost the goods entered at lives on this movement
+  // (Movkar.MVCostoUltimo), which is what the invoice compares against.
+  // Deliberately a plain column, not a relation: the movement is resolved in a
+  // single batched query, never via include.
+  PLUMovkarId    Int?
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [PLUOrganizationId], references: [id])
+  packageListG   PackageListG    @relation(fields: [PLUPackageListGId], references: [PLGId], onDelete: Cascade)
+  purchaseOrderU PurchaseOrderU? @relation(fields: [PLUPurchaseOrderUId], references: [POUId])
+  invcaruni      Invcaruni       @relation(fields: [PLUInvcaruniId], references: [CKId])
+
+  payableInvoiceU PayableInvoiceU[]
+
+  @@index([PLUOrganizationId, PLUPackageListGId])
+  @@map("package_list_u")
+  @@schema("business")
+}
+
+// Accounts Payable Invoice Header.
+// MAIN invoices cover 1..N package lists (possibly across POs, always of ONE
+// supplier) -> PO link via packageLists/purchaseOrders. SECONDARY invoices keep
+// the direct PO link.
+model PayableInvoiceG {
+  PIGId               Int    @id @default(autoincrement())
+  PIGOrganizationId   String
+  PIGPurchaseOrderGId Int? // Direct PO link (SECONDARY only); null for package-list invoices
+  PIGProveedorId      Int
+
+  PIGNro          Int
+  PIGOrgSecuencia Int
+  // The supplier's own invoice number. Unique per supplier, enforced
+  // case-insensitively by a functional index added in the migration (Prisma
+  // cannot express lower(...) indexes) plus a friendly app-code pre-check.
+  PIGNroFactura   String? @db.VarChar(50)
+
+  // Decimal(13,2), not (9,2): the header is the SUM of line nets
+  // (PLUCantidad x vrUnitario), so lines that are each individually legal can
+  // add up to a header the narrower type cannot hold.
+  PIGValorTotalNeto  Decimal @db.Decimal(13, 2)
+  PIGValorTotalBruto Decimal @db.Decimal(13, 2)
+  PIGTotalIVA        Decimal @default(0) @db.Decimal(13, 2) // Payable invoices carry no tax of their own
+  PIGSaldo           Decimal @db.Decimal(13, 2)
+
+  PIGEstado           EstadoPayableInvoice @default(ACTIVE)
+  PIGFechaCreado      DateTime
+  PIGFechaVencimiento DateTime?
+  PIGFechaPago        DateTime? // Set when the balance reaches zero
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [PIGOrganizationId], references: [id])
+  purchaseOrderG PurchaseOrderG? @relation(fields: [PIGPurchaseOrderGId], references: [POGId])
+  mproved        Mproved         @relation(fields: [PIGProveedorId], references: [MPId])
+
+  payableInvoiceU PayableInvoiceU[]
+  packageLists    PackageListG[] // Package lists costed by this invoice
+  purchaseOrders  PayableInvoicePurchaseOrder[] // Explicit PO<->Invoice traceability (M:N)
+  movCXP          MovCXP[] // Payments, credit notes, debit notes
+
+  @@unique([PIGOrganizationId, PIGOrgSecuencia])
+  @@unique([PIGOrganizationId, PIGNro])
+  @@index([PIGEstado])
+  @@index([PIGPurchaseOrderGId])
+  @@map("payable_invoice_g")
+  @@schema("business")
+}
+
+// Accounts Payable Invoice Items.
+model PayableInvoiceU {
+  PIUId               Int    @id @default(autoincrement())
+  PIUOrganizationId   String
+  PIUPayableInvoiceId Int
+  PIUPurchaseOrderUId Int? // The PO line it fulfills
+  PIUInvcaruniId      Int? // Product (MAIN only)
+  catalogoGastosCGId  Int? // Expense-catalog item (SECONDARY only)
+
+  PIUNro              Int
+  PIUDescripcion      String   @db.VarChar(100)
+  PIUCantidadPedida   Decimal? @db.Decimal(9, 2) // Ordered snapshot, display only
+  PIUCantidadRecibida Decimal? @db.Decimal(9, 2) // Received qty — what the line net is computed from
+  PIUVrUnitario       Decimal  @db.Decimal(13, 2)
+  PIUVrNeto           Decimal  @db.Decimal(13, 2)
+  PIUVrBruto          Decimal  @db.Decimal(13, 2)
+  PIUMovkarId         Int? // The (possibly re-costed) entry movement, for traceability
+  PIUPackageListUId   Int? // The package-list item this line prices (MAIN only)
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [PIUOrganizationId], references: [id])
+  payableInvoice PayableInvoiceG @relation(fields: [PIUPayableInvoiceId], references: [PIGId], onDelete: Cascade)
+  purchaseOrderU PurchaseOrderU? @relation(fields: [PIUPurchaseOrderUId], references: [POUId])
+  invcaruni      Invcaruni?      @relation(fields: [PIUInvcaruniId], references: [CKId])
+  packageListU   PackageListU?   @relation(fields: [PIUPackageListUId], references: [PLUId])
+  catalogoGastos CatalogoGastos? @relation(fields: [catalogoGastosCGId], references: [CGId])
+
+  costVariance CostVariance? // Set when this line priced a reception from an earlier period
+
+  @@index([PIUOrganizationId, PIUPayableInvoiceId])
+  @@map("payable_invoice_u")
+  @@schema("business")
+}
+
+// Purchase price variance — a value-only correction produced when a supplier
+// invoice arrives in a LATER period than the reception it prices.
+//
+// The reception's period is already reported and must stay frozen, so the
+// difference is recognised in the period the invoice is registered in, split in
+// two: the share belonging to units still on hand (CVValorInventario) raises
+// that period's average cost, and the share belonging to units already sold
+// (CVValorGasto) is recorded here and never touches the average — the sale it
+// belongs to is in a closed month and cannot be re-costed. Folding it back in
+// would overstate the remaining stock by exactly that amount.
+//
+// This is NOT a Movkar row: it carries value, never units, so it must never
+// appear in kardex movement listings. recomputarCostosPeriodo reads these rows
+// and merges them into its chronological walk by CVFecha, which is why the
+// split is computed once at registration and persisted — on-hand quantity moves
+// over time, so recomputing it per replay would make the value drift.
+model CostVariance {
+  CVId             Int    @id @default(autoincrement())
+  CVOrganizationId String
+  CVInvcaruniId    Int
+  CVAlmacenId      Int
+
+  // Period that absorbs the variance (2-digit year, matching Kardex).
+  CVMes   Int      @db.SmallInt
+  CVAno   Int      @db.SmallInt
+  CVFecha DateTime // Position in the period's chronological replay; clamped into the period
+
+  CVValorInventario Decimal @db.Decimal(13, 2) // Signed; the only value the replay consumes
+  CVValorGasto      Decimal @db.Decimal(13, 2) // Signed; recorded only, never averaged
+
+  // The quantities the split was derived from, kept for auditability.
+  CVCantidadEnMano   Decimal @db.Decimal(9, 2)
+  CVCantidadRecibida Decimal @db.Decimal(9, 2)
+
+  CVPayableInvoiceUId Int // Source invoice line; unique -> idempotency guard
+  CVMovkarId          Int // The reception entry being corrected
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization    Organization    @relation(fields: [CVOrganizationId], references: [id])
+  invcaruni       Invcaruni       @relation(fields: [CVInvcaruniId], references: [CKId])
+  almacen         Almacen         @relation(fields: [CVAlmacenId], references: [ALId])
+  payableInvoiceU PayableInvoiceU @relation(fields: [CVPayableInvoiceUId], references: [PIUId], onDelete: Cascade)
+  movkar          Movkar          @relation(fields: [CVMovkarId], references: [MVId])
+
+  @@unique([CVPayableInvoiceUId])
+  @@index([CVOrganizationId, CVInvcaruniId, CVAlmacenId, CVMes, CVAno])
+  @@index([CVOrganizationId, CVMes, CVAno])
+  @@map("cost_variance")
+  @@schema("business")
+}
+
+// Explicit PO <-> Payable Invoice traceability (M:N). One row per distinct PO
+// covered by an invoice (MAIN: the POs of its package lists; SECONDARY: its PO).
+model PayableInvoicePurchaseOrder {
+  PPOId               Int    @id @default(autoincrement())
+  PPOOrganizationId   String
+  PPOPayableInvoiceId Int
+  PPOPurchaseOrderGId Int
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [PPOOrganizationId], references: [id])
+  payableInvoice PayableInvoiceG @relation(fields: [PPOPayableInvoiceId], references: [PIGId], onDelete: Cascade)
+  purchaseOrderG PurchaseOrderG  @relation(fields: [PPOPurchaseOrderGId], references: [POGId])
+
+  @@unique([PPOPayableInvoiceId, PPOPurchaseOrderGId])
+  @@index([PPOPurchaseOrderGId])
+  @@map("payable_invoice_purchase_order")
+  @@schema("business")
+}
+
+// ============================================
+// MÓDULO: ACCOUNTS PAYABLE MOVEMENTS (CXP)
+// Mirrors MovCXC (accounts receivable) for payable invoices: payments, credit
+// notes, and debit notes. No inventory return path — credit notes here are
+// financial balance adjustments only.
+// ============================================
+
+// Deliberately NOT a mirror of MovCXC's Tmovkar FK. CXP rows never touch
+// inventory, so pointing them at the inventory-movement catalog would be
+// semantically wrong and would require seeding movement types per organization
+// that no kardex path ever reads.
+enum MovCXPType {
+  PAYMENT
+  CREDIT_NOTE
+  DEBIT_NOTE
+
+  @@schema("business")
+}
+
+model MovCXP {
+  MCPId               Int    @id @default(autoincrement())
+  MCPOrganizationId   String
+  MCPPayableInvoiceId Int
+
+  MCPMovementType MovCXPType
+
+  MCPNro          Int
+  MCPNroDocumento String
+  MCPDescripcion  String
+  MCPValor        Decimal  @db.Decimal(13, 2)
+  MCPTipoPago     TipoPago
+  MCPFecha        DateTime
+  MCPSecuencia    Int
+
+  // Auditoria
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  // Relaciones
+  organization   Organization    @relation(fields: [MCPOrganizationId], references: [id])
+  payableInvoice PayableInvoiceG @relation(fields: [MCPPayableInvoiceId], references: [PIGId], onDelete: Cascade)
+
+  // Payment details relations (one-to-one, optional)
+  walletPayment     WalletPaymentCXP?
+  creditCardPayment CreditCardPaymentCXP?
+  transferPayment   TransferPaymentCXP?
+  checkPayment      CheckPaymentCXP?
+
+  @@unique([MCPOrganizationId, MCPPayableInvoiceId, MCPSecuencia])
+  @@index([MCPPayableInvoiceId])
+  @@index([MCPOrganizationId, MCPMovementType])
+  @@map("mov_cxp")
+  @@schema("business")
+}
+
+model WalletPaymentCXP {
+  WPId             Int    @id @default(autoincrement())
+  WPMovCXPId       Int    @unique
+  WPOrganizationId String
+
+  WPBancoId        Int
+  WPNombreWallet   String @db.VarChar(100)
+  WPTelefonoOClave String @db.VarChar(50)
+
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  movCXP       MovCXP       @relation(fields: [WPMovCXPId], references: [MCPId], onDelete: Cascade)
+  organization Organization @relation(fields: [WPOrganizationId], references: [id])
+  bank         Bank         @relation(fields: [WPBancoId], references: [BId])
+
+  @@map("wallet_payments_cxp")
+  @@schema("business")
+}
+
+model CreditCardPaymentCXP {
+  CCPId             Int    @id @default(autoincrement())
+  CCPMovCXPId       Int    @unique
+  CCPOrganizationId String
+
+  CCPBancoId         Int
+  CCPMarca           String @db.VarChar(50)
+  CCPUltimos4Digitos String @db.VarChar(4)
+
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  movCXP       MovCXP       @relation(fields: [CCPMovCXPId], references: [MCPId], onDelete: Cascade)
+  organization Organization @relation(fields: [CCPOrganizationId], references: [id])
+  bank         Bank         @relation(fields: [CCPBancoId], references: [BId])
+
+  @@map("credit_card_payments_cxp")
+  @@schema("business")
+}
+
+model TransferPaymentCXP {
+  TPId             Int    @id @default(autoincrement())
+  TPMovCXPId       Int    @unique
+  TPOrganizationId String
+
+  TPBancoId      Int
+  TPTipoCuenta   String @db.VarChar(50)
+  TPNumeroCuenta String @db.VarChar(50)
+
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  movCXP       MovCXP       @relation(fields: [TPMovCXPId], references: [MCPId], onDelete: Cascade)
+  organization Organization @relation(fields: [TPOrganizationId], references: [id])
+  bank         Bank         @relation(fields: [TPBancoId], references: [BId])
+
+  @@map("transfer_payments_cxp")
+  @@schema("business")
+}
+
+model CheckPaymentCXP {
+  CHPId             Int    @id @default(autoincrement())
+  CHPMovCXPId       Int    @unique
+  CHPOrganizationId String
+
+  CHPBancoId      Int
+  CHPNumeroCheque String   @db.VarChar(50)
+  CHPFechaCheque  DateTime
+
+  creadoOModificado DateTime @default(now())
+  usuario           String   @db.VarChar(50)
+
+  movCXP       MovCXP       @relation(fields: [CHPMovCXPId], references: [MCPId], onDelete: Cascade)
+  organization Organization @relation(fields: [CHPOrganizationId], references: [id])
+  bank         Bank         @relation(fields: [CHPBancoId], references: [BId])
+
+  @@map("check_payments_cxp")
   @@schema("business")
 }

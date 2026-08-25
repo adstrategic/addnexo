@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { toDateOnly } from "@/lib/dateUtils";
+import { toDateOnly } from "@/lib/date";
 import { Loader2, CalendarIcon } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import {

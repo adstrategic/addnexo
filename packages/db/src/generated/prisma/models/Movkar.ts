@@ -436,6 +436,7 @@ export type MovkarWhereInput = {
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
   almacen?: Prisma.XOR<Prisma.AlmacenScalarRelationFilter, Prisma.AlmacenWhereInput>
   ciudad?: Prisma.XOR<Prisma.CiudadScalarRelationFilter, Prisma.CiudadWhereInput>
+  costVariances?: Prisma.CostVarianceListRelationFilter
 }
 
 export type MovkarOrderByWithRelationInput = {
@@ -471,6 +472,7 @@ export type MovkarOrderByWithRelationInput = {
   invcaruni?: Prisma.InvcaruniOrderByWithRelationInput
   almacen?: Prisma.AlmacenOrderByWithRelationInput
   ciudad?: Prisma.CiudadOrderByWithRelationInput
+  costVariances?: Prisma.CostVarianceOrderByRelationAggregateInput
 }
 
 export type MovkarWhereUniqueInput = Prisma.AtLeast<{
@@ -511,6 +513,7 @@ export type MovkarWhereUniqueInput = Prisma.AtLeast<{
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
   almacen?: Prisma.XOR<Prisma.AlmacenScalarRelationFilter, Prisma.AlmacenWhereInput>
   ciudad?: Prisma.XOR<Prisma.CiudadScalarRelationFilter, Prisma.CiudadWhereInput>
+  costVariances?: Prisma.CostVarianceListRelationFilter
 }, "MVId" | "movkar_sequence_key" | "movkar_business_sequence">
 
 export type MovkarOrderByWithAggregationInput = {
@@ -599,6 +602,7 @@ export type MovkarCreateInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateInput = {
@@ -626,6 +630,7 @@ export type MovkarUncheckedCreateInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUpdateInput = {
@@ -652,6 +657,7 @@ export type MovkarUpdateInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateInput = {
@@ -679,6 +685,7 @@ export type MovkarUncheckedUpdateInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarCreateManyInput = {
@@ -890,6 +897,11 @@ export type MovkarSumOrderByAggregateInput = {
   MVDescuento?: Prisma.SortOrder
   MVImpuesto?: Prisma.SortOrder
   MVOrgSecuencia?: Prisma.SortOrder
+}
+
+export type MovkarScalarRelationFilter = {
+  is?: Prisma.MovkarWhereInput
+  isNot?: Prisma.MovkarWhereInput
 }
 
 export type MovkarCreateNestedManyWithoutOrganizationInput = {
@@ -1236,6 +1248,20 @@ export type MovkarUncheckedUpdateManyWithoutCltemaeNestedInput = {
   deleteMany?: Prisma.MovkarScalarWhereInput | Prisma.MovkarScalarWhereInput[]
 }
 
+export type MovkarCreateNestedOneWithoutCostVariancesInput = {
+  create?: Prisma.XOR<Prisma.MovkarCreateWithoutCostVariancesInput, Prisma.MovkarUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.MovkarCreateOrConnectWithoutCostVariancesInput
+  connect?: Prisma.MovkarWhereUniqueInput
+}
+
+export type MovkarUpdateOneRequiredWithoutCostVariancesNestedInput = {
+  create?: Prisma.XOR<Prisma.MovkarCreateWithoutCostVariancesInput, Prisma.MovkarUncheckedCreateWithoutCostVariancesInput>
+  connectOrCreate?: Prisma.MovkarCreateOrConnectWithoutCostVariancesInput
+  upsert?: Prisma.MovkarUpsertWithoutCostVariancesInput
+  connect?: Prisma.MovkarWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MovkarUpdateToOneWithWhereWithoutCostVariancesInput, Prisma.MovkarUpdateWithoutCostVariancesInput>, Prisma.MovkarUncheckedUpdateWithoutCostVariancesInput>
+}
+
 export type MovkarCreateWithoutOrganizationInput = {
   MVLote: string
   MVLoteNroDocumento: string
@@ -1259,6 +1285,7 @@ export type MovkarCreateWithoutOrganizationInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutOrganizationInput = {
@@ -1285,6 +1312,7 @@ export type MovkarUncheckedCreateWithoutOrganizationInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutOrganizationInput = {
@@ -1366,6 +1394,7 @@ export type MovkarCreateWithoutCiudadInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutMovkarInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutCiudadInput = {
@@ -1392,6 +1421,7 @@ export type MovkarUncheckedCreateWithoutCiudadInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutCiudadInput = {
@@ -1443,6 +1473,7 @@ export type MovkarCreateWithoutAlmacenInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutMovkarInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutAlmacenInput = {
@@ -1469,6 +1500,7 @@ export type MovkarUncheckedCreateWithoutAlmacenInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutAlmacenInput = {
@@ -1520,6 +1552,7 @@ export type MovkarCreateWithoutInvcaruniInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutInvcaruniInput = {
@@ -1546,6 +1579,7 @@ export type MovkarUncheckedCreateWithoutInvcaruniInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutInvcaruniInput = {
@@ -1597,6 +1631,7 @@ export type MovkarCreateWithoutKardexDetInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutKardexDetInput = {
@@ -1623,6 +1658,7 @@ export type MovkarUncheckedCreateWithoutKardexDetInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutKardexDetInput = {
@@ -1674,6 +1710,7 @@ export type MovkarCreateWithoutTmovkarInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutTmovkarInput = {
@@ -1700,6 +1737,7 @@ export type MovkarUncheckedCreateWithoutTmovkarInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutTmovkarInput = {
@@ -1751,6 +1789,7 @@ export type MovkarCreateWithoutMprovedInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutMprovedInput = {
@@ -1777,6 +1816,7 @@ export type MovkarUncheckedCreateWithoutMprovedInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutMprovedInput = {
@@ -1828,6 +1868,7 @@ export type MovkarCreateWithoutCltemaeInput = {
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
   almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
   ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarUncheckedCreateWithoutCltemaeInput = {
@@ -1854,6 +1895,7 @@ export type MovkarUncheckedCreateWithoutCltemaeInput = {
   MVOrgSecuencia: number
   creadoOModificado?: Date | string
   usuario: string
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutMovkarInput
 }
 
 export type MovkarCreateOrConnectWithoutCltemaeInput = {
@@ -1880,6 +1922,128 @@ export type MovkarUpdateWithWhereUniqueWithoutCltemaeInput = {
 export type MovkarUpdateManyWithWhereWithoutCltemaeInput = {
   where: Prisma.MovkarScalarWhereInput
   data: Prisma.XOR<Prisma.MovkarUpdateManyMutationInput, Prisma.MovkarUncheckedUpdateManyWithoutCltemaeInput>
+}
+
+export type MovkarCreateWithoutCostVariancesInput = {
+  MVLote: string
+  MVLoteNroDocumento: string
+  MVSecuencial: number
+  MVFecha: Date | string
+  MVNroDocumento: string
+  MVCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoSalida?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  MVCostoUltimo: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoPrecio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVImpuesto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVEsCostoTemporalCero?: boolean
+  MVOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  kardexDet: Prisma.KardexDetCreateNestedOneWithoutMovkarInput
+  tmovkar: Prisma.TmovkarCreateNestedOneWithoutMovkarInput
+  mproved?: Prisma.MprovedCreateNestedOneWithoutMovkarInput
+  cltemae?: Prisma.CltemaeCreateNestedOneWithoutMovkarInput
+  organization: Prisma.OrganizationCreateNestedOneWithoutMovkarInput
+  invcaruni: Prisma.InvcaruniCreateNestedOneWithoutMovkarInput
+  almacen: Prisma.AlmacenCreateNestedOneWithoutMovkarInput
+  ciudad: Prisma.CiudadCreateNestedOneWithoutMovkarInput
+}
+
+export type MovkarUncheckedCreateWithoutCostVariancesInput = {
+  MVId?: number
+  MVKardexDetId: number
+  MVTipoMovimientoId: number
+  MVLote: string
+  MVLoteNroDocumento: string
+  MVProveedorId?: number | null
+  MVClienteId?: number | null
+  MVAlmacenId: number
+  MVInvcaruniId: number
+  MVOrganizationId: string
+  MVCiudadId: number
+  MVSecuencial: number
+  MVFecha: Date | string
+  MVNroDocumento: string
+  MVCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoSalida?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  MVCostoUltimo: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoPrecio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVImpuesto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVEsCostoTemporalCero?: boolean
+  MVOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+}
+
+export type MovkarCreateOrConnectWithoutCostVariancesInput = {
+  where: Prisma.MovkarWhereUniqueInput
+  create: Prisma.XOR<Prisma.MovkarCreateWithoutCostVariancesInput, Prisma.MovkarUncheckedCreateWithoutCostVariancesInput>
+}
+
+export type MovkarUpsertWithoutCostVariancesInput = {
+  update: Prisma.XOR<Prisma.MovkarUpdateWithoutCostVariancesInput, Prisma.MovkarUncheckedUpdateWithoutCostVariancesInput>
+  create: Prisma.XOR<Prisma.MovkarCreateWithoutCostVariancesInput, Prisma.MovkarUncheckedCreateWithoutCostVariancesInput>
+  where?: Prisma.MovkarWhereInput
+}
+
+export type MovkarUpdateToOneWithWhereWithoutCostVariancesInput = {
+  where?: Prisma.MovkarWhereInput
+  data: Prisma.XOR<Prisma.MovkarUpdateWithoutCostVariancesInput, Prisma.MovkarUncheckedUpdateWithoutCostVariancesInput>
+}
+
+export type MovkarUpdateWithoutCostVariancesInput = {
+  MVLote?: Prisma.StringFieldUpdateOperationsInput | string
+  MVLoteNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  MVSecuencial?: Prisma.IntFieldUpdateOperationsInput | number
+  MVFecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MVNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  MVCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoSalida?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  MVCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoPrecio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVImpuesto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVEsCostoTemporalCero?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  kardexDet?: Prisma.KardexDetUpdateOneRequiredWithoutMovkarNestedInput
+  tmovkar?: Prisma.TmovkarUpdateOneRequiredWithoutMovkarNestedInput
+  mproved?: Prisma.MprovedUpdateOneWithoutMovkarNestedInput
+  cltemae?: Prisma.CltemaeUpdateOneWithoutMovkarNestedInput
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovkarNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
+  almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
+  ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+}
+
+export type MovkarUncheckedUpdateWithoutCostVariancesInput = {
+  MVId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVKardexDetId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVLote?: Prisma.StringFieldUpdateOperationsInput | string
+  MVLoteNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  MVProveedorId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  MVClienteId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  MVAlmacenId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  MVCiudadId?: Prisma.IntFieldUpdateOperationsInput | number
+  MVSecuencial?: Prisma.IntFieldUpdateOperationsInput | number
+  MVFecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  MVNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  MVCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoSalida?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  MVCostoUltimo?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVCostoPrecio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVImpuesto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  MVEsCostoTemporalCero?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type MovkarCreateManyOrganizationInput = {
@@ -1931,6 +2095,7 @@ export type MovkarUpdateWithoutOrganizationInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutOrganizationInput = {
@@ -1957,6 +2122,7 @@ export type MovkarUncheckedUpdateWithoutOrganizationInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutOrganizationInput = {
@@ -2034,6 +2200,7 @@ export type MovkarUpdateWithoutCiudadInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovkarNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutCiudadInput = {
@@ -2060,6 +2227,7 @@ export type MovkarUncheckedUpdateWithoutCiudadInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutCiudadInput = {
@@ -2137,6 +2305,7 @@ export type MovkarUpdateWithoutAlmacenInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovkarNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutAlmacenInput = {
@@ -2163,6 +2332,7 @@ export type MovkarUncheckedUpdateWithoutAlmacenInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutAlmacenInput = {
@@ -2240,6 +2410,7 @@ export type MovkarUpdateWithoutInvcaruniInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutInvcaruniInput = {
@@ -2266,6 +2437,7 @@ export type MovkarUncheckedUpdateWithoutInvcaruniInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutInvcaruniInput = {
@@ -2343,6 +2515,7 @@ export type MovkarUpdateWithoutKardexDetInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutKardexDetInput = {
@@ -2369,6 +2542,7 @@ export type MovkarUncheckedUpdateWithoutKardexDetInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutKardexDetInput = {
@@ -2446,6 +2620,7 @@ export type MovkarUpdateWithoutTmovkarInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutTmovkarInput = {
@@ -2472,6 +2647,7 @@ export type MovkarUncheckedUpdateWithoutTmovkarInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutTmovkarInput = {
@@ -2549,6 +2725,7 @@ export type MovkarUpdateWithoutMprovedInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutMprovedInput = {
@@ -2575,6 +2752,7 @@ export type MovkarUncheckedUpdateWithoutMprovedInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutMprovedInput = {
@@ -2652,6 +2830,7 @@ export type MovkarUpdateWithoutCltemaeInput = {
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutMovkarNestedInput
   almacen?: Prisma.AlmacenUpdateOneRequiredWithoutMovkarNestedInput
   ciudad?: Prisma.CiudadUpdateOneRequiredWithoutMovkarNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateWithoutCltemaeInput = {
@@ -2678,6 +2857,7 @@ export type MovkarUncheckedUpdateWithoutCltemaeInput = {
   MVOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutMovkarNestedInput
 }
 
 export type MovkarUncheckedUpdateManyWithoutCltemaeInput = {
@@ -2706,6 +2886,35 @@ export type MovkarUncheckedUpdateManyWithoutCltemaeInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
+
+/**
+ * Count Type MovkarCountOutputType
+ */
+
+export type MovkarCountOutputType = {
+  costVariances: number
+}
+
+export type MovkarCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  costVariances?: boolean | MovkarCountOutputTypeCountCostVariancesArgs
+}
+
+/**
+ * MovkarCountOutputType without action
+ */
+export type MovkarCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MovkarCountOutputType
+   */
+  select?: Prisma.MovkarCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * MovkarCountOutputType without action
+ */
+export type MovkarCountOutputTypeCountCostVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CostVarianceWhereInput
+}
 
 
 export type MovkarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2741,6 +2950,8 @@ export type MovkarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
   almacen?: boolean | Prisma.AlmacenDefaultArgs<ExtArgs>
   ciudad?: boolean | Prisma.CiudadDefaultArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Movkar$costVariancesArgs<ExtArgs>
+  _count?: boolean | Prisma.MovkarCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movkar"]>
 
 export type MovkarSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2850,6 +3061,8 @@ export type MovkarInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
   almacen?: boolean | Prisma.AlmacenDefaultArgs<ExtArgs>
   ciudad?: boolean | Prisma.CiudadDefaultArgs<ExtArgs>
+  costVariances?: boolean | Prisma.Movkar$costVariancesArgs<ExtArgs>
+  _count?: boolean | Prisma.MovkarCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MovkarIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   kardexDet?: boolean | Prisma.KardexDetDefaultArgs<ExtArgs>
@@ -2883,6 +3096,7 @@ export type $MovkarPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     invcaruni: Prisma.$InvcaruniPayload<ExtArgs>
     almacen: Prisma.$AlmacenPayload<ExtArgs>
     ciudad: Prisma.$CiudadPayload<ExtArgs>
+    costVariances: Prisma.$CostVariancePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     MVId: number
@@ -3311,6 +3525,7 @@ export interface Prisma__MovkarClient<T, Null = never, ExtArgs extends runtime.T
   invcaruni<T extends Prisma.InvcaruniDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvcaruniDefaultArgs<ExtArgs>>): Prisma.Prisma__InvcaruniClient<runtime.Types.Result.GetResult<Prisma.$InvcaruniPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   almacen<T extends Prisma.AlmacenDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AlmacenDefaultArgs<ExtArgs>>): Prisma.Prisma__AlmacenClient<runtime.Types.Result.GetResult<Prisma.$AlmacenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   ciudad<T extends Prisma.CiudadDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CiudadDefaultArgs<ExtArgs>>): Prisma.Prisma__CiudadClient<runtime.Types.Result.GetResult<Prisma.$CiudadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  costVariances<T extends Prisma.Movkar$costVariancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Movkar$costVariancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CostVariancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3795,6 +4010,30 @@ export type Movkar$cltemaeArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   include?: Prisma.CltemaeInclude<ExtArgs> | null
   where?: Prisma.CltemaeWhereInput
+}
+
+/**
+ * Movkar.costVariances
+ */
+export type Movkar$costVariancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CostVariance
+   */
+  select?: Prisma.CostVarianceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CostVariance
+   */
+  omit?: Prisma.CostVarianceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CostVarianceInclude<ExtArgs> | null
+  where?: Prisma.CostVarianceWhereInput
+  orderBy?: Prisma.CostVarianceOrderByWithRelationInput | Prisma.CostVarianceOrderByWithRelationInput[]
+  cursor?: Prisma.CostVarianceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CostVarianceScalarFieldEnum | Prisma.CostVarianceScalarFieldEnum[]
 }
 
 /**

@@ -1,10 +1,4 @@
-import {
-  EstadoFactura,
-  Prisma,
-  prisma,
-  TipoPago,
-  TipoPropositoMovkar,
-} from "@repo/db";
+import { EstadoFactura, MovCXCType, Prisma, prisma, TipoPago } from "@repo/db";
 
 import type { BillingDashboardQueryDto } from "./dashboard.validator.js";
 
@@ -138,7 +132,7 @@ const buildBillingWhere = (
   return where;
 };
 
-const invoiceSelect = (abonoMovementTypeId: null | number) =>
+const invoiceSelect = () =>
   ({
     FGId: true,
     FGNro: true,
@@ -152,9 +146,7 @@ const invoiceSelect = (abonoMovementTypeId: null | number) =>
     cltemae: { select: { CRazonSocial: true, CNombreCliente: true } },
     vendedor: { select: { VNombre: true } },
     movCXC: {
-      where: abonoMovementTypeId
-        ? { MCTipoMovimientoId: abonoMovementTypeId }
-        : undefined,
+      where: { MCMovementType: MovCXCType.PAYMENT },
       orderBy: { MCFecha: "desc" },
       select: { MCTipoPago: true, MCValor: true, MCFecha: true },
     },
@@ -163,19 +155,11 @@ const invoiceSelect = (abonoMovementTypeId: null | number) =>
 export const getBillingDashboard = async (
   params: BillingDashboardParams,
 ): Promise<BillingDashboardResponse> => {
-  const { page, pageSize, organizationId } = params;
+  const { page, pageSize } = params;
   const skip = (page - 1) * pageSize;
 
-  const abonoType = await prisma.tmovkar.findFirst({
-    where: {
-      TOrganizationId: organizationId,
-      TProposito: TipoPropositoMovkar.ABONO,
-    },
-    select: { TId: true },
-  });
-  const abonoMovementTypeId = abonoType?.TId ?? null;
   const where = buildBillingWhere(params);
-  const select = invoiceSelect(abonoMovementTypeId);
+  const select = invoiceSelect();
 
   // KPI/chart aggregations (revenue, status counts, per-month series, filter
   // options) need every matching invoice: months are grouped by display label,

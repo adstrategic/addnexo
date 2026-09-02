@@ -17,11 +17,15 @@ export {
 
 export {
   listPurchaseOrdersParamsSchema,
+  purchaseOrderDetailSchema,
+  purchaseOrderListItemSchema,
   purchaseOrderResponseSchema,
   purchaseOrderItemResponseSchema,
   purchaseOrderStatusSchema,
   purchaseOrderTipoSchema,
   type ListPurchaseOrdersParams,
+  type PurchaseOrderDetail,
+  type PurchaseOrderListItem,
   type PurchaseOrderResponse,
   type PurchaseOrderItemResponse,
   type PurchaseOrderListResponse,

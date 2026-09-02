@@ -4,6 +4,7 @@ import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { cityResponseSchema } from "@/features/geography/schemas/cities.schema";
 import {
   estadoInvoiceSchema,
+  movCxcTypeSchema,
   tipoPagoSchema,
 } from "@/features/invoices/schemas/invoices-response.schema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
@@ -42,14 +43,6 @@ const movCxcCheckPaymentSchema = z
     CHPNumeroCheque: z.string(),
     CHPFechaCheque: nullableApiDate,
     bank: bankResponseSchema.nullish(),
-  })
-  .loose();
-
-const movCxcTipoMovimientoSchema = z
-  .object({
-    TId: z.number().int().optional(),
-    TProposito: z.string().optional(),
-    TDescripcion: z.string().optional(),
   })
   .loose();
 
@@ -94,7 +87,7 @@ export const movCxcNoteResponseSchema = z
     MCValor: z.coerce.number(),
     MCTipoPago: tipoPagoSchema,
     MCFecha: nullableApiDate,
-    tipoMovimiento: movCxcTipoMovimientoSchema,
+    MCMovementType: movCxcTypeSchema,
     facturag: movCxcNoteInvoiceSchema,
     walletPayment: movCxcWalletPaymentSchema.nullish(),
     creditCardPayment: movCxcCreditCardPaymentSchema.nullish(),

@@ -1,4 +1,5 @@
 import { prisma, type Prisma, TipoPropositoMovkar } from "@repo/db";
+import { z } from "zod";
 
 import {
   EntityNotFoundError,
@@ -7,6 +8,7 @@ import {
 import { FieldValidationError } from "../../errors/EntityErrors.js";
 import {
   ActualizarTipoMovimientoDto,
+  inventoryAdjustmentRefinement,
   TipoMovimientoDto,
 } from "./tmovkar.validator.js";
 
@@ -120,7 +122,6 @@ export const createTipoMovimiento = async (
     const created = await tx.tmovkar.create({
       data: {
         ...data,
-        TValor: 1,
         TOrganizationId: organizationId,
         TOrgSecuencia: siguienteSecuencial,
         usuario,
@@ -187,22 +188,27 @@ export const updateTipoMovimiento = async (
   }
 
   // Un ajuste de inventario es excluyente: valida contra el registro resultante,
-  // ya que el payload parcial por sí solo no garantiza la regla.
-  const resultante = { ...actual, ...data };
-  if (
-    resultante.TAjusteInventario &&
-    (resultante.TRequiere ||
-      resultante.TPedido ||
-      resultante.TFactura ||
-      resultante.TProv ||
-      resultante.TCliente ||
-      resultante.TRecalcular ||
-      !resultante.TAfecta ||
-      resultante.TProposito != null)
-  ) {
-    throw new EntityValidationError(
-      "An inventory adjustment type must affect inventory, cannot have requirement or recalculation options enabled, and cannot have a purpose assigned.",
-    );
+  // ya que el payload parcial por sí solo no garantiza la regla. Reutiliza el
+  // mismo refinement que usa la creación, así los errores por campo coinciden.
+  const resultado = z
+    .object({})
+    .loose()
+    .superRefine(inventoryAdjustmentRefinement)
+    .safeParse({ ...actual, ...data });
+
+  if (!resultado.success) {
+    const fields: Record<string, string[]> = {};
+    for (const issue of resultado.error.issues) {
+      const field = String(issue.path[0]);
+      (fields[field] ??= []).push(issue.message);
+    }
+    throw new FieldValidationError({
+      message:
+        "An inventory adjustment type must affect inventory, cannot have requirement or recalculation options enabled, and cannot have a purpose assigned.",
+      fields,
+      statusCode: 400,
+      code: "ERR_VALID",
+    });
   }
 
   return prisma.tmovkar.update({ where: { TId: id }, data });
@@ -220,7 +226,34 @@ export const deleteTipoMovimiento = async (
     );
   }
 
-  // Intentar borrar; si hay FK en MOVKAR, Prisma lanzará error (se debe manejar arriba)
+  // Un tipo con propósito es cableado del sistema: borrarlo rompe el flujo que
+  // lo resuelve (facturación, recepciones, devoluciones) sin aviso previo.
+  if (actual.TProposito !== null) {
+    throw new EntityValidationError(
+      `This movement type is wired to the ${actual.TProposito} purpose and cannot be deleted. Reassign the purpose first by deleting or replacing the configuration that uses it.`,
+    );
+  }
+
+  // Comprobar referencias antes de borrar: la violación de FK de Prisma no da
+  // un mensaje accionable.
+  const [movimientos, itemsDespacho] = await prisma.$transaction([
+    prisma.movkar.count({ where: { MVTipoMovimientoId: id } }),
+    prisma.dispatchOrderU.count({ where: { DOUTipoMovimientoId: id } }),
+  ]);
+
+  if (movimientos > 0 || itemsDespacho > 0) {
+    const referencias = [
+      movimientos > 0 && `${movimientos} inventory movement(s)`,
+      itemsDespacho > 0 && `${itemsDespacho} dispatch order item(s)`,
+    ]
+      .filter(Boolean)
+      .join(" and ");
+
+    throw new EntityValidationError(
+      `This movement type cannot be deleted because it is used by ${referencias}.`,
+    );
+  }
+
   return prisma.tmovkar.delete({ where: { TId: id } });
 };
 

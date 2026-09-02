@@ -18,7 +18,8 @@
     "dev": {
       "dependsOn": ["^db:generate"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "env": ["PUPPETEER_*", "PORT", "PDF_SERVICE_*"]
     },
     "test": {
       "outputs": [],

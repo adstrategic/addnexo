@@ -27,6 +27,7 @@ import { MovementTypeMobileCard } from "./MovementTypeMobileCard";
 import { MovementTypeRowActions } from "./MovementTypeRowActions";
 import { MovementTypeTableSkeleton } from "./MovementTypeTableSkeleton";
 import {
+  formatPurpose,
   getBooleanBadgeVariant,
   getBooleanDisplayText,
   getMovementTypeDescription,
@@ -169,8 +170,7 @@ export function MovementTypeTable({
                 <TableHead>Class</TableHead>
                 <TableHead>Abbrev.</TableHead>
                 <TableHead>Affects</TableHead>
-                <TableHead>Order</TableHead>
-                <TableHead>Invoice</TableHead>
+                <TableHead>Purpose</TableHead>
                 <TableHead>Supplier</TableHead>
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
@@ -206,18 +206,13 @@ export function MovementTypeTable({
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant={getBooleanBadgeVariant(movementType.TPedido)}
-                    >
-                      {getBooleanDisplayText(movementType.TPedido)}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={getBooleanBadgeVariant(movementType.TFactura)}
-                    >
-                      {getBooleanDisplayText(movementType.TFactura)}
-                    </Badge>
+                    {movementType.TProposito ? (
+                      <Badge variant="outline">
+                        {formatPurpose(movementType.TProposito)}
+                      </Badge>
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
                   </TableCell>
                   <TableCell>
                     <Badge

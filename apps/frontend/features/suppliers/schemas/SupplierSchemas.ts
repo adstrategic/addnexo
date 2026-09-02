@@ -79,6 +79,9 @@ export const supplierResponseSchema = supplierFormSchema.extend({
   }),
 });
 
+export const supplierResponseSchemaWithoutCity = supplierResponseSchema.omit({
+  ciudad: true,
+});
 export const supplierResponseListSchema = z.object({
   data: z.array(supplierResponseSchema),
   pagination: paginationMetaSchema,

@@ -99,6 +99,48 @@ export function ConfigurationFields({
           )}
         />
 
+        {/* Requires Supplier */}
+        <Controller
+          control={control}
+          name="TProv"
+          render={({ field, fieldState }) => (
+            <Field className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+              <FieldContent>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  disabled={isLoading || tAjusteInventario}
+                />
+              </FieldContent>
+              <div className="space-y-1 leading-none">
+                <FieldLabel>Requires Supplier</FieldLabel>
+              </div>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        {/* Requires Customer */}
+        <Controller
+          control={control}
+          name="TCliente"
+          render={({ field, fieldState }) => (
+            <Field className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+              <FieldContent>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  disabled={isLoading || tAjusteInventario}
+                />
+              </FieldContent>
+              <div className="space-y-1 leading-none">
+                <FieldLabel>Requires Customer</FieldLabel>
+              </div>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
         {/* Inventory Adjustment */}
         <Controller
           control={control}
@@ -116,11 +158,8 @@ export function ConfigurationFields({
                       // disable every other behavior flag, and clear purpose
                       setValue("TAfecta", true, { shouldDirty: true });
                       setValue("TRecalcular", false, { shouldDirty: true });
-                      setValue("TPedido", false, { shouldDirty: true });
-                      setValue("TFactura", false, { shouldDirty: true });
                       setValue("TProv", false, { shouldDirty: true });
                       setValue("TCliente", false, { shouldDirty: true });
-                      setValue("TRequiere", false, { shouldDirty: true });
                       setValue("TProposito", null, { shouldDirty: true });
                     }
                   }}

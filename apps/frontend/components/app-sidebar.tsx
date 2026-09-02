@@ -17,6 +17,7 @@ import {
   Package,
   Home,
   ShoppingCart,
+  ClipboardList,
   Store,
   LucideHandCoins,
   ReceiptIcon,
@@ -105,8 +106,13 @@ const sidebarConfig: SidebarGroupConfig[] = [
     color: "text-cyan-400",
     items: [
       {
-        path: "/accounts-payable",
-        label: "Accounts Payable",
+        path: "/purchase-orders",
+        label: "Purchase Orders",
+        icon: ClipboardList,
+      },
+      {
+        path: "/payable-invoices",
+        label: "Payable Invoices",
         icon: CreditCard,
       },
     ],
@@ -121,6 +127,11 @@ const sidebarConfig: SidebarGroupConfig[] = [
       { path: "/inventory-groups", label: "Inventory Groups", icon: Boxes },
       { path: "/measurement-types", label: "Measurement types", icon: Gauge },
       { path: "/catalog", label: "Catalog", icon: NotepadText },
+      {
+        path: "/expense-catalog",
+        label: "Expense Catalog",
+        icon: ReceiptIcon,
+      },
       { path: "/movement-types", label: "Movement types", icon: Truck },
       { path: "/movements", label: "Movements", icon: TrendingUp },
       { path: "/suppliers", label: "Suppliers", icon: FileUser },

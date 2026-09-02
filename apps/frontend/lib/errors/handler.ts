@@ -97,3 +97,25 @@ export function handleApiError(error: unknown): never {
     error,
   );
 }
+
+/**
+ * `handleApiError` for requests made with `responseType: "blob"`.
+ *
+ * Axios hands back the error body as a Blob on those requests, so the unified
+ * `{ code, message, statusCode }` envelope is unreadable and a 400 surfaces as
+ * "Request failed with status 400" instead of the backend's message. Decoding
+ * a Blob needs `await`, which is why this is a separate async function rather
+ * than a branch inside the synchronous `handleApiError`.
+ */
+export async function handleApiBlobError(error: unknown): Promise<never> {
+  if (error instanceof AxiosError && error.response?.data instanceof Blob) {
+    const text = await error.response.data.text().catch(() => "");
+    try {
+      error.response.data = JSON.parse(text);
+    } catch {
+      // Not JSON (a truncated PDF, a proxy's HTML error page): leave the body
+      // alone and let the generic HTTP branch report the status.
+    }
+  }
+  return handleApiError(error);
+}

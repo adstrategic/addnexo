@@ -55,13 +55,16 @@ export async function buildPurchaseOrderPdfPayload(
     // line amount on its own.
     const quantity = Number(item.POUCantidad ?? 1);
     const unitPrice = Number(item.POUValorUnitario ?? 0);
-    // A MAIN line names its catalog product; a SECONDARY line has none and
-    // carries its own free-text description. An empty product name falls back
-    // too, so `??` is not enough here.
-    const productName = item.invcaruni?.CKDescripcion.trim() ?? "";
+    // A MAIN line names its catalog product (`invcaruni`); a SECONDARY line
+    // names its expense-catalog item (`catalogoGastos`). One of the two is
+    // always present by construction.
+    const lineName =
+      item.invcaruni?.CKDescripcion ??
+      item.catalogoGastos?.CGDescripcion ??
+      "";
     return {
       amount: quantity * unitPrice,
-      description: productName.length > 0 ? productName : item.POUDescripcion,
+      description: lineName,
       index: index + 1,
       quantity,
       unitPrice,

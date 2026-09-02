@@ -567,18 +567,23 @@ model Movkar {
   @@schema("business")
 }
 
+/// System wiring for the inventory movement catalog: it lets business code
+/// resolve "the movement type this organization uses for X" without hardcoding
+/// an id. Nullable and unique per organization, immutable once assigned.
+///
+/// Accounts-receivable and accounts-payable movement kinds are deliberately
+/// absent — they never touch inventory, so they live as MovCXCType / MovCXPType
+/// on their own ledger tables instead.
 enum TipoPropositoMovkar {
   DISPATCH_ORDER
   DISPATCH_ORDER_DEVOLUCION
   DISPATCH_ORDER_ANULACION
   FACTURA_DEVOLUCION
-  NOTA_CREDITO
-  NOTA_CREDITO_CON_DEVOLUCION
-  NOTA_DEBITO
-  ABONO
   // Inbound entry created when a package list (physical reception) is registered
   // against a MAIN purchase order. Costed at the PO's negotiated unit price.
   PURCHASE_ORDER
+  // Stock exit for goods written off on a quality loss.
+  PERDIDA_CALIDAD
 
   @@schema("business")
 }
@@ -593,12 +598,8 @@ model Tmovkar {
   TClase            Int
   TDescripcion      String               @db.VarChar(30)
   TAbreviatura      String               @db.VarChar(10)
-  TValor            Int
   TAjusteInventario Boolean              @default(false)
   TAfecta           Boolean              @default(true)
-  TRequiere         Boolean              @default(false)
-  TPedido           Boolean              @default(false)
-  TFactura          Boolean              @default(false)
   TProv             Boolean              @default(false)
   TCliente          Boolean              @default(false)
   TRecalcular       Boolean              @default(false)
@@ -612,7 +613,6 @@ model Tmovkar {
 
   movkar         Movkar[]
   dispatchOrderU DispatchOrderU[]
-  movCXC         MovCXC[]
 
   @@unique([TOrganizationId, TOrgSecuencia])
   @@unique([TOrganizationId, TProposito])
@@ -1461,11 +1461,24 @@ model Facturag {
   @@schema("business")
 }
 
+/// What a mov_cxc row represents. Replaces the old Tmovkar FK: these rows
+/// never touch inventory, so they have no business pointing at the inventory
+/// movement catalog.
+enum MovCXCType {
+  PAYMENT
+  DEBIT_NOTE
+  CREDIT_NOTE
+  CREDIT_NOTE_WITH_RETURN
+
+  @@schema("business")
+}
+
 model MovCXC {
-  MCId               Int    @id @default(autoincrement())
-  MCOrganizationId   String
-  MCFacturaId        Int
-  MCTipoMovimientoId Int
+  MCId             Int    @id @default(autoincrement())
+  MCOrganizationId String
+  MCFacturaId      Int
+
+  MCMovementType MovCXCType
 
   MCNro          Int
   MCNroDocumento String
@@ -1482,7 +1495,6 @@ model MovCXC {
   // Relaciones
   organization       Organization @relation(fields: [MCOrganizationId], references: [id])
   facturag           Facturag     @relation(fields: [MCFacturaId], references: [FGId])
-  tipoMovimiento     Tmovkar      @relation(fields: [MCTipoMovimientoId], references: [TId])
   facturaReturnItems Facturau[]
 
   // Payment details relations (one-to-one, optional)
@@ -1492,6 +1504,7 @@ model MovCXC {
   checkPayment      CheckPayment?
 
   @@unique([MCOrganizationId, MCFacturaId, MCSecuencia])
+  @@index([MCOrganizationId, MCMovementType])
   @@map("mov_cxc")
   @@schema("business")
 }
@@ -2180,6 +2193,10 @@ model PurchaseOrderG {
   POGTerminoVenta        String? @db.VarChar(50)
   POGTerminosNegociacion String? @db.VarChar(50)
 
+  // Nota de texto libre impresa en el documento de liquidación. Solo editable
+  // una vez el lote está totalmente liquidado; ver api/liquidation/liquidation.service.ts
+  POGLiquidationNotes String? @db.VarChar(1000)
+
   // Auditoria
   creadoOModificado DateTime @default(now())
   usuario           String   @db.VarChar(50)
@@ -2493,10 +2510,7 @@ model PayableInvoicePurchaseOrder {
 // financial balance adjustments only.
 // ============================================
 
-// Deliberately NOT a mirror of MovCXC's Tmovkar FK. CXP rows never touch
-// inventory, so pointing them at the inventory-movement catalog would be
-// semantically wrong and would require seeding movement types per organization
-// that no kardex path ever reads.
+/// What a mov_cxp row represents. Accounts-payable mirror of MovCXCType.
 enum MovCXPType {
   PAYMENT
   CREDIT_NOTE

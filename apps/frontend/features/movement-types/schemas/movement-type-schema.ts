@@ -22,7 +22,7 @@ export const movementTypeFormSchema = z.object({
   TDescripcion: z
     .string()
     .min(1, "Description is required")
-    .max(50, "Description cannot exceed 50 characters"),
+    .max(30, "Description cannot exceed 30 characters"),
 
   TAbreviatura: z
     .string()
@@ -34,11 +34,8 @@ export const movementTypeFormSchema = z.object({
 
   // Boolean configuration fields
   TAfecta: z.boolean().default(true),
-  TPedido: z.boolean().default(false),
-  TFactura: z.boolean().default(false),
   TProv: z.boolean().default(false),
   TCliente: z.boolean().default(false),
-  TRequiere: z.boolean().default(false),
   TRecalcular: z.boolean().default(false),
   TAjusteInventario: z.boolean().default(false),
 });
@@ -63,11 +60,8 @@ export function transformFromApiFormat(
     TDescripcion: apiData.TDescripcion,
     TAbreviatura: apiData.TAbreviatura,
     TAfecta: apiData.TAfecta,
-    TPedido: apiData.TPedido,
-    TFactura: apiData.TFactura,
     TProv: apiData.TProv,
     TCliente: apiData.TCliente,
-    TRequiere: apiData.TRequiere,
     TRecalcular: apiData.TRecalcular,
     TAjusteInventario: apiData.TAjusteInventario,
     // Include TProposito only if it's null/undefined (can be assigned)

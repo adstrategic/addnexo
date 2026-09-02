@@ -7070,12 +7070,8 @@ export const TmovkarScalarFieldEnum = {
   TClase: 'TClase',
   TDescripcion: 'TDescripcion',
   TAbreviatura: 'TAbreviatura',
-  TValor: 'TValor',
   TAjusteInventario: 'TAjusteInventario',
   TAfecta: 'TAfecta',
-  TRequiere: 'TRequiere',
-  TPedido: 'TPedido',
-  TFactura: 'TFactura',
   TProv: 'TProv',
   TCliente: 'TCliente',
   TRecalcular: 'TRecalcular',
@@ -7529,7 +7525,7 @@ export const MovCXCScalarFieldEnum = {
   MCId: 'MCId',
   MCOrganizationId: 'MCOrganizationId',
   MCFacturaId: 'MCFacturaId',
-  MCTipoMovimientoId: 'MCTipoMovimientoId',
+  MCMovementType: 'MCMovementType',
   MCNro: 'MCNro',
   MCNroDocumento: 'MCNroDocumento',
   MCDescripcion: 'MCDescripcion',
@@ -7980,6 +7976,7 @@ export const PurchaseOrderGScalarFieldEnum = {
   POGTerminosPago: 'POGTerminosPago',
   POGTerminoVenta: 'POGTerminoVenta',
   POGTerminosNegociacion: 'POGTerminosNegociacion',
+  POGLiquidationNotes: 'POGLiquidationNotes',
   creadoOModificado: 'creadoOModificado',
   usuario: 'usuario'
 } as const
@@ -8502,6 +8499,20 @@ export type EnumEstadoFacturaFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'EstadoFactura[]'
  */
 export type ListEnumEstadoFacturaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstadoFactura[]'>
+    
+
+
+/**
+ * Reference to a field of type 'MovCXCType'
+ */
+export type EnumMovCXCTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MovCXCType'>
+    
+
+
+/**
+ * Reference to a field of type 'MovCXCType[]'
+ */
+export type ListEnumMovCXCTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MovCXCType[]'>
     
 
 

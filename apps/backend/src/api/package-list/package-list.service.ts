@@ -157,7 +157,11 @@ export const registerPackageList = async (
             POGOrgSecuencia: purchaseOrderSecuencia,
           },
         },
-        include: { purchaseOrderU: true },
+        include: {
+          purchaseOrderU: {
+            include: { invcaruni: { select: { CKDescripcion: true } } },
+          },
+        },
       });
       if (!purchaseOrder) {
         throw new EntityNotFoundError("Purchase order not found");
@@ -204,7 +208,7 @@ export const registerPackageList = async (
         }
         if (item.POUInvcaruniId == null) {
           throw new EntityValidationError(
-            `Purchase order item "${item.POUDescripcion}" has no product; only product lines can be received`,
+            `Purchase order line #${String(item.POUNro)} has no product; only product lines can be received`,
           );
         }
         // The reception is COSTED at the negotiated price, so it must exist.
@@ -213,7 +217,7 @@ export const registerPackageList = async (
         const vrUnitario = Number(item.POUValorUnitario ?? 0);
         if (!(vrUnitario > 0)) {
           throw new EntityValidationError(
-            `Purchase order item "${item.POUDescripcion}" has no unit price; set the price on the purchase order before receiving`,
+            `Purchase order item "${item.invcaruni?.CKDescripcion ?? `#${String(item.POUNro)}`}" has no unit price; set the price on the purchase order before receiving`,
           );
         }
         return { line, item, invcaruniId: item.POUInvcaruniId, vrUnitario };
@@ -313,7 +317,7 @@ export const registerPackageList = async (
             PLUPurchaseOrderUId: item.POUId,
             PLUInvcaruniId: invcaruniId,
             PLUNro: nro,
-            PLUDescripcion: item.POUDescripcion,
+            PLUDescripcion: item.invcaruni?.CKDescripcion ?? "",
             PLUCantidad: line.cantidad,
             PLUMovkarId: movimiento.MVId,
             usuario,

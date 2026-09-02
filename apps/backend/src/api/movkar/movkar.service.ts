@@ -257,8 +257,6 @@ export const obtenerMovimientoPorSecuencial = async (
           TTipo: true,
           TAfecta: true,
           TProv: true,
-          TPedido: true,
-          TFactura: true,
         },
       },
       invcaruni: {

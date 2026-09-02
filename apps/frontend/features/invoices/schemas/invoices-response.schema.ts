@@ -1,7 +1,6 @@
 import { bankResponseSchema } from "@/features/banks/schemas/BankSchema";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { cityResponseSchema } from "@/features/geography";
-import { TipoPropositoMovkar } from "@/features/movement-types";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
 import { prismaDateOnlySchema } from "@/lib/date.schema";
 import { z } from "zod";
@@ -101,12 +100,21 @@ const serverCheckPaymentSchema = z
   })
   .loose();
 
-/** Movement type (Prisma `Tmovkar`) relation as read on a CXC movement. */
-const serverMovCxcTipoMovimientoSchema = z
-  .object({
-    TProposito: z.enum(TipoPropositoMovkar).nullish(),
-  })
-  .loose();
+/** What a mov_cxc row represents. Mirrors the backend MovCXCType enum. */
+export const MovCXCType = {
+  PAYMENT: "PAYMENT",
+  DEBIT_NOTE: "DEBIT_NOTE",
+  CREDIT_NOTE: "CREDIT_NOTE",
+  CREDIT_NOTE_WITH_RETURN: "CREDIT_NOTE_WITH_RETURN",
+} as const;
+export type MovCXCType = (typeof MovCXCType)[keyof typeof MovCXCType];
+
+export const movCxcTypeSchema = z.enum([
+  "PAYMENT",
+  "DEBIT_NOTE",
+  "CREDIT_NOTE",
+  "CREDIT_NOTE_WITH_RETURN",
+]);
 
 /** CXC movement (Prisma `MovCXC`, serialized). */
 export const serverMovCxcSchema = z
@@ -120,8 +128,8 @@ export const serverMovCxcSchema = z
     MCTipoPago: tipoPagoSchema.optional(),
     MCFecha: prismaDate.optional(),
     MCSecuencia: z.number().int().optional(),
+    MCMovementType: movCxcTypeSchema,
     // Relations
-    tipoMovimiento: serverMovCxcTipoMovimientoSchema.nullish(),
     walletPayment: serverWalletPaymentSchema.nullish(),
     creditCardPayment: serverCreditCardPaymentSchema.nullish(),
     transferPayment: serverTransferPaymentSchema.nullish(),

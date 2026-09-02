@@ -2,13 +2,13 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Building2, Calendar, ClipboardList, Tag } from "lucide-react";
 import { formatearFecha } from "@/lib/utils";
-import type { PurchaseOrderResponse } from "../schemas/purchase-order-response.schema";
+import type { PurchaseOrderListItem } from "../schemas/purchase-order-response.schema";
 import { purchaseOrderUtils } from "../lib/utils";
 import { PurchaseOrderRowActions } from "./PurchaseOrderRowActions";
 import { PurchaseOrderStatusBadge } from "./PurchaseOrderStatusBadge";
 
 interface PurchaseOrderMobileCardProps {
-  purchaseOrder: PurchaseOrderResponse;
+  purchaseOrder: PurchaseOrderListItem;
   onDelete?: (payload: { sequence: number; number: number }) => void;
 }
 

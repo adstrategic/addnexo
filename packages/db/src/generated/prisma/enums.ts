@@ -22,11 +22,8 @@ export const TipoPropositoMovkar = {
   DISPATCH_ORDER_DEVOLUCION: 'DISPATCH_ORDER_DEVOLUCION',
   DISPATCH_ORDER_ANULACION: 'DISPATCH_ORDER_ANULACION',
   FACTURA_DEVOLUCION: 'FACTURA_DEVOLUCION',
-  NOTA_CREDITO: 'NOTA_CREDITO',
-  NOTA_CREDITO_CON_DEVOLUCION: 'NOTA_CREDITO_CON_DEVOLUCION',
-  NOTA_DEBITO: 'NOTA_DEBITO',
-  ABONO: 'ABONO',
-  PURCHASE_ORDER: 'PURCHASE_ORDER'
+  PURCHASE_ORDER: 'PURCHASE_ORDER',
+  PERDIDA_CALIDAD: 'PERDIDA_CALIDAD'
 } as const
 
 export type TipoPropositoMovkar = (typeof TipoPropositoMovkar)[keyof typeof TipoPropositoMovkar]
@@ -128,6 +125,16 @@ export const TipoPago = {
 } as const
 
 export type TipoPago = (typeof TipoPago)[keyof typeof TipoPago]
+
+
+export const MovCXCType = {
+  PAYMENT: 'PAYMENT',
+  DEBIT_NOTE: 'DEBIT_NOTE',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  CREDIT_NOTE_WITH_RETURN: 'CREDIT_NOTE_WITH_RETURN'
+} as const
+
+export type MovCXCType = (typeof MovCXCType)[keyof typeof MovCXCType]
 
 
 export const EstadoPurchaseOrder = {

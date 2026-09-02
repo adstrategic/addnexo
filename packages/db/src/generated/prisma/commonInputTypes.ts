@@ -589,6 +589,23 @@ export type EnumEstadoFacturaWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumEstadoFacturaFilter<$PrismaModel>
 }
 
+export type EnumMovCXCTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MovCXCType | Prisma.EnumMovCXCTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel> | $Enums.MovCXCType
+}
+
+export type EnumMovCXCTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MovCXCType | Prisma.EnumMovCXCTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMovCXCTypeWithAggregatesFilter<$PrismaModel> | $Enums.MovCXCType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel>
+}
+
 export type EnumTipoPurchaseOrderFilter<$PrismaModel = never> = {
   equals?: $Enums.TipoPurchaseOrder | Prisma.EnumTipoPurchaseOrderFieldRefInput<$PrismaModel>
   in?: $Enums.TipoPurchaseOrder[] | Prisma.ListEnumTipoPurchaseOrderFieldRefInput<$PrismaModel>
@@ -1206,6 +1223,23 @@ export type NestedEnumEstadoFacturaWithAggregatesFilter<$PrismaModel = never> = 
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumEstadoFacturaFilter<$PrismaModel>
   _max?: Prisma.NestedEnumEstadoFacturaFilter<$PrismaModel>
+}
+
+export type NestedEnumMovCXCTypeFilter<$PrismaModel = never> = {
+  equals?: $Enums.MovCXCType | Prisma.EnumMovCXCTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel> | $Enums.MovCXCType
+}
+
+export type NestedEnumMovCXCTypeWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MovCXCType | Prisma.EnumMovCXCTypeFieldRefInput<$PrismaModel>
+  in?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MovCXCType[] | Prisma.ListEnumMovCXCTypeFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMovCXCTypeWithAggregatesFilter<$PrismaModel> | $Enums.MovCXCType
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMovCXCTypeFilter<$PrismaModel>
 }
 
 export type NestedEnumTipoPurchaseOrderFilter<$PrismaModel = never> = {

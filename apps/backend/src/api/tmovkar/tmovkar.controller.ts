@@ -4,11 +4,9 @@ import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./tmovkar.service.js";
 import {
   ActualizarTipoMovimientoDto,
+  listTiposMovimientoSchema,
   TipoMovimientoDto,
 } from "./tmovkar.validator.js";
-
-// Server-defined page size; the client does not send a limit for now
-const TIPOS_MOVIMIENTO_LIMIT = 50;
 
 export const listTiposMovimientoHandler = async (
   req: Request,
@@ -16,11 +14,10 @@ export const listTiposMovimientoHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const { page = 1, search } = req.query as { page?: string; search?: string };
-  const limit = TIPOS_MOVIMIENTO_LIMIT;
+  const { page, limit, search } = listTiposMovimientoSchema.parse(req.query);
 
   const { tipos, total } = await service.listTiposMovimiento({
-    page: Number(page),
+    page,
     limit,
     search,
     organizationId,
@@ -29,8 +26,8 @@ export const listTiposMovimientoHandler = async (
   res.status(200).json({
     data: tipos,
     pagination: {
-      page: Number(page),
-      limit: limit,
+      page,
+      limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),
     },

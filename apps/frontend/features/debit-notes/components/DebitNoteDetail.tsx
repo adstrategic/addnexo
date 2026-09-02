@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { invoiceUtils } from "@/features/invoices";
 import { InvoiceStatusBadge } from "@/features/invoices/components/InvoiceStatusBadge";
+import { MOV_CXC_TYPE_LABELS } from "@/features/invoices/lib/movement-type-labels";
 
 interface DebitNoteDetailProps {
   debitNoteSequence: string;
@@ -80,7 +81,7 @@ export function DebitNoteDetail({ debitNoteSequence }: DebitNoteDetailProps) {
             },
             {
               label: "Movement Type",
-              value: debitNote.tipoMovimiento?.TDescripcion ?? "—",
+              value: MOV_CXC_TYPE_LABELS[debitNote.MCMovementType] ?? "—",
               icon: <FileText className="h-4 w-4 text-muted-foreground" />,
             },
           ],

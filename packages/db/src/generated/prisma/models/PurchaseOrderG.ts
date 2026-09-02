@@ -65,6 +65,7 @@ export type PurchaseOrderGMinAggregateOutputType = {
   POGTerminosPago: string | null
   POGTerminoVenta: string | null
   POGTerminosNegociacion: string | null
+  POGLiquidationNotes: string | null
   creadoOModificado: Date | null
   usuario: string | null
 }
@@ -90,6 +91,7 @@ export type PurchaseOrderGMaxAggregateOutputType = {
   POGTerminosPago: string | null
   POGTerminoVenta: string | null
   POGTerminosNegociacion: string | null
+  POGLiquidationNotes: string | null
   creadoOModificado: Date | null
   usuario: string | null
 }
@@ -115,6 +117,7 @@ export type PurchaseOrderGCountAggregateOutputType = {
   POGTerminosPago: number
   POGTerminoVenta: number
   POGTerminosNegociacion: number
+  POGLiquidationNotes: number
   creadoOModificado: number
   usuario: number
   _all: number
@@ -160,6 +163,7 @@ export type PurchaseOrderGMinAggregateInputType = {
   POGTerminosPago?: true
   POGTerminoVenta?: true
   POGTerminosNegociacion?: true
+  POGLiquidationNotes?: true
   creadoOModificado?: true
   usuario?: true
 }
@@ -185,6 +189,7 @@ export type PurchaseOrderGMaxAggregateInputType = {
   POGTerminosPago?: true
   POGTerminoVenta?: true
   POGTerminosNegociacion?: true
+  POGLiquidationNotes?: true
   creadoOModificado?: true
   usuario?: true
 }
@@ -210,6 +215,7 @@ export type PurchaseOrderGCountAggregateInputType = {
   POGTerminosPago?: true
   POGTerminoVenta?: true
   POGTerminosNegociacion?: true
+  POGLiquidationNotes?: true
   creadoOModificado?: true
   usuario?: true
   _all?: true
@@ -322,6 +328,7 @@ export type PurchaseOrderGGroupByOutputType = {
   POGTerminosPago: string | null
   POGTerminoVenta: string | null
   POGTerminosNegociacion: string | null
+  POGLiquidationNotes: string | null
   creadoOModificado: Date
   usuario: string
   _count: PurchaseOrderGCountAggregateOutputType | null
@@ -370,6 +377,7 @@ export type PurchaseOrderGWhereInput = {
   POGTerminosPago?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminoVenta?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminosNegociacion?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
+  POGLiquidationNotes?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   creadoOModificado?: Prisma.DateTimeFilter<"PurchaseOrderG"> | Date | string
   usuario?: Prisma.StringFilter<"PurchaseOrderG"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -404,6 +412,7 @@ export type PurchaseOrderGOrderByWithRelationInput = {
   POGTerminosPago?: Prisma.SortOrderInput | Prisma.SortOrder
   POGTerminoVenta?: Prisma.SortOrderInput | Prisma.SortOrder
   POGTerminosNegociacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  POGLiquidationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -443,6 +452,7 @@ export type PurchaseOrderGWhereUniqueInput = Prisma.AtLeast<{
   POGTerminosPago?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminoVenta?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminosNegociacion?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
+  POGLiquidationNotes?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   creadoOModificado?: Prisma.DateTimeFilter<"PurchaseOrderG"> | Date | string
   usuario?: Prisma.StringFilter<"PurchaseOrderG"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -477,6 +487,7 @@ export type PurchaseOrderGOrderByWithAggregationInput = {
   POGTerminosPago?: Prisma.SortOrderInput | Prisma.SortOrder
   POGTerminoVenta?: Prisma.SortOrderInput | Prisma.SortOrder
   POGTerminosNegociacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  POGLiquidationNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   _count?: Prisma.PurchaseOrderGCountOrderByAggregateInput
@@ -510,6 +521,7 @@ export type PurchaseOrderGScalarWhereWithAggregatesInput = {
   POGTerminosPago?: Prisma.StringNullableWithAggregatesFilter<"PurchaseOrderG"> | string | null
   POGTerminoVenta?: Prisma.StringNullableWithAggregatesFilter<"PurchaseOrderG"> | string | null
   POGTerminosNegociacion?: Prisma.StringNullableWithAggregatesFilter<"PurchaseOrderG"> | string | null
+  POGLiquidationNotes?: Prisma.StringNullableWithAggregatesFilter<"PurchaseOrderG"> | string | null
   creadoOModificado?: Prisma.DateTimeWithAggregatesFilter<"PurchaseOrderG"> | Date | string
   usuario?: Prisma.StringWithAggregatesFilter<"PurchaseOrderG"> | string
 }
@@ -530,6 +542,7 @@ export type PurchaseOrderGCreateInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -564,6 +577,7 @@ export type PurchaseOrderGUncheckedCreateInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -589,6 +603,7 @@ export type PurchaseOrderGUpdateInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -623,6 +638,7 @@ export type PurchaseOrderGUncheckedUpdateInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -653,6 +669,7 @@ export type PurchaseOrderGCreateManyInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -673,6 +690,7 @@ export type PurchaseOrderGUpdateManyMutationInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -698,6 +716,7 @@ export type PurchaseOrderGUncheckedUpdateManyInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -748,6 +767,7 @@ export type PurchaseOrderGCountOrderByAggregateInput = {
   POGTerminosPago?: Prisma.SortOrder
   POGTerminoVenta?: Prisma.SortOrder
   POGTerminosNegociacion?: Prisma.SortOrder
+  POGLiquidationNotes?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -782,6 +802,7 @@ export type PurchaseOrderGMaxOrderByAggregateInput = {
   POGTerminosPago?: Prisma.SortOrder
   POGTerminoVenta?: Prisma.SortOrder
   POGTerminosNegociacion?: Prisma.SortOrder
+  POGLiquidationNotes?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -807,6 +828,7 @@ export type PurchaseOrderGMinOrderByAggregateInput = {
   POGTerminosPago?: Prisma.SortOrder
   POGTerminoVenta?: Prisma.SortOrder
   POGTerminosNegociacion?: Prisma.SortOrder
+  POGLiquidationNotes?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -1091,6 +1113,7 @@ export type PurchaseOrderGCreateWithoutOrganizationInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   mproved: Prisma.MprovedCreateNestedOneWithoutPurchaseOrdersInput
@@ -1123,6 +1146,7 @@ export type PurchaseOrderGUncheckedCreateWithoutOrganizationInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1182,6 +1206,7 @@ export type PurchaseOrderGScalarWhereInput = {
   POGTerminosPago?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminoVenta?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   POGTerminosNegociacion?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
+  POGLiquidationNotes?: Prisma.StringNullableFilter<"PurchaseOrderG"> | string | null
   creadoOModificado?: Prisma.DateTimeFilter<"PurchaseOrderG"> | Date | string
   usuario?: Prisma.StringFilter<"PurchaseOrderG"> | string
 }
@@ -1202,6 +1227,7 @@ export type PurchaseOrderGCreateWithoutCiudadInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1234,6 +1260,7 @@ export type PurchaseOrderGUncheckedCreateWithoutCiudadInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1285,6 +1312,7 @@ export type PurchaseOrderGCreateWithoutMprovedInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1317,6 +1345,7 @@ export type PurchaseOrderGUncheckedCreateWithoutMprovedInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1368,6 +1397,7 @@ export type PurchaseOrderGCreateWithoutChildrenInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1401,6 +1431,7 @@ export type PurchaseOrderGUncheckedCreateWithoutChildrenInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   purchaseOrderU?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutPurchaseOrderGInput
@@ -1430,6 +1461,7 @@ export type PurchaseOrderGCreateWithoutParentInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1462,6 +1494,7 @@ export type PurchaseOrderGUncheckedCreateWithoutParentInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1508,6 +1541,7 @@ export type PurchaseOrderGUpdateWithoutChildrenInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -1541,6 +1575,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutChildrenInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   purchaseOrderU?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutPurchaseOrderGNestedInput
@@ -1581,6 +1616,7 @@ export type PurchaseOrderGCreateWithoutPurchaseOrderUInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1614,6 +1650,7 @@ export type PurchaseOrderGUncheckedCreateWithoutPurchaseOrderUInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1654,6 +1691,7 @@ export type PurchaseOrderGUpdateWithoutPurchaseOrderUInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -1687,6 +1725,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutPurchaseOrderUInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -1711,6 +1750,7 @@ export type PurchaseOrderGCreateWithoutPackageListsInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1744,6 +1784,7 @@ export type PurchaseOrderGUncheckedCreateWithoutPackageListsInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1784,6 +1825,7 @@ export type PurchaseOrderGUpdateWithoutPackageListsInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -1817,6 +1859,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutPackageListsInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -1841,6 +1884,7 @@ export type PurchaseOrderGCreateWithoutPayableInvoicesInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -1874,6 +1918,7 @@ export type PurchaseOrderGUncheckedCreateWithoutPayableInvoicesInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -1914,6 +1959,7 @@ export type PurchaseOrderGUpdateWithoutPayableInvoicesInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -1947,6 +1993,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutPayableInvoicesInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -1971,6 +2018,7 @@ export type PurchaseOrderGCreateWithoutInvoiceLinksInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutPurchaseOrderGsInput
@@ -2004,6 +2052,7 @@ export type PurchaseOrderGUncheckedCreateWithoutInvoiceLinksInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
   children?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutParentInput
@@ -2044,6 +2093,7 @@ export type PurchaseOrderGUpdateWithoutInvoiceLinksInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -2077,6 +2127,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutInvoiceLinksInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -2105,6 +2156,7 @@ export type PurchaseOrderGCreateManyOrganizationInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -2125,6 +2177,7 @@ export type PurchaseOrderGUpdateWithoutOrganizationInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   mproved?: Prisma.MprovedUpdateOneRequiredWithoutPurchaseOrdersNestedInput
@@ -2157,6 +2210,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutOrganizationInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -2186,6 +2240,7 @@ export type PurchaseOrderGUncheckedUpdateManyWithoutOrganizationInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -2210,6 +2265,7 @@ export type PurchaseOrderGCreateManyCiudadInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -2230,6 +2286,7 @@ export type PurchaseOrderGUpdateWithoutCiudadInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -2262,6 +2319,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutCiudadInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -2291,6 +2349,7 @@ export type PurchaseOrderGUncheckedUpdateManyWithoutCiudadInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -2315,6 +2374,7 @@ export type PurchaseOrderGCreateManyMprovedInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -2335,6 +2395,7 @@ export type PurchaseOrderGUpdateWithoutMprovedInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -2367,6 +2428,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutMprovedInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -2396,6 +2458,7 @@ export type PurchaseOrderGUncheckedUpdateManyWithoutMprovedInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -2420,6 +2483,7 @@ export type PurchaseOrderGCreateManyParentInput = {
   POGTerminosPago?: string | null
   POGTerminoVenta?: string | null
   POGTerminosNegociacion?: string | null
+  POGLiquidationNotes?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -2440,6 +2504,7 @@ export type PurchaseOrderGUpdateWithoutParentInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPurchaseOrderGsNestedInput
@@ -2472,6 +2537,7 @@ export type PurchaseOrderGUncheckedUpdateWithoutParentInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   children?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutParentNestedInput
@@ -2501,6 +2567,7 @@ export type PurchaseOrderGUncheckedUpdateManyWithoutParentInput = {
   POGTerminosPago?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminoVenta?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   POGTerminosNegociacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  POGLiquidationNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -2593,6 +2660,7 @@ export type PurchaseOrderGSelect<ExtArgs extends runtime.Types.Extensions.Intern
   POGTerminosPago?: boolean
   POGTerminoVenta?: boolean
   POGTerminosNegociacion?: boolean
+  POGLiquidationNotes?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -2628,6 +2696,7 @@ export type PurchaseOrderGSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   POGTerminosPago?: boolean
   POGTerminoVenta?: boolean
   POGTerminosNegociacion?: boolean
+  POGLiquidationNotes?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -2657,6 +2726,7 @@ export type PurchaseOrderGSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   POGTerminosPago?: boolean
   POGTerminoVenta?: boolean
   POGTerminosNegociacion?: boolean
+  POGLiquidationNotes?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -2686,11 +2756,12 @@ export type PurchaseOrderGSelectScalar = {
   POGTerminosPago?: boolean
   POGTerminoVenta?: boolean
   POGTerminosNegociacion?: boolean
+  POGLiquidationNotes?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
 }
 
-export type PurchaseOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"POGId" | "POGOrganizationId" | "POGProveedorId" | "POGCiudadId" | "POGNro" | "POGOrgSecuencia" | "POGTipo" | "POGParentPurchaseOrderId" | "POGEstado" | "POGFechaCreado" | "POGFechaEmision" | "POGTelefono1" | "POGCorreo1" | "POGCorreo2" | "POGContacto" | "POGObservaciones" | "POGFechaEnvio" | "POGTerminosPago" | "POGTerminoVenta" | "POGTerminosNegociacion" | "creadoOModificado" | "usuario", ExtArgs["result"]["purchaseOrderG"]>
+export type PurchaseOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"POGId" | "POGOrganizationId" | "POGProveedorId" | "POGCiudadId" | "POGNro" | "POGOrgSecuencia" | "POGTipo" | "POGParentPurchaseOrderId" | "POGEstado" | "POGFechaCreado" | "POGFechaEmision" | "POGTelefono1" | "POGCorreo1" | "POGCorreo2" | "POGContacto" | "POGObservaciones" | "POGFechaEnvio" | "POGTerminosPago" | "POGTerminoVenta" | "POGTerminosNegociacion" | "POGLiquidationNotes" | "creadoOModificado" | "usuario", ExtArgs["result"]["purchaseOrderG"]>
 export type PurchaseOrderGInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   mproved?: boolean | Prisma.MprovedDefaultArgs<ExtArgs>
@@ -2750,6 +2821,7 @@ export type $PurchaseOrderGPayload<ExtArgs extends runtime.Types.Extensions.Inte
     POGTerminosPago: string | null
     POGTerminoVenta: string | null
     POGTerminosNegociacion: string | null
+    POGLiquidationNotes: string | null
     creadoOModificado: Date
     usuario: string
   }, ExtArgs["result"]["purchaseOrderG"]>
@@ -3204,6 +3276,7 @@ export interface PurchaseOrderGFieldRefs {
   readonly POGTerminosPago: Prisma.FieldRef<"PurchaseOrderG", 'String'>
   readonly POGTerminoVenta: Prisma.FieldRef<"PurchaseOrderG", 'String'>
   readonly POGTerminosNegociacion: Prisma.FieldRef<"PurchaseOrderG", 'String'>
+  readonly POGLiquidationNotes: Prisma.FieldRef<"PurchaseOrderG", 'String'>
   readonly creadoOModificado: Prisma.FieldRef<"PurchaseOrderG", 'DateTime'>
   readonly usuario: Prisma.FieldRef<"PurchaseOrderG", 'String'>
 }

@@ -28,7 +28,7 @@ import Image from "next/image";
 //     category: "Pages",
 //   },
 //   { title: "Billing", href: "/create-invoice", category: "Pages" },
-//   { title: "Accounts Payable", href: "/accounts-payable", category: "Pages" },
+//   { title: "Payable Invoices", href: "/payable-invoices", category: "Pages" },
 //   { title: "Users / Admins", href: "/user-administration", category: "Pages" },
 //   { title: "Inventory", href: "/inventory", category: "Pages" },
 //   { title: "Liquidations", href: "/liquidations", category: "Pages" },
@@ -82,9 +82,9 @@ export function ShortcutsContent() {
     {
       title: "Orders",
       icon: ShoppingCart,
-      href: "/accounts-payable",
+      href: "/payable-invoices",
       color: "bg-[#1ECAD3]",
-      description: "Handle accounts payable and orders",
+      description: "Handle payable invoices and orders",
       group: "orders",
     },
     {

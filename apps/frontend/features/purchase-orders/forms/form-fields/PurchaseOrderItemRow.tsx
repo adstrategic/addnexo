@@ -11,12 +11,13 @@ import {
 import { TableCell, TableRow } from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Trash2, Loader2, Check } from "lucide-react";
+import { Trash2, Loader2 } from "lucide-react";
 import { z } from "zod";
 import { purchaseOrderItemSchema } from "../../schemas/purchase-order-schema";
 import type { PurchaseOrderItemResponse } from "../../schemas/purchase-order-response.schema";
 import type { PurchaseOrderItemsFormValues } from "../hooks/usePurchaseOrderItemsForm";
 import { ProductoSelector } from "@/components/shared/selectors/ProductoSelector";
+import { GastoSelector } from "@/components/shared/selectors/GastoSelector";
 import { useDebouncedFieldUpdate } from "../hooks/useDebouncedFieldUpdate";
 import {
   useAddPurchaseOrderItem,
@@ -32,6 +33,7 @@ import { ApiError } from "@/lib/errors/handler";
 import { purchaseOrderUtils } from "../../lib/utils";
 import { formatearMoneda } from "@/lib/utils";
 import type { Producto } from "@/features/catalog";
+import type { ExpenseCatalog } from "@/features/expenses-catalog";
 
 /**
  * Applies a server error to the correct row field. When the API error carries a
@@ -90,7 +92,7 @@ export function PurchaseOrderItemRow({
   const queryClient = useQueryClient();
   const secuencia = orderId;
   const form = useFormContext<PurchaseOrderItemsFormValues>();
-  const { control, setValue, getValues } = form;
+  const { control, setValue } = form;
 
   const existingItem = existingItemProp ?? details?.[index];
   const isMain = orderTipo === "MAIN";
@@ -102,10 +104,6 @@ export function PurchaseOrderItemRow({
   const precioUnitario = useWatch({
     control,
     name: `purchaseOrderU.${index}.POUValorUnitario`,
-  });
-  const descripcion = useWatch({
-    control,
-    name: `purchaseOrderU.${index}.POUDescripcion`,
   });
 
   const itemExistsInDb = !!existingItem?.POUId;
@@ -198,13 +196,9 @@ export function PurchaseOrderItemRow({
       if (!producto?.CKId) return;
 
       const precio = Number(producto.CKPrecioPublico) || 0;
-      const description = producto.CKDescripcion ?? "";
 
       setValue(`purchaseOrderU.${index}.POUValorUnitario`, precio, {
         shouldValidate: true,
-        shouldDirty: true,
-      });
-      setValue(`purchaseOrderU.${index}.POUDescripcion`, description, {
         shouldDirty: true,
       });
 
@@ -212,12 +206,14 @@ export function PurchaseOrderItemRow({
       try {
         const currentCantidad = cantidad || 1;
 
+        // POUDescripcion intentionally left empty: a MAIN line's name is the
+        // linked catalog product (invcaruni), not a per-line snapshot.
         await addItemMutation.mutateAsync({
           secuencia,
           itemData: {
             POUInvcaruniId: producto.CKId,
             POUCatalogoGastosId: null,
-            POUDescripcion: description,
+            POUDescripcion: "",
             POUCantidad: currentCantidad,
             POUValorUnitario: precio,
           },
@@ -260,70 +256,61 @@ export function PurchaseOrderItemRow({
     ],
   );
 
-  const handleSecondaryAdd = useCallback(async () => {
-    if (itemExistsInDb || isMain) return;
+  const handleGastoSelect = useCallback(
+    async (gasto: ExpenseCatalog) => {
+      if (!gasto?.CGId) return;
 
-    const row = getValues(`purchaseOrderU.${index}`);
-    const desc = (row.POUDescripcion ?? "").trim();
-    const price = row.POUValorUnitario;
+      const precio = Number(gasto.CGPrecioPublico) || 0;
 
-    if (!desc || price == null || Number.isNaN(Number(price))) {
-      return;
-    }
-
-    setIsAddingItem(true);
-    try {
-      await addItemMutation.mutateAsync({
-        secuencia,
-        itemData: {
-          POUInvcaruniId: null,
-          POUCatalogoGastosId: null,
-          POUDescripcion: desc,
-          POUCantidad: null,
-          POUValorUnitario: Number(price),
-        },
+      setValue(`purchaseOrderU.${index}.POUValorUnitario`, precio, {
+        shouldValidate: true,
+        shouldDirty: true,
       });
 
-      await queryClient.invalidateQueries({
-        queryKey: purchaseOrderKeys.detail(secuencia),
-      });
+      setIsAddingItem(true);
+      try {
+        // A SECONDARY line's name/price come from the expense catalog, so
+        // POUDescripcion is left empty and the catalog link carries the label.
+        await addItemMutation.mutateAsync({
+          secuencia,
+          itemData: {
+            POUInvcaruniId: null,
+            POUCatalogoGastosId: gasto.CGId,
+            POUDescripcion: "",
+            POUCantidad: null,
+            POUValorUnitario: precio,
+          },
+        });
 
-      onRemove(index);
+        await queryClient.invalidateQueries({
+          queryKey: purchaseOrderKeys.detail(secuencia),
+        });
 
-      toast.success("Item added", {
-        description: "Service line has been added to the purchase order",
-      });
-    } catch (error: unknown) {
-      const errorMessage = applyItemServerError(
-        error,
-        form.setError,
-        index,
-        "POUDescripcion",
-        "Failed to add item",
-      );
-      toast.error("Error adding item", {
-        description: errorMessage,
-      });
-    } finally {
-      setIsAddingItem(false);
-    }
-  }, [
-    itemExistsInDb,
-    isMain,
-    getValues,
-    index,
-    addItemMutation,
-    secuencia,
-    queryClient,
-    onRemove,
-    form,
-  ]);
+        onRemove(index);
+
+        toast.success("Item added", {
+          description: "Service line has been added to the purchase order",
+        });
+      } catch (error: unknown) {
+        const errorMessage = applyItemServerError(
+          error,
+          form.setError,
+          index,
+          "POUCatalogoGastosId",
+          "Failed to add item",
+        );
+        toast.error("Error adding item", {
+          description: errorMessage,
+        });
+      } finally {
+        setIsAddingItem(false);
+      }
+    },
+    [setValue, index, addItemMutation, secuencia, queryClient, onRemove, form],
+  );
 
   const handleFieldUpdate = useCallback(
-    async (
-      fieldName: "POUCantidad" | "POUValorUnitario" | "POUDescripcion",
-      newValue: unknown,
-    ) => {
+    async (fieldName: "POUCantidad" | "POUValorUnitario", newValue: unknown) => {
       if (!itemExistsInDb || !existingItem?.POUId) return;
 
       if (newValue === "" || newValue === null || newValue === undefined) {
@@ -478,18 +465,11 @@ export function PurchaseOrderItemRow({
     POUValorUnitario: precioUnitario,
   });
 
+  // Line label comes solely from the linked catalog entry (no free text).
   const productLabel =
-    (existingItem?.invcaruni as { CKDescripcion?: string } | null | undefined)
-      ?.CKDescripcion ||
-    existingItem?.POUDescripcion ||
-    "Unknown Product";
-
-  const canSaveSecondaryDraft =
-    !itemExistsInDb &&
-    !isMain &&
-    Boolean((descripcion ?? "").trim()) &&
-    precioUnitario != null &&
-    !Number.isNaN(Number(precioUnitario));
+    existingItem?.invcaruni?.CKDescripcion ?? "Unknown Product";
+  const serviceLabel =
+    existingItem?.catalogoGastos?.CGDescripcion ?? "Unknown Service";
 
   return (
     <TableRow key={field.id}>
@@ -518,47 +498,26 @@ export function PurchaseOrderItemRow({
               )}
             />
           )
+        ) : itemExistsInDb ? (
+          <div className="flex items-center gap-2">
+            {serviceLabel}
+            {isAddingItem && <Loader2 className="h-4 w-4 animate-spin" />}
+          </div>
         ) : (
           <Controller
             control={control}
-            name={`purchaseOrderU.${index}.POUDescripcion`}
+            name={`purchaseOrderU.${index}.POUCatalogoGastosId`}
             render={({ field: controllerField, fieldState }) => (
               <Field>
-                <div className="flex items-center gap-2">
-                  <Input
-                    {...controllerField}
-                    value={controllerField.value ?? ""}
-                    placeholder="Service description..."
-                    disabled={isAddingItem}
-                    onBlur={async () => {
-                      controllerField.onBlur();
-                      if (itemExistsInDb) {
-                        await handleFieldUpdate(
-                          "POUDescripcion",
-                          controllerField.value,
-                        );
-                      } else {
-                        await handleSecondaryAdd();
-                      }
-                    }}
-                  />
-                  {!itemExistsInDb && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="icon"
-                      disabled={!canSaveSecondaryDraft || isAddingItem}
-                      onClick={handleSecondaryAdd}
-                      title="Save item"
-                    >
-                      {isAddingItem ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                      ) : (
-                        <Check className="h-4 w-4" />
-                      )}
-                    </Button>
-                  )}
-                </div>
+                <GastoSelector
+                  showLabel={false}
+                  field={{
+                    value: controllerField.value ?? undefined,
+                    onChange: controllerField.onChange,
+                  }}
+                  initialGasto={null}
+                  onGastoSelect={handleGastoSelect}
+                />
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} />
                 )}
@@ -621,7 +580,7 @@ export function PurchaseOrderItemRow({
       </TableCell>
 
       <TableCell>
-        {showEditableFields || !isMain ? (
+        {showEditableFields ? (
           <Controller
             control={control}
             name={`purchaseOrderU.${index}.POUValorUnitario`}
@@ -638,13 +597,9 @@ export function PurchaseOrderItemRow({
                         focusedFieldRef.current = "POUValorUnitario";
                       }
                     }}
-                    onBlur={async () => {
+                    onBlur={() => {
                       focusedFieldRef.current = null;
                       controllerField.onBlur();
-                      if (!itemExistsInDb && !isMain) {
-                        await handleSecondaryAdd();
-                        return;
-                      }
                       const state = form.getFieldState(
                         `purchaseOrderU.${index}.POUValorUnitario`,
                       );
@@ -680,9 +635,7 @@ export function PurchaseOrderItemRow({
 
       <TableCell>
         <div className="text-sm font-medium">
-          {itemExistsInDb || (!isMain && canSaveSecondaryDraft)
-            ? formatearMoneda(lineAmount)
-            : "-"}
+          {itemExistsInDb ? formatearMoneda(lineAmount) : "-"}
         </div>
       </TableCell>
 

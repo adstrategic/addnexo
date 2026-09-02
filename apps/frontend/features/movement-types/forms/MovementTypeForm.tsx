@@ -5,7 +5,6 @@ import { Loader2, AlertCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { BasicInfoFields } from "./form-fields/BasicInfoFields";
-import { RequirementsFields } from "./form-fields/RequirementsFields";
 import { ConfigurationFields } from "./form-fields/ConfigurationFields";
 import type { TipoMovimiento } from "../types/server-types";
 import type { UseFormReturn } from "react-hook-form";
@@ -77,26 +76,13 @@ export function MovementTypeForm({
 
       <Separator />
 
-      {/* Requirements */}
-      <div className="space-y-4">
-        <div className="space-y-2">
-          <h3 className="text-base font-medium">Requirements</h3>
-          <p className="text-sm text-muted-foreground">
-            Configure what documents and entities are required for this movement
-            type.
-          </p>
-        </div>
-        <RequirementsFields control={form.control} isLoading={isLoading} />
-      </div>
-
-      <Separator />
-
       {/* Configuration */}
       <div className="space-y-4">
         <div className="space-y-2">
           <h3 className="text-base font-medium">Configuration</h3>
           <p className="text-sm text-muted-foreground">
-            Set inventory and cost calculation behavior.
+            Set inventory behavior, cost calculation, and which entities this
+            movement type requires.
           </p>
         </div>
         <ConfigurationFields

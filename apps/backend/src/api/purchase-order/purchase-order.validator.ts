@@ -117,10 +117,10 @@ export const agregarPurchaseOrderItemSchema = z
     ),
   })
   .refine(
-    (data) => Boolean(data.POUInvcaruniId) || data.POUDescripcion.trim(),
+    (data) => Boolean(data.POUInvcaruniId) || Boolean(data.POUCatalogoGastosId),
     {
-      message: "A product or a description is required",
-      path: ["POUDescripcion"],
+      message: "A catalog product or an expense-catalog item is required",
+      path: ["POUCatalogoGastosId"],
     },
   );
 

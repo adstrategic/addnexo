@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api/client";
-import { handleApiError } from "@/lib/errors/handler";
+import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 import type {
   CreatePurchaseOrderHeaderData,
   PurchaseOrderItem,
@@ -12,14 +12,15 @@ import {
   purchaseOrderListResponseSchema,
   purchaseOrderResponseEnvelopeSchema,
   type ListPurchaseOrdersParams,
+  type PurchaseOrderDetail,
   type PurchaseOrderItemResponse,
+  type PurchaseOrderListItem,
   type PurchaseOrderListResponse,
-  type PurchaseOrderResponse,
 } from "../schemas/purchase-order-response.schema";
 
 const BASE_URL = "/purchase-orders";
 
-function parsePurchaseOrder(payload: unknown): PurchaseOrderResponse {
+function parsePurchaseOrder(payload: unknown): PurchaseOrderDetail {
   return purchaseOrderResponseEnvelopeSchema.parse(payload).data;
 }
 
@@ -47,18 +48,16 @@ async function list(
     });
     return purchaseOrderListResponseSchema.parse(data);
   } catch (error) {
-    console.error(error);
     handleApiError(error);
   }
 }
 
-async function getBySequence(
-  secuencia: number,
-): Promise<PurchaseOrderResponse> {
+async function getBySequence(secuencia: number): Promise<PurchaseOrderDetail> {
   try {
     const { data } = await apiClient.get(`${BASE_URL}/${secuencia}`);
     return parsePurchaseOrder(data);
   } catch (error) {
+    console.log(error);
     handleApiError(error);
   }
 }
@@ -74,7 +73,7 @@ async function getNextNumber(): Promise<number> {
 
 async function listMainOrders(
   search?: string,
-): Promise<PurchaseOrderResponse[]> {
+): Promise<PurchaseOrderListItem[]> {
   try {
     const { data } = await apiClient.get(`${BASE_URL}/main-orders`, {
       params: { search },
@@ -87,7 +86,7 @@ async function listMainOrders(
 
 async function createHeader(
   dto: CreatePurchaseOrderHeaderData,
-): Promise<PurchaseOrderResponse> {
+): Promise<PurchaseOrderDetail> {
   try {
     const body = {
       ...dto,
@@ -106,7 +105,7 @@ async function createHeader(
 async function updateHeader(
   secuencia: number,
   dto: UpdatePurchaseOrderData,
-): Promise<PurchaseOrderResponse> {
+): Promise<PurchaseOrderDetail> {
   try {
     const body = {
       ...dto,
@@ -182,7 +181,7 @@ async function removeItem(
 async function issue(
   secuencia: number,
   dto: UpdatePurchaseOrderData = {},
-): Promise<PurchaseOrderResponse> {
+): Promise<PurchaseOrderDetail> {
   try {
     const { data } = await apiClient.patch(
       `${BASE_URL}/${secuencia}/issue`,
@@ -194,7 +193,7 @@ async function issue(
   }
 }
 
-async function reissue(secuencia: number): Promise<PurchaseOrderResponse> {
+async function reissue(secuencia: number): Promise<PurchaseOrderDetail> {
   try {
     const { data } = await apiClient.patch(
       `${BASE_URL}/${secuencia}/reissue`,
@@ -221,7 +220,7 @@ async function downloadPdf(secuencia: number): Promise<void> {
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
   } catch (error) {
-    handleApiError(error);
+    await handleApiBlobError(error);
   }
 }
 

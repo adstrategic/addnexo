@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { invoiceUtils } from "@/features/invoices";
 import { InvoiceStatusBadge } from "@/features/invoices/components/InvoiceStatusBadge";
+import { MOV_CXC_TYPE_LABELS } from "@/features/invoices/lib/movement-type-labels";
 
 interface CreditNoteDetailProps {
   creditNoteSequence: string;
@@ -82,7 +83,7 @@ export function CreditNoteDetail({
             },
             {
               label: "Movement Type",
-              value: creditNote.tipoMovimiento?.TDescripcion ?? "—",
+              value: MOV_CXC_TYPE_LABELS[creditNote.MCMovementType] ?? "—",
               icon: <FileText className="h-4 w-4 text-muted-foreground" />,
             },
           ],

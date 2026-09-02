@@ -15,18 +15,19 @@ import {
   Edit,
   Eye,
   MoreHorizontal,
+  PackageOpen,
   RefreshCw,
   Send,
   Trash2,
 } from "lucide-react";
-import type { PurchaseOrderResponse } from "../schemas/purchase-order-response.schema";
+import type { PurchaseOrderListItem } from "../schemas/purchase-order-response.schema";
 import {
   useDownloadPurchaseOrderPdf,
   useReissuePurchaseOrder,
 } from "../hooks/usePurchaseOrders";
 
 interface PurchaseOrderRowActionsProps {
-  purchaseOrder: PurchaseOrderResponse;
+  purchaseOrder: PurchaseOrderListItem;
   onDelete?: (payload: { sequence: number; number: number }) => void;
 }
 
@@ -37,12 +38,14 @@ export function PurchaseOrderRowActions({
   const { can } = useRole();
   const canIssue = can({ purchaseOrder: ["issue"] });
   const canDelete = can({ purchaseOrder: ["delete"] });
+  const canRegisterPackageList = can({ purchaseOrder: ["update"] });
 
   const downloadPdf = useDownloadPurchaseOrderPdf();
   const reissue = useReissuePurchaseOrder();
 
   const isDraft = purchaseOrder.POGEstado === "DRAFT";
   const isIssued = purchaseOrder.POGEstado === "ISSUED";
+  const isMain = purchaseOrder.POGTipo === "MAIN";
   const sequence = purchaseOrder.POGOrgSecuencia;
   const label = `Actions for purchase order #${purchaseOrder.POGNro}`;
   const isBusy = downloadPdf.isPending || reissue.isPending;
@@ -115,6 +118,23 @@ export function PurchaseOrderRowActions({
 
         {isIssued ? (
           <>
+            {isMain && canRegisterPackageList ? (
+              <DropdownMenuItem
+                asChild
+                className="cursor-pointer text-sky-700 focus:text-sky-700 dark:text-sky-400 dark:focus:text-sky-400"
+              >
+                <Link
+                  href={`/purchase-orders/${sequence}/register-package-list`}
+                  className="flex items-center gap-2"
+                >
+                  <PackageOpen
+                    className="size-4 text-sky-700 dark:text-sky-400"
+                    aria-hidden
+                  />
+                  Register package list
+                </Link>
+              </DropdownMenuItem>
+            ) : null}
             {canIssue ? (
               <DropdownMenuItem
                 className="cursor-pointer text-emerald-700 focus:text-emerald-700 dark:text-emerald-400 dark:focus:text-emerald-400"

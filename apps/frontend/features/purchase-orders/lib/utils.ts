@@ -1,4 +1,5 @@
 import type {
+  PurchaseOrderItemResponse,
   PurchaseOrderResponse,
   PurchaseOrderStatus,
   PurchaseOrderTipo,
@@ -21,6 +22,21 @@ export const purchaseOrderUtils = {
 
   tipoLabel: (tipo: PurchaseOrderTipo): string =>
     tipo === "MAIN" ? "Main" : "Secondary",
+
+  /**
+   * Display name for a line — one source per line type, no snapshot fallback:
+   *   MAIN      → catalog product (`invcaruni.CKDescripcion`)
+   *   SECONDARY → expense-catalog item (`catalogoGastos.CGDescripcion`)
+   */
+  lineName: (
+    item: Pick<PurchaseOrderItemResponse, "invcaruni" | "catalogoGastos">,
+    tipo: PurchaseOrderTipo,
+  ): string => {
+    if (tipo === "MAIN") {
+      return item.invcaruni?.CKDescripcion ?? "N/A";
+    }
+    return item.catalogoGastos?.CGDescripcion ?? "N/A";
+  },
 
   /**
    * Negotiated amount of a line: quantity × unit price. SECONDARY service lines

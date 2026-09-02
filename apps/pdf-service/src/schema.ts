@@ -137,3 +137,42 @@ export const purchaseOrderPdfPayloadSchema = z.object({
 export type PurchaseOrderPdfPayload = z.infer<
   typeof purchaseOrderPdfPayloadSchema
 >;
+
+export const liquidationPdfPayloadSchema = z.object({
+  // Calendar date as mm/dd/yyyy; null when the lot has no reception yet.
+  arrivalDate: z.string().nullable(),
+  boxesLeft: z.number(),
+  boxesLeftToArrive: z.number(),
+  company: z.object({
+    address: z.string(),
+    dumsNo: z.string(),
+    email: z.string(),
+    logoDataUrl: z.string(),
+    name: z.string(),
+    pacaNo: z.string(),
+    phone: z.string(),
+  }),
+  expenses: z.array(
+    z.object({
+      amount: z.number(),
+      label: z.string(),
+    }),
+  ),
+  expensesSubtotal: z.number(),
+  grandTotal: z.number(),
+  inventorySubtotal: z.number(),
+  notes: z.string().nullable(),
+  purchaseOrderNumber: z.string(),
+  sales: z.array(
+    z.object({
+      amount: z.number(),
+      invoiceNumber: z.string(),
+    }),
+  ),
+  totalBoxes: z.number(),
+  // inventorySubtotal + expensesSubtotal.
+  totalExpenses: z.number(),
+  totalSales: z.number(),
+});
+
+export type LiquidationPdfPayload = z.infer<typeof liquidationPdfPayloadSchema>;

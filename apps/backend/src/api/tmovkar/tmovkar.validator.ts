@@ -20,22 +20,8 @@ const tipoMovimientoBaseSchema = z.object({
     .string({ error: "The abbreviation is required." })
     .min(1)
     .max(10),
-  // TODO: Add TValor proximamente
-  // TValor: z
-  //   .number({ error: "The value is required." })
-  //   .int()
-  //   .min(0, { message: "The value must be at least 0." }),
   TAfecta: z.boolean({
     error: "You must indicate if it affects inventory.",
-  }),
-  TRequiere: z.boolean({
-    error: "You must indicate if it requires a purchase order.",
-  }),
-  TPedido: z.boolean({
-    error: "You must indicate if it requires a order.",
-  }),
-  TFactura: z.boolean({
-    error: "You must indicate if it requires a invoice.",
   }),
   TProv: z.boolean({
     error: "You must indicate if it requires a provider.",
@@ -56,42 +42,66 @@ const tipoMovimientoBaseSchema = z.object({
 
 // Flags that cannot be combined with an inventory adjustment type
 export const FLAGS_EXCLUYENTES_AJUSTE = [
-  "TRequiere",
-  "TPedido",
-  "TFactura",
   "TProv",
   "TCliente",
   "TRecalcular",
 ] as const;
 
+/** Shape the exclusivity rule needs. Create validates the payload; update
+ *  validates the record that would result from merging the patch. */
+interface InventoryAdjustmentShape {
+  TAfecta?: boolean;
+  TAjusteInventario?: boolean;
+  TCliente?: boolean;
+  TProposito?: null | TipoPropositoMovkar;
+  TProv?: boolean;
+  TRecalcular?: boolean;
+}
+
+/**
+ * An inventory adjustment is exclusive: it always affects inventory, carries no
+ * requirement or recalculation flags, and cannot claim a system purpose.
+ *
+ * Single source of truth — used by the create schema and, in the service, by the
+ * update path against the merged record, so both produce the same per-field
+ * errors.
+ */
+export const inventoryAdjustmentRefinement = (
+  data: InventoryAdjustmentShape,
+  ctx: z.RefinementCtx,
+) => {
+  if (!data.TAjusteInventario) return;
+
+  for (const field of FLAGS_EXCLUYENTES_AJUSTE) {
+    if (data[field]) {
+      ctx.addIssue({
+        code: "custom",
+        path: [field],
+        message:
+          "This option must be disabled for an inventory adjustment type.",
+      });
+    }
+  }
+
+  if (!data.TAfecta) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["TAfecta"],
+      message: "An inventory adjustment type must affect inventory.",
+    });
+  }
+
+  if (data.TProposito != null) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["TProposito"],
+      message: "An inventory adjustment type cannot have a purpose assigned.",
+    });
+  }
+};
+
 export const tipoMovimientoSchema = tipoMovimientoBaseSchema.superRefine(
-  (data, ctx) => {
-    if (!data.TAjusteInventario) return;
-    for (const field of FLAGS_EXCLUYENTES_AJUSTE) {
-      if (data[field]) {
-        ctx.addIssue({
-          code: "custom",
-          path: [field],
-          message:
-            "This option must be disabled for an inventory adjustment type.",
-        });
-      }
-    }
-    if (!data.TAfecta) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["TAfecta"],
-        message: "An inventory adjustment type must affect inventory.",
-      });
-    }
-    if (data.TProposito != null) {
-      ctx.addIssue({
-        code: "custom",
-        path: ["TProposito"],
-        message: "An inventory adjustment type cannot have a purpose assigned.",
-      });
-    }
-  },
+  inventoryAdjustmentRefinement,
 );
 
 // Partial updates are validated against the merged record in the service,
@@ -106,6 +116,7 @@ export type ActualizarTipoMovimientoDto = z.infer<
 
 export const listTiposMovimientoSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
+  limit: z.coerce.number().int().min(1).max(100).optional().default(50),
   search: z.string().optional().default(""),
 });
 

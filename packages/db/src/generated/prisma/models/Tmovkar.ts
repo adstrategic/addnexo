@@ -30,7 +30,6 @@ export type TmovkarAvgAggregateOutputType = {
   TId: number | null
   TTipo: number | null
   TClase: number | null
-  TValor: number | null
   TOrgSecuencia: number | null
 }
 
@@ -38,7 +37,6 @@ export type TmovkarSumAggregateOutputType = {
   TId: number | null
   TTipo: number | null
   TClase: number | null
-  TValor: number | null
   TOrgSecuencia: number | null
 }
 
@@ -50,12 +48,8 @@ export type TmovkarMinAggregateOutputType = {
   TClase: number | null
   TDescripcion: string | null
   TAbreviatura: string | null
-  TValor: number | null
   TAjusteInventario: boolean | null
   TAfecta: boolean | null
-  TRequiere: boolean | null
-  TPedido: boolean | null
-  TFactura: boolean | null
   TProv: boolean | null
   TCliente: boolean | null
   TRecalcular: boolean | null
@@ -72,12 +66,8 @@ export type TmovkarMaxAggregateOutputType = {
   TClase: number | null
   TDescripcion: string | null
   TAbreviatura: string | null
-  TValor: number | null
   TAjusteInventario: boolean | null
   TAfecta: boolean | null
-  TRequiere: boolean | null
-  TPedido: boolean | null
-  TFactura: boolean | null
   TProv: boolean | null
   TCliente: boolean | null
   TRecalcular: boolean | null
@@ -94,12 +84,8 @@ export type TmovkarCountAggregateOutputType = {
   TClase: number
   TDescripcion: number
   TAbreviatura: number
-  TValor: number
   TAjusteInventario: number
   TAfecta: number
-  TRequiere: number
-  TPedido: number
-  TFactura: number
   TProv: number
   TCliente: number
   TRecalcular: number
@@ -114,7 +100,6 @@ export type TmovkarAvgAggregateInputType = {
   TId?: true
   TTipo?: true
   TClase?: true
-  TValor?: true
   TOrgSecuencia?: true
 }
 
@@ -122,7 +107,6 @@ export type TmovkarSumAggregateInputType = {
   TId?: true
   TTipo?: true
   TClase?: true
-  TValor?: true
   TOrgSecuencia?: true
 }
 
@@ -134,12 +118,8 @@ export type TmovkarMinAggregateInputType = {
   TClase?: true
   TDescripcion?: true
   TAbreviatura?: true
-  TValor?: true
   TAjusteInventario?: true
   TAfecta?: true
-  TRequiere?: true
-  TPedido?: true
-  TFactura?: true
   TProv?: true
   TCliente?: true
   TRecalcular?: true
@@ -156,12 +136,8 @@ export type TmovkarMaxAggregateInputType = {
   TClase?: true
   TDescripcion?: true
   TAbreviatura?: true
-  TValor?: true
   TAjusteInventario?: true
   TAfecta?: true
-  TRequiere?: true
-  TPedido?: true
-  TFactura?: true
   TProv?: true
   TCliente?: true
   TRecalcular?: true
@@ -178,12 +154,8 @@ export type TmovkarCountAggregateInputType = {
   TClase?: true
   TDescripcion?: true
   TAbreviatura?: true
-  TValor?: true
   TAjusteInventario?: true
   TAfecta?: true
-  TRequiere?: true
-  TPedido?: true
-  TFactura?: true
   TProv?: true
   TCliente?: true
   TRecalcular?: true
@@ -287,12 +259,8 @@ export type TmovkarGroupByOutputType = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario: boolean
   TAfecta: boolean
-  TRequiere: boolean
-  TPedido: boolean
-  TFactura: boolean
   TProv: boolean
   TCliente: boolean
   TRecalcular: boolean
@@ -332,12 +300,8 @@ export type TmovkarWhereInput = {
   TClase?: Prisma.IntFilter<"Tmovkar"> | number
   TDescripcion?: Prisma.StringFilter<"Tmovkar"> | string
   TAbreviatura?: Prisma.StringFilter<"Tmovkar"> | string
-  TValor?: Prisma.IntFilter<"Tmovkar"> | number
   TAjusteInventario?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TAfecta?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TRequiere?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TPedido?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TFactura?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TProv?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TCliente?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TRecalcular?: Prisma.BoolFilter<"Tmovkar"> | boolean
@@ -347,7 +311,6 @@ export type TmovkarWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   movkar?: Prisma.MovkarListRelationFilter
   dispatchOrderU?: Prisma.DispatchOrderUListRelationFilter
-  movCXC?: Prisma.MovCXCListRelationFilter
 }
 
 export type TmovkarOrderByWithRelationInput = {
@@ -358,12 +321,8 @@ export type TmovkarOrderByWithRelationInput = {
   TClase?: Prisma.SortOrder
   TDescripcion?: Prisma.SortOrder
   TAbreviatura?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TAjusteInventario?: Prisma.SortOrder
   TAfecta?: Prisma.SortOrder
-  TRequiere?: Prisma.SortOrder
-  TPedido?: Prisma.SortOrder
-  TFactura?: Prisma.SortOrder
   TProv?: Prisma.SortOrder
   TCliente?: Prisma.SortOrder
   TRecalcular?: Prisma.SortOrder
@@ -373,7 +332,6 @@ export type TmovkarOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   movkar?: Prisma.MovkarOrderByRelationAggregateInput
   dispatchOrderU?: Prisma.DispatchOrderUOrderByRelationAggregateInput
-  movCXC?: Prisma.MovCXCOrderByRelationAggregateInput
 }
 
 export type TmovkarWhereUniqueInput = Prisma.AtLeast<{
@@ -390,12 +348,8 @@ export type TmovkarWhereUniqueInput = Prisma.AtLeast<{
   TClase?: Prisma.IntFilter<"Tmovkar"> | number
   TDescripcion?: Prisma.StringFilter<"Tmovkar"> | string
   TAbreviatura?: Prisma.StringFilter<"Tmovkar"> | string
-  TValor?: Prisma.IntFilter<"Tmovkar"> | number
   TAjusteInventario?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TAfecta?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TRequiere?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TPedido?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TFactura?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TProv?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TCliente?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TRecalcular?: Prisma.BoolFilter<"Tmovkar"> | boolean
@@ -405,7 +359,6 @@ export type TmovkarWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   movkar?: Prisma.MovkarListRelationFilter
   dispatchOrderU?: Prisma.DispatchOrderUListRelationFilter
-  movCXC?: Prisma.MovCXCListRelationFilter
 }, "TId" | "TOrganizationId_TOrgSecuencia" | "TOrganizationId_TProposito" | "TOrganizationId_TTipo_TClase">
 
 export type TmovkarOrderByWithAggregationInput = {
@@ -416,12 +369,8 @@ export type TmovkarOrderByWithAggregationInput = {
   TClase?: Prisma.SortOrder
   TDescripcion?: Prisma.SortOrder
   TAbreviatura?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TAjusteInventario?: Prisma.SortOrder
   TAfecta?: Prisma.SortOrder
-  TRequiere?: Prisma.SortOrder
-  TPedido?: Prisma.SortOrder
-  TFactura?: Prisma.SortOrder
   TProv?: Prisma.SortOrder
   TCliente?: Prisma.SortOrder
   TRecalcular?: Prisma.SortOrder
@@ -446,12 +395,8 @@ export type TmovkarScalarWhereWithAggregatesInput = {
   TClase?: Prisma.IntWithAggregatesFilter<"Tmovkar"> | number
   TDescripcion?: Prisma.StringWithAggregatesFilter<"Tmovkar"> | string
   TAbreviatura?: Prisma.StringWithAggregatesFilter<"Tmovkar"> | string
-  TValor?: Prisma.IntWithAggregatesFilter<"Tmovkar"> | number
   TAjusteInventario?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
   TAfecta?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
-  TRequiere?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
-  TPedido?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
-  TFactura?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
   TProv?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
   TCliente?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
   TRecalcular?: Prisma.BoolWithAggregatesFilter<"Tmovkar"> | boolean
@@ -466,12 +411,8 @@ export type TmovkarCreateInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -481,7 +422,6 @@ export type TmovkarCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutTmovkarInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutTmovkarInput
   dispatchOrderU?: Prisma.DispatchOrderUCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarUncheckedCreateInput = {
@@ -492,12 +432,8 @@ export type TmovkarUncheckedCreateInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -506,7 +442,6 @@ export type TmovkarUncheckedCreateInput = {
   usuario: string
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutTmovkarInput
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarUpdateInput = {
@@ -515,12 +450,8 @@ export type TmovkarUpdateInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -530,7 +461,6 @@ export type TmovkarUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTmovkarNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutTmovkarNestedInput
   dispatchOrderU?: Prisma.DispatchOrderUUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarUncheckedUpdateInput = {
@@ -541,12 +471,8 @@ export type TmovkarUncheckedUpdateInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -555,7 +481,6 @@ export type TmovkarUncheckedUpdateInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutTmovkarNestedInput
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarCreateManyInput = {
@@ -566,12 +491,8 @@ export type TmovkarCreateManyInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -586,12 +507,8 @@ export type TmovkarUpdateManyMutationInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -608,12 +525,8 @@ export type TmovkarUncheckedUpdateManyInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -661,12 +574,8 @@ export type TmovkarCountOrderByAggregateInput = {
   TClase?: Prisma.SortOrder
   TDescripcion?: Prisma.SortOrder
   TAbreviatura?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TAjusteInventario?: Prisma.SortOrder
   TAfecta?: Prisma.SortOrder
-  TRequiere?: Prisma.SortOrder
-  TPedido?: Prisma.SortOrder
-  TFactura?: Prisma.SortOrder
   TProv?: Prisma.SortOrder
   TCliente?: Prisma.SortOrder
   TRecalcular?: Prisma.SortOrder
@@ -679,7 +588,6 @@ export type TmovkarAvgOrderByAggregateInput = {
   TId?: Prisma.SortOrder
   TTipo?: Prisma.SortOrder
   TClase?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TOrgSecuencia?: Prisma.SortOrder
 }
 
@@ -691,12 +599,8 @@ export type TmovkarMaxOrderByAggregateInput = {
   TClase?: Prisma.SortOrder
   TDescripcion?: Prisma.SortOrder
   TAbreviatura?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TAjusteInventario?: Prisma.SortOrder
   TAfecta?: Prisma.SortOrder
-  TRequiere?: Prisma.SortOrder
-  TPedido?: Prisma.SortOrder
-  TFactura?: Prisma.SortOrder
   TProv?: Prisma.SortOrder
   TCliente?: Prisma.SortOrder
   TRecalcular?: Prisma.SortOrder
@@ -713,12 +617,8 @@ export type TmovkarMinOrderByAggregateInput = {
   TClase?: Prisma.SortOrder
   TDescripcion?: Prisma.SortOrder
   TAbreviatura?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TAjusteInventario?: Prisma.SortOrder
   TAfecta?: Prisma.SortOrder
-  TRequiere?: Prisma.SortOrder
-  TPedido?: Prisma.SortOrder
-  TFactura?: Prisma.SortOrder
   TProv?: Prisma.SortOrder
   TCliente?: Prisma.SortOrder
   TRecalcular?: Prisma.SortOrder
@@ -731,7 +631,6 @@ export type TmovkarSumOrderByAggregateInput = {
   TId?: Prisma.SortOrder
   TTipo?: Prisma.SortOrder
   TClase?: Prisma.SortOrder
-  TValor?: Prisma.SortOrder
   TOrgSecuencia?: Prisma.SortOrder
 }
 
@@ -809,32 +708,14 @@ export type TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TmovkarUpdateToOneWithWhereWithoutDispatchOrderUInput, Prisma.TmovkarUpdateWithoutDispatchOrderUInput>, Prisma.TmovkarUncheckedUpdateWithoutDispatchOrderUInput>
 }
 
-export type TmovkarCreateNestedOneWithoutMovCXCInput = {
-  create?: Prisma.XOR<Prisma.TmovkarCreateWithoutMovCXCInput, Prisma.TmovkarUncheckedCreateWithoutMovCXCInput>
-  connectOrCreate?: Prisma.TmovkarCreateOrConnectWithoutMovCXCInput
-  connect?: Prisma.TmovkarWhereUniqueInput
-}
-
-export type TmovkarUpdateOneRequiredWithoutMovCXCNestedInput = {
-  create?: Prisma.XOR<Prisma.TmovkarCreateWithoutMovCXCInput, Prisma.TmovkarUncheckedCreateWithoutMovCXCInput>
-  connectOrCreate?: Prisma.TmovkarCreateOrConnectWithoutMovCXCInput
-  upsert?: Prisma.TmovkarUpsertWithoutMovCXCInput
-  connect?: Prisma.TmovkarWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.TmovkarUpdateToOneWithWhereWithoutMovCXCInput, Prisma.TmovkarUpdateWithoutMovCXCInput>, Prisma.TmovkarUncheckedUpdateWithoutMovCXCInput>
-}
-
 export type TmovkarCreateWithoutOrganizationInput = {
   TProposito?: $Enums.TipoPropositoMovkar | null
   TTipo: number
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -843,7 +724,6 @@ export type TmovkarCreateWithoutOrganizationInput = {
   usuario: string
   movkar?: Prisma.MovkarCreateNestedManyWithoutTmovkarInput
   dispatchOrderU?: Prisma.DispatchOrderUCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarUncheckedCreateWithoutOrganizationInput = {
@@ -853,12 +733,8 @@ export type TmovkarUncheckedCreateWithoutOrganizationInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -867,7 +743,6 @@ export type TmovkarUncheckedCreateWithoutOrganizationInput = {
   usuario: string
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutTmovkarInput
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarCreateOrConnectWithoutOrganizationInput = {
@@ -907,12 +782,8 @@ export type TmovkarScalarWhereInput = {
   TClase?: Prisma.IntFilter<"Tmovkar"> | number
   TDescripcion?: Prisma.StringFilter<"Tmovkar"> | string
   TAbreviatura?: Prisma.StringFilter<"Tmovkar"> | string
-  TValor?: Prisma.IntFilter<"Tmovkar"> | number
   TAjusteInventario?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TAfecta?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TRequiere?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TPedido?: Prisma.BoolFilter<"Tmovkar"> | boolean
-  TFactura?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TProv?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TCliente?: Prisma.BoolFilter<"Tmovkar"> | boolean
   TRecalcular?: Prisma.BoolFilter<"Tmovkar"> | boolean
@@ -927,12 +798,8 @@ export type TmovkarCreateWithoutMovkarInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -941,7 +808,6 @@ export type TmovkarCreateWithoutMovkarInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutTmovkarInput
   dispatchOrderU?: Prisma.DispatchOrderUCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarUncheckedCreateWithoutMovkarInput = {
@@ -952,12 +818,8 @@ export type TmovkarUncheckedCreateWithoutMovkarInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -965,7 +827,6 @@ export type TmovkarUncheckedCreateWithoutMovkarInput = {
   creadoOModificado?: Date | string
   usuario: string
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutTipoMovimientoInput
-  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarCreateOrConnectWithoutMovkarInput = {
@@ -990,12 +851,8 @@ export type TmovkarUpdateWithoutMovkarInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1004,7 +861,6 @@ export type TmovkarUpdateWithoutMovkarInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTmovkarNestedInput
   dispatchOrderU?: Prisma.DispatchOrderUUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarUncheckedUpdateWithoutMovkarInput = {
@@ -1015,12 +871,8 @@ export type TmovkarUncheckedUpdateWithoutMovkarInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1028,7 +880,6 @@ export type TmovkarUncheckedUpdateWithoutMovkarInput = {
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarCreateWithoutDispatchOrderUInput = {
@@ -1037,12 +888,8 @@ export type TmovkarCreateWithoutDispatchOrderUInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1051,7 +898,6 @@ export type TmovkarCreateWithoutDispatchOrderUInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutTmovkarInput
   movkar?: Prisma.MovkarCreateNestedManyWithoutTmovkarInput
-  movCXC?: Prisma.MovCXCCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarUncheckedCreateWithoutDispatchOrderUInput = {
@@ -1062,12 +908,8 @@ export type TmovkarUncheckedCreateWithoutDispatchOrderUInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1075,7 +917,6 @@ export type TmovkarUncheckedCreateWithoutDispatchOrderUInput = {
   creadoOModificado?: Date | string
   usuario: string
   movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutTmovkarInput
-  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutTipoMovimientoInput
 }
 
 export type TmovkarCreateOrConnectWithoutDispatchOrderUInput = {
@@ -1100,12 +941,8 @@ export type TmovkarUpdateWithoutDispatchOrderUInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1114,7 +951,6 @@ export type TmovkarUpdateWithoutDispatchOrderUInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutTmovkarNestedInput
   movkar?: Prisma.MovkarUpdateManyWithoutTmovkarNestedInput
-  movCXC?: Prisma.MovCXCUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarUncheckedUpdateWithoutDispatchOrderUInput = {
@@ -1125,12 +961,8 @@ export type TmovkarUncheckedUpdateWithoutDispatchOrderUInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1138,117 +970,6 @@ export type TmovkarUncheckedUpdateWithoutDispatchOrderUInput = {
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutTmovkarNestedInput
-  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutTipoMovimientoNestedInput
-}
-
-export type TmovkarCreateWithoutMovCXCInput = {
-  TProposito?: $Enums.TipoPropositoMovkar | null
-  TTipo: number
-  TClase: number
-  TDescripcion: string
-  TAbreviatura: string
-  TValor: number
-  TAjusteInventario?: boolean
-  TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
-  TProv?: boolean
-  TCliente?: boolean
-  TRecalcular?: boolean
-  TOrgSecuencia: number
-  creadoOModificado?: Date | string
-  usuario: string
-  organization: Prisma.OrganizationCreateNestedOneWithoutTmovkarInput
-  movkar?: Prisma.MovkarCreateNestedManyWithoutTmovkarInput
-  dispatchOrderU?: Prisma.DispatchOrderUCreateNestedManyWithoutTipoMovimientoInput
-}
-
-export type TmovkarUncheckedCreateWithoutMovCXCInput = {
-  TId?: number
-  TOrganizationId: string
-  TProposito?: $Enums.TipoPropositoMovkar | null
-  TTipo: number
-  TClase: number
-  TDescripcion: string
-  TAbreviatura: string
-  TValor: number
-  TAjusteInventario?: boolean
-  TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
-  TProv?: boolean
-  TCliente?: boolean
-  TRecalcular?: boolean
-  TOrgSecuencia: number
-  creadoOModificado?: Date | string
-  usuario: string
-  movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutTmovkarInput
-  dispatchOrderU?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutTipoMovimientoInput
-}
-
-export type TmovkarCreateOrConnectWithoutMovCXCInput = {
-  where: Prisma.TmovkarWhereUniqueInput
-  create: Prisma.XOR<Prisma.TmovkarCreateWithoutMovCXCInput, Prisma.TmovkarUncheckedCreateWithoutMovCXCInput>
-}
-
-export type TmovkarUpsertWithoutMovCXCInput = {
-  update: Prisma.XOR<Prisma.TmovkarUpdateWithoutMovCXCInput, Prisma.TmovkarUncheckedUpdateWithoutMovCXCInput>
-  create: Prisma.XOR<Prisma.TmovkarCreateWithoutMovCXCInput, Prisma.TmovkarUncheckedCreateWithoutMovCXCInput>
-  where?: Prisma.TmovkarWhereInput
-}
-
-export type TmovkarUpdateToOneWithWhereWithoutMovCXCInput = {
-  where?: Prisma.TmovkarWhereInput
-  data: Prisma.XOR<Prisma.TmovkarUpdateWithoutMovCXCInput, Prisma.TmovkarUncheckedUpdateWithoutMovCXCInput>
-}
-
-export type TmovkarUpdateWithoutMovCXCInput = {
-  TProposito?: Prisma.NullableEnumTipoPropositoMovkarFieldUpdateOperationsInput | $Enums.TipoPropositoMovkar | null
-  TTipo?: Prisma.IntFieldUpdateOperationsInput | number
-  TClase?: Prisma.IntFieldUpdateOperationsInput | number
-  TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
-  TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
-  TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
-  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuario?: Prisma.StringFieldUpdateOperationsInput | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutTmovkarNestedInput
-  movkar?: Prisma.MovkarUpdateManyWithoutTmovkarNestedInput
-  dispatchOrderU?: Prisma.DispatchOrderUUpdateManyWithoutTipoMovimientoNestedInput
-}
-
-export type TmovkarUncheckedUpdateWithoutMovCXCInput = {
-  TId?: Prisma.IntFieldUpdateOperationsInput | number
-  TOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  TProposito?: Prisma.NullableEnumTipoPropositoMovkarFieldUpdateOperationsInput | $Enums.TipoPropositoMovkar | null
-  TTipo?: Prisma.IntFieldUpdateOperationsInput | number
-  TClase?: Prisma.IntFieldUpdateOperationsInput | number
-  TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
-  TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
-  TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
-  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuario?: Prisma.StringFieldUpdateOperationsInput | string
-  movkar?: Prisma.MovkarUncheckedUpdateManyWithoutTmovkarNestedInput
-  dispatchOrderU?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarCreateManyOrganizationInput = {
@@ -1258,12 +979,8 @@ export type TmovkarCreateManyOrganizationInput = {
   TClase: number
   TDescripcion: string
   TAbreviatura: string
-  TValor: number
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1278,12 +995,8 @@ export type TmovkarUpdateWithoutOrganizationInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1292,7 +1005,6 @@ export type TmovkarUpdateWithoutOrganizationInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   movkar?: Prisma.MovkarUpdateManyWithoutTmovkarNestedInput
   dispatchOrderU?: Prisma.DispatchOrderUUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarUncheckedUpdateWithoutOrganizationInput = {
@@ -1302,12 +1014,8 @@ export type TmovkarUncheckedUpdateWithoutOrganizationInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1316,7 +1024,6 @@ export type TmovkarUncheckedUpdateWithoutOrganizationInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   movkar?: Prisma.MovkarUncheckedUpdateManyWithoutTmovkarNestedInput
   dispatchOrderU?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutTipoMovimientoNestedInput
-  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutTipoMovimientoNestedInput
 }
 
 export type TmovkarUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1326,12 +1033,8 @@ export type TmovkarUncheckedUpdateManyWithoutOrganizationInput = {
   TClase?: Prisma.IntFieldUpdateOperationsInput | number
   TDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
   TAbreviatura?: Prisma.StringFieldUpdateOperationsInput | string
-  TValor?: Prisma.IntFieldUpdateOperationsInput | number
   TAjusteInventario?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TAfecta?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TRequiere?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TPedido?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  TFactura?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TProv?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TCliente?: Prisma.BoolFieldUpdateOperationsInput | boolean
   TRecalcular?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1348,13 +1051,11 @@ export type TmovkarUncheckedUpdateManyWithoutOrganizationInput = {
 export type TmovkarCountOutputType = {
   movkar: number
   dispatchOrderU: number
-  movCXC: number
 }
 
 export type TmovkarCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   movkar?: boolean | TmovkarCountOutputTypeCountMovkarArgs
   dispatchOrderU?: boolean | TmovkarCountOutputTypeCountDispatchOrderUArgs
-  movCXC?: boolean | TmovkarCountOutputTypeCountMovCXCArgs
 }
 
 /**
@@ -1381,13 +1082,6 @@ export type TmovkarCountOutputTypeCountDispatchOrderUArgs<ExtArgs extends runtim
   where?: Prisma.DispatchOrderUWhereInput
 }
 
-/**
- * TmovkarCountOutputType without action
- */
-export type TmovkarCountOutputTypeCountMovCXCArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.MovCXCWhereInput
-}
-
 
 export type TmovkarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   TId?: boolean
@@ -1397,12 +1091,8 @@ export type TmovkarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   TClase?: boolean
   TDescripcion?: boolean
   TAbreviatura?: boolean
-  TValor?: boolean
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1412,7 +1102,6 @@ export type TmovkarSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   movkar?: boolean | Prisma.Tmovkar$movkarArgs<ExtArgs>
   dispatchOrderU?: boolean | Prisma.Tmovkar$dispatchOrderUArgs<ExtArgs>
-  movCXC?: boolean | Prisma.Tmovkar$movCXCArgs<ExtArgs>
   _count?: boolean | Prisma.TmovkarCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tmovkar"]>
 
@@ -1424,12 +1113,8 @@ export type TmovkarSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   TClase?: boolean
   TDescripcion?: boolean
   TAbreviatura?: boolean
-  TValor?: boolean
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1447,12 +1132,8 @@ export type TmovkarSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   TClase?: boolean
   TDescripcion?: boolean
   TAbreviatura?: boolean
-  TValor?: boolean
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1470,12 +1151,8 @@ export type TmovkarSelectScalar = {
   TClase?: boolean
   TDescripcion?: boolean
   TAbreviatura?: boolean
-  TValor?: boolean
   TAjusteInventario?: boolean
   TAfecta?: boolean
-  TRequiere?: boolean
-  TPedido?: boolean
-  TFactura?: boolean
   TProv?: boolean
   TCliente?: boolean
   TRecalcular?: boolean
@@ -1484,12 +1161,11 @@ export type TmovkarSelectScalar = {
   usuario?: boolean
 }
 
-export type TmovkarOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"TId" | "TOrganizationId" | "TProposito" | "TTipo" | "TClase" | "TDescripcion" | "TAbreviatura" | "TValor" | "TAjusteInventario" | "TAfecta" | "TRequiere" | "TPedido" | "TFactura" | "TProv" | "TCliente" | "TRecalcular" | "TOrgSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["tmovkar"]>
+export type TmovkarOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"TId" | "TOrganizationId" | "TProposito" | "TTipo" | "TClase" | "TDescripcion" | "TAbreviatura" | "TAjusteInventario" | "TAfecta" | "TProv" | "TCliente" | "TRecalcular" | "TOrgSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["tmovkar"]>
 export type TmovkarInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   movkar?: boolean | Prisma.Tmovkar$movkarArgs<ExtArgs>
   dispatchOrderU?: boolean | Prisma.Tmovkar$dispatchOrderUArgs<ExtArgs>
-  movCXC?: boolean | Prisma.Tmovkar$movCXCArgs<ExtArgs>
   _count?: boolean | Prisma.TmovkarCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TmovkarIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1505,7 +1181,6 @@ export type $TmovkarPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     organization: Prisma.$OrganizationPayload<ExtArgs>
     movkar: Prisma.$MovkarPayload<ExtArgs>[]
     dispatchOrderU: Prisma.$DispatchOrderUPayload<ExtArgs>[]
-    movCXC: Prisma.$MovCXCPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     TId: number
@@ -1515,12 +1190,8 @@ export type $TmovkarPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     TClase: number
     TDescripcion: string
     TAbreviatura: string
-    TValor: number
     TAjusteInventario: boolean
     TAfecta: boolean
-    TRequiere: boolean
-    TPedido: boolean
-    TFactura: boolean
     TProv: boolean
     TCliente: boolean
     TRecalcular: boolean
@@ -1924,7 +1595,6 @@ export interface Prisma__TmovkarClient<T, Null = never, ExtArgs extends runtime.
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   movkar<T extends Prisma.Tmovkar$movkarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tmovkar$movkarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovkarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispatchOrderU<T extends Prisma.Tmovkar$dispatchOrderUArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tmovkar$dispatchOrderUArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  movCXC<T extends Prisma.Tmovkar$movCXCArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tmovkar$movCXCArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovCXCPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1961,12 +1631,8 @@ export interface TmovkarFieldRefs {
   readonly TClase: Prisma.FieldRef<"Tmovkar", 'Int'>
   readonly TDescripcion: Prisma.FieldRef<"Tmovkar", 'String'>
   readonly TAbreviatura: Prisma.FieldRef<"Tmovkar", 'String'>
-  readonly TValor: Prisma.FieldRef<"Tmovkar", 'Int'>
   readonly TAjusteInventario: Prisma.FieldRef<"Tmovkar", 'Boolean'>
   readonly TAfecta: Prisma.FieldRef<"Tmovkar", 'Boolean'>
-  readonly TRequiere: Prisma.FieldRef<"Tmovkar", 'Boolean'>
-  readonly TPedido: Prisma.FieldRef<"Tmovkar", 'Boolean'>
-  readonly TFactura: Prisma.FieldRef<"Tmovkar", 'Boolean'>
   readonly TProv: Prisma.FieldRef<"Tmovkar", 'Boolean'>
   readonly TCliente: Prisma.FieldRef<"Tmovkar", 'Boolean'>
   readonly TRecalcular: Prisma.FieldRef<"Tmovkar", 'Boolean'>
@@ -2414,30 +2080,6 @@ export type Tmovkar$dispatchOrderUArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.DispatchOrderUScalarFieldEnum | Prisma.DispatchOrderUScalarFieldEnum[]
-}
-
-/**
- * Tmovkar.movCXC
- */
-export type Tmovkar$movCXCArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the MovCXC
-   */
-  select?: Prisma.MovCXCSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the MovCXC
-   */
-  omit?: Prisma.MovCXCOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.MovCXCInclude<ExtArgs> | null
-  where?: Prisma.MovCXCWhereInput
-  orderBy?: Prisma.MovCXCOrderByWithRelationInput | Prisma.MovCXCOrderByWithRelationInput[]
-  cursor?: Prisma.MovCXCWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.MovCXCScalarFieldEnum | Prisma.MovCXCScalarFieldEnum[]
 }
 
 /**

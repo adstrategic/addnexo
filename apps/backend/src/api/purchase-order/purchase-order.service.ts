@@ -45,7 +45,10 @@ const headerInclude = {
   // Secondary orders (freight, customs...) attached to this MAIN order.
   children: {
     include: {
-      purchaseOrderU: { orderBy: { POUNro: "asc" as const } },
+      purchaseOrderU: {
+        include: { catalogoGastos: true },
+        orderBy: { POUNro: "asc" as const },
+      },
     },
     orderBy: { POGNro: "asc" as const },
   },
@@ -463,18 +466,22 @@ export const addPurchaseOrderItem = async (
           "Secondary purchase orders only accept service lines",
         );
       }
-      // SECONDARY lines may reference an expense-catalog item.
-      if (data.POUCatalogoGastosId) {
-        const gasto = await tx.catalogoGastos.findFirst({
-          where: {
-            CGId: data.POUCatalogoGastosId,
-            CGOrganizationId: organizationId,
-          },
-          select: { CGId: true },
-        });
-        if (!gasto) {
-          throw new EntityNotFoundError("Expense catalog item not found");
-        }
+      // A SECONDARY line is an expense-catalog item — its name/price come from
+      // that catalog, so the link is required (no free-text service lines).
+      if (!data.POUCatalogoGastosId) {
+        throw new EntityValidationError(
+          "Secondary purchase orders require an expense-catalog item",
+        );
+      }
+      const gasto = await tx.catalogoGastos.findFirst({
+        where: {
+          CGId: data.POUCatalogoGastosId,
+          CGOrganizationId: organizationId,
+        },
+        select: { CGId: true },
+      });
+      if (!gasto) {
+        throw new EntityNotFoundError("Expense catalog item not found");
       }
     }
 
@@ -521,6 +528,58 @@ export const updatePurchaseOrderItem = async (
     });
     if (!item) {
       throw new EntityNotFoundError("Item not found");
+    }
+
+    // Preserve the type invariant: a MAIN line is identified by its catalog
+    // product and a SECONDARY line by its expense-catalog item. Neither may drop
+    // its own link nor acquire the other's — this keeps the display name
+    // resolvable from the relation (`invcaruni` / `catalogoGastos`) on every read.
+    if (purchaseOrder.POGTipo === TipoPurchaseOrder.MAIN) {
+      if (data.POUInvcaruniId === null) {
+        throw new EntityValidationError(
+          "Main purchase order items require a catalog product",
+        );
+      }
+      if (data.POUCatalogoGastosId) {
+        throw new EntityValidationError(
+          "Main purchase orders only accept catalog products",
+        );
+      }
+      if (data.POUInvcaruniId !== undefined) {
+        const producto = await tx.invcaruni.findFirst({
+          where: {
+            CKId: data.POUInvcaruniId,
+            CKOrganizationId: organizationId,
+          },
+          select: { CKId: true },
+        });
+        if (!producto) {
+          throw new EntityNotFoundError("Product not found");
+        }
+      }
+    } else {
+      if (data.POUInvcaruniId) {
+        throw new EntityValidationError(
+          "Secondary purchase orders only accept service lines",
+        );
+      }
+      if (data.POUCatalogoGastosId === null) {
+        throw new EntityValidationError(
+          "Secondary purchase order items require an expense-catalog item",
+        );
+      }
+      if (data.POUCatalogoGastosId !== undefined) {
+        const gasto = await tx.catalogoGastos.findFirst({
+          where: {
+            CGId: data.POUCatalogoGastosId,
+            CGOrganizationId: organizationId,
+          },
+          select: { CGId: true },
+        });
+        if (!gasto) {
+          throw new EntityNotFoundError("Expense catalog item not found");
+        }
+      }
     }
 
     // Only the keys the caller actually sent: a partial update must not null out

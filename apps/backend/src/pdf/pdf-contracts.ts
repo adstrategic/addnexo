@@ -94,6 +94,39 @@ export interface PurchaseOrderPdfPayload {
   };
 }
 
+export interface LiquidationPdfPayload {
+  /** Calendar date as mm/dd/yyyy; null when the lot has no reception yet. */
+  arrivalDate: null | string;
+  boxesLeft: number;
+  boxesLeftToArrive: number;
+  company: {
+    address: string;
+    dumsNo: string;
+    email: string;
+    logoDataUrl: string;
+    name: string;
+    pacaNo: string;
+    phone: string;
+  };
+  expenses: {
+    amount: number;
+    label: string;
+  }[];
+  expensesSubtotal: number;
+  grandTotal: number;
+  inventorySubtotal: number;
+  notes: null | string;
+  purchaseOrderNumber: string;
+  sales: {
+    amount: number;
+    invoiceNumber: string;
+  }[];
+  totalBoxes: number;
+  /** inventorySubtotal + expensesSubtotal. */
+  totalExpenses: number;
+  totalSales: number;
+}
+
 export interface StatementPdfPayload {
   clientName: string;
   company: {

@@ -1,0 +1,554 @@
+"use client";
+
+import { useMemo } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm, useFieldArray, type Resolver } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft, Calendar as CalendarIcon } from "lucide-react";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { LoadingComponent } from "@/components/loading-component";
+import { cn, formatearFecha, formatearMoneda } from "@/lib/utils";
+import { toDateOnly } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
+import { usePurchaseOrder } from "@/features/purchase-orders/hooks/usePurchaseOrders";
+import type { PurchaseOrderResponse } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
+import { useRegisterPackageList } from "../hooks/usePackageLists";
+import {
+  packageListSchema,
+  type PackageListFormData,
+} from "../schemas/package-list-schema";
+import type { RegisterPackageListLine } from "../service/package-lists.service";
+import { NumericFormat } from "react-number-format";
+import { numericFormatSelectAllIfZero } from "@/lib/numeric-format";
+
+/**
+ * Registers a package list (physical reception) for an issued MAIN purchase
+ * order. No costs here — the reception creates zero-cost inventory entries;
+ * unit prices are set later when the supplier invoice is registered.
+ */
+export function PackageListForm({ secuencia }: { secuencia: number }) {
+  const router = useRouter();
+  const { data: po, isLoading } = usePurchaseOrder(secuencia);
+
+  if (isLoading || !po) {
+    return <LoadingComponent variant="dashboard" />;
+  }
+
+  if (po.POGTipo !== "MAIN" || po.POGEstado !== "ISSUED") {
+    return (
+      <div className="p-8 space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Package lists can only be registered for issued main purchase orders.
+        </p>
+        <Button onClick={() => router.push(`/purchase-orders/${secuencia}`)}>
+          Back to purchase order
+        </Button>
+      </div>
+    );
+  }
+
+  return <PackageListFormContent po={po} secuencia={secuencia} />;
+}
+
+function PackageListFormContent({
+  po,
+  secuencia,
+}: {
+  po: PurchaseOrderResponse;
+  secuencia: number;
+}) {
+  const router = useRouter();
+
+  // Bound the reception-date picker to the active accounting period, and never
+  // earlier than the purchase order itself: goods cannot arrive before the
+  // order was placed. Mirrors the check in registrarPackageList.
+  const { mes, ano } = usePeriod();
+  const purchaseOrderDate = po.POGFechaEmision ?? po.POGFechaCreado;
+  const periodoBounds = useMemo(() => {
+    const year = ano >= 100 ? ano : 2000 + ano;
+    const monthIdx = mes - 1;
+    const periodoInicio = new Date(year, monthIdx, 1);
+    const poDate = toDateOnly(
+      purchaseOrderDate instanceof Date
+        ? purchaseOrderDate
+        : new Date(purchaseOrderDate),
+    );
+    const fromDate = poDate > periodoInicio ? poDate : periodoInicio;
+    return {
+      fromDate,
+      toDate: new Date(year, mes, 0),
+      defaultMonth: fromDate,
+    };
+  }, [mes, ano, purchaseOrderDate]);
+
+  // Cumulative quantity already received per PO line across prior package lists.
+  // packageLists is typed loosely on PurchaseOrderResponse; narrow for access.
+  const receivedByPou = useMemo(() => {
+    const map = new Map<number, number>();
+    const packageLists = (po.packageLists ?? []) as Array<{
+      packageListU?: Array<{
+        PLUPurchaseOrderUId?: number | null;
+        PLUCantidad?: string | number | null;
+      }>;
+    }>;
+    for (const pl of packageLists) {
+      for (const u of pl.packageListU ?? []) {
+        if (u.PLUPurchaseOrderUId != null) {
+          map.set(
+            u.PLUPurchaseOrderUId,
+            (map.get(u.PLUPurchaseOrderUId) ?? 0) + Number(u.PLUCantidad),
+          );
+        }
+      }
+    }
+    return map;
+  }, [po.packageLists]);
+
+  // Product lines of the PO (package lists are MAIN-only, service lines excluded).
+  // Each carries its negotiated unit price: reception enters stock at that
+  // price, so the weighted average is right from the moment goods arrive.
+  const defaultLines = useMemo(() => {
+    return (po.purchaseOrderU ?? [])
+      .filter((item) => item.POUInvcaruniId != null)
+      .map((item) => {
+        const ordered =
+          item.POUCantidad != null ? Number(item.POUCantidad) : null;
+        const yaRecibido = receivedByPou.get(item.POUId) ?? 0;
+        const restante =
+          ordered != null ? Math.max(ordered - yaRecibido, 0) : null;
+        const rawPrice =
+          item.POUValorUnitario != null ? Number(item.POUValorUnitario) : null;
+        const product = item.invcaruni as
+          | { CKDescripcion?: string }
+          | null
+          | undefined;
+        return {
+          POUId: item.POUId,
+          descripcion: product?.CKDescripcion || item.POUDescripcion,
+          cantidadPedida: ordered,
+          yaRecibido,
+          restante,
+          vrUnitario:
+            rawPrice != null && Number.isFinite(rawPrice) && rawPrice > 0
+              ? rawPrice
+              : null,
+          included: true,
+          receiveRemaining: restante != null,
+          cantidadRecibida: restante,
+        };
+      });
+  }, [po.purchaseOrderU, receivedByPou]);
+
+  const form = useForm<PackageListFormData>({
+    resolver: zodResolver(
+      packageListSchema,
+    ) as Resolver<PackageListFormData>,
+    defaultValues: {
+      PLGNro: "",
+      PLGFechaRecepcion: new Date(),
+      PLGObservaciones: "",
+      lineas: defaultLines,
+    },
+  });
+
+  const registerPackageList = useRegisterPackageList(form.setError);
+
+  const { fields } = useFieldArray({ control: form.control, name: "lineas" });
+  const watchedLines = form.watch("lineas");
+
+  // Root-level array error (e.g. "include at least one line"), reported by the
+  // schema's superRefine at path ["lineas"].
+  const lineasError = form.formState.errors.lineas as
+    | { root?: { message?: string }; message?: string }
+    | undefined;
+  const lineasRootMessage = lineasError?.root?.message ?? lineasError?.message;
+
+  // Stock enters at the PO price, so a line without one cannot be received.
+  const missingPriceLines = (watchedLines ?? []).filter(
+    (line) =>
+      line?.included && (line.vrUnitario == null || line.vrUnitario <= 0),
+  );
+
+  const receptionTotal = (watchedLines ?? []).reduce((sum, line, idx) => {
+    if (!line?.included || line.vrUnitario == null) return sum;
+    const qty = line.receiveRemaining
+      ? (fields[idx]?.restante ?? 0)
+      : (line.cantidadRecibida ?? 0);
+    return sum + line.vrUnitario * qty;
+  }, 0);
+
+  const onSubmit = async (values: PackageListFormData) => {
+    const lineas: RegisterPackageListLine[] = values.lineas
+      .filter((line) => line.included)
+      .map((line) => ({
+        POUId: line.POUId,
+        cantidad: Number(
+          line.receiveRemaining ? line.restante : line.cantidadRecibida,
+        ),
+      }));
+
+    try {
+      await registerPackageList.mutateAsync({
+        secuencia,
+        data: {
+          PLGNro: values.PLGNro,
+          PLGFechaRecepcion: values.PLGFechaRecepcion.toISOString(),
+          PLGObservaciones: values.PLGObservaciones || null,
+          lineas,
+        },
+      });
+      router.push(`/purchase-orders/${secuencia}`);
+    } catch {
+      // Errors are toasted / set on the form via handleMutationError in the hook.
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <div className="space-y-1">
+        <Button variant="ghost" size="sm" className="-ml-2 mb-2" asChild>
+          <Link href={`/purchase-orders/${secuencia}`}>
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to purchase order
+          </Link>
+        </Button>
+        <h1 className="text-2xl font-bold tracking-tight">
+          Register package list — PO #{po.POGNro}
+        </h1>
+        <p className="text-sm text-muted-foreground">
+          Record the goods that physically arrived. Stock enters at the price
+          negotiated on the purchase order, so the average cost is updated right
+          away. The supplier invoice later confirms that price — or corrects it.
+        </p>
+      </div>
+
+      <Separator />
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex flex-col gap-6"
+        >
+          <Card>
+            <CardHeader>
+              <CardTitle>Reception details</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="PLGNro"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Package list number *</FormLabel>
+                      <FormControl>
+                        {/* Free text: packing-list numbers on the physical
+                            document are often alphanumeric. */}
+                        <Input
+                          type="text"
+                          maxLength={50}
+                          value={field.value ?? ""}
+                          onChange={(e) => field.onChange(e.target.value)}
+                          placeholder="From the physical document"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="PLGFechaRecepcion"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Reception date *</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              type="button"
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground",
+                              )}
+                            >
+                              {field.value ? (
+                                formatearFecha(field.value)
+                              ) : (
+                                <span>Select date</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            fromDate={periodoBounds.fromDate}
+                            toDate={periodoBounds.toDate}
+                            defaultMonth={periodoBounds.defaultMonth}
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="PLGObservaciones"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Notes (optional)</FormLabel>
+                    <FormControl>
+                      <Input
+                        {...field}
+                        value={field.value ?? ""}
+                        placeholder="Optional"
+                        maxLength={255}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Items received</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {lineasRootMessage && (
+                <p className="text-sm font-medium text-destructive">
+                  {lineasRootMessage}
+                </p>
+              )}
+              {missingPriceLines.length > 0 && (
+                <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+                  {missingPriceLines.length} selected line
+                  {missingPriceLines.length === 1 ? " has" : "s have"} no unit
+                  price on the purchase order. Stock is received at that price,
+                  so set it on the purchase order before receiving — items stay
+                  editable until this order&apos;s first package list.
+                </p>
+              )}
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead className="w-12">Include</TableHead>
+                    <TableHead>Product</TableHead>
+                    <TableHead className="text-right">Ordered</TableHead>
+                    <TableHead className="text-right">
+                      Already received
+                    </TableHead>
+                    <TableHead className="text-right">Remaining</TableHead>
+                    <TableHead className="text-center">
+                      Receive remaining
+                    </TableHead>
+                    <TableHead className="text-right">Received</TableHead>
+                    <TableHead className="text-right">Unit cost</TableHead>
+                    <TableHead className="text-right">Line total</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {fields.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={9} className="text-center py-6">
+                        This purchase order has no product lines
+                      </TableCell>
+                    </TableRow>
+                  ) : (
+                    fields.map((row, idx) => {
+                      const watched = watchedLines?.[idx];
+                      const included = watched?.included ?? row.included;
+                      const receiveRemaining =
+                        watched?.receiveRemaining ?? row.receiveRemaining;
+                      const currentQty = receiveRemaining
+                        ? row.restante
+                        : (watched?.cantidadRecibida ?? row.cantidadRecibida);
+                      const overRemaining =
+                        row.restante != null &&
+                        currentQty != null &&
+                        currentQty > row.restante;
+                      return (
+                        <TableRow
+                          key={row.id}
+                          className={included ? "" : "opacity-50"}
+                        >
+                          <TableCell>
+                            <FormField
+                              control={form.control}
+                              name={`lineas.${idx}.included`}
+                              render={({ field }) => (
+                                <Checkbox
+                                  checked={field.value}
+                                  onCheckedChange={(checked) =>
+                                    field.onChange(Boolean(checked))
+                                  }
+                                />
+                              )}
+                            />
+                          </TableCell>
+                          <TableCell>{row.descripcion}</TableCell>
+                          <TableCell className="text-right">
+                            {row.cantidadPedida ?? "—"}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {row.yaRecibido}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            {row.restante ?? "—"}
+                          </TableCell>
+                          <TableCell className="text-center">
+                            <FormField
+                              control={form.control}
+                              name={`lineas.${idx}.receiveRemaining`}
+                              render={({ field }) => (
+                                <Checkbox
+                                  disabled={!included || row.restante == null}
+                                  checked={field.value}
+                                  onCheckedChange={(checked) => {
+                                    field.onChange(Boolean(checked));
+                                    if (checked) {
+                                      form.setValue(
+                                        `lineas.${idx}.cantidadRecibida`,
+                                        row.restante,
+                                      );
+                                    }
+                                  }}
+                                />
+                              )}
+                            />
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <FormField
+                              control={form.control}
+                              name={`lineas.${idx}.cantidadRecibida`}
+                              render={({ field }) => (
+                                <FormItem className="flex flex-col items-end gap-1">
+                                  <FormControl>
+                                    <NumericFormat
+                                      className="w-24 ml-auto"
+                                      value={
+                                        receiveRemaining
+                                          ? (row.restante ?? "")
+                                          : (field.value ?? "")
+                                      }
+                                      onValueChange={(values) => {
+                                        field.onChange(values.floatValue);
+                                      }}
+                                      disabled={!included || receiveRemaining}
+                                      placeholder="0,00"
+                                      thousandSeparator="."
+                                      decimalSeparator=","
+                                      decimalScale={2}
+                                      customInput={Input}
+                                      {...numericFormatSelectAllIfZero(
+                                        receiveRemaining
+                                          ? (row.restante ?? "")
+                                          : (field.value ?? ""),
+                                      )}
+                                    />
+                                  </FormControl>
+                                  {overRemaining && (
+                                    <span className="text-xs text-amber-600">
+                                      More than remaining
+                                    </span>
+                                  )}
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </TableCell>
+                          {/* Read-only: the cost comes from the purchase order.
+                              Change it there, before the first reception. */}
+                          <TableCell className="text-right">
+                            {row.vrUnitario != null ? (
+                              formatearMoneda(row.vrUnitario)
+                            ) : (
+                              <span className="text-xs text-destructive">
+                                No price on PO
+                              </span>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-right font-medium">
+                            {row.vrUnitario != null && currentQty != null
+                              ? formatearMoneda(row.vrUnitario * currentQty)
+                              : "—"}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
+                </TableBody>
+              </Table>
+
+              <div className="flex justify-end gap-6 pt-2 text-sm font-medium">
+                <span>Reception total</span>
+                <span>{formatearMoneda(receptionTotal)}</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="flex justify-end gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => router.push(`/purchase-orders/${secuencia}`)}
+              disabled={registerPackageList.isPending}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={
+                registerPackageList.isPending || missingPriceLines.length > 0
+              }
+              className="min-w-[180px]"
+            >
+              {registerPackageList.isPending
+                ? "Registering..."
+                : "Register package list"}
+            </Button>
+          </div>
+        </form>
+      </Form>
+    </div>
+  );
+}

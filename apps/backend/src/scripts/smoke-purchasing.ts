@@ -77,7 +77,7 @@ if (!purchaseType) {
     data: {
       TOrganizationId: orgId,
       TProposito: TipoPropositoMovkar.PURCHASE_ORDER,
-      TTipo: 1, TClase: 90, TValor: 0,
+      TTipo: 1, TClase: 90,
       TDescripcion: "Purchase order reception", TAbreviatura: "PO-REC",
       TRecalcular: true, TProv: true,
       TOrgSecuencia: (last?.TOrgSecuencia ?? 0) + 1,

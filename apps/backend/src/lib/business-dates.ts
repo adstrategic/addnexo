@@ -73,6 +73,16 @@ export function isInvoicePastDue(
   return dueStr < asOfStr;
 }
 
+/** Calendar date as mm/dd/yyyy in the given timezone. */
+export function formatDateMmDdYyyyInTimezone(
+  date: Date | string,
+  timeZone: string = BUSINESS_TZ,
+): string {
+  const d = typeof date === "string" ? new Date(date) : date;
+  const [year, month, day] = toDateStringInTimezone(d, timeZone).split("-");
+  return `${month}/${day}/${year}`;
+}
+
 /** Calendar date as dd-mm-yyyy in the given timezone. */
 export function formatDateDdMmYyyyInTimezone(
   date: Date | string,

@@ -54,9 +54,6 @@ export function MovementTypeMobileCard({
             <Badge variant="outline">
               Affects: {getBooleanDisplayText(movementType.TAfecta)}
             </Badge>
-            <Badge variant={getBooleanBadgeVariant(movementType.TFactura)}>
-              Invoice: {getBooleanDisplayText(movementType.TFactura)}
-            </Badge>
             <Badge variant={getBooleanBadgeVariant(movementType.TProv)}>
               Supplier: {getBooleanDisplayText(movementType.TProv)}
             </Badge>

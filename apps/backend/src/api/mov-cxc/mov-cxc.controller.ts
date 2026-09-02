@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { EstadoFactura, TipoPropositoMovkar } from "@repo/db";
+import { EstadoFactura, MovCXCType } from "@repo/db";
 
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./mov-cxc.service.js";
@@ -36,9 +36,9 @@ export const listCreditNotesHandler = async (
     dateTo: dateTo ? new Date(dateTo) : undefined,
     estado,
     organizationId,
-    tipoProposito: [
-      TipoPropositoMovkar.NOTA_CREDITO,
-      TipoPropositoMovkar.NOTA_CREDITO_CON_DEVOLUCION,
+    movementTypes: [
+      MovCXCType.CREDIT_NOTE,
+      MovCXCType.CREDIT_NOTE_WITH_RETURN,
     ],
   });
 
@@ -83,7 +83,7 @@ export const listDebitNotesHandler = async (
     dateTo: dateTo ? new Date(dateTo) : undefined,
     estado,
     organizationId,
-    tipoProposito: [TipoPropositoMovkar.NOTA_DEBITO],
+    movementTypes: [MovCXCType.DEBIT_NOTE],
   });
 
   res.status(200).json({
@@ -110,10 +110,7 @@ export const getCreditNoteBySecuenciaHandler = async (
   const creditNote = await service.getMovCXCBySecuencia(
     Number(secuencia),
     organizationId,
-    [
-      TipoPropositoMovkar.NOTA_CREDITO,
-      TipoPropositoMovkar.NOTA_CREDITO_CON_DEVOLUCION,
-    ],
+    [MovCXCType.CREDIT_NOTE, MovCXCType.CREDIT_NOTE_WITH_RETURN],
   );
 
   if (!creditNote) {
@@ -136,7 +133,7 @@ export const getDebitNoteBySecuenciaHandler = async (
   const debitNote = await service.getMovCXCBySecuencia(
     Number(secuencia),
     organizationId,
-    [TipoPropositoMovkar.NOTA_DEBITO],
+    [MovCXCType.DEBIT_NOTE],
   );
 
   if (!debitNote) {

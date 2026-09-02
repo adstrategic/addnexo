@@ -26,7 +26,7 @@ const searchOptions = [
     category: "Pages",
   },
   { title: "Billing", href: "/create-invoice", category: "Pages" },
-  { title: "Accounts Payable", href: "/accounts-payable", category: "Pages" },
+  { title: "Payable Invoices", href: "/payable-invoices", category: "Pages" },
   { title: "Users / Admins", href: "/user-administration", category: "Pages" },
   { title: "Inventory", href: "/inventory", category: "Pages" },
   { title: "Liquidations", href: "/liquidations", category: "Pages" },
@@ -48,28 +48,6 @@ const searchOptions = [
   // Documents
   { title: "Documents", href: "/documents", category: "Pages" },
 
-  // Liquidations
-  {
-    title: "Liquidations Issued",
-    href: "/liquidations-issued",
-    category: "Pages",
-  },
-  {
-    title: "Liquidations Unissued",
-    href: "/liquidations-unissued",
-    category: "Pages",
-  },
-  {
-    title: "Liquidations Stats",
-    href: "/liquidations-stats",
-    category: "Pages",
-  },
-  {
-    title: "Liquidations Content",
-    href: "/liquidations-content",
-    category: "Pages",
-  },
-
   // Notes
   { title: "Credit Notes", href: "/credit-notes", category: "Pages" },
   { title: "Debit Notes", href: "/debit-notes", category: "Pages" },
@@ -80,6 +58,7 @@ const searchOptions = [
   // Inventory Management
   { title: "Kardex", href: "/kardex", category: "Pages" },
   { title: "Catalog", href: "/catalog", category: "Pages" },
+  { title: "Expense Catalog", href: "/expense-catalog", category: "Pages" },
   { title: "Inventory Groups", href: "/inventory-groups", category: "Pages" },
   { title: "Movement Types", href: "/movement-types", category: "Pages" },
   { title: "Warehouses", href: "/warehouses", category: "Pages" },

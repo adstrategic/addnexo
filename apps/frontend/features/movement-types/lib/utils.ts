@@ -11,10 +11,8 @@ const PURPOSE_LABELS: Record<TipoPropositoMovkar, string> = {
   [TipoPropositoMovkar.DISPATCH_ORDER_DEVOLUCION]: "Dispatch Order Return",
   [TipoPropositoMovkar.DISPATCH_ORDER_ANULACION]: "Dispatch Order Cancellation",
   [TipoPropositoMovkar.FACTURA_DEVOLUCION]: "Invoice Return",
-  [TipoPropositoMovkar.NOTA_CREDITO]: "Credit Note",
-  [TipoPropositoMovkar.NOTA_CREDITO_CON_DEVOLUCION]: "Credit Note with Return",
-  [TipoPropositoMovkar.NOTA_DEBITO]: "Debit Note",
-  [TipoPropositoMovkar.ABONO]: "Payment",
+  [TipoPropositoMovkar.PURCHASE_ORDER]: "Purchase Order Reception",
+  [TipoPropositoMovkar.PERDIDA_CALIDAD]: "Quality Loss",
 };
 
 /**

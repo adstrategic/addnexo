@@ -1,14 +1,19 @@
-import { Calculator } from "lucide-react";
+"use client";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { Suspense } from "react";
+import { LiquidationsContent } from "@/features/liquidations";
+import LoadingComponent from "@/components/loading-component";
 
-export default function LiquidationsContentPage() {
+export default function LiquidationsPage() {
   return (
-    <ComingSoon
-      title="Liquidation"
-      section="Liquidations"
-      icon={Calculator}
-      description="Process and review liquidation workflows, settlements, and final adjustments."
-    />
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-7xl p-4 md:p-8">
+          <LoadingComponent variant="dashboard" rows={8} />
+        </div>
+      }
+    >
+      <LiquidationsContent />
+    </Suspense>
   );
 }

@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 import { formatearFecha, getPageNumbers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import type { PurchaseOrderResponse } from "../schemas/purchase-order-response.schema";
+import type { PurchaseOrderListItem } from "../schemas/purchase-order-response.schema";
 import { purchaseOrderUtils } from "../lib/utils";
 import { PurchaseOrderEmptyState } from "./PurchaseOrderEmptyState";
 import { PurchaseOrderMobileCard } from "./PurchaseOrderMobileCard";
@@ -30,7 +30,7 @@ import { PurchaseOrderTableSkeleton } from "./PurchaseOrderTableSkeleton";
 import { purchaseOrderListPadding } from "./layout/purchase-order-list-layout";
 
 interface PurchaseOrdersTableProps {
-  purchaseOrders: PurchaseOrderResponse[];
+  purchaseOrders: PurchaseOrderListItem[];
   isLoading: boolean;
   isFetching?: boolean;
   onDelete?: (payload: { sequence: number; number: number }) => void;

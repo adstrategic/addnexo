@@ -29,7 +29,6 @@ export type AggregateMovCXC = {
 export type MovCXCAvgAggregateOutputType = {
   MCId: number | null
   MCFacturaId: number | null
-  MCTipoMovimientoId: number | null
   MCNro: number | null
   MCValor: runtime.Decimal | null
   MCSecuencia: number | null
@@ -38,7 +37,6 @@ export type MovCXCAvgAggregateOutputType = {
 export type MovCXCSumAggregateOutputType = {
   MCId: number | null
   MCFacturaId: number | null
-  MCTipoMovimientoId: number | null
   MCNro: number | null
   MCValor: runtime.Decimal | null
   MCSecuencia: number | null
@@ -48,7 +46,7 @@ export type MovCXCMinAggregateOutputType = {
   MCId: number | null
   MCOrganizationId: string | null
   MCFacturaId: number | null
-  MCTipoMovimientoId: number | null
+  MCMovementType: $Enums.MovCXCType | null
   MCNro: number | null
   MCNroDocumento: string | null
   MCDescripcion: string | null
@@ -64,7 +62,7 @@ export type MovCXCMaxAggregateOutputType = {
   MCId: number | null
   MCOrganizationId: string | null
   MCFacturaId: number | null
-  MCTipoMovimientoId: number | null
+  MCMovementType: $Enums.MovCXCType | null
   MCNro: number | null
   MCNroDocumento: string | null
   MCDescripcion: string | null
@@ -80,7 +78,7 @@ export type MovCXCCountAggregateOutputType = {
   MCId: number
   MCOrganizationId: number
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: number
   MCNro: number
   MCNroDocumento: number
   MCDescripcion: number
@@ -97,7 +95,6 @@ export type MovCXCCountAggregateOutputType = {
 export type MovCXCAvgAggregateInputType = {
   MCId?: true
   MCFacturaId?: true
-  MCTipoMovimientoId?: true
   MCNro?: true
   MCValor?: true
   MCSecuencia?: true
@@ -106,7 +103,6 @@ export type MovCXCAvgAggregateInputType = {
 export type MovCXCSumAggregateInputType = {
   MCId?: true
   MCFacturaId?: true
-  MCTipoMovimientoId?: true
   MCNro?: true
   MCValor?: true
   MCSecuencia?: true
@@ -116,7 +112,7 @@ export type MovCXCMinAggregateInputType = {
   MCId?: true
   MCOrganizationId?: true
   MCFacturaId?: true
-  MCTipoMovimientoId?: true
+  MCMovementType?: true
   MCNro?: true
   MCNroDocumento?: true
   MCDescripcion?: true
@@ -132,7 +128,7 @@ export type MovCXCMaxAggregateInputType = {
   MCId?: true
   MCOrganizationId?: true
   MCFacturaId?: true
-  MCTipoMovimientoId?: true
+  MCMovementType?: true
   MCNro?: true
   MCNroDocumento?: true
   MCDescripcion?: true
@@ -148,7 +144,7 @@ export type MovCXCCountAggregateInputType = {
   MCId?: true
   MCOrganizationId?: true
   MCFacturaId?: true
-  MCTipoMovimientoId?: true
+  MCMovementType?: true
   MCNro?: true
   MCNroDocumento?: true
   MCDescripcion?: true
@@ -251,7 +247,7 @@ export type MovCXCGroupByOutputType = {
   MCId: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -290,7 +286,7 @@ export type MovCXCWhereInput = {
   MCId?: Prisma.IntFilter<"MovCXC"> | number
   MCOrganizationId?: Prisma.StringFilter<"MovCXC"> | string
   MCFacturaId?: Prisma.IntFilter<"MovCXC"> | number
-  MCTipoMovimientoId?: Prisma.IntFilter<"MovCXC"> | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFilter<"MovCXC"> | $Enums.MovCXCType
   MCNro?: Prisma.IntFilter<"MovCXC"> | number
   MCNroDocumento?: Prisma.StringFilter<"MovCXC"> | string
   MCDescripcion?: Prisma.StringFilter<"MovCXC"> | string
@@ -302,7 +298,6 @@ export type MovCXCWhereInput = {
   usuario?: Prisma.StringFilter<"MovCXC"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   facturag?: Prisma.XOR<Prisma.FacturagScalarRelationFilter, Prisma.FacturagWhereInput>
-  tipoMovimiento?: Prisma.XOR<Prisma.TmovkarScalarRelationFilter, Prisma.TmovkarWhereInput>
   facturaReturnItems?: Prisma.FacturauListRelationFilter
   walletPayment?: Prisma.XOR<Prisma.WalletPaymentNullableScalarRelationFilter, Prisma.WalletPaymentWhereInput> | null
   creditCardPayment?: Prisma.XOR<Prisma.CreditCardPaymentNullableScalarRelationFilter, Prisma.CreditCardPaymentWhereInput> | null
@@ -314,7 +309,7 @@ export type MovCXCOrderByWithRelationInput = {
   MCId?: Prisma.SortOrder
   MCOrganizationId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
+  MCMovementType?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCNroDocumento?: Prisma.SortOrder
   MCDescripcion?: Prisma.SortOrder
@@ -326,7 +321,6 @@ export type MovCXCOrderByWithRelationInput = {
   usuario?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   facturag?: Prisma.FacturagOrderByWithRelationInput
-  tipoMovimiento?: Prisma.TmovkarOrderByWithRelationInput
   facturaReturnItems?: Prisma.FacturauOrderByRelationAggregateInput
   walletPayment?: Prisma.WalletPaymentOrderByWithRelationInput
   creditCardPayment?: Prisma.CreditCardPaymentOrderByWithRelationInput
@@ -342,7 +336,7 @@ export type MovCXCWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.MovCXCWhereInput | Prisma.MovCXCWhereInput[]
   MCOrganizationId?: Prisma.StringFilter<"MovCXC"> | string
   MCFacturaId?: Prisma.IntFilter<"MovCXC"> | number
-  MCTipoMovimientoId?: Prisma.IntFilter<"MovCXC"> | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFilter<"MovCXC"> | $Enums.MovCXCType
   MCNro?: Prisma.IntFilter<"MovCXC"> | number
   MCNroDocumento?: Prisma.StringFilter<"MovCXC"> | string
   MCDescripcion?: Prisma.StringFilter<"MovCXC"> | string
@@ -354,7 +348,6 @@ export type MovCXCWhereUniqueInput = Prisma.AtLeast<{
   usuario?: Prisma.StringFilter<"MovCXC"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   facturag?: Prisma.XOR<Prisma.FacturagScalarRelationFilter, Prisma.FacturagWhereInput>
-  tipoMovimiento?: Prisma.XOR<Prisma.TmovkarScalarRelationFilter, Prisma.TmovkarWhereInput>
   facturaReturnItems?: Prisma.FacturauListRelationFilter
   walletPayment?: Prisma.XOR<Prisma.WalletPaymentNullableScalarRelationFilter, Prisma.WalletPaymentWhereInput> | null
   creditCardPayment?: Prisma.XOR<Prisma.CreditCardPaymentNullableScalarRelationFilter, Prisma.CreditCardPaymentWhereInput> | null
@@ -366,7 +359,7 @@ export type MovCXCOrderByWithAggregationInput = {
   MCId?: Prisma.SortOrder
   MCOrganizationId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
+  MCMovementType?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCNroDocumento?: Prisma.SortOrder
   MCDescripcion?: Prisma.SortOrder
@@ -390,7 +383,7 @@ export type MovCXCScalarWhereWithAggregatesInput = {
   MCId?: Prisma.IntWithAggregatesFilter<"MovCXC"> | number
   MCOrganizationId?: Prisma.StringWithAggregatesFilter<"MovCXC"> | string
   MCFacturaId?: Prisma.IntWithAggregatesFilter<"MovCXC"> | number
-  MCTipoMovimientoId?: Prisma.IntWithAggregatesFilter<"MovCXC"> | number
+  MCMovementType?: Prisma.EnumMovCXCTypeWithAggregatesFilter<"MovCXC"> | $Enums.MovCXCType
   MCNro?: Prisma.IntWithAggregatesFilter<"MovCXC"> | number
   MCNroDocumento?: Prisma.StringWithAggregatesFilter<"MovCXC"> | string
   MCDescripcion?: Prisma.StringWithAggregatesFilter<"MovCXC"> | string
@@ -403,6 +396,7 @@ export type MovCXCScalarWhereWithAggregatesInput = {
 }
 
 export type MovCXCCreateInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -414,7 +408,6 @@ export type MovCXCCreateInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
@@ -426,7 +419,7 @@ export type MovCXCUncheckedCreateInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -444,6 +437,7 @@ export type MovCXCUncheckedCreateInput = {
 }
 
 export type MovCXCUpdateInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -455,7 +449,6 @@ export type MovCXCUpdateInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
@@ -467,7 +460,7 @@ export type MovCXCUncheckedUpdateInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -488,7 +481,7 @@ export type MovCXCCreateManyInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -501,6 +494,7 @@ export type MovCXCCreateManyInput = {
 }
 
 export type MovCXCUpdateManyMutationInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -516,7 +510,7 @@ export type MovCXCUncheckedUpdateManyInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -548,7 +542,7 @@ export type MovCXCCountOrderByAggregateInput = {
   MCId?: Prisma.SortOrder
   MCOrganizationId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
+  MCMovementType?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCNroDocumento?: Prisma.SortOrder
   MCDescripcion?: Prisma.SortOrder
@@ -563,7 +557,6 @@ export type MovCXCCountOrderByAggregateInput = {
 export type MovCXCAvgOrderByAggregateInput = {
   MCId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCValor?: Prisma.SortOrder
   MCSecuencia?: Prisma.SortOrder
@@ -573,7 +566,7 @@ export type MovCXCMaxOrderByAggregateInput = {
   MCId?: Prisma.SortOrder
   MCOrganizationId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
+  MCMovementType?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCNroDocumento?: Prisma.SortOrder
   MCDescripcion?: Prisma.SortOrder
@@ -589,7 +582,7 @@ export type MovCXCMinOrderByAggregateInput = {
   MCId?: Prisma.SortOrder
   MCOrganizationId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
+  MCMovementType?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCNroDocumento?: Prisma.SortOrder
   MCDescripcion?: Prisma.SortOrder
@@ -604,7 +597,6 @@ export type MovCXCMinOrderByAggregateInput = {
 export type MovCXCSumOrderByAggregateInput = {
   MCId?: Prisma.SortOrder
   MCFacturaId?: Prisma.SortOrder
-  MCTipoMovimientoId?: Prisma.SortOrder
   MCNro?: Prisma.SortOrder
   MCValor?: Prisma.SortOrder
   MCSecuencia?: Prisma.SortOrder
@@ -662,48 +654,6 @@ export type MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.MovCXCScalarWhereInput | Prisma.MovCXCScalarWhereInput[]
 }
 
-export type MovCXCCreateNestedManyWithoutTipoMovimientoInput = {
-  create?: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput> | Prisma.MovCXCCreateWithoutTipoMovimientoInput[] | Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput[]
-  connectOrCreate?: Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput | Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput[]
-  createMany?: Prisma.MovCXCCreateManyTipoMovimientoInputEnvelope
-  connect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-}
-
-export type MovCXCUncheckedCreateNestedManyWithoutTipoMovimientoInput = {
-  create?: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput> | Prisma.MovCXCCreateWithoutTipoMovimientoInput[] | Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput[]
-  connectOrCreate?: Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput | Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput[]
-  createMany?: Prisma.MovCXCCreateManyTipoMovimientoInputEnvelope
-  connect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-}
-
-export type MovCXCUpdateManyWithoutTipoMovimientoNestedInput = {
-  create?: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput> | Prisma.MovCXCCreateWithoutTipoMovimientoInput[] | Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput[]
-  connectOrCreate?: Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput | Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput[]
-  upsert?: Prisma.MovCXCUpsertWithWhereUniqueWithoutTipoMovimientoInput | Prisma.MovCXCUpsertWithWhereUniqueWithoutTipoMovimientoInput[]
-  createMany?: Prisma.MovCXCCreateManyTipoMovimientoInputEnvelope
-  set?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  disconnect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  delete?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  connect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  update?: Prisma.MovCXCUpdateWithWhereUniqueWithoutTipoMovimientoInput | Prisma.MovCXCUpdateWithWhereUniqueWithoutTipoMovimientoInput[]
-  updateMany?: Prisma.MovCXCUpdateManyWithWhereWithoutTipoMovimientoInput | Prisma.MovCXCUpdateManyWithWhereWithoutTipoMovimientoInput[]
-  deleteMany?: Prisma.MovCXCScalarWhereInput | Prisma.MovCXCScalarWhereInput[]
-}
-
-export type MovCXCUncheckedUpdateManyWithoutTipoMovimientoNestedInput = {
-  create?: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput> | Prisma.MovCXCCreateWithoutTipoMovimientoInput[] | Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput[]
-  connectOrCreate?: Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput | Prisma.MovCXCCreateOrConnectWithoutTipoMovimientoInput[]
-  upsert?: Prisma.MovCXCUpsertWithWhereUniqueWithoutTipoMovimientoInput | Prisma.MovCXCUpsertWithWhereUniqueWithoutTipoMovimientoInput[]
-  createMany?: Prisma.MovCXCCreateManyTipoMovimientoInputEnvelope
-  set?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  disconnect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  delete?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  connect?: Prisma.MovCXCWhereUniqueInput | Prisma.MovCXCWhereUniqueInput[]
-  update?: Prisma.MovCXCUpdateWithWhereUniqueWithoutTipoMovimientoInput | Prisma.MovCXCUpdateWithWhereUniqueWithoutTipoMovimientoInput[]
-  updateMany?: Prisma.MovCXCUpdateManyWithWhereWithoutTipoMovimientoInput | Prisma.MovCXCUpdateManyWithWhereWithoutTipoMovimientoInput[]
-  deleteMany?: Prisma.MovCXCScalarWhereInput | Prisma.MovCXCScalarWhereInput[]
-}
-
 export type MovCXCCreateNestedManyWithoutFacturagInput = {
   create?: Prisma.XOR<Prisma.MovCXCCreateWithoutFacturagInput, Prisma.MovCXCUncheckedCreateWithoutFacturagInput> | Prisma.MovCXCCreateWithoutFacturagInput[] | Prisma.MovCXCUncheckedCreateWithoutFacturagInput[]
   connectOrCreate?: Prisma.MovCXCCreateOrConnectWithoutFacturagInput | Prisma.MovCXCCreateOrConnectWithoutFacturagInput[]
@@ -744,6 +694,10 @@ export type MovCXCUncheckedUpdateManyWithoutFacturagNestedInput = {
   update?: Prisma.MovCXCUpdateWithWhereUniqueWithoutFacturagInput | Prisma.MovCXCUpdateWithWhereUniqueWithoutFacturagInput[]
   updateMany?: Prisma.MovCXCUpdateManyWithWhereWithoutFacturagInput | Prisma.MovCXCUpdateManyWithWhereWithoutFacturagInput[]
   deleteMany?: Prisma.MovCXCScalarWhereInput | Prisma.MovCXCScalarWhereInput[]
+}
+
+export type EnumMovCXCTypeFieldUpdateOperationsInput = {
+  set?: $Enums.MovCXCType
 }
 
 export type MovCXCCreateNestedOneWithoutWalletPaymentInput = {
@@ -819,6 +773,7 @@ export type MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput = {
 }
 
 export type MovCXCCreateWithoutOrganizationInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -829,7 +784,6 @@ export type MovCXCCreateWithoutOrganizationInput = {
   creadoOModificado?: Date | string
   usuario: string
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
@@ -840,7 +794,7 @@ export type MovCXCCreateWithoutOrganizationInput = {
 export type MovCXCUncheckedCreateWithoutOrganizationInput = {
   MCId?: number
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -890,7 +844,7 @@ export type MovCXCScalarWhereInput = {
   MCId?: Prisma.IntFilter<"MovCXC"> | number
   MCOrganizationId?: Prisma.StringFilter<"MovCXC"> | string
   MCFacturaId?: Prisma.IntFilter<"MovCXC"> | number
-  MCTipoMovimientoId?: Prisma.IntFilter<"MovCXC"> | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFilter<"MovCXC"> | $Enums.MovCXCType
   MCNro?: Prisma.IntFilter<"MovCXC"> | number
   MCNroDocumento?: Prisma.StringFilter<"MovCXC"> | string
   MCDescripcion?: Prisma.StringFilter<"MovCXC"> | string
@@ -902,72 +856,8 @@ export type MovCXCScalarWhereInput = {
   usuario?: Prisma.StringFilter<"MovCXC"> | string
 }
 
-export type MovCXCCreateWithoutTipoMovimientoInput = {
-  MCNro: number
-  MCNroDocumento: string
-  MCDescripcion: string
-  MCValor: runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago: $Enums.TipoPago
-  MCFecha: Date | string
-  MCSecuencia: number
-  creadoOModificado?: Date | string
-  usuario: string
-  organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
-  facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
-  walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
-  creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
-  transferPayment?: Prisma.TransferPaymentCreateNestedOneWithoutMovCXCInput
-  checkPayment?: Prisma.CheckPaymentCreateNestedOneWithoutMovCXCInput
-}
-
-export type MovCXCUncheckedCreateWithoutTipoMovimientoInput = {
-  MCId?: number
-  MCOrganizationId: string
-  MCFacturaId: number
-  MCNro: number
-  MCNroDocumento: string
-  MCDescripcion: string
-  MCValor: runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago: $Enums.TipoPago
-  MCFecha: Date | string
-  MCSecuencia: number
-  creadoOModificado?: Date | string
-  usuario: string
-  facturaReturnItems?: Prisma.FacturauUncheckedCreateNestedManyWithoutMovCXCReturnInput
-  walletPayment?: Prisma.WalletPaymentUncheckedCreateNestedOneWithoutMovCXCInput
-  creditCardPayment?: Prisma.CreditCardPaymentUncheckedCreateNestedOneWithoutMovCXCInput
-  transferPayment?: Prisma.TransferPaymentUncheckedCreateNestedOneWithoutMovCXCInput
-  checkPayment?: Prisma.CheckPaymentUncheckedCreateNestedOneWithoutMovCXCInput
-}
-
-export type MovCXCCreateOrConnectWithoutTipoMovimientoInput = {
-  where: Prisma.MovCXCWhereUniqueInput
-  create: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput>
-}
-
-export type MovCXCCreateManyTipoMovimientoInputEnvelope = {
-  data: Prisma.MovCXCCreateManyTipoMovimientoInput | Prisma.MovCXCCreateManyTipoMovimientoInput[]
-  skipDuplicates?: boolean
-}
-
-export type MovCXCUpsertWithWhereUniqueWithoutTipoMovimientoInput = {
-  where: Prisma.MovCXCWhereUniqueInput
-  update: Prisma.XOR<Prisma.MovCXCUpdateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedUpdateWithoutTipoMovimientoInput>
-  create: Prisma.XOR<Prisma.MovCXCCreateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedCreateWithoutTipoMovimientoInput>
-}
-
-export type MovCXCUpdateWithWhereUniqueWithoutTipoMovimientoInput = {
-  where: Prisma.MovCXCWhereUniqueInput
-  data: Prisma.XOR<Prisma.MovCXCUpdateWithoutTipoMovimientoInput, Prisma.MovCXCUncheckedUpdateWithoutTipoMovimientoInput>
-}
-
-export type MovCXCUpdateManyWithWhereWithoutTipoMovimientoInput = {
-  where: Prisma.MovCXCScalarWhereInput
-  data: Prisma.XOR<Prisma.MovCXCUpdateManyMutationInput, Prisma.MovCXCUncheckedUpdateManyWithoutTipoMovimientoInput>
-}
-
 export type MovCXCCreateWithoutFacturagInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -978,7 +868,6 @@ export type MovCXCCreateWithoutFacturagInput = {
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
@@ -989,7 +878,7 @@ export type MovCXCCreateWithoutFacturagInput = {
 export type MovCXCUncheckedCreateWithoutFacturagInput = {
   MCId?: number
   MCOrganizationId: string
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1033,6 +922,7 @@ export type MovCXCUpdateManyWithWhereWithoutFacturagInput = {
 }
 
 export type MovCXCCreateWithoutWalletPaymentInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1044,7 +934,6 @@ export type MovCXCCreateWithoutWalletPaymentInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
   transferPayment?: Prisma.TransferPaymentCreateNestedOneWithoutMovCXCInput
@@ -1055,7 +944,7 @@ export type MovCXCUncheckedCreateWithoutWalletPaymentInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1088,6 +977,7 @@ export type MovCXCUpdateToOneWithWhereWithoutWalletPaymentInput = {
 }
 
 export type MovCXCUpdateWithoutWalletPaymentInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1099,7 +989,6 @@ export type MovCXCUpdateWithoutWalletPaymentInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
   transferPayment?: Prisma.TransferPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1110,7 +999,7 @@ export type MovCXCUncheckedUpdateWithoutWalletPaymentInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1127,6 +1016,7 @@ export type MovCXCUncheckedUpdateWithoutWalletPaymentInput = {
 }
 
 export type MovCXCCreateWithoutCreditCardPaymentInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1138,7 +1028,6 @@ export type MovCXCCreateWithoutCreditCardPaymentInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   transferPayment?: Prisma.TransferPaymentCreateNestedOneWithoutMovCXCInput
@@ -1149,7 +1038,7 @@ export type MovCXCUncheckedCreateWithoutCreditCardPaymentInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1182,6 +1071,7 @@ export type MovCXCUpdateToOneWithWhereWithoutCreditCardPaymentInput = {
 }
 
 export type MovCXCUpdateWithoutCreditCardPaymentInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1193,7 +1083,6 @@ export type MovCXCUpdateWithoutCreditCardPaymentInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   transferPayment?: Prisma.TransferPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1204,7 +1093,7 @@ export type MovCXCUncheckedUpdateWithoutCreditCardPaymentInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1221,6 +1110,7 @@ export type MovCXCUncheckedUpdateWithoutCreditCardPaymentInput = {
 }
 
 export type MovCXCCreateWithoutTransferPaymentInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1232,7 +1122,6 @@ export type MovCXCCreateWithoutTransferPaymentInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
@@ -1243,7 +1132,7 @@ export type MovCXCUncheckedCreateWithoutTransferPaymentInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1276,6 +1165,7 @@ export type MovCXCUpdateToOneWithWhereWithoutTransferPaymentInput = {
 }
 
 export type MovCXCUpdateWithoutTransferPaymentInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1287,7 +1177,6 @@ export type MovCXCUpdateWithoutTransferPaymentInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1298,7 +1187,7 @@ export type MovCXCUncheckedUpdateWithoutTransferPaymentInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1315,6 +1204,7 @@ export type MovCXCUncheckedUpdateWithoutTransferPaymentInput = {
 }
 
 export type MovCXCCreateWithoutCheckPaymentInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1326,7 +1216,6 @@ export type MovCXCCreateWithoutCheckPaymentInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   facturaReturnItems?: Prisma.FacturauCreateNestedManyWithoutMovCXCReturnInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
@@ -1337,7 +1226,7 @@ export type MovCXCUncheckedCreateWithoutCheckPaymentInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1370,6 +1259,7 @@ export type MovCXCUpdateToOneWithWhereWithoutCheckPaymentInput = {
 }
 
 export type MovCXCUpdateWithoutCheckPaymentInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1381,7 +1271,6 @@ export type MovCXCUpdateWithoutCheckPaymentInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1392,7 +1281,7 @@ export type MovCXCUncheckedUpdateWithoutCheckPaymentInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1409,6 +1298,7 @@ export type MovCXCUncheckedUpdateWithoutCheckPaymentInput = {
 }
 
 export type MovCXCCreateWithoutFacturaReturnItemsInput = {
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1420,7 +1310,6 @@ export type MovCXCCreateWithoutFacturaReturnItemsInput = {
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutMovCXCInput
   facturag: Prisma.FacturagCreateNestedOneWithoutMovCXCInput
-  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutMovCXCInput
   walletPayment?: Prisma.WalletPaymentCreateNestedOneWithoutMovCXCInput
   creditCardPayment?: Prisma.CreditCardPaymentCreateNestedOneWithoutMovCXCInput
   transferPayment?: Prisma.TransferPaymentCreateNestedOneWithoutMovCXCInput
@@ -1431,7 +1320,7 @@ export type MovCXCUncheckedCreateWithoutFacturaReturnItemsInput = {
   MCId?: number
   MCOrganizationId: string
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1464,6 +1353,7 @@ export type MovCXCUpdateToOneWithWhereWithoutFacturaReturnItemsInput = {
 }
 
 export type MovCXCUpdateWithoutFacturaReturnItemsInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1475,7 +1365,6 @@ export type MovCXCUpdateWithoutFacturaReturnItemsInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
   transferPayment?: Prisma.TransferPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1486,7 +1375,7 @@ export type MovCXCUncheckedUpdateWithoutFacturaReturnItemsInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1505,7 +1394,7 @@ export type MovCXCUncheckedUpdateWithoutFacturaReturnItemsInput = {
 export type MovCXCCreateManyOrganizationInput = {
   MCId?: number
   MCFacturaId: number
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1518,6 +1407,7 @@ export type MovCXCCreateManyOrganizationInput = {
 }
 
 export type MovCXCUpdateWithoutOrganizationInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1528,7 +1418,6 @@ export type MovCXCUpdateWithoutOrganizationInput = {
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1539,7 +1428,7 @@ export type MovCXCUpdateWithoutOrganizationInput = {
 export type MovCXCUncheckedUpdateWithoutOrganizationInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1559,76 +1448,7 @@ export type MovCXCUncheckedUpdateWithoutOrganizationInput = {
 export type MovCXCUncheckedUpdateManyWithoutOrganizationInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCNro?: Prisma.IntFieldUpdateOperationsInput | number
-  MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
-  MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
-  MCValor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
-  MCFecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  MCSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
-  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuario?: Prisma.StringFieldUpdateOperationsInput | string
-}
-
-export type MovCXCCreateManyTipoMovimientoInput = {
-  MCId?: number
-  MCOrganizationId: string
-  MCFacturaId: number
-  MCNro: number
-  MCNroDocumento: string
-  MCDescripcion: string
-  MCValor: runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago: $Enums.TipoPago
-  MCFecha: Date | string
-  MCSecuencia: number
-  creadoOModificado?: Date | string
-  usuario: string
-}
-
-export type MovCXCUpdateWithoutTipoMovimientoInput = {
-  MCNro?: Prisma.IntFieldUpdateOperationsInput | number
-  MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
-  MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
-  MCValor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
-  MCFecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  MCSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
-  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuario?: Prisma.StringFieldUpdateOperationsInput | string
-  organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
-  facturag?: Prisma.FacturagUpdateOneRequiredWithoutMovCXCNestedInput
-  facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
-  walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
-  creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
-  transferPayment?: Prisma.TransferPaymentUpdateOneWithoutMovCXCNestedInput
-  checkPayment?: Prisma.CheckPaymentUpdateOneWithoutMovCXCNestedInput
-}
-
-export type MovCXCUncheckedUpdateWithoutTipoMovimientoInput = {
-  MCId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCNro?: Prisma.IntFieldUpdateOperationsInput | number
-  MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
-  MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
-  MCValor?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  MCTipoPago?: Prisma.EnumTipoPagoFieldUpdateOperationsInput | $Enums.TipoPago
-  MCFecha?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  MCSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
-  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuario?: Prisma.StringFieldUpdateOperationsInput | string
-  facturaReturnItems?: Prisma.FacturauUncheckedUpdateManyWithoutMovCXCReturnNestedInput
-  walletPayment?: Prisma.WalletPaymentUncheckedUpdateOneWithoutMovCXCNestedInput
-  creditCardPayment?: Prisma.CreditCardPaymentUncheckedUpdateOneWithoutMovCXCNestedInput
-  transferPayment?: Prisma.TransferPaymentUncheckedUpdateOneWithoutMovCXCNestedInput
-  checkPayment?: Prisma.CheckPaymentUncheckedUpdateOneWithoutMovCXCNestedInput
-}
-
-export type MovCXCUncheckedUpdateManyWithoutTipoMovimientoInput = {
-  MCId?: Prisma.IntFieldUpdateOperationsInput | number
-  MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  MCFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1643,7 +1463,7 @@ export type MovCXCUncheckedUpdateManyWithoutTipoMovimientoInput = {
 export type MovCXCCreateManyFacturagInput = {
   MCId?: number
   MCOrganizationId: string
-  MCTipoMovimientoId: number
+  MCMovementType: $Enums.MovCXCType
   MCNro: number
   MCNroDocumento: string
   MCDescripcion: string
@@ -1656,6 +1476,7 @@ export type MovCXCCreateManyFacturagInput = {
 }
 
 export type MovCXCUpdateWithoutFacturagInput = {
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1666,7 +1487,6 @@ export type MovCXCUpdateWithoutFacturagInput = {
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutMovCXCNestedInput
-  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutMovCXCNestedInput
   facturaReturnItems?: Prisma.FacturauUpdateManyWithoutMovCXCReturnNestedInput
   walletPayment?: Prisma.WalletPaymentUpdateOneWithoutMovCXCNestedInput
   creditCardPayment?: Prisma.CreditCardPaymentUpdateOneWithoutMovCXCNestedInput
@@ -1677,7 +1497,7 @@ export type MovCXCUpdateWithoutFacturagInput = {
 export type MovCXCUncheckedUpdateWithoutFacturagInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1697,7 +1517,7 @@ export type MovCXCUncheckedUpdateWithoutFacturagInput = {
 export type MovCXCUncheckedUpdateManyWithoutFacturagInput = {
   MCId?: Prisma.IntFieldUpdateOperationsInput | number
   MCOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
-  MCTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  MCMovementType?: Prisma.EnumMovCXCTypeFieldUpdateOperationsInput | $Enums.MovCXCType
   MCNro?: Prisma.IntFieldUpdateOperationsInput | number
   MCNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
   MCDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1744,7 +1564,7 @@ export type MovCXCSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   MCId?: boolean
   MCOrganizationId?: boolean
   MCFacturaId?: boolean
-  MCTipoMovimientoId?: boolean
+  MCMovementType?: boolean
   MCNro?: boolean
   MCNroDocumento?: boolean
   MCDescripcion?: boolean
@@ -1756,7 +1576,6 @@ export type MovCXCSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
   facturaReturnItems?: boolean | Prisma.MovCXC$facturaReturnItemsArgs<ExtArgs>
   walletPayment?: boolean | Prisma.MovCXC$walletPaymentArgs<ExtArgs>
   creditCardPayment?: boolean | Prisma.MovCXC$creditCardPaymentArgs<ExtArgs>
@@ -1769,7 +1588,7 @@ export type MovCXCSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   MCId?: boolean
   MCOrganizationId?: boolean
   MCFacturaId?: boolean
-  MCTipoMovimientoId?: boolean
+  MCMovementType?: boolean
   MCNro?: boolean
   MCNroDocumento?: boolean
   MCDescripcion?: boolean
@@ -1781,14 +1600,13 @@ export type MovCXCSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movCXC"]>
 
 export type MovCXCSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   MCId?: boolean
   MCOrganizationId?: boolean
   MCFacturaId?: boolean
-  MCTipoMovimientoId?: boolean
+  MCMovementType?: boolean
   MCNro?: boolean
   MCNroDocumento?: boolean
   MCDescripcion?: boolean
@@ -1800,14 +1618,13 @@ export type MovCXCSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["movCXC"]>
 
 export type MovCXCSelectScalar = {
   MCId?: boolean
   MCOrganizationId?: boolean
   MCFacturaId?: boolean
-  MCTipoMovimientoId?: boolean
+  MCMovementType?: boolean
   MCNro?: boolean
   MCNroDocumento?: boolean
   MCDescripcion?: boolean
@@ -1819,11 +1636,10 @@ export type MovCXCSelectScalar = {
   usuario?: boolean
 }
 
-export type MovCXCOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"MCId" | "MCOrganizationId" | "MCFacturaId" | "MCTipoMovimientoId" | "MCNro" | "MCNroDocumento" | "MCDescripcion" | "MCValor" | "MCTipoPago" | "MCFecha" | "MCSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["movCXC"]>
+export type MovCXCOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"MCId" | "MCOrganizationId" | "MCFacturaId" | "MCMovementType" | "MCNro" | "MCNroDocumento" | "MCDescripcion" | "MCValor" | "MCTipoPago" | "MCFecha" | "MCSecuencia" | "creadoOModificado" | "usuario", ExtArgs["result"]["movCXC"]>
 export type MovCXCInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
   facturaReturnItems?: boolean | Prisma.MovCXC$facturaReturnItemsArgs<ExtArgs>
   walletPayment?: boolean | Prisma.MovCXC$walletPaymentArgs<ExtArgs>
   creditCardPayment?: boolean | Prisma.MovCXC$creditCardPaymentArgs<ExtArgs>
@@ -1834,12 +1650,10 @@ export type MovCXCInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type MovCXCIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }
 export type MovCXCIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
-  tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }
 
 export type $MovCXCPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1847,7 +1661,6 @@ export type $MovCXCPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     facturag: Prisma.$FacturagPayload<ExtArgs>
-    tipoMovimiento: Prisma.$TmovkarPayload<ExtArgs>
     facturaReturnItems: Prisma.$FacturauPayload<ExtArgs>[]
     walletPayment: Prisma.$WalletPaymentPayload<ExtArgs> | null
     creditCardPayment: Prisma.$CreditCardPaymentPayload<ExtArgs> | null
@@ -1858,7 +1671,7 @@ export type $MovCXCPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     MCId: number
     MCOrganizationId: string
     MCFacturaId: number
-    MCTipoMovimientoId: number
+    MCMovementType: $Enums.MovCXCType
     MCNro: number
     MCNroDocumento: string
     MCDescripcion: string
@@ -2264,7 +2077,6 @@ export interface Prisma__MovCXCClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   facturag<T extends Prisma.FacturagDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FacturagDefaultArgs<ExtArgs>>): Prisma.Prisma__FacturagClient<runtime.Types.Result.GetResult<Prisma.$FacturagPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  tipoMovimiento<T extends Prisma.TmovkarDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TmovkarDefaultArgs<ExtArgs>>): Prisma.Prisma__TmovkarClient<runtime.Types.Result.GetResult<Prisma.$TmovkarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   facturaReturnItems<T extends Prisma.MovCXC$facturaReturnItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MovCXC$facturaReturnItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturauPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   walletPayment<T extends Prisma.MovCXC$walletPaymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MovCXC$walletPaymentArgs<ExtArgs>>): Prisma.Prisma__WalletPaymentClient<runtime.Types.Result.GetResult<Prisma.$WalletPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   creditCardPayment<T extends Prisma.MovCXC$creditCardPaymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MovCXC$creditCardPaymentArgs<ExtArgs>>): Prisma.Prisma__CreditCardPaymentClient<runtime.Types.Result.GetResult<Prisma.$CreditCardPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2302,7 +2114,7 @@ export interface MovCXCFieldRefs {
   readonly MCId: Prisma.FieldRef<"MovCXC", 'Int'>
   readonly MCOrganizationId: Prisma.FieldRef<"MovCXC", 'String'>
   readonly MCFacturaId: Prisma.FieldRef<"MovCXC", 'Int'>
-  readonly MCTipoMovimientoId: Prisma.FieldRef<"MovCXC", 'Int'>
+  readonly MCMovementType: Prisma.FieldRef<"MovCXC", 'MovCXCType'>
   readonly MCNro: Prisma.FieldRef<"MovCXC", 'Int'>
   readonly MCNroDocumento: Prisma.FieldRef<"MovCXC", 'String'>
   readonly MCDescripcion: Prisma.FieldRef<"MovCXC", 'String'>

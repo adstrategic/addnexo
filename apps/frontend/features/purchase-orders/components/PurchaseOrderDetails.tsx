@@ -63,7 +63,7 @@ type LooseChildPo = {
 /** Loose package list from detail payload — fields accessed defensively. */
 type LoosePackageList = {
   PLGId?: number;
-  PLGNro?: number;
+  PLGNro?: string;
   PLGFechaRecepcion?: string | null;
   PLGEstado?: string;
   packageListU?: Array<{
@@ -107,6 +107,7 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
   const { can } = useRole();
   const canIssue = can({ purchaseOrder: ["issue"] });
   const canDelete = can({ purchaseOrder: ["delete"] });
+  const canRegisterPackageList = can({ purchaseOrder: ["update"] });
 
   const downloadPdf = useDownloadPurchaseOrderPdf();
   const reissue = useReissuePurchaseOrder();
@@ -119,8 +120,7 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
   const secondaryOrders = asChildPos(po?.children);
   const ownTotal = purchaseOrderUtils.itemsTotal(items);
   const secondaryTotal = secondaryOrders.reduce(
-    (sum, child) =>
-      sum + purchaseOrderUtils.itemsTotal(child.purchaseOrderU),
+    (sum, child) => sum + purchaseOrderUtils.itemsTotal(child.purchaseOrderU),
     0,
   );
   const receipts = purchaseOrderUtils.computeItemReceipts(po);
@@ -297,17 +297,11 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
                   items.map((item) => {
                     const receipt = receipts.get(item.POUId);
                     const remaining = receipt?.remaining ?? 0;
-                    const product = item.invcaruni as
-                      | { CKDescripcion?: string }
-                      | null
-                      | undefined;
                     return (
                       <TableRow key={item.POUId}>
                         <TableCell>{item.POUNro}</TableCell>
                         <TableCell>
-                          {isMain
-                            ? product?.CKDescripcion || "N/A"
-                            : item.POUDescripcion}
+                          {purchaseOrderUtils.lineName(item, po.POGTipo)}
                         </TableCell>
                         {isMain ? (
                           <>
@@ -433,7 +427,10 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
                                 {lines.map((line) => (
                                   <TableRow key={line.POUId}>
                                     <TableCell>
-                                      {line.POUDescripcion || "—"}
+                                      {purchaseOrderUtils.lineName(
+                                        line,
+                                        "SECONDARY",
+                                      ) || "—"}
                                     </TableCell>
                                     <TableCell className="text-right tabular-nums">
                                       {line.POUValorUnitario != null
@@ -547,7 +544,7 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
                                           className="h-auto p-0"
                                           onClick={() =>
                                             router.push(
-                                              `/accounts-payable/${pl.payableInvoice!.PIGOrgSecuencia}`,
+                                              `/payable-invoices/${pl.payableInvoice!.PIGOrgSecuencia}`,
                                             )
                                           }
                                         >
@@ -574,27 +571,16 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
                                             Number(line.PLUPurchaseOrderUId),
                                           )
                                         : undefined;
-                                    const product = item?.invcaruni as
-                                      | {
-                                          CKDescripcion?: string;
-                                          unidadDeMedida?: {
-                                            UMDescripcion?: string;
-                                          };
-                                        }
-                                      | null
-                                      | undefined;
+                                    const product = item?.invcaruni;
                                     const productName =
-                                      product?.CKDescripcion ||
-                                      line.PLUDescripcion ||
+                                      product?.CKDescripcion ??
                                       (line.PLUInvcaruniId != null
                                         ? `Product #${line.PLUInvcaruniId}`
                                         : "N/A");
                                     const unit =
                                       product?.unidadDeMedida?.UMDescripcion;
                                     return (
-                                      <TableRow
-                                        key={line.PLUId ?? lineIndex}
-                                      >
+                                      <TableRow key={line.PLUId ?? lineIndex}>
                                         <TableCell className="pl-8">
                                           <div className="flex flex-col">
                                             <span className="font-medium text-foreground">
@@ -675,6 +661,19 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
           : []),
         ...(isIssued
           ? [
+              ...(isMain && canRegisterPackageList
+                ? [
+                    {
+                      label: "Register Package List",
+                      icon: <PackageOpen className="h-6 w-6" />,
+                      onClick: () => {
+                        router.push(
+                          `/purchase-orders/${secuencia}/register-package-list`,
+                        );
+                      },
+                    },
+                  ]
+                : []),
               ...(canIssue
                 ? [
                     {
@@ -688,9 +687,7 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
                   ]
                 : []),
               {
-                label: downloadPdf.isPending
-                  ? "Downloading…"
-                  : "Download PDF",
+                label: downloadPdf.isPending ? "Downloading…" : "Download PDF",
                 icon: <Download className="h-6 w-6" />,
                 onClick: () => {
                   if (downloadPdf.isPending || reissue.isPending) return;
@@ -705,12 +702,8 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
   return (
     <>
       <EntityDetails
-        title={
-          po ? `Purchase Order #${po.POGNro}` : "Purchase Order Details"
-        }
-        subtitle={
-          po?.mproved ? `Supplier: ${po.mproved.MPDescripcion}` : ""
-        }
+        title={po ? `Purchase Order #${po.POGNro}` : "Purchase Order Details"}
+        subtitle={po?.mproved ? `Supplier: ${po.mproved.MPDescripcion}` : ""}
         sections={sections}
         isLoading={isLoading}
         error={error as Error | null}

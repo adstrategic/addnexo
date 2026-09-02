@@ -127,21 +127,6 @@ export function MovementTypeDetail({ sequence }: MovementTypeDetailProps) {
               icon: <Settings className="size-4" aria-hidden />,
             },
             {
-              label: "Requires Client Purchase Order",
-              value: getBooleanDisplayText(tipoMovimiento.TPedido),
-              icon: <Settings className="size-4" aria-hidden />,
-            },
-            {
-              label: "Requires Supplier Purchase Order",
-              value: getBooleanDisplayText(tipoMovimiento.TRequiere),
-              icon: <Settings className="size-4" aria-hidden />,
-            },
-            {
-              label: "Requires Invoice",
-              value: getBooleanDisplayText(tipoMovimiento.TFactura),
-              icon: <Settings className="size-4" aria-hidden />,
-            },
-            {
               label: "Requires Supplier",
               value: getBooleanDisplayText(tipoMovimiento.TProv),
               icon: <Settings className="size-4" aria-hidden />,

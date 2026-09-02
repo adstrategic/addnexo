@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/api/client";
-import { handleApiError } from "@/lib/errors/handler";
+import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 import type {
   CreateDispatchOrderHeaderData,
   UpdateDispatchOrderData,
@@ -215,7 +215,7 @@ async function downloadPdf(secuencia: number): Promise<void> {
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
   } catch (error) {
-    handleApiError(error);
+    await handleApiBlobError(error);
   }
 }
 

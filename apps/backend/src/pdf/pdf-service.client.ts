@@ -1,6 +1,7 @@
 import type {
   DispatchOrderPdfPayload,
   InvoicePdfPayload,
+  LiquidationPdfPayload,
   PurchaseOrderPdfPayload,
   StatementPdfPayload,
 } from "./pdf-contracts.js";
@@ -64,4 +65,10 @@ export function requestPurchaseOrderPdf(
   payload: PurchaseOrderPdfPayload,
 ): Promise<Buffer> {
   return postToPdfService("/generate-purchase-order", payload);
+}
+
+export function requestLiquidationPdf(
+  payload: LiquidationPdfPayload,
+): Promise<Buffer> {
+  return postToPdfService("/generate-liquidation", payload);
 }

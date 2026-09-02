@@ -45,7 +45,7 @@ import {
   CreditNoteFormModal,
   CreditNoteWithReturnDialog,
 } from "../mov-cxc";
-import { TipoPropositoMovkar } from "@/features/movement-types";
+import { MovCXCType } from "../schemas/invoices-response.schema";
 
 interface InvoicesDetailsProps {
   invoiceSequence: string;
@@ -445,21 +445,16 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                 fields: [],
                 customContent: (() => {
                   const payments = invoice.movCXC.filter(
-                    (mov) =>
-                      mov.tipoMovimiento?.TProposito ===
-                      TipoPropositoMovkar.ABONO,
+                    (mov) => mov.MCMovementType === MovCXCType.PAYMENT,
                   );
                   const debitNotes = invoice.movCXC.filter(
-                    (mov) =>
-                      mov.tipoMovimiento?.TProposito ===
-                      TipoPropositoMovkar.NOTA_DEBITO,
+                    (mov) => mov.MCMovementType === MovCXCType.DEBIT_NOTE,
                   );
                   const creditNotes = invoice.movCXC.filter(
                     (mov) =>
-                      mov.tipoMovimiento?.TProposito ===
-                        TipoPropositoMovkar.NOTA_CREDITO ||
-                      mov.tipoMovimiento?.TProposito ===
-                        TipoPropositoMovkar.NOTA_CREDITO_CON_DEVOLUCION,
+                      mov.MCMovementType === MovCXCType.CREDIT_NOTE ||
+                      mov.MCMovementType ===
+                        MovCXCType.CREDIT_NOTE_WITH_RETURN,
                   );
 
                   const totalPayments = payments.reduce(
@@ -703,8 +698,8 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                                     {creditNote.MCDescripcion}
                                   </TableCell>
                                   <TableCell>
-                                    {creditNote.tipoMovimiento?.TProposito ===
-                                    TipoPropositoMovkar.NOTA_CREDITO_CON_DEVOLUCION
+                                    {creditNote.MCMovementType ===
+                                    MovCXCType.CREDIT_NOTE_WITH_RETURN
                                       ? "With Return"
                                       : "Simple"}
                                   </TableCell>

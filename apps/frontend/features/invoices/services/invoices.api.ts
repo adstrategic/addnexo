@@ -1,7 +1,7 @@
 // features/invoices/services/invoices.api.ts
 import { z } from "zod";
 import { apiClient } from "@/lib/api/client";
-import { handleApiError } from "@/lib/errors/handler";
+import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 
 import type { CreateInvoiceData } from "../schemas/InvoicesSchemas";
 import {
@@ -86,7 +86,7 @@ export const invoiceApi = {
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     } catch (error) {
-      handleApiError(error);
+      await handleApiBlobError(error);
     }
   },
 

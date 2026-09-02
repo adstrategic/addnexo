@@ -13,6 +13,7 @@ import geographyRoutes from "../api/geography/geography.routes.js";
 import gruposRoutes from "../api/grupos/grupos.routes.js";
 import invoicesRoutes from "../api/invoices/invoices.routes.js";
 import kardexRoutes from "../api/kardex/kardex.routes.js";
+import liquidationRoutes from "../api/liquidation/liquidation.routes.js";
 import movCxcRoutes from "../api/mov-cxc/mov-cxc.routes.js";
 import movkarRoutes from "../api/movkar/movkar.routes.js";
 import packageListRoutes from "../api/package-list/package-list.routes.js";
@@ -95,6 +96,11 @@ apiRouter.use(
   packageListRoutes,
 );
 apiRouter.use("/payable-invoices", requireRole(["admin"]), payableInvoiceRoutes);
+
+// A liquidation is a derived P&L view over a MAIN purchase order. It exposes
+// supplier cost and margin, so it is admin-only even though its per-verb gate
+// reuses the purchaseOrder permission.
+apiRouter.use("/liquidations", requireRole(["admin"]), liquidationRoutes);
 
 apiRouter.get("/", (req, res) => {
   res.json({ message: "API v1 is running" });

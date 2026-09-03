@@ -88,7 +88,8 @@ export const dispatchOrderBaseSchema = z.object({
     })
     .int()
     .positive("Please select a delivery city"),
-  DOGFechaCreado: z.date({ error: "Issue date is required" }),
+  // Stored as YYYY-MM-DD civil string matching the wire format directly.
+  DOGFechaCreado: z.iso.date({ error: "Issue date is required" }),
   // Server expects 'dispatchOrderU' array in request
   dispatchOrderU: z
     .array(dispatchOrderItemSchema)

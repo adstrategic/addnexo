@@ -75,7 +75,6 @@ async function createHeader(
 ): Promise<DispatchOrderResponse> {
   try {
     const { data } = await apiClient.post(`${BASE_URL}/headers`, dto);
-
     return parseDispatchOrder(data);
   } catch (error) {
     handleApiError(error);

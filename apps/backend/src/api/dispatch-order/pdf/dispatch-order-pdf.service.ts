@@ -4,18 +4,16 @@ import { fileURLToPath } from "node:url";
 
 import type { DispatchOrderPdfPayload } from "../../../pdf/pdf-contracts.js";
 
+import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { requestDispatchOrderPdf } from "../../../pdf/pdf-service.client.js";
 import { getDispatchOrderBySecuencia } from "../dispatch-order.service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function formatDate(date: Date | string): string {
-  const d = typeof date === "string" ? new Date(date) : date;
-  const month = d.getMonth() + 1;
-  const day = d.getDate();
-  const year = d.getFullYear();
-  return `${month}/${day}/${year}`;
+function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+  return `${Number(month)}/${Number(day)}/${year}`;
 }
 
 function getLogoDataUrl(): string {
@@ -40,7 +38,9 @@ export async function buildDispatchOrderPdfPayload(
     throw new Error("Dispatch order has no items");
   }
 
-  const issueDate = formatDate(dispatchOrder.DOGFechaCreado);
+  const issueDate = formatDate(
+    toIsoDateOnly(dispatchOrder.DOGFechaCreado as Date | string),
+  );
   const cityInfo = `${dispatchOrder.ciudad.nombre}, ${dispatchOrder.ciudad.estado.nombre}, ${dispatchOrder.ciudad.estado.pais.nombre}`;
   const totalQuantity = dispatchOrder.dispatchOrderU.reduce(
     (sum, item) => sum + Number(item.DOUCantidad),

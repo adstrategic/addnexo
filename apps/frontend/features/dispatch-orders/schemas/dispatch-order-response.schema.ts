@@ -1,8 +1,5 @@
 import { paginationMetaSchema } from "@/lib/api/types";
-import {
-  prismaDateOnlySchema,
-  prismaDateTimeNullableSchema,
-} from "@/lib/date.schema";
+import { prismaDateTimeNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 import { dispatchOrderHeaderSchema } from "./dispatch-order-schema";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
@@ -64,8 +61,8 @@ export const listDispatchOrdersParamsSchema = z.object({
   estado: dispatchOrderEstadoSchema.optional(),
   clienteId: z.coerce.number().int().optional(),
   vendedorId: z.coerce.number().int().optional(),
-  dateFrom: z.string().optional(),
-  dateTo: z.string().optional(),
+  dateFrom: z.iso.date().optional(),
+  dateTo: z.iso.date().optional(),
 });
 
 /** Full dispatch order from list/detail/mutation APIs */
@@ -86,8 +83,8 @@ export const dispatchOrderResponseSchema = dispatchOrderHeaderSchema
     DOGFechaVencimiento: prismaDateTimeNullableSchema,
     DOGFechaFacturacion: prismaDateTimeNullableSchema,
     DOGEmittedPdfNeedsWarehouseRefresh: z.boolean().optional(),
-    // Calendar day (Prisma `@db.Date`) — normalize to a local `Date`.
-    DOGFechaCreado: prismaDateOnlySchema,
+    // Calendar day — API returns `YYYY-MM-DD`, keep as civil string to match form type.
+    DOGFechaCreado: z.iso.date(),
     cltemae: clientResponseSchema,
     vendedor: vendorResponseSchema,
     ciudad: cityResponseSchema.optional(),

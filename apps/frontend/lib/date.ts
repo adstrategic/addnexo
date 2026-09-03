@@ -68,3 +68,12 @@ export function toDateParam(date: Date): string {
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
+
+/**
+ * Parse a civil `YYYY-MM-DD` string into a local `Date` at midnight.
+ * Inverse of `toDateParam` — does not interpret the string as UTC.
+ */
+export function fromDateParam(isoDate: string): Date {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return new Date(year!, month! - 1, day!);
+}

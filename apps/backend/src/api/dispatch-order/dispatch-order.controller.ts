@@ -14,6 +14,7 @@ import {
   CrearDevolucionesDto,
   CrearDispatchOrderHeaderDto,
   EmitirDispatchOrderDto,
+  listDispatchOrdersSchema,
 } from "./dispatch-order.validator.js";
 import { generateDispatchOrderPDF } from "./pdf/dispatch-order-pdf.service.js";
 
@@ -39,26 +40,25 @@ export const listDispatchOrdersHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const { page, search, estado, clienteId, vendedorId, dateFrom, dateTo } =
-    req.query;
+  const query = listDispatchOrdersSchema.parse(req.query);
   const limit = 10;
 
   const { dispatchOrders, total } = await service.listDispatchOrders({
-    page: page !== undefined ? Number(page) : 1,
+    page: query.page,
     limit,
-    search,
-    estado,
-    clienteId: clienteId !== undefined ? Number(clienteId) : undefined,
-    vendedorId: vendedorId !== undefined ? Number(vendedorId) : undefined,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
+    search: query.search,
+    estado: query.estado,
+    clienteId: query.clienteId,
+    vendedorId: query.vendedorId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
     organizationId,
   });
 
   res.status(200).json({
     data: dispatchOrders,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),

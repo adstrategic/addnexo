@@ -1,4 +1,6 @@
-import type { CreateDispatchOrderHeaderData } from "../schemas/dispatch-order-schema";
+import type {
+  CreateDispatchOrderHeaderData,
+} from "../schemas/dispatch-order-schema";
 import type {
   DispatchOrderItemResponse,
   DispatchOrderResponse,

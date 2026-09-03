@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapClienteToApi } from "../clientes/clientes.mapper.js";
 
@@ -68,6 +69,7 @@ type DispatchOrderGLike = Record<string, unknown> & {
   cltemae?: null | Record<string, unknown>;
   dispatchOrderReturns?: DispatchOrderULike[];
   dispatchOrderU?: DispatchOrderULike[];
+  DOGFechaCreado?: Date | string;
 };
 
 /** Map a dispatch order header (+ optional items) for API/JSON responses. */
@@ -91,6 +93,10 @@ export function mapDispatchOrderGToApi<T extends DispatchOrderGLike>(
     mapped.dispatchOrderReturns = mapped.dispatchOrderReturns.map(
       mapDispatchOrderUToApi,
     );
+  }
+
+  if (mapped.DOGFechaCreado != null) {
+    mapped.DOGFechaCreado = toIsoDateOnly(mapped.DOGFechaCreado);
   }
 
   return mapped;

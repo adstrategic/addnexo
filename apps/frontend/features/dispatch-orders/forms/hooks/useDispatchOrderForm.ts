@@ -8,7 +8,7 @@ import {
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import type { DispatchOrderResponse } from "../../schemas/dispatch-order-response.schema";
 import { toHeaderFormValues } from "../../lib/dispatch-order-mappers";
-import { startOfDay } from "date-fns";
+import { toDateParam } from "@/lib/date";
 
 interface UseDispatchOrderFormProps {
   initialData?: DispatchOrderResponse;
@@ -33,7 +33,7 @@ export function useDispatchOrderForm({
     DOGCorreo2: null,
     DOGDireccionEntrega: "",
     DOGCiudadId: 0,
-    DOGFechaCreado: startOfDay(new Date()),
+    DOGFechaCreado: toDateParam(new Date()),
     DOGCondicion1: "",
     DOGCondicion2: "",
     DOGCondicion3: "",

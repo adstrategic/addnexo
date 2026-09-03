@@ -135,9 +135,7 @@ export function DispatchOrderDetails({
             },
             {
               label: "Created Date",
-              value: formatearFecha(dispatchOrder.DOGFechaCreado, {
-                conTiempo: true,
-              }),
+              value: formatearFecha(dispatchOrder.DOGFechaCreado),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
             {

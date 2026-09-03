@@ -262,9 +262,7 @@ export function DispatchOrdersTable({
                     </span>
                   </TableCell>
                   <TableCell>
-                    {formatearFecha(dispatchOrder.DOGFechaCreado, {
-                      conTiempo: true,
-                    })}
+                    {formatearFecha(dispatchOrder.DOGFechaCreado)}
                   </TableCell>
                   <TableCell>
                     {dispatchOrder.vendedor?.VNombre || "N/A"}

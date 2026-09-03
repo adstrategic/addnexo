@@ -84,7 +84,7 @@ export function DispatchOrderMobileCard({
             ) : null}
             <span className="inline-flex items-center gap-1">
               <Calendar className="size-3.5 shrink-0" aria-hidden />
-              {formatearFecha(dispatchOrder.DOGFechaCreado, { conTiempo: true })}
+              {formatearFecha(dispatchOrder.DOGFechaCreado)}
             </span>
           </div>
 

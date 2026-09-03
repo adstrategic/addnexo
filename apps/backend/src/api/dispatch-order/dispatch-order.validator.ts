@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+import {
+  civilDateToPrismaSchema,
+  optionalCivilDateToPrismaSchema,
+} from "../../lib/civil-date.schema.js";
 import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
@@ -44,8 +48,8 @@ export const listDispatchOrdersSchema = z.object({
     .optional(),
   clienteId: z.coerce.number().int().positive().optional(),
   vendedorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 // Esquema para obtener dispatch order por ID
@@ -120,7 +124,7 @@ const baseDispatchOrderSchema = z.object({
     })
     .int()
     .positive("Please select a delivery city"),
-  DOGFechaCreado: z.coerce.date({ error: "Issue date is required" }),
+  DOGFechaCreado: civilDateToPrismaSchema,
   // DOGModoSalida: z.enum(["MANUAL", "AUTOMATICO"]),
   // Server expects 'dispatchOrderU' array in request
   dispatchOrderU: z

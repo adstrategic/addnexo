@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { fromPrismaDateOnly } from "./date";
+import { fromDateParam, fromPrismaDateOnly } from "./date";
 
 /**
  * Zod building blocks for parsing API dates. Pick the one that matches the
@@ -34,3 +34,9 @@ export const prismaDateTimeSchema = z.union([z.string(), z.date()]);
 export const prismaDateTimeNullableSchema = z
   .union([z.string(), z.date()])
   .nullish();
+
+/**
+ * Civil date on the wire (`YYYY-MM-DD`) → local `Date` at midnight for calendar UIs.
+ * Use for API responses that already serialize `@db.Date` as an ISO date string.
+ */
+export const isoDateOnlyToLocalDateSchema = z.iso.date().transform(fromDateParam);

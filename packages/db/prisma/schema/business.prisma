@@ -2177,7 +2177,7 @@ model PurchaseOrderG {
 
   // Estado y ciclo de vida
   POGEstado       EstadoPurchaseOrder @default(DRAFT)
-  POGFechaCreado  DateTime
+  POGFechaCreado  DateTime            @db.Date
   POGFechaEmision DateTime?
 
   // Contacto del proveedor (email editable por PO)

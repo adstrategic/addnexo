@@ -31,7 +31,7 @@ export const purchaseOrderHeaderSchema = z.object({
   POGCiudadId: z.number().int().positive().nullish(),
   POGContacto: z.string().max(100).nullish(),
   POGObservaciones: z.string().max(255).nullish(),
-  POGFechaCreado: z.coerce.date({ error: "Created date is required" }),
+  POGFechaCreado: z.iso.date({ error: "Created date is required" }),
   // Negotiated terms printed on the purchase order PDF — all free text.
   POGFechaEnvio: z.string().max(150).nullish(),
   POGTerminosPago: z.string().max(50).nullish(),

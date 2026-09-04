@@ -5,15 +5,16 @@ import { fileURLToPath } from "node:url";
 import type { PurchaseOrderPdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { EntityValidationError } from "../../../errors/EntityErrors.js";
+import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { requestPurchaseOrderPdf } from "../../../pdf/pdf-service.client.js";
 import { getPurchaseOrderBySecuencia } from "../purchase-order.service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function formatDate(date: Date | string): string {
-  const d = typeof date === "string" ? new Date(date) : date;
-  return `${String(d.getMonth() + 1)}/${String(d.getDate())}/${String(d.getFullYear())}`;
+function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+  return `${Number(month)}/${Number(day)}/${year}`;
 }
 
 function getLogoDataUrl(): string {
@@ -78,7 +79,9 @@ export async function buildPurchaseOrderPdfPayload(
     },
     footerNote: FOOTER_NOTE,
     items,
-    orderDate: formatDate(purchaseOrder.POGFechaCreado),
+    orderDate: formatDate(
+      toIsoDateOnly(purchaseOrder.POGFechaCreado as Date | string),
+    ),
     purchaseOrderNumber: String(purchaseOrder.POGNro),
     terms: {
       negotiation: purchaseOrder.POGTerminosNegociacion ?? "",

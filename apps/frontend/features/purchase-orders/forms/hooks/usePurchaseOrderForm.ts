@@ -8,7 +8,7 @@ import {
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import type { PurchaseOrderResponse } from "../../schemas/purchase-order-response.schema";
 import { toHeaderFormValues } from "../../lib/purchase-order-mappers";
-import { startOfDay } from "date-fns";
+import { toDateParam } from "@/lib/date";
 
 interface UsePurchaseOrderFormProps {
   initialData?: PurchaseOrderResponse;
@@ -31,7 +31,7 @@ export function usePurchaseOrderForm({
     POGCiudadId: null,
     POGContacto: null,
     POGObservaciones: null,
-    POGFechaCreado: startOfDay(new Date()),
+    POGFechaCreado: toDateParam(new Date()),
     POGFechaEnvio: null,
     POGTerminosPago: null,
     POGTerminoVenta: null,

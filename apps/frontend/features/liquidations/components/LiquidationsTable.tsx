@@ -182,9 +182,7 @@ export function LiquidationsTable({
                       </span>
                     </TableCell>
                     <TableCell>
-                      {formatearFecha(purchaseOrder.POGFechaCreado, {
-                        conTiempo: true,
-                      })}
+                      {formatearFecha(purchaseOrder.POGFechaCreado)}
                     </TableCell>
                     <TableCell>
                       <PurchaseOrderStatusBadge

@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapCatalogoGastoToApi } from "../catalogo-gastos/catalogo-gastos.mapper.js";
 import { mapInvcaruniToApi } from "../dispatch-order/dispatch-order.mapper.js";
@@ -62,6 +63,7 @@ type PurchaseOrderGLike = Record<string, unknown> & {
   children?: PurchaseOrderGLike[];
   packageLists?: PackageListLike[];
   payableInvoices?: Record<string, unknown>[];
+  POGFechaCreado?: Date | string;
   purchaseOrderU?: PurchaseOrderULike[];
 };
 
@@ -75,6 +77,10 @@ export function mapPurchaseOrderGToApi<T extends PurchaseOrderGLike>(
   purchaseOrder: T,
 ): T {
   const mapped = { ...purchaseOrder };
+
+  if (mapped.POGFechaCreado != null) {
+    mapped.POGFechaCreado = toIsoDateOnly(mapped.POGFechaCreado);
+  }
 
   if (Array.isArray(mapped.purchaseOrderU)) {
     mapped.purchaseOrderU = mapPurchaseOrderUListToApi(mapped.purchaseOrderU);

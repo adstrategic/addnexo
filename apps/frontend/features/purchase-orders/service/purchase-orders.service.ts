@@ -88,14 +88,7 @@ async function createHeader(
   dto: CreatePurchaseOrderHeaderData,
 ): Promise<PurchaseOrderDetail> {
   try {
-    const body = {
-      ...dto,
-      POGFechaCreado:
-        dto.POGFechaCreado instanceof Date
-          ? dto.POGFechaCreado.toISOString()
-          : dto.POGFechaCreado,
-    };
-    const { data } = await apiClient.post(`${BASE_URL}/headers`, body);
+    const { data } = await apiClient.post(`${BASE_URL}/headers`, dto);
     return parsePurchaseOrder(data);
   } catch (error) {
     handleApiError(error);
@@ -107,18 +100,7 @@ async function updateHeader(
   dto: UpdatePurchaseOrderData,
 ): Promise<PurchaseOrderDetail> {
   try {
-    const body = {
-      ...dto,
-      ...(dto.POGFechaCreado != null
-        ? {
-            POGFechaCreado:
-              dto.POGFechaCreado instanceof Date
-                ? dto.POGFechaCreado.toISOString()
-                : dto.POGFechaCreado,
-          }
-        : {}),
-    };
-    const { data } = await apiClient.put(`${BASE_URL}/${secuencia}`, body);
+    const { data } = await apiClient.put(`${BASE_URL}/${secuencia}`, dto);
     return parsePurchaseOrder(data);
   } catch (error) {
     handleApiError(error);

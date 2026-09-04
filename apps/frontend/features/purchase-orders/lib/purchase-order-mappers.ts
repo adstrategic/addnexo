@@ -13,11 +13,6 @@ export function toHeaderFormValues(
 ): CreatePurchaseOrderHeaderData | undefined {
   if (!order) return undefined;
 
-  const fecha =
-    order.POGFechaCreado instanceof Date
-      ? order.POGFechaCreado
-      : new Date(order.POGFechaCreado);
-
   return {
     POGProveedorId: order.POGProveedorId,
     POGTipo: order.POGTipo,
@@ -28,7 +23,7 @@ export function toHeaderFormValues(
     POGCiudadId: order.POGCiudadId ?? null,
     POGContacto: order.POGContacto ?? null,
     POGObservaciones: order.POGObservaciones ?? null,
-    POGFechaCreado: fecha,
+    POGFechaCreado: order.POGFechaCreado,
     POGFechaEnvio: order.POGFechaEnvio ?? null,
     POGTerminosPago: order.POGTerminosPago ?? null,
     POGTerminoVenta: order.POGTerminoVenta ?? null,

@@ -184,7 +184,9 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
             },
             {
               label: "Issue Date",
-              value: formatDate(po.POGFechaEmision),
+              value: formatearFecha(po.POGFechaEmision ?? null, {
+                conTiempo: true,
+              }),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
             ...(po.POGTipo === "SECONDARY" && parentNro != null

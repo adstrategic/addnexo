@@ -1,6 +1,10 @@
 import { EstadoPurchaseOrder, TipoPurchaseOrder } from "@repo/db";
 import { z } from "zod";
 
+import {
+  civilDateToPrismaSchema,
+  optionalCivilDateToPrismaSchema,
+} from "../../lib/civil-date.schema.js";
 import { nullableOptional, patchNullable } from "../../lib/utils.js";
 
 // ===== LISTADO =====
@@ -14,8 +18,8 @@ export const listPurchaseOrdersSchema = z.object({
   estadoExcluido: z.enum(EstadoPurchaseOrder).optional(),
   tipo: z.enum(TipoPurchaseOrder).optional(),
   proveedorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 // ===== HEADER =====
@@ -49,7 +53,7 @@ const purchaseOrderHeaderBaseSchema = z.object({
     .string()
     .max(255, "Notes must be 255 characters or less")
     .nullish(),
-  POGFechaCreado: z.coerce.date({ error: "Created date is required" }),
+  POGFechaCreado: civilDateToPrismaSchema,
 
   // Negotiated terms printed on the purchase order PDF — all free text.
   POGFechaEnvio: z

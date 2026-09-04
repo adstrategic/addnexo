@@ -192,9 +192,7 @@ export function PurchaseOrdersTable({
                     />
                   </TableCell>
                   <TableCell>
-                    {formatearFecha(purchaseOrder.POGFechaCreado, {
-                      conTiempo: true,
-                    })}
+                    {formatearFecha(purchaseOrder.POGFechaCreado)}
                   </TableCell>
                   <TableCell className="pr-0">
                     <PurchaseOrderRowActions

@@ -35,7 +35,7 @@ import {
 } from "@/components/ui/table";
 import { LoadingComponent } from "@/components/loading-component";
 import { cn, formatearFecha, formatearMoneda } from "@/lib/utils";
-import { toDateOnly } from "@/lib/date";
+import { fromDateParam, toDateOnly } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 import { usePurchaseOrder } from "@/features/purchase-orders/hooks/usePurchaseOrders";
 import type { PurchaseOrderResponse } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
@@ -98,7 +98,9 @@ function PackageListFormContent({
     const poDate = toDateOnly(
       purchaseOrderDate instanceof Date
         ? purchaseOrderDate
-        : new Date(purchaseOrderDate),
+        : /^\d{4}-\d{2}-\d{2}$/.test(purchaseOrderDate)
+          ? fromDateParam(purchaseOrderDate)
+          : new Date(purchaseOrderDate),
     );
     const fromDate = poDate > periodoInicio ? poDate : periodoInicio;
     return {

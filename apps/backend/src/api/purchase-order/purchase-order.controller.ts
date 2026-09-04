@@ -1,72 +1,43 @@
-import type { EstadoPurchaseOrder, TipoPurchaseOrder } from "@repo/db";
 import type { Request, Response } from "express";
-
-import type {
-  AddPurchaseOrderItemDto,
-  CreatePurchaseOrderHeaderDto,
-  IssuePurchaseOrderDto,
-  UpdatePurchaseOrderDto,
-  UpdatePurchaseOrderItemDto,
-} from "./purchase-order.validator.js";
 
 import { getContext } from "../../middleware/context.middleware.js";
 import { generatePurchaseOrderPDF } from "./pdf/purchase-order-pdf.service.js";
 import * as service from "./purchase-order.service.js";
-
-// Express constrains its query generic to ParsedQs, which requires an implicit
-// index signature. Interfaces do not get one; type aliases do.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type ListPurchaseOrdersQueryParams = {
-  dateFrom?: string;
-  dateTo?: string;
-  estado?: EstadoPurchaseOrder;
-  estadoExcluido?: EstadoPurchaseOrder;
-  page?: string;
-  proveedorId?: string;
-  search?: string;
-  tipo?: TipoPurchaseOrder;
-};
+import {
+  type AddPurchaseOrderItemDto,
+  type CreatePurchaseOrderHeaderDto,
+  type IssuePurchaseOrderDto,
+  listPurchaseOrdersSchema,
+  type UpdatePurchaseOrderDto,
+  type UpdatePurchaseOrderItemDto,
+} from "./purchase-order.validator.js";
 
 export const listPurchaseOrdersHandler = async (
-  req: Request<
-    Record<string, never>,
-    unknown,
-    unknown,
-    ListPurchaseOrdersQueryParams
-  >,
+  req: Request,
   res: Response,
 ) => {
   const { organizationId } = getContext(req);
 
-  const {
-    estado,
-    estadoExcluido,
-    dateFrom,
-    dateTo,
-    page = "1",
-    proveedorId,
-    search,
-    tipo,
-  } = req.query;
+  const query = listPurchaseOrdersSchema.parse(req.query);
   const limit = 10;
 
   const { purchaseOrders, total } = await service.listPurchaseOrders({
     limit,
     organizationId,
-    page: Number(page),
-    search,
-    estado,
-    estadoExcluido,
-    tipo,
-    proveedorId: proveedorId ? Number(proveedorId) : undefined,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
+    page: query.page,
+    search: query.search,
+    estado: query.estado,
+    estadoExcluido: query.estadoExcluido,
+    tipo: query.tipo,
+    proveedorId: query.proveedorId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
   });
 
   res.status(200).json({
     data: purchaseOrders,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),

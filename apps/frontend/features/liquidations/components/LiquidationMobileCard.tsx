@@ -54,9 +54,7 @@ export function LiquidationMobileCard({
             </span>
             <span className="inline-flex items-center gap-1">
               <Calendar className="size-3.5 shrink-0" aria-hidden />
-              {formatearFecha(purchaseOrder.POGFechaCreado, {
-                conTiempo: true,
-              })}
+              {formatearFecha(purchaseOrder.POGFechaCreado)}
             </span>
           </div>
         </div>

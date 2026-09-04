@@ -8,12 +8,6 @@ import {
   useWatch,
 } from "react-hook-form";
 import { Input } from "@/components/ui/input";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -21,9 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { cn, formatearFecha } from "@/lib/utils";
+import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
 import type { PurchaseOrderHeaderFormData } from "../../schemas/purchase-order-schema";
 import { ProveedorSelector } from "@/components/shared/selectors/ProveedorSelector";
 import { CiudadSelector } from "@/components/shared/selectors/CiudadSelector";
@@ -156,40 +148,15 @@ export function PurchaseOrderHeaderFields({
           control={control}
           name="POGFechaCreado"
           render={({ field, fieldState }) => (
-            <Field>
-              <FieldLabel>Created Date *</FieldLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full pl-3 text-left font-normal",
-                      !field.value && "text-muted-foreground",
-                    )}
-                    type="button"
-                  >
-                    {field.value ? (
-                      formatearFecha(field.value)
-                    ) : (
-                      <span>Select date</span>
-                    )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value}
-                    onSelect={field.onChange}
-                    fromDate={periodoBounds.fromDate}
-                    toDate={periodoBounds.toDate}
-                    defaultMonth={periodoBounds.defaultMonth}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            <DateOnlyField
+              label="Created Date *"
+              value={field.value}
+              onChange={field.onChange}
+              fieldState={fieldState}
+              fromDate={periodoBounds.fromDate}
+              toDate={periodoBounds.toDate}
+              defaultMonth={periodoBounds.defaultMonth}
+            />
           )}
         />
 

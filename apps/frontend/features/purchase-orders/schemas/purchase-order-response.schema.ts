@@ -6,7 +6,6 @@ import {
 import { paginationMetaSchema } from "@/lib/api/types";
 import {
   prismaDateTimeNullableSchema,
-  prismaDateTimeSchema,
 } from "@/lib/date.schema";
 import { z } from "zod";
 import { purchaseOrderHeaderSchema } from "./purchase-order-schema";
@@ -24,8 +23,8 @@ export const listPurchaseOrdersParamsSchema = z.object({
   estadoExcluido: purchaseOrderStatusSchema.optional(),
   tipo: purchaseOrderTipoSchema.optional(),
   proveedorId: z.coerce.number().int().optional(),
-  dateFrom: z.string().optional(),
-  dateTo: z.string().optional(),
+  dateFrom: z.iso.date().optional(),
+  dateTo: z.iso.date().optional(),
 });
 
 /**
@@ -88,8 +87,8 @@ const purchaseOrderCoreSchema = purchaseOrderHeaderSchema.extend({
   POGOrgSecuencia: z.number().int().positive(),
   POGNro: z.number().int(),
   POGEstado: purchaseOrderStatusSchema,
-  // `POGFechaCreado` / `POGFechaEmision` are Prisma `DateTime` (NOT `@db.Date`).
-  POGFechaCreado: prismaDateTimeSchema,
+  // Calendar day on the wire (`YYYY-MM-DD`). Instants keep timestamps.
+  POGFechaCreado: z.iso.date(),
   POGFechaEmision: prismaDateTimeNullableSchema,
   creadoOModificado: prismaDateTimeNullableSchema,
   usuario: z.string().optional(),
@@ -159,7 +158,7 @@ export const purchaseOrderChildSchema = z.object({
   POGOrgSecuencia: z.number().int().optional(),
   POGEstado: purchaseOrderStatusSchema.optional(),
   POGTipo: purchaseOrderTipoSchema.optional(),
-  POGFechaCreado: prismaDateTimeNullableSchema,
+  POGFechaCreado: z.iso.date().optional(),
   purchaseOrderU: z.array(purchaseOrderItemResponseSchema).optional(),
 });
 

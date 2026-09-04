@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { TipoMovimiento } from "@/features/movement-types";
+import { toDateParam } from "@/lib/date";
 
 /** One line: product, quantity, cost/price. Entrada uses header MVLote; exit manual uses line lots / lotesManual. */
 export const lineaSchema = z.object({
@@ -33,6 +34,16 @@ export const lineaSchema = z.object({
 
 export type LineaFormData = z.infer<typeof lineaSchema>;
 
+function pad2(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+/** Last civil day of month as `YYYY-MM-DD`. */
+function lastDayOfMonthIso(year: number, month1Based: number): string {
+  const lastDay = new Date(year, month1Based, 0).getDate();
+  return `${String(year)}-${pad2(month1Based)}-${pad2(lastDay)}`;
+}
+
 // Factory function para crear el schema con validaciones condicionales.
 // periodMes/periodAno scope MVFecha to the active working period (not the
 // calendar month), matching the date picker in MovementForm.
@@ -55,18 +66,18 @@ export const createMovementFormSchema = (
       ciudadId: z.coerce.number({ error: "Select the city" }).int().positive(),
       MVClienteId: z.coerce.number().optional(),
       MVProveedorId: z.coerce.number().optional(),
-      MVFecha: z.coerce.date({ error: "Select the movement date" }).refine(
+      MVFecha: z.iso.date({ error: "Select the movement date" }).refine(
         (fecha) => {
-          const hoy = new Date();
           const periodYear = periodAno >= 100 ? periodAno : 2000 + periodAno;
+          const hoy = new Date();
           const isCurrentMonth =
             periodMes === hoy.getMonth() + 1 &&
             periodYear === hoy.getFullYear();
-          const inicio = new Date(periodYear, periodMes - 1, 1);
+          const inicio = `${String(periodYear)}-${pad2(periodMes)}-01`;
           // Current period is capped at today; a past period spans its full month.
           const fin = isCurrentMonth
-            ? hoy
-            : new Date(periodYear, periodMes, 0);
+            ? toDateParam(hoy)
+            : lastDayOfMonthIso(periodYear, periodMes);
           return fecha >= inicio && fecha <= fin;
         },
         {

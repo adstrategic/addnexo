@@ -12,22 +12,22 @@ import { useMovementActions } from "./useMovementActions";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { useFormScroll } from "@/hooks/useFormScroll";
 import { useMovementTypes } from "@/features/movement-types";
-import { startOfDay } from "date-fns";
+import { toDateParam } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 
 interface UseMovementManagerOptions {
   onAfterSubmit?: () => void;
 }
 
-function getDefaultMovementDate(mes: number, ano: number): Date {
+function getDefaultMovementDate(mes: number, ano: number): string {
   const today = new Date();
   const periodYear = ano >= 100 ? ano : 2000 + ano;
   const isCurrentMonth =
     mes === today.getMonth() + 1 && periodYear === today.getFullYear();
   if (isCurrentMonth) {
-    return startOfDay(today);
+    return toDateParam(today);
   }
-  return startOfDay(new Date(periodYear, mes - 1, 1));
+  return toDateParam(new Date(periodYear, mes - 1, 1));
 }
 
 export function useMovementManager(options?: UseMovementManagerOptions) {

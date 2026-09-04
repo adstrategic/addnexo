@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+import { toPrismaDateOnly } from "../../lib/civil-date.js";
+import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+
+/** Local calendar today as `YYYY-MM-DD` (server TZ). Not UTC — see civil-date contract. */
+function localTodayIso(): string {
+  const hoy = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${String(hoy.getFullYear())}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
+}
+
 export const crearMovimientoSchema = z
   .object({
     MVTipoMovimientoId: z
@@ -37,19 +47,14 @@ export const crearMovimientoSchema = z
       )
       .optional(),
 
-    MVFecha: z.coerce.date({ error: "Date is required." }).refine(
-      (fecha) => {
-        const hoy = new Date();
-        const inicioMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1);
-
-        // Validar que la fecha esté entre el inicio del mes actual y hoy
-        return fecha >= inicioMes && fecha <= hoy;
-      },
-      {
-        message:
-          "Date must be between the start of the current month and today.",
-      },
-    ),
+    // Period membership is enforced in assertMovementDateInPeriod (active period
+    // from request context), not here — the UI scopes days to that period.
+    MVFecha: z
+      .iso.date({ error: "Date is required." })
+      .refine((iso) => iso <= localTodayIso(), {
+        message: "Date cannot be in the future.",
+      })
+      .transform(toPrismaDateOnly),
 
     MVNroDocumento: z
       .string({ error: "Document number is required." })
@@ -149,8 +154,8 @@ export const buscarMovimientosSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional().default(10),
   search: z.string().optional().default(""),
   tipoMovimiento: z.coerce.number().int().optional(),
-  fechaInicio: z.coerce.date().optional(),
-  fechaFin: z.coerce.date().optional(),
+  fechaInicio: optionalCivilDateToPrismaSchema,
+  fechaFin: optionalCivilDateToPrismaSchema,
   kardexLoteId: z.coerce.number().int().optional(),
   proveedorId: z.coerce.number().int().optional(),
   clienteId: z.coerce.number().int().optional(),
@@ -200,14 +205,8 @@ export const consultarKardexSchema = z.object({
   almacenId: z.number().int().min(1),
   lote: z.number().int().min(1),
   ciudadId: z.number().int().min(1),
-  fechaInicio: z
-    .string()
-    .transform((str) => new Date(str))
-    .optional(),
-  fechaFin: z
-    .string()
-    .transform((str) => new Date(str))
-    .optional(),
+  fechaInicio: optionalCivilDateToPrismaSchema,
+  fechaFin: optionalCivilDateToPrismaSchema,
 });
 
 export const calcularCostoPromedioSchema = z.object({

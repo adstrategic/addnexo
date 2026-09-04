@@ -18,11 +18,11 @@ import {
   EntityValidationError,
   InsufficientStockError,
 } from "../../errors/EntityErrors.js";
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import {
   buildPeriodLabel,
   isPeriodOpen,
   type Period,
-  periodFromDate,
 } from "../period/period.service.js";
 import { getReservedQuantityByLote } from "../reservations/reservations.service.js";
 
@@ -438,7 +438,11 @@ export function assertMovementDateInPeriod(
   mvFecha: Date,
   period: Period,
 ): void {
-  const fechaPeriod = periodFromDate(mvFecha);
+  // MVFecha is @db.Date (UTC midnight). Use UTC civil parts, not local getters
+  // (periodFromDate), so month boundaries do not shift west of UTC.
+  const iso = toIsoDateOnly(mvFecha);
+  const [y, m] = iso.split("-").map(Number);
+  const fechaPeriod = { mes: m!, ano: y! % 100 };
   if (fechaPeriod.mes !== period.mes || fechaPeriod.ano !== period.ano) {
     throw new EntityValidationError(
       `Movements for this period must be dated within ${buildPeriodLabel(period.mes, period.ano)}.`,

@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/table";
 import { Loader2, Plus } from "lucide-react";
 import { usePeriod } from "@/lib/context/period-context";
+import { fromDateParam, toDateParam } from "@/lib/date";
 import { useAlmacenes } from "@/features/warehouses/hooks/useAlmacenes";
 import type { AlmacenResponse } from "@/features/warehouses/schemas/almacenes.schema";
 import type { TipoMovimiento } from "@/features/movement-types";
@@ -414,21 +415,26 @@ export function MovementForm({
                       </div>
                       <Select
                         onValueChange={(value) => {
-                          const dia = parseInt(value);
-                          const fechaSeleccionada = new Date(
-                            periodYear,
-                            mes - 1,
-                            dia,
+                          const dia = parseInt(value, 10);
+                          field.onChange(
+                            toDateParam(
+                              new Date(periodYear, mes - 1, dia),
+                            ),
                           );
-                          field.onChange(fechaSeleccionada);
                         }}
-                        value={
-                          field.value &&
-                          field.value.getMonth() === mes - 1 &&
-                          field.value.getFullYear() === periodYear
-                            ? field.value.getDate().toString()
-                            : ""
-                        }
+                        value={(() => {
+                          if (
+                            typeof field.value !== "string" ||
+                            field.value.length === 0
+                          ) {
+                            return "";
+                          }
+                          const selected = fromDateParam(field.value);
+                          return selected.getMonth() === mes - 1 &&
+                            selected.getFullYear() === periodYear
+                            ? selected.getDate().toString()
+                            : "";
+                        })()}
                       >
                         <FieldContent>
                           <SelectTrigger>

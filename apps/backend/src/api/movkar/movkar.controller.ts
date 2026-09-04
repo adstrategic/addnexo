@@ -3,6 +3,7 @@ import type { Request, Response } from "express";
 import { ZodError } from "zod";
 
 import { getContext } from "../../middleware/context.middleware.js";
+import { mapMovkarBulkResultToApi, mapMovkarCreateResultToApi, mapMovkarListToApi, mapMovkarToApi } from "./movkar.mapper.js";
 import * as service from "./movkar.service.js";
 import {
   ActualizarCostoCeroDto,
@@ -31,7 +32,7 @@ export const listarMovimientosHandler = async (req: Request, res: Response) => {
   });
 
   res.status(200).json({
-    data: movimientos,
+    data: mapMovkarListToApi(movimientos),
     pagination: {
       page: validatedQuery.page,
       limit: validatedQuery.limit,
@@ -66,7 +67,7 @@ export const obtenerMovimientoPorSecuencialHandler = async (
     });
   }
 
-  res.status(200).json(movimiento);
+  res.status(200).json(mapMovkarToApi(movimiento));
 };
 
 export const crearMovimientoHandler = async (
@@ -88,7 +89,7 @@ export const crearMovimientoHandler = async (
 
   res.status(201).json({
     message: "Movement created successfully",
-    data: nuevoMovimiento,
+    data: mapMovkarCreateResultToApi(nuevoMovimiento),
   });
 };
 
@@ -109,7 +110,7 @@ export const crearMovimientosBulkHandler = async (
 
   res.status(201).json({
     message: `Created ${String(count)} movement(s) successfully`,
-    data: created,
+    data: mapMovkarBulkResultToApi(created),
     count,
   });
 };

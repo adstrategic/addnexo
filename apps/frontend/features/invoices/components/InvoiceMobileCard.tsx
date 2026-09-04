@@ -96,7 +96,7 @@ export function InvoiceMobileCard({
             <span className="inline-flex items-center gap-1">
               <Calendar className="size-3.5 shrink-0" aria-hidden />
               Due{" "}
-              {formatearFecha(invoice.FGFechaVencimiento, { conTiempo: false })}
+              {formatearFecha(invoice.FGFechaVencimiento)}
             </span>
           </div>
 

@@ -159,8 +159,8 @@ export const serverInvoiceSchema = z
     FGSaldo: z.coerce.number(),
     FGEstado: estadoInvoiceSchema,
     FGFacturaDeSaldo: z.boolean().optional(),
-    FGFechaCreado: prismaDate,
-    FGFechaVencimiento: prismaDate,
+    FGFechaCreado: z.iso.date(),
+    FGFechaVencimiento: z.iso.date(),
     // Full timestamp (not @db.Date), so no calendar-day normalization needed.
     FGFechaPago: z.string().nullable().optional(),
     // Delivery information
@@ -211,8 +211,8 @@ export const listInvoicesParamsSchema = z.object({
   estado: estadoInvoiceSchema.optional(),
   clienteId: z.number().int().positive().optional(),
   vendedorId: z.number().int().positive().optional(),
-  dateFrom: z.string().optional(),
-  dateTo: z.string().optional(),
+  dateFrom: z.iso.date().optional(),
+  dateTo: z.iso.date().optional(),
 });
 
 /**

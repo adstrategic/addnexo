@@ -2,9 +2,9 @@ import { EstadoFactura, prisma } from "@repo/db";
 
 import {
   BUSINESS_TZ,
-  INVOICE_DATE_ONLY_TZ,
   toDateStringInTimezone,
 } from "../../lib/business-dates.js";
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 
 export function parseMarkOverdueDryRun(): boolean {
   const v = (process.env.MARK_INVOICES_OVERDUE_DRY_RUN ?? "")
@@ -31,9 +31,8 @@ export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
 
   // Permissive narrowing: any ACTIVE invoice with outstanding balance and a due date
   // strictly before "now" is a candidate. The calendar-day check below filters out
-  // invoices whose due date is today (so today stays ACTIVE, tomorrow flips). The due
-  // date is a @db.Date (stored as UTC midnight) so it is compared in UTC, while "today"
-  // is resolved in the business timezone.
+  // invoices whose due date is today (so today stays ACTIVE, tomorrow flips). Due
+  // dates are @db.Date (UTC midnight); compare civil strings via toIsoDateOnly.
   const candidates = await prisma.facturag.findMany({
     where: {
       FGEstado: EstadoFactura.ACTIVE,
@@ -49,11 +48,7 @@ export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
   });
 
   const idsToFlip = candidates
-    .filter(
-      (c) =>
-        toDateStringInTimezone(c.FGFechaVencimiento, INVOICE_DATE_ONLY_TZ) <
-        todayStr,
-    )
+    .filter((c) => toIsoDateOnly(c.FGFechaVencimiento) < todayStr)
     .map((c) => c.FGId);
 
   console.log(

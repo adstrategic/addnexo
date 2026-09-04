@@ -71,7 +71,7 @@ export function BalanceInvoicesDetails({
             },
             {
               label: "Created Date",
-              value: formatearFecha(factura.FGFechaCreado, { conTiempo: true }),
+              value: formatearFecha(factura.FGFechaCreado),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
             ...(factura.FGFechaPago
@@ -89,9 +89,7 @@ export function BalanceInvoicesDetails({
               : []),
             {
               label: "Due Date",
-              value: formatearFecha(factura.FGFechaVencimiento, {
-                conTiempo: true,
-              }),
+              value: formatearFecha(factura.FGFechaVencimiento),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
             {

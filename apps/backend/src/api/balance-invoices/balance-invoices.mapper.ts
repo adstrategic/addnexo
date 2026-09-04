@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapClienteToApi } from "../clientes/clientes.mapper.js";
 import { mapInvcaruniToApi } from "../dispatch-order/dispatch-order.mapper.js";
@@ -43,11 +44,20 @@ export function mapFacturauListToApi<T extends FacturauLike>(items: T[]): T[] {
 type FacturagLike = Record<string, unknown> & {
   cltemae?: null | Record<string, unknown>;
   facturau?: FacturauLike[];
+  FGFechaCreado?: Date | string;
+  FGFechaVencimiento?: Date | string;
 };
 
 /** Map a balance invoice header (+ optional items) for API/JSON responses. */
 export function mapFacturagToApi<T extends FacturagLike>(factura: T): T {
   const mapped = mapDecimalFields(factura, FACTURAG_DECIMAL_FIELDS);
+
+  if (mapped.FGFechaCreado != null) {
+    mapped.FGFechaCreado = toIsoDateOnly(mapped.FGFechaCreado);
+  }
+  if (mapped.FGFechaVencimiento != null) {
+    mapped.FGFechaVencimiento = toIsoDateOnly(mapped.FGFechaVencimiento);
+  }
 
   if (mapped.cltemae != null) {
     mapped.cltemae = mapClienteToApi(mapped.cltemae);

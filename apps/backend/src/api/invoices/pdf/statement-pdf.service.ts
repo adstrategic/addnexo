@@ -8,13 +8,18 @@ import type { StatementPdfPayload } from "../../../pdf/pdf-contracts.js";
 import {
   BUSINESS_TZ,
   formatDateDdMmYyyyInTimezone,
-  INVOICE_DATE_ONLY_TZ,
 } from "../../../lib/business-dates.js";
+import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { requestStatementPdf } from "../../../pdf/pdf-service.client.js";
 import { getStatementData } from "../invoices.service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function formatCivilDdMmYyyy(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+  return `${day}-${month}-${year}`;
+}
 
 function getLogoDataUrl(): string {
   const logoPath = path.join(__dirname, "../../../assets/addnexo.png");
@@ -51,13 +56,10 @@ export async function buildStatementPdfPayload(
     },
     rows: rows.map((row) => ({
       amount: row.amount,
-      dueDate: formatDateDdMmYyyyInTimezone(row.dueDate, INVOICE_DATE_ONLY_TZ),
+      dueDate: formatCivilDdMmYyyy(toIsoDateOnly(row.dueDate)),
       invoiceNumber: row.invoiceNumber.toString(),
       isPastDue: row.estado === EstadoFactura.OVERDUE,
-      issueDate: formatDateDdMmYyyyInTimezone(
-        row.issueDate,
-        INVOICE_DATE_ONLY_TZ,
-      ),
+      issueDate: formatCivilDdMmYyyy(toIsoDateOnly(row.issueDate)),
     })),
     statementDate: formatDateDdMmYyyyInTimezone(new Date(), BUSINESS_TZ),
     total,

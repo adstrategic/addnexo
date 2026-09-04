@@ -2,14 +2,8 @@ import { paginationMetaSchema } from "@/lib/api/types";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
 import { cityResponseSchema } from "@/features/geography/schemas/cities.schema";
-import {
-  prismaDateOnlySchema,
-  prismaDateTimeNullableSchema,
-} from "@/lib/date.schema";
+import { prismaDateTimeNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
-
-/** Shared `@db.Date` → local calendar `Date` transform. */
-const prismaDate = prismaDateOnlySchema;
 
 export const estadoFacturaSchema = z.enum([
   "DRAFT",
@@ -80,8 +74,8 @@ export const balanceInvoiceResponseSchema = z
     FGCorreo2: z.string().nullable().optional(),
     FGDireccionEntrega: z.string().optional(),
     FGCiudadId: z.number().int().positive(),
-    FGFechaCreado: prismaDate,
-    FGFechaVencimiento: prismaDate,
+    FGFechaCreado: z.iso.date(),
+    FGFechaVencimiento: z.iso.date(),
     // Full timestamp (not @db.Date), so no calendar-day normalization needed.
     FGFechaPago: prismaDateTimeNullableSchema,
     FGFacturaDeSaldo: z.boolean().optional(),

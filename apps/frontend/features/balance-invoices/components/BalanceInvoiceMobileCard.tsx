@@ -64,7 +64,7 @@ export function BalanceInvoiceMobileCard({
             ) : null}
             <span className="inline-flex items-center gap-1">
               <Calendar className="size-3.5 shrink-0" aria-hidden />
-              {formatearFecha(factura.FGFechaCreado, { conTiempo: true })}
+              {formatearFecha(factura.FGFechaCreado)}
             </span>
           </div>
 

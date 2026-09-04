@@ -28,6 +28,7 @@ import {
   getDaysFromDueDate,
   getPageNumbers,
 } from "@/lib/utils";
+import { fromDateParam } from "@/lib/date";
 import {
   EstadoInvoice,
   type ServerInvoice,
@@ -93,9 +94,9 @@ function getInvoiceSortValue(
     case "vendor":
       return invoice.vendedor?.VNombre ?? "";
     case "issuedDate":
-      return new Date(invoice.FGFechaCreado).getTime();
+      return invoice.FGFechaCreado;
     case "dueDate":
-      return new Date(invoice.FGFechaVencimiento).getTime();
+      return invoice.FGFechaVencimiento;
     case "due": {
       if (invoice.FGEstado === EstadoInvoice.PAID) {
         return Number.NEGATIVE_INFINITY;
@@ -238,23 +239,23 @@ export function InvoicesTable({
   const handleAddPayment = (invoice: ServerInvoice) => {
     paymentManager.open(
       invoice.FGId,
-      new Date(invoice.FGFechaCreado),
+      fromDateParam(invoice.FGFechaCreado),
       invoice.FGPago,
     );
   };
 
   const handleDebitNote = (invoice: ServerInvoice) => {
-    debitNoteManager.open(invoice.FGId, new Date(invoice.FGFechaCreado));
+    debitNoteManager.open(invoice.FGId, fromDateParam(invoice.FGFechaCreado));
   };
 
   const handleCreditNote = (invoice: ServerInvoice) => {
-    creditNoteManager.open(invoice.FGId, new Date(invoice.FGFechaCreado));
+    creditNoteManager.open(invoice.FGId, fromDateParam(invoice.FGFechaCreado));
   };
 
   const handleReturnInventory = (invoice: ServerInvoice) => {
     creditNoteWithReturnManager.open(
       invoice.FGId,
-      new Date(invoice.FGFechaCreado),
+      fromDateParam(invoice.FGFechaCreado),
     );
   };
 
@@ -468,14 +469,10 @@ export function InvoicesTable({
                     </TableCell>
                     <TableCell>{invoice.vendedor?.VNombre || "—"}</TableCell>
                     <TableCell>
-                      {formatearFecha(invoice.FGFechaCreado, {
-                        conTiempo: true,
-                      })}
+                      {formatearFecha(invoice.FGFechaCreado)}
                     </TableCell>
                     <TableCell>
-                      {formatearFecha(invoice.FGFechaVencimiento, {
-                        conTiempo: true,
-                      })}
+                      {formatearFecha(invoice.FGFechaVencimiento)}
                     </TableCell>
                     <TableCell>
                       <InvoiceDueIndicator

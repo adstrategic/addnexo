@@ -20,7 +20,7 @@ export function toHeaderFormValues(
     FGCorreo2: factura.FGCorreo2 ?? null,
     FGDireccionEntrega: factura.FGDireccionEntrega ?? "",
     FGCiudadId: factura.FGCiudadId,
-    // Already normalized to a local calendar-day Date by the response schema.
+    // Civil YYYY-MM-DD from API response — pass through as form strings.
     FGFechaCreado: factura.FGFechaCreado,
     FGFechaVencimiento: factura.FGFechaVencimiento,
     FGCondicion1: factura.FGCondicion1 ?? "",

@@ -34,6 +34,7 @@ import {
   formatearMoneda,
   getDaysFromDueDate,
 } from "@/lib/utils";
+import { fromDateParam } from "@/lib/date";
 import { EstadoInvoice } from "../schemas/invoices-response.schema";
 import {
   usePaymentManager,
@@ -106,18 +107,14 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             },
             {
               label: "Created Date",
-              value: formatearFecha(invoice.FGFechaCreado, {
-                conTiempo: true,
-              }),
+              value: formatearFecha(invoice.FGFechaCreado),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
             {
               label: "Due Date",
               value: (
                 <>
-                  {formatearFecha(invoice.FGFechaVencimiento, {
-                    conTiempo: true,
-                  })}
+                  {formatearFecha(invoice.FGFechaVencimiento)}
                   {isPaid ? (
                     " Paid"
                   ) : dueDaysInfo.days === null ? (
@@ -814,7 +811,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             onClick: () => {
               paymentManager.open(
                 invoice.FGId,
-                new Date(invoice.FGFechaCreado),
+                fromDateParam(invoice.FGFechaCreado),
                 invoice.FGPago,
               );
             },
@@ -826,7 +823,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             onClick: () => {
               debitNoteManager.open(
                 invoice.FGId,
-                new Date(invoice.FGFechaCreado),
+                fromDateParam(invoice.FGFechaCreado),
               );
             },
             variant: "outline" as const,
@@ -837,7 +834,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             onClick: () => {
               creditNoteManager.open(
                 invoice.FGId,
-                new Date(invoice.FGFechaCreado),
+                fromDateParam(invoice.FGFechaCreado),
               );
             },
             variant: "outline" as const,

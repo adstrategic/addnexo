@@ -181,7 +181,7 @@ export const getSiguienteNumeroFactura = async (organizationId: string) => {
     orderBy: { FGNro: "desc" },
   });
 
-  return (ultimoFactura?.FGNro || 0) + 1;
+  return (ultimoFactura?.FGNro ?? 0) + 1;
 };
 
 // ===== CÁLCULOS DE TOTALES =====
@@ -194,7 +194,6 @@ export const calculateInvoiceTotals = async (
   tx: Prisma.TransactionClient,
   items: SaldosFacturaItemDto[],
   organizationId: string,
-  isManual: boolean,
 ): Promise<CalculatedTotals> => {
   const calculatedItems = [];
   let valorTotalNeto = 0;
@@ -237,7 +236,7 @@ export const calculateInvoiceTotals = async (
     if (Number(producto.CKPorcenMargenTopeDesc) > 0) {
       if (item.FUDescuento > Number(producto.CKPorcenMargenTopeDesc)) {
         throw new EntityValidationError(
-          `Discount ${item.FUDescuento}% exceeds maximum allowed ${producto.CKPorcenMargenTopeDesc}% for ${producto.CKDescripcion}`,
+          `Discount ${item.FUDescuento}% exceeds maximum allowed ${Number(producto.CKPorcenMargenTopeDesc)}% for ${producto.CKDescripcion}`,
         );
       }
     }
@@ -409,7 +408,7 @@ export const createSaldosFacturaHeader = async (
       where: { FGOrganizationId: organizationId },
       orderBy: { FGOrgSecuencia: "desc" },
     });
-    const siguienteSecuencia = (ultimoSecuencia?.FGOrgSecuencia || 0) + 1;
+    const siguienteSecuencia = (ultimoSecuencia?.FGOrgSecuencia ?? 0) + 1;
 
     const valorNetoBruto = options?.facturaValorNetoBruto ?? data.FGValorTotal;
     const saldoHeader = options?.facturaSaldo ?? data.FGValorTotal;
@@ -433,14 +432,14 @@ export const createSaldosFacturaHeader = async (
         FGEstado: EstadoFactura.ACTIVE,
         FGFacturaDeSaldo: true,
         FGTelefono1: data.FGTelefono1,
-        FGTelefono2: data.FGTelefono2 || null,
+        FGTelefono2: data.FGTelefono2 ?? null,
         FGCorreo1: data.FGCorreo1,
-        FGCorreo2: data.FGCorreo2 || null,
+        FGCorreo2: data.FGCorreo2 ?? null,
         FGDireccionEntrega: data.FGDireccionEntrega,
         FGCiudadId: data.FGCiudadId,
-        FGCondicion1: data.FGCondicion1 || null,
-        FGCondicion2: data.FGCondicion2 || null,
-        FGCondicion3: data.FGCondicion3 || null,
+        FGCondicion1: data.FGCondicion1 ?? null,
+        FGCondicion2: data.FGCondicion2 ?? null,
+        FGCondicion3: data.FGCondicion3 ?? null,
         FGFechaCreado: data.FGFechaCreado,
         FGFechaVencimiento: data.FGFechaVencimiento,
         usuario,
@@ -632,7 +631,6 @@ export const updateSaldosFacturaItem = async (
     FUVrUnitario: number;
   },
   organizationId: string,
-  usuario: string,
 ) => {
   return prisma.$transaction(async (tx) => {
     // 1. Validar factura

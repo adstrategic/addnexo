@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { DocumentType, EstadoFactura } from "@repo/db";
+import { DocumentType } from "@repo/db";
 
 import { getContext } from "../../middleware/context.middleware.js";
 import * as documentService from "../documents/documents.service.js";
@@ -10,57 +10,37 @@ import {
   ActualizarSaldosFacturaItemDto,
   AgregarSaldosFacturaItemDto,
   CrearSaldosFacturaHeaderDto,
+  listSaldosFacturasSchema,
 } from "./balance-invoices.validator.js";
 
 /**
  * Handler para listar facturas con paginación y filtros
  */
 export const listSaldosFacturasHandler = async (
-  req: Request<
-    {},
-    {},
-    {},
-    {
-      clienteId?: string;
-      dateFrom?: string;
-      dateTo?: string;
-      estado?: EstadoFactura;
-      page?: string;
-      search?: string;
-      vendedorId?: string;
-    }
-  >,
+  req: Request,
   res: Response,
 ) => {
   const { organizationId } = getContext(req);
 
-  const {
-    page = 1,
-    search,
-    estado,
-    clienteId,
-    vendedorId,
-    dateFrom,
-    dateTo,
-  } = req.query;
+  const query = listSaldosFacturasSchema.parse(req.query);
   const limit = 10;
 
   const { facturas, total } = await service.listSaldosFacturas({
-    page: Number(page),
+    page: query.page,
     limit,
-    search,
-    estado,
-    clienteId: clienteId ? Number(clienteId) : undefined,
-    vendedorId: vendedorId ? Number(vendedorId) : undefined,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
+    search: query.search,
+    estado: query.estado,
+    clienteId: query.clienteId,
+    vendedorId: query.vendedorId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
     organizationId,
   });
 
   res.status(200).json({
     data: facturas,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),
@@ -82,10 +62,6 @@ export const getSaldosFacturaBySecuenciaHandler = async (
     Number(secuencia),
     organizationId,
   );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Invoice not found." });
-  }
 
   res.status(200).json(factura);
 };
@@ -144,10 +120,6 @@ export const listFacturaDocumentsHandler = async (
     Number(secuencia),
     organizationId,
   );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Factura not found." });
-  }
 
   const documents = await documentService.listDocumentsForDocument(
     DocumentType.DISPATCH_ORDER,
@@ -227,16 +199,6 @@ export const addSaldosFacturaItemHandler = async (
   const { id } = req.params;
   const itemData = req.body;
 
-  // Obtener la factura
-  const factura = await service.getSaldosFacturaBySecuencia(
-    Number(id),
-    organizationId,
-  );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Invoice not found" });
-  }
-
   const items = await service.addSaldosFacturaItem(
     Number(id),
     itemData,
@@ -261,30 +223,15 @@ export const updateSaldosFacturaItemHandler = async (
   >,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { organizationId } = getContext(req);
   const { id, itemId } = req.params;
   const updateData = req.body;
-
-  if (!updateData) {
-    return res.status(400).json({ message: "No data to update" });
-  }
-
-  // Obtener la factura para validar que existe
-  const factura = await service.getSaldosFacturaBySecuencia(
-    Number(id),
-    organizationId,
-  );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Factura not found" });
-  }
 
   const items = await service.updateSaldosFacturaItem(
     Number(id),
     Number(itemId),
     updateData,
     organizationId,
-    userEmail,
   );
 
   res.status(200).json({

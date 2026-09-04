@@ -1,6 +1,10 @@
 import { EstadoFactura, TipoPago } from "@repo/db";
 import { z } from "zod";
 
+import {
+  civilDateToPrismaSchema,
+  optionalCivilDateToPrismaSchema,
+} from "../../lib/civil-date.schema.js";
 import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
@@ -12,8 +16,8 @@ export const listSaldosFacturasSchema = z.object({
   estado: z.enum(EstadoFactura).optional(),
   clienteId: z.coerce.number().int().positive().optional(),
   vendedorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 // Esquema para obtener factura por ID
@@ -123,8 +127,8 @@ const saldosFacturaBaseSchema = z.object({
     })
     .int()
     .positive("Please select a delivery city"),
-  FGFechaCreado: z.coerce.date({ error: "Issue date is required" }),
-  FGFechaVencimiento: z.coerce.date({ error: "Due date is required" }),
+  FGFechaCreado: civilDateToPrismaSchema,
+  FGFechaVencimiento: civilDateToPrismaSchema,
   // DOGModoSalida: z.enum(["MANUAL", "AUTOMATICO"]),
   // Server expects 'dispatchOrderU' array in request
   facturau: z
@@ -132,6 +136,21 @@ const saldosFacturaBaseSchema = z.object({
     .min(1, "At least one item is required")
     .max(999, "Cannot exceed 999 items"),
 });
+
+const dueOnOrAfterIssueRefine = (data: {
+  FGFechaCreado?: Date;
+  FGFechaVencimiento?: Date;
+}) => {
+  if (data.FGFechaCreado && data.FGFechaVencimiento) {
+    return data.FGFechaVencimiento >= data.FGFechaCreado;
+  }
+  return true;
+};
+
+const dueOnOrAfterIssueOptions = {
+  message: "Due date must be after issue date",
+  path: ["FGFechaVencimiento"],
+};
 
 // Esquema para la creación de factura (DRAFT) - with refinement
 export const crearSaldosFacturaSchema = saldosFacturaBaseSchema
@@ -148,29 +167,24 @@ export const crearSaldosFacturaSchema = saldosFacturaBaseSchema
       path: ["FGCondicion1"],
     },
   )
-  .refine(
-    (data) => {
-      // Due date must be after issue date
-      return data.FGFechaVencimiento >= data.FGFechaCreado;
-    },
-    {
-      message: "Due date must be after issue date",
-      path: ["FGFechaVencimiento"],
-    },
-  );
+  .refine(dueOnOrAfterIssueRefine, dueOnOrAfterIssueOptions);
+
 // Esquema para la actualización de factura (solo DRAFT)
 export const actualizarSaldosFacturaSchema = saldosFacturaBaseSchema
   .partial()
   .omit({
     facturau: true,
-  });
+  })
+  .refine(dueOnOrAfterIssueRefine, dueOnOrAfterIssueOptions);
 
 // ===== NUEVOS ESQUEMAS PARA PERSISTENCIA EN TIEMPO REAL =====
 
 // Esquema para crear solo el header (sin items)
-export const crearSaldosFacturaHeaderSchema = saldosFacturaBaseSchema.omit({
-  facturau: true,
-});
+export const crearSaldosFacturaHeaderSchema = saldosFacturaBaseSchema
+  .omit({
+    facturau: true,
+  })
+  .refine(dueOnOrAfterIssueRefine, dueOnOrAfterIssueOptions);
 
 // Esquema para agregar un item
 // Nota: Para facturas manuales, la cantidad siempre es 1 (no se envía en el request)

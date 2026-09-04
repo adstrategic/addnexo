@@ -186,9 +186,7 @@ export function BalanceInvoicesTable({
                       </span>
                     </TableCell>
                     <TableCell>
-                      {formatearFecha(factura.FGFechaCreado, {
-                        conTiempo: true,
-                      })}
+                      {formatearFecha(factura.FGFechaCreado)}
                     </TableCell>
                     <TableCell>{factura.vendedor?.VNombre || "—"}</TableCell>
                     <TableCell className="text-muted-foreground">

@@ -1,7 +1,5 @@
 import type { Request, Response } from "express";
 
-import { EstadoFactura } from "@repo/db";
-
 import { getContext } from "../../middleware/context.middleware.js";
 import { emailStatementQueue } from "../../queue/queues.js";
 import * as documentService from "../documents/documents.service.js";
@@ -9,6 +7,7 @@ import * as service from "./invoices.service.js";
 import {
   CrearFacturaDto,
   getStatementPdfSchema,
+  listFacturasSchema,
   RegistrarNotaCreditoConDevolucionDto,
   RegistrarNotaCreditoDto,
   RegistrarNotaDebitoDto,
@@ -21,46 +20,28 @@ import { generateStatementPDF } from "./pdf/statement-pdf.service.js";
 /**
  * Handler para listar facturas con paginación y filtros
  */
-export const listFacturasHandler = async (
-  req: Request<
-    {},
-    {},
-    {},
-    {
-      clienteId?: string;
-      dateFrom?: string;
-      dateTo?: string;
-      estado?: EstadoFactura;
-      page?: string;
-      search?: string;
-      vendedorId?: string;
-    }
-  >,
-  res: Response,
-) => {
+export const listFacturasHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
-  const { page, search, estado, clienteId, vendedorId, dateFrom, dateTo } =
-    req.query;
-
+  const query = listFacturasSchema.parse(req.query);
   const limit = 10;
 
   const { facturas, total } = await service.listFacturas({
-    page: Number(page),
+    page: query.page,
     limit,
-    search,
-    estado,
-    clienteId: Number(clienteId),
-    vendedorId: Number(vendedorId),
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
+    search: query.search,
+    estado: query.estado,
+    clienteId: query.clienteId,
+    vendedorId: query.vendedorId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
     organizationId,
   });
 
   res.status(200).json({
     data: facturas,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),

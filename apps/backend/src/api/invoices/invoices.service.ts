@@ -19,6 +19,11 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import {
+  BUSINESS_TZ,
+  toDateStringInTimezone,
+} from "../../lib/business-dates.js";
+import { toPrismaDateOnly } from "../../lib/civil-date.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import { sumReturnsByOriginalItemId } from "../dispatch-order/dispatch-order.utils.js";
@@ -618,14 +623,20 @@ export const createFactura = async (data: CrearFacturaDto, usuario: string) => {
     // Neto = (bruto - descuento) + IVA
     const valorTotalNeto = valorTotalBruto - totalDescuento + totalIVA;
 
-    // 9. Calcular fecha de vencimiento
+    // 9. Calcular fecha de vencimiento (civil calendar days)
     // diasParaVencimiento es obligatorio según el validador
     const diasParaVencimiento = Number(data.diasParaVencimiento);
 
-    // Calcular fecha de vencimiento: fecha de creación + días (usando milisegundos para precisión)
-    const fechaCreado = new Date();
-    const fechaVencimiento = new Date(fechaCreado);
-    fechaVencimiento.setDate(fechaVencimiento.getDate() + diasParaVencimiento);
+    const fechaCreadoIso = toDateStringInTimezone(new Date(), BUSINESS_TZ);
+    const fechaCreado = toPrismaDateOnly(fechaCreadoIso);
+    const [y, m, d] = fechaCreadoIso.split("-").map(Number) as [
+      number,
+      number,
+      number,
+    ];
+    const fechaVencimiento = new Date(
+      Date.UTC(y, m - 1, d + diasParaVencimiento),
+    );
 
     // 10. Crear factura header
     const siguienteSecuencial = await getSiguienteFacturaSecuencia(

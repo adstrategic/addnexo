@@ -102,8 +102,8 @@ const saldosFacturaBaseSchema = z.object({
     })
     .int()
     .positive("Please select a delivery city"),
-  FGFechaCreado: z.date({ error: "Issue date is required" }),
-  FGFechaVencimiento: z.date({ error: "Due date is required" }),
+  FGFechaCreado: z.iso.date({ error: "Issue date is required" }),
+  FGFechaVencimiento: z.iso.date({ error: "Due date is required" }),
   // Server expects 'facturau' array in request
   facturau: z
     .array(saldosFacturaItemSchema)

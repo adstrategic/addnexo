@@ -4,17 +4,15 @@ import { fileURLToPath } from "node:url";
 
 import type { InvoicePdfPayload } from "../../../pdf/pdf-contracts.js";
 
+import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { requestInvoicePdf } from "../../../pdf/pdf-service.client.js";
 import { getFacturaBySecuencia } from "../invoices.service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-function formatDate(date: Date | string): string {
-  const d = typeof date === "string" ? new Date(date) : date;
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  const year = d.getFullYear();
+function formatDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
   return `${year}-${month}-${day}`;
 }
 
@@ -49,8 +47,12 @@ export async function buildInvoicePdfPayload(
     throw new Error("Invoice has no items");
   }
 
-  const invoiceDate = formatDate(factura.FGFechaCreado);
-  const dueDate = formatDate(factura.FGFechaVencimiento);
+  const invoiceDate = formatDate(
+    toIsoDateOnly(factura.FGFechaCreado as Date | string),
+  );
+  const dueDate = formatDate(
+    toIsoDateOnly(factura.FGFechaVencimiento as Date | string),
+  );
   const clientName =
     factura.cltemae?.CRazonSocial || factura.cltemae?.CNombreCliente || "N/A";
   const clientAddress =

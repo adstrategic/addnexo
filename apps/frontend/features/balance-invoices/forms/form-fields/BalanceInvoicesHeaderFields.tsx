@@ -3,7 +3,6 @@
 import {
   Control,
   Controller,
-  useFormContext,
   UseFormSetValue,
   useWatch,
 } from "react-hook-form";
@@ -18,15 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { cn, formatearFecha } from "@/lib/utils";
+import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
 import type { CreateBalanceInvoiceHeaderData } from "../../schemas/BalanceInvoicesSchema";
 import { PhoneHelp } from "@/components/phone-input/phone-help";
 import { PhoneInputField } from "@/components/phone-input/phone-input";
@@ -76,7 +67,7 @@ export function BalanceInvoicesHeaderFields({
   // Clear FGFechaVencimiento if it becomes invalid when FGFechaCreado changes
   useEffect(() => {
     if (fechaCreado && fechaVencimiento && fechaVencimiento < fechaCreado) {
-      setValue("FGFechaVencimiento", undefined as any, {
+      setValue("FGFechaVencimiento", undefined as never, {
         shouldValidate: true,
         shouldDirty: true,
       });
@@ -211,37 +202,12 @@ export function BalanceInvoicesHeaderFields({
           control={control}
           name="FGFechaCreado"
           render={({ field, fieldState }) => (
-            <Field>
-              <FieldLabel>Issue Date *</FieldLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full pl-3 text-left font-normal",
-                      !field.value && "text-muted-foreground",
-                    )}
-                    type="button"
-                  >
-                    {field.value ? (
-                      formatearFecha(field.value)
-                    ) : (
-                      <span>Select date</span>
-                    )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value}
-                    onSelect={field.onChange}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            <DateOnlyField
+              label="Issue Date *"
+              value={field.value}
+              onChange={field.onChange}
+              fieldState={fieldState}
+            />
           )}
         />
 
@@ -250,52 +216,17 @@ export function BalanceInvoicesHeaderFields({
           control={control}
           name="FGFechaVencimiento"
           render={({ field, fieldState }) => (
-            <Field>
-              <FieldLabel>Due Date *</FieldLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full pl-3 text-left font-normal",
-                      !field.value && "text-muted-foreground",
-                    )}
-                    type="button"
-                    disabled={!fechaCreado}
-                  >
-                    {field.value ? (
-                      formatearFecha(field.value)
-                    ) : (
-                      <span>
-                        {fechaCreado
-                          ? "Select date"
-                          : "Select issue date first"}
-                      </span>
-                    )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value}
-                    onSelect={field.onChange}
-                    disabled={(date) => {
-                      // Disable dates before or equal to FGFechaCreado
-                      if (!fechaCreado) return true;
-                      // Set time to start of day for comparison
-                      const fechaCreadoStart = new Date(fechaCreado);
-                      fechaCreadoStart.setHours(0, 0, 0, 0);
-                      const dateStart = new Date(date);
-                      dateStart.setHours(0, 0, 0, 0);
-                      return dateStart < fechaCreadoStart;
-                    }}
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            <DateOnlyField
+              label="Due Date *"
+              value={field.value}
+              onChange={field.onChange}
+              fieldState={fieldState}
+              disabled={!fechaCreado}
+              fromDate={fechaCreado}
+              placeholder={
+                fechaCreado ? "Select date" : "Select issue date first"
+              }
+            />
           )}
         />
 

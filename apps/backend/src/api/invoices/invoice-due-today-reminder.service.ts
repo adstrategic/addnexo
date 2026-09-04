@@ -2,9 +2,9 @@ import { EstadoFactura, prisma } from "@repo/db";
 
 import {
   BUSINESS_TZ,
-  INVOICE_DATE_ONLY_TZ,
   toDateStringInTimezone,
 } from "../../lib/business-dates.js";
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { sendInvoiceDueTodayEmailBatch } from "../../lib/email.service.js";
 import {
   createEmailSendLog,
@@ -71,12 +71,10 @@ export async function runInvoiceDueTodayReminders(): Promise<InvoiceDueTodayRunS
     },
   });
 
-  // FGFechaVencimiento is a @db.Date (stored as UTC midnight), so its calendar day is
-  // read in UTC; "today" (todayStr) is the current calendar day in the business timezone.
+  // FGFechaVencimiento is a @db.Date (UTC midnight); compare civil day via toIsoDateOnly
+  // against "today" in the business timezone.
   const dueToday = rows.filter(
-    (r) =>
-      toDateStringInTimezone(r.FGFechaVencimiento, INVOICE_DATE_ONLY_TZ) ===
-      todayStr,
+    (r) => toIsoDateOnly(r.FGFechaVencimiento) === todayStr,
   );
 
   for (const r of dueToday) {

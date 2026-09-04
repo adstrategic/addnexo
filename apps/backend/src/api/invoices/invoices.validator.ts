@@ -1,6 +1,8 @@
 import { TipoPago } from "@repo/db";
 import { z } from "zod";
 
+import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
 // Esquema para listado de facturas
@@ -10,8 +12,8 @@ export const listFacturasSchema = z.object({
   estado: z.enum(["ACTIVE", "PAID", "OVERDUE", "ANULATED"]).optional(),
   clienteId: z.coerce.number().int().positive().optional(),
   vendedorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 // Esquema para obtener factura por ID

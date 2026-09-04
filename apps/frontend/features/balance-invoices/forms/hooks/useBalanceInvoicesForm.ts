@@ -7,6 +7,7 @@ import {
 } from "../../schemas/BalanceInvoicesSchema";
 import type { Factura } from "../../schemas/BalanceInvoicesResponseSchema";
 import { useDirtyFields } from "@/hooks/useDirtyValues";
+import { fromDateParam, toDateParam } from "@/lib/date";
 import { toHeaderFormValues } from "../../lib/BalanceInvoicesMappers";
 
 interface UseBalanceInvoicesFormProps {
@@ -22,11 +23,14 @@ export function useBalanceInvoicesForm({
   mode,
   isLoading = false,
 }: UseBalanceInvoicesFormProps) {
-  const defaultValues: DefaultValues<CreateBalanceInvoiceHeaderData> = {
+  const issue = toDateParam(new Date());
+  const dueLocal = fromDateParam(issue);
+  dueLocal.setDate(dueLocal.getDate() + 30);
 
+  const defaultValues: DefaultValues<CreateBalanceInvoiceHeaderData> = {
     FGPago: "CONTADO",
-    FGFechaCreado: new Date(),
-    FGFechaVencimiento: new Date(new Date().setDate(new Date().getDate() + 30)),
+    FGFechaCreado: issue,
+    FGFechaVencimiento: toDateParam(dueLocal),
   };
 
   const form = useForm<CreateBalanceInvoiceHeaderData>({

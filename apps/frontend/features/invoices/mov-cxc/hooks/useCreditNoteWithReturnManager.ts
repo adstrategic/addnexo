@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaCreditoConDevolucion } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
+import { toDateParam } from "@/lib/date";
 
 interface UseCreditNoteWithReturnManagerOptions {
   onAfterSubmit?: () => void;
@@ -22,7 +22,7 @@ export function useCreditNoteWithReturnManager(
   // === UI STATE ===
   const [isOpen, setIsOpen] = useState(false);
   const [invoiceId, setInvoiceId] = useState<number | null>(null);
-  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<Date | null>(null);
+  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
 
   // === MUTATIONS ===
   const registrarNotaCreditoConDevolucionMutation =
@@ -32,7 +32,7 @@ export function useCreditNoteWithReturnManager(
   const defaultValues: CreditNoteWithReturnFormData = {
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: new Date(),
+    MCFecha: toDateParam(new Date()),
     items: [],
   };
 
@@ -46,7 +46,7 @@ export function useCreditNoteWithReturnManager(
   // === HANDLERS ===
 
   // Open modal for a specific invoice
-  const open = (invoiceId: number, invoiceCreatedAtDate: Date) => {
+  const open = (invoiceId: number, invoiceCreatedAtDate: string) => {
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
     form.reset(defaultValues);
@@ -68,10 +68,7 @@ export function useCreditNoteWithReturnManager(
         return;
       }
 
-      if (
-        invoiceCreatedAt != null &&
-        toDateOnly(data.MCFecha) < toDateOnly(invoiceCreatedAt)
-      ) {
+      if (invoiceCreatedAt != null && data.MCFecha < invoiceCreatedAt) {
         form.setError("MCFecha", {
           message: "Date cannot be before the invoice creation date",
         });
@@ -79,13 +76,9 @@ export function useCreditNoteWithReturnManager(
       }
 
       try {
-        const dataToSend = {
-          ...data,
-          MCFecha: combineDateWithCurrentTimeUTC(data.MCFecha),
-        };
         await registrarNotaCreditoConDevolucionMutation.mutateAsync({
           invoiceId,
-          data: dataToSend,
+          data,
         });
 
         toast.success("Credit note with return registered successfully");

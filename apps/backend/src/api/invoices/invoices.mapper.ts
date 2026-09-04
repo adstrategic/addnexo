@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapFacturagToApi } from "../balance-invoices/balance-invoices.mapper.js";
 
@@ -5,7 +6,22 @@ const MOV_CXC_DECIMAL_FIELDS = ["MCValor"] as const;
 
 /** Map a CXC movement for API/JSON responses. */
 export function mapMovCXCToApi<T extends Record<string, unknown>>(mov: T): T {
-  return mapDecimalFields(mov, MOV_CXC_DECIMAL_FIELDS);
+  const mapped = mapDecimalFields(mov, MOV_CXC_DECIMAL_FIELDS) as T & {
+    checkPayment?: null | { CHPFechaCheque?: Date | null | string };
+    MCFecha?: Date | null | string;
+  };
+
+  if (mapped.MCFecha != null) {
+    mapped.MCFecha = toIsoDateOnly(mapped.MCFecha);
+  }
+
+  if (mapped.checkPayment?.CHPFechaCheque != null) {
+    mapped.checkPayment.CHPFechaCheque = toIsoDateOnly(
+      mapped.checkPayment.CHPFechaCheque,
+    );
+  }
+
+  return mapped;
 }
 
 type FacturaGLike = Parameters<typeof mapFacturagToApi>[0] & {

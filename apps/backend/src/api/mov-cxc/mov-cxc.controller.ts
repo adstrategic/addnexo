@@ -1,40 +1,28 @@
 import type { Request, Response } from "express";
 
-import { EstadoFactura, MovCXCType } from "@repo/db";
+import { MovCXCType } from "@repo/db";
 
 import { getContext } from "../../middleware/context.middleware.js";
+import { mapMovCXCToApi } from "../invoices/invoices.mapper.js";
 import * as service from "./mov-cxc.service.js";
-
-// Express constrains its query generic to ParsedQs, which requires an implicit
-// index signature. Interfaces do not get one; type aliases do.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type ListCreditNotesQuery = {
-  dateFrom?: string;
-  dateTo?: string;
-  estado?: EstadoFactura;
-  page: string;
-  search?: string;
-};
+import { listMovCxcSchema } from "./mov-cxc.validator.js";
 
 /**
  * Handler para listar credit notes con paginación y filtros
  */
-export const listCreditNotesHandler = async (
-  req: Request<{}, {}, {}, ListCreditNotesQuery>,
-  res: Response,
-) => {
+export const listCreditNotesHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
-  const { page, search, dateFrom, dateTo, estado } = req.query;
+  const query = listMovCxcSchema.parse(req.query);
   const limit = 10;
 
   const { movimientos, total } = await service.listMovCXC({
-    page: Number(page),
+    page: query.page,
     limit,
-    search,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
-    estado,
+    search: query.search,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    estado: query.estado,
     organizationId,
     movementTypes: [
       MovCXCType.CREDIT_NOTE,
@@ -43,9 +31,9 @@ export const listCreditNotesHandler = async (
   });
 
   res.status(200).json({
-    data: movimientos,
+    data: movimientos.map(mapMovCXCToApi),
     pagination: {
-      page,
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),
@@ -53,43 +41,30 @@ export const listCreditNotesHandler = async (
   });
 };
 
-// Express constrains its query generic to ParsedQs, which requires an implicit
-// index signature. Interfaces do not get one; type aliases do.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type ListDebitNotesQuery = {
-  dateFrom?: string;
-  dateTo?: string;
-  estado?: EstadoFactura;
-  page: string;
-  search?: string;
-};
 /**
  * Handler para listar debit notes con paginación y filtros
  */
-export const listDebitNotesHandler = async (
-  req: Request<{}, {}, {}, ListDebitNotesQuery>,
-  res: Response,
-) => {
+export const listDebitNotesHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
-  const { page, search, dateFrom, dateTo, estado } = req.query;
+  const query = listMovCxcSchema.parse(req.query);
   const limit = 10;
 
   const { movimientos, total } = await service.listMovCXC({
-    page: Number(page),
+    page: query.page,
     limit,
-    search,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
-    estado,
+    search: query.search,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    estado: query.estado,
     organizationId,
     movementTypes: [MovCXCType.DEBIT_NOTE],
   });
 
   res.status(200).json({
-    data: movimientos,
+    data: movimientos.map(mapMovCXCToApi),
     pagination: {
-      page,
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),
@@ -117,7 +92,7 @@ export const getCreditNoteBySecuenciaHandler = async (
     return res.status(404).json({ message: "Credit note not found." });
   }
 
-  res.status(200).json(creditNote);
+  res.status(200).json(mapMovCXCToApi(creditNote));
 };
 
 /**
@@ -140,5 +115,5 @@ export const getDebitNoteBySecuenciaHandler = async (
     return res.status(404).json({ message: "Debit note not found." });
   }
 
-  res.status(200).json(debitNote);
+  res.status(200).json(mapMovCXCToApi(debitNote));
 };

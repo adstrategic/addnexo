@@ -34,7 +34,6 @@ import {
   formatearMoneda,
   getDaysFromDueDate,
 } from "@/lib/utils";
-import { fromDateParam } from "@/lib/date";
 import { EstadoInvoice } from "../schemas/invoices-response.schema";
 import {
   usePaymentManager,
@@ -488,9 +487,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                                 <TableRow key={payment.MCId}>
                                   <TableCell>
                                     {payment.MCFecha
-                                      ? formatearFecha(payment.MCFecha, {
-                                          conTiempo: true,
-                                        })
+                                      ? formatearFecha(payment.MCFecha)
                                       : "N/A"}
                                   </TableCell>
                                   <TableCell>
@@ -584,7 +581,6 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                                               ? formatearFecha(
                                                   payment.checkPayment
                                                     .CHPFechaCheque,
-                                                  { conTiempo: true },
                                                 )
                                               : "N/A"}
                                           </div>
@@ -632,9 +628,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                                 <TableRow key={debitNote.MCId}>
                                   <TableCell>
                                     {debitNote.MCFecha
-                                      ? formatearFecha(debitNote.MCFecha, {
-                                          conTiempo: true,
-                                        })
+                                      ? formatearFecha(debitNote.MCFecha)
                                       : "N/A"}
                                   </TableCell>
                                   <TableCell>
@@ -683,9 +677,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                                 <TableRow key={creditNote.MCId}>
                                   <TableCell>
                                     {creditNote.MCFecha
-                                      ? formatearFecha(creditNote.MCFecha, {
-                                          conTiempo: true,
-                                        })
+                                      ? formatearFecha(creditNote.MCFecha)
                                       : "N/A"}
                                   </TableCell>
                                   <TableCell>
@@ -811,7 +803,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             onClick: () => {
               paymentManager.open(
                 invoice.FGId,
-                fromDateParam(invoice.FGFechaCreado),
+                invoice.FGFechaCreado,
                 invoice.FGPago,
               );
             },
@@ -821,10 +813,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             label: "Debit Note",
             icon: <FileText className="h-6 w-6" />,
             onClick: () => {
-              debitNoteManager.open(
-                invoice.FGId,
-                fromDateParam(invoice.FGFechaCreado),
-              );
+              debitNoteManager.open(invoice.FGId, invoice.FGFechaCreado);
             },
             variant: "outline" as const,
           },
@@ -832,10 +821,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
             label: "Credit Note",
             icon: <FileText className="h-6 w-6" />,
             onClick: () => {
-              creditNoteManager.open(
-                invoice.FGId,
-                fromDateParam(invoice.FGFechaCreado),
-              );
+              creditNoteManager.open(invoice.FGId, invoice.FGFechaCreado);
             },
             variant: "outline" as const,
           },
@@ -849,7 +835,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
           //         onClick: () => {
           //           creditNoteWithReturnManager.open(
           //             invoice.FGId,
-          //             new Date(invoice.FGFechaCreado),
+          //             invoice.FGFechaCreado,
           //           );
           //         },
           //         variant: "outline" as const,

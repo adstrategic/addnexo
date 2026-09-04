@@ -28,7 +28,6 @@ import {
   getDaysFromDueDate,
   getPageNumbers,
 } from "@/lib/utils";
-import { fromDateParam } from "@/lib/date";
 import {
   EstadoInvoice,
   type ServerInvoice,
@@ -237,26 +236,19 @@ export function InvoicesTable({
   );
 
   const handleAddPayment = (invoice: ServerInvoice) => {
-    paymentManager.open(
-      invoice.FGId,
-      fromDateParam(invoice.FGFechaCreado),
-      invoice.FGPago,
-    );
+    paymentManager.open(invoice.FGId, invoice.FGFechaCreado, invoice.FGPago);
   };
 
   const handleDebitNote = (invoice: ServerInvoice) => {
-    debitNoteManager.open(invoice.FGId, fromDateParam(invoice.FGFechaCreado));
+    debitNoteManager.open(invoice.FGId, invoice.FGFechaCreado);
   };
 
   const handleCreditNote = (invoice: ServerInvoice) => {
-    creditNoteManager.open(invoice.FGId, fromDateParam(invoice.FGFechaCreado));
+    creditNoteManager.open(invoice.FGId, invoice.FGFechaCreado);
   };
 
   const handleReturnInventory = (invoice: ServerInvoice) => {
-    creditNoteWithReturnManager.open(
-      invoice.FGId,
-      fromDateParam(invoice.FGFechaCreado),
-    );
+    creditNoteWithReturnManager.open(invoice.FGId, invoice.FGFechaCreado);
   };
 
   const handleDownloadPdf = async (sequence: number) => {

@@ -41,7 +41,7 @@ const checkPaymentDetailsSchema = z.object({
     .int()
     .positive("Bank is required"),
   CHPNumeroCheque: z.string().min(1, "Check number is required").max(50),
-  CHPFechaCheque: z.date({ error: "Check date is required" }),
+  CHPFechaCheque: z.iso.date({ error: "Check date is required" }),
 });
 
 // Enhanced payment form schema
@@ -82,7 +82,7 @@ export const paymentFormSchema = z
       .min(1, "Description is required")
       .max(255, "Description cannot exceed 255 characters"),
 
-    MCFecha: z.date({
+    MCFecha: z.iso.date({
       error: "Date of registration is required",
     }),
 
@@ -217,7 +217,7 @@ export const debitNoteFormSchema = z.object({
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
 
-  MCFecha: z.date({ error: "Date of registration is required" }),
+  MCFecha: z.iso.date({ error: "Date of registration is required" }),
 });
 
 // Credit note form validation schema (simple)
@@ -239,7 +239,7 @@ export const creditNoteFormSchema = z.object({
     .string({ error: "Description is required" })
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCFecha: z.date({ error: "Date of registration is required" }),
+  MCFecha: z.iso.date({ error: "Date of registration is required" }),
 });
 
 // Credit note with return form validation
@@ -253,7 +253,7 @@ export const creditNoteWithReturnFormSchema = z.object({
     .string({ error: "Description is required" })
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCFecha: z.date({ error: "Date of registration is required" }),
+  MCFecha: z.iso.date({ error: "Date of registration is required" }),
   items: z
     .array(
       z.object({
@@ -264,7 +264,7 @@ export const creditNoteWithReturnFormSchema = z.object({
     .min(1, "At least one item is required"),
 });
 
-// Infer types from schemas
+// Infer types from schemas (form type = wire type for civil dates)
 export type PaymentFormData = z.infer<typeof paymentFormSchema>;
 export type DebitNoteFormData = z.infer<typeof debitNoteFormSchema>;
 export type CreditNoteFormData = z.infer<typeof creditNoteFormSchema>;
@@ -272,20 +272,7 @@ export type CreditNoteWithReturnFormData = z.infer<
   typeof creditNoteWithReturnFormSchema
 >;
 
-// Wire payloads sent to the API. The form keeps `MCFecha` as a `Date`, but it is
-// serialized to a string (via `combineDateWithCurrentTimeUTC`) before being sent.
-export type PaymentSubmitData = Omit<PaymentFormData, "MCFecha"> & {
-  MCFecha: string;
-};
-export type DebitNoteSubmitData = Omit<DebitNoteFormData, "MCFecha"> & {
-  MCFecha: string;
-};
-export type CreditNoteSubmitData = Omit<CreditNoteFormData, "MCFecha"> & {
-  MCFecha: string;
-};
-export type CreditNoteWithReturnSubmitData = Omit<
-  CreditNoteWithReturnFormData,
-  "MCFecha"
-> & {
-  MCFecha: string;
-};
+export type PaymentSubmitData = PaymentFormData;
+export type DebitNoteSubmitData = DebitNoteFormData;
+export type CreditNoteSubmitData = CreditNoteFormData;
+export type CreditNoteWithReturnSubmitData = CreditNoteWithReturnFormData;

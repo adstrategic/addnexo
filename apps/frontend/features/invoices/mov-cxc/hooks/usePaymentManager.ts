@@ -11,7 +11,7 @@ import type { TipoPago } from "../../schemas/invoices-response.schema";
 import { useRegistrarPago } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
+import { toDateParam } from "@/lib/date";
 
 interface UsePaymentManagerOptions {
   onAfterSubmit?: () => void;
@@ -21,7 +21,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
   // === UI STATE ===
   const [isOpen, setIsOpen] = useState(false);
   const [invoiceId, setInvoiceId] = useState<number | null>(null);
-  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<Date | null>(null);
+  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
 
   // === MUTATIONS ===
   const registrarPagoMutation = useRegistrarPago();
@@ -31,7 +31,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     MCTipoPago: "CONTADO",
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: new Date(),
+    MCFecha: toDateParam(new Date()),
     walletDetails: undefined,
     creditCardDetails: undefined,
     transferDetails: undefined,
@@ -50,7 +50,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
   // Open modal for a specific invoice (invoicePaymentType defaults the payment type selector)
   const open = (
     invoiceId: number,
-    invoiceCreatedAtDate: Date,
+    invoiceCreatedAtDate: string,
     invoicePaymentType?: TipoPago,
   ) => {
     setInvoiceId(invoiceId);
@@ -77,10 +77,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
         return;
       }
 
-      if (
-        invoiceCreatedAt != null &&
-        toDateOnly(data.MCFecha) < toDateOnly(invoiceCreatedAt)
-      ) {
+      if (invoiceCreatedAt != null && data.MCFecha < invoiceCreatedAt) {
         form.setError("MCFecha", {
           message: "Date cannot be before the invoice creation date",
         });
@@ -88,16 +85,9 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
       }
 
       try {
-        const mcFechaToSend = combineDateWithCurrentTimeUTC(data.MCFecha);
-
-        const dataToSend = {
-          ...data,
-          MCFecha: mcFechaToSend,
-        };
-
         await registrarPagoMutation.mutateAsync({
           invoiceId,
-          data: dataToSend,
+          data,
         });
 
         toast.success("Payment registered successfully");

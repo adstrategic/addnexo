@@ -3,10 +3,10 @@ import type { Request, Response } from "express";
 import { getContext } from "../../middleware/context.middleware.js";
 import { emailStatementQueue } from "../../queue/queues.js";
 import * as documentService from "../documents/documents.service.js";
+import { mapMovCXCToApi } from "./invoices.mapper.js";
 import * as service from "./invoices.service.js";
 import {
   CrearFacturaDto,
-  getStatementPdfSchema,
   listFacturasSchema,
   RegistrarNotaCreditoConDevolucionDto,
   RegistrarNotaCreditoDto,
@@ -63,10 +63,6 @@ export const getFacturaBySecuenciaHandler = async (
     Number(secuencia),
     organizationId,
   );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Invoice not found." });
-  }
 
   res.status(200).json(factura);
 };
@@ -234,7 +230,7 @@ export const getMovimientosCXCHandler = async (
 
   const result = await service.getMovimientosCXC(Number(id), organizationId);
 
-  res.status(200).json(result);
+  res.status(200).json(result.map(mapMovCXCToApi));
 };
 
 /**
@@ -255,10 +251,6 @@ export const generatePDFHandler = async (
     Number(secuencia),
     organizationId,
   );
-
-  if (!factura) {
-    return res.status(404).json({ message: "Invoice not found." });
-  }
 
   // Set response headers
   res.setHeader("Content-Type", "application/pdf");
@@ -331,10 +323,11 @@ export const sendStatementHandler = async (
   const { organizationId } = getContext(req);
   const { clienteId, email } = req.body;
 
-  const hasOutstandingBalance = await service.clientHasOutstandingBalanceInvoices(
-    clienteId,
-    organizationId,
-  );
+  const hasOutstandingBalance =
+    await service.clientHasOutstandingBalanceInvoices(
+      clienteId,
+      organizationId,
+    );
   if (!hasOutstandingBalance) {
     return res.status(400).json({
       message:

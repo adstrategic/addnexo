@@ -8,11 +8,10 @@ import {
   tipoPagoSchema,
 } from "@/features/invoices/schemas/invoices-response.schema";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
-import { prismaDateOnlyNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 
 /** `MCFecha` and `CHPFechaCheque` are Prisma `@db.Date` calendar fields. */
-const nullableApiDate = prismaDateOnlyNullableSchema;
+const nullableApiDate = z.iso.date().nullable();
 
 const movCxcWalletPaymentSchema = z
   .object({

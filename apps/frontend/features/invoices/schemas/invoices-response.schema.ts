@@ -2,11 +2,7 @@ import { bankResponseSchema } from "@/features/banks/schemas/BankSchema";
 import { clientResponseSchema } from "@/features/clients/schemas/ClientSchema";
 import { cityResponseSchema } from "@/features/geography";
 import { vendorResponseSchema } from "@/features/vendors/schemas/VendorSchema";
-import { prismaDateOnlySchema } from "@/lib/date.schema";
 import { z } from "zod";
-
-/** Shared `@db.Date` → local calendar `Date` transform. */
-const prismaDate = prismaDateOnlySchema;
 
 /** Invoice lifecycle status (Prisma `EstadoFactura`). */
 export const estadoInvoiceSchema = z.enum([
@@ -95,7 +91,7 @@ const serverCheckPaymentSchema = z
   .object({
     CHPBancoId: z.number().int(),
     CHPNumeroCheque: z.string(),
-    CHPFechaCheque: prismaDate.nullish(),
+    CHPFechaCheque: z.iso.date().nullish(),
     bank: bankResponseSchema.nullish(),
   })
   .loose();
@@ -126,7 +122,7 @@ export const serverMovCxcSchema = z
     MCDescripcion: z.string().optional(),
     MCValor: z.coerce.number(),
     MCTipoPago: tipoPagoSchema.optional(),
-    MCFecha: prismaDate.optional(),
+    MCFecha: z.iso.date().optional(),
     MCSecuencia: z.number().int().optional(),
     MCMovementType: movCxcTypeSchema,
     // Relations

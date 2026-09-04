@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaDebito } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
+import { toDateParam } from "@/lib/date";
 
 interface UseDebitNoteManagerOptions {
   onAfterSubmit?: () => void;
@@ -20,7 +20,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
   // === UI STATE ===
   const [isOpen, setIsOpen] = useState(false);
   const [invoiceId, setInvoiceId] = useState<number | null>(null);
-  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<Date | null>(null);
+  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
 
   // === MUTATIONS ===
   const registrarNotaDebitoMutation = useRegistrarNotaDebito();
@@ -29,7 +29,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
   const defaultValues: DefaultValues<DebitNoteFormData> = {
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: new Date(),
+    MCFecha: toDateParam(new Date()),
   };
 
   const form = useForm<DebitNoteFormData>({
@@ -42,7 +42,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
   // === HANDLERS ===
 
   // Open modal for a specific invoice
-  const open = (invoiceId: number, invoiceCreatedAtDate: Date) => {
+  const open = (invoiceId: number, invoiceCreatedAtDate: string) => {
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
     form.reset(defaultValues);
@@ -64,10 +64,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
         return;
       }
 
-      if (
-        invoiceCreatedAt != null &&
-        toDateOnly(data.MCFecha) < toDateOnly(invoiceCreatedAt)
-      ) {
+      if (invoiceCreatedAt != null && data.MCFecha < invoiceCreatedAt) {
         form.setError("MCFecha", {
           message: "Date cannot be before the invoice creation date",
         });
@@ -75,13 +72,9 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
       }
 
       try {
-        const dataToSend = {
-          ...data,
-          MCFecha: combineDateWithCurrentTimeUTC(data.MCFecha),
-        };
         await registrarNotaDebitoMutation.mutateAsync({
           invoiceId,
-          data: dataToSend,
+          data,
         });
 
         toast.success("Debit note registered successfully");

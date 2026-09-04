@@ -1,7 +1,10 @@
 import { TipoPago } from "@repo/db";
 import { z } from "zod";
 
-import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+import {
+  civilDateToPrismaSchema,
+  optionalCivilDateToPrismaSchema,
+} from "../../lib/civil-date.schema.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
@@ -104,7 +107,7 @@ export const transferPaymentDetailsSchema = z.object({
 export const checkPaymentDetailsSchema = z.object({
   CHPBancoId: z.coerce.number().int().positive("Bank is required"),
   CHPNumeroCheque: z.string().min(1, "Check number is required").max(50),
-  CHPFechaCheque: z.coerce.date({ error: "Check date is required" }),
+  CHPFechaCheque: civilDateToPrismaSchema,
 });
 
 // Esquema para registrar un pago
@@ -129,7 +132,7 @@ export const registrarPagoSchema = z
       .min(1, "Description is required")
       .max(255, "Description cannot exceed 255 characters"),
 
-    MCFecha: z.coerce.date({ error: "Payment date is required" }),
+    MCFecha: civilDateToPrismaSchema,
 
     // Optional payment details (conditionally required based on type)
     walletDetails: walletPaymentDetailsSchema.optional(),
@@ -257,7 +260,7 @@ export const registrarNotaDebitoSchema = z.object({
     .string()
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCFecha: z.coerce.date({ error: "Date is required" }),
+  MCFecha: civilDateToPrismaSchema,
 });
 
 // Esquema para registrar una nota crédito (simple)
@@ -279,7 +282,7 @@ export const registrarNotaCreditoSchema = z.object({
     .string()
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCFecha: z.coerce.date({ error: "Date is required" }),
+  MCFecha: civilDateToPrismaSchema,
 });
 
 // Esquema para registrar una nota crédito con devolución de inventario
@@ -293,7 +296,7 @@ export const registrarNotaCreditoConDevolucionSchema = z.object({
     .string()
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCFecha: z.coerce.date({ error: "Date is required" }),
+  MCFecha: civilDateToPrismaSchema,
   items: z
     .array(
       z.object({

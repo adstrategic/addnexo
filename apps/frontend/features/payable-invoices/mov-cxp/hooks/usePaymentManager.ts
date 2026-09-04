@@ -10,7 +10,7 @@ import {
 import { useRegistrarPagoPayable } from "./useMovCXP";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
+import { toDateParam } from "@/lib/date";
 
 interface UsePaymentManagerOptions {
   onAfterSubmit?: () => void;
@@ -19,7 +19,7 @@ interface UsePaymentManagerOptions {
 export function usePaymentManager(options?: UsePaymentManagerOptions) {
   const [isOpen, setIsOpen] = useState(false);
   const [secuencia, setSecuencia] = useState<number | null>(null);
-  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<Date | null>(null);
+  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
 
   const registrarPagoMutation = useRegistrarPagoPayable();
 
@@ -27,7 +27,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     MCPTipoPago: "CONTADO",
     MCPNroDocumento: "",
     MCPDescripcion: "",
-    MCPFecha: new Date(),
+    MCPFecha: toDateParam(new Date()),
     walletDetails: undefined,
     creditCardDetails: undefined,
     transferDetails: undefined,
@@ -41,7 +41,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     defaultValues,
   });
 
-  const open = (invoiceSecuencia: number, invoiceCreatedAtDate: Date) => {
+  const open = (invoiceSecuencia: number, invoiceCreatedAtDate: string) => {
     setSecuencia(invoiceSecuencia);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
     form.reset(defaultValues);
@@ -60,10 +60,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
       toast.error("No payable invoice selected");
       return;
     }
-    if (
-      invoiceCreatedAt != null &&
-      toDateOnly(data.MCPFecha) < toDateOnly(invoiceCreatedAt)
-    ) {
+    if (invoiceCreatedAt != null && data.MCPFecha < invoiceCreatedAt) {
       form.setError("MCPFecha", {
         message: "Date cannot be before the invoice date",
       });
@@ -72,10 +69,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     try {
       await registrarPagoMutation.mutateAsync({
         secuencia,
-        data: {
-          ...data,
-          MCPFecha: combineDateWithCurrentTimeUTC(data.MCPFecha),
-        },
+        data,
       });
       toast.success("Payment registered successfully");
       close();

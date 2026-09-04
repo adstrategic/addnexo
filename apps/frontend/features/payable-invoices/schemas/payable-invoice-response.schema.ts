@@ -1,4 +1,5 @@
 import { paginationMetaSchema } from "@/lib/api/types";
+import { prismaDateTimeNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 
 /** Payable invoice lifecycle status (Prisma `EstadoPayableInvoice`). */
@@ -36,7 +37,6 @@ export const movCxpTypeSchema = z.enum([
 
 /** Date fields: keep as string|Date so existing display helpers keep working. */
 const apiDateSchema = z.union([z.string(), z.date()]);
-const apiDateNullableSchema = z.union([z.string(), z.date()]).nullable();
 
 const supplierRelationSchema = z
   .object({
@@ -69,7 +69,7 @@ export const serverInvoicePackageListSchema = z
     PLGId: z.number().int(),
     PLGNro: z.string(),
     PLGOrgSecuencia: z.number().int(),
-    PLGFechaRecepcion: apiDateSchema,
+    PLGFechaRecepcion: z.iso.date(),
     purchaseOrderG: z
       .object({
         POGId: z.number().int(),
@@ -125,8 +125,9 @@ export const serverPayableInvoiceSchema = z
     PIGTotalIVA: z.union([z.string(), z.number()]),
     PIGSaldo: z.union([z.string(), z.number()]),
     PIGEstado: estadoPayableInvoiceSchema,
-    PIGFechaCreado: apiDateSchema,
-    PIGFechaVencimiento: apiDateNullableSchema,
+    PIGFechaCreado: z.iso.date(),
+    PIGFechaVencimiento: z.iso.date().nullable(),
+    PIGFechaPago: prismaDateTimeNullableSchema,
     mproved: supplierRelationSchema.nullish(),
     purchaseOrderG: z
       .object({
@@ -151,7 +152,7 @@ export const serverMovimientoCXPSchema = z
     MCPDescripcion: z.string(),
     MCPValor: z.union([z.string(), z.number()]),
     MCPTipoPago: z.string(),
-    MCPFecha: apiDateSchema,
+    MCPFecha: z.iso.date(),
     MCPSecuencia: z.number().int(),
     creadoOModificado: apiDateSchema,
     MCPMovementType: movCxpTypeSchema,
@@ -216,7 +217,7 @@ export const serverEligiblePackageListSchema = z
     PLGId: z.number().int(),
     PLGNro: z.string(),
     PLGOrgSecuencia: z.number().int(),
-    PLGFechaRecepcion: apiDateSchema,
+    PLGFechaRecepcion: z.iso.date(),
     PLGObservaciones: z.string().nullable(),
     /**
      * Accounting period the reception's kardex entries live in. When it is

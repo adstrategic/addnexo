@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { fromDateParam, toDateParam } from "@/lib/date";
 import type { PayableInvoiceSortKey } from "../services/payable-invoice-api";
 
 const DEBOUNCE_MS = 300;
@@ -39,19 +40,13 @@ function isSortKey(value: string | null): value is PayableInvoiceSortKey {
   return value != null && SORT_KEYS.includes(value as PayableInvoiceSortKey);
 }
 
-function parseDateParam(value: string | null): Date | undefined {
+function parseCivilDateParam(value: string | null): Date | undefined {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
-  const [y, m, d] = value.split("-").map(Number);
-  if (y === undefined || m === undefined || d === undefined) return undefined;
-  const date = new Date(y, m - 1, d);
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
-function toLocalDateString(d: Date): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
+  try {
+    return fromDateParam(value);
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -85,8 +80,8 @@ export function usePayableInvoiceListParams() {
   }, [searchTerm]);
 
   const dateRange = useMemo(() => {
-    const from = parseDateParam(dateFromStr ?? null);
-    const to = parseDateParam(dateToStr ?? null);
+    const from = parseCivilDateParam(dateFromStr ?? null);
+    const to = parseCivilDateParam(dateToStr ?? null);
     if (!from && !to) return undefined;
     return { from, to };
   }, [dateFromStr, dateToStr]);
@@ -135,9 +130,9 @@ export function usePayableInvoiceListParams() {
   const setDateRange = useCallback(
     (from: Date | undefined, to: Date | undefined) => {
       replaceParams((params) => {
-        if (from) params.set(DATE_FROM, toLocalDateString(from));
+        if (from) params.set(DATE_FROM, toDateParam(from));
         else params.delete(DATE_FROM);
-        if (to) params.set(DATE_TO, toLocalDateString(to));
+        if (to) params.set(DATE_TO, toDateParam(to));
         else params.delete(DATE_TO);
         params.set("page", "1");
       });

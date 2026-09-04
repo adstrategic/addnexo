@@ -23,7 +23,7 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
-import { toDateStringInTimezone } from "../../lib/business-dates.js";
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import {
   actualizarCostoEntradaConTx,
   leerEntradasParaCosteo,
@@ -936,8 +936,7 @@ const cargarPayableInvoiceParaMovimiento = async (
     );
   }
   if (
-    toDateStringInTimezone(fechaMovimiento) <
-    toDateStringInTimezone(inv.PIGFechaCreado)
+    toIsoDateOnly(fechaMovimiento) < toIsoDateOnly(inv.PIGFechaCreado)
   ) {
     throw new EntityValidationError(
       "Movement date cannot be before the invoice date",

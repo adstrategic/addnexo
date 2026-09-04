@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toDateParam } from "@/lib/date";
 import {
   registerPayableInvoiceSchema,
   type PayableInvoicePackageListFormData,
@@ -33,10 +34,7 @@ function toFormPackageList(
     PLGId: pl.PLGId,
     PLGNro: pl.PLGNro,
     POGNro: po.POGNro,
-    PLGFechaRecepcion:
-      pl.PLGFechaRecepcion instanceof Date
-        ? pl.PLGFechaRecepcion.toISOString()
-        : String(pl.PLGFechaRecepcion),
+    PLGFechaRecepcion: pl.PLGFechaRecepcion,
     entryPeriod: pl.entryPeriod,
     lineas: pl.packageListU.map((item) => ({
       PLUId: item.PLUId,
@@ -63,7 +61,7 @@ export function usePayableInvoiceForm() {
     reValidateMode: "onChange",
     defaultValues: {
       PIGNroFactura: "",
-      PIGFechaCreado: new Date(),
+      PIGFechaCreado: toDateParam(new Date()),
       PIGFechaVencimiento: null,
       packageLists: [],
     },

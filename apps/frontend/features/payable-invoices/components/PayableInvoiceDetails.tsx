@@ -107,7 +107,6 @@ export function PayableInvoiceDetails({ secuencia }: { secuencia: number }) {
   const creditNoteManager = useCreditNoteManager();
   const debitNoteManager = useDebitNoteManager();
 
-  const invoiceDate = inv ? new Date(inv.PIGFechaCreado) : new Date();
   const isVoided = inv?.PIGEstado === "VOIDED";
   const isPaid = inv?.PIGEstado === "PAID";
   // SECONDARY invoices only (MAIN package-list invoices have a null PO link).
@@ -316,18 +315,20 @@ export function PayableInvoiceDetails({ secuencia }: { secuencia: number }) {
                 {
                   label: "Register payment",
                   icon: <Banknote className="h-6 w-6" />,
-                  onClick: () => paymentManager.open(secuencia, invoiceDate),
+                  onClick: () =>
+                    paymentManager.open(secuencia, inv.PIGFechaCreado),
                 },
                 {
                   label: "Credit note",
                   icon: <FileMinus className="h-6 w-6" />,
                   onClick: () =>
-                    creditNoteManager.open(secuencia, invoiceDate),
+                    creditNoteManager.open(secuencia, inv.PIGFechaCreado),
                 },
                 {
                   label: "Debit note",
                   icon: <FilePlus className="h-6 w-6" />,
-                  onClick: () => debitNoteManager.open(secuencia, invoiceDate),
+                  onClick: () =>
+                    debitNoteManager.open(secuencia, inv.PIGFechaCreado),
                 },
               ]
             : []),

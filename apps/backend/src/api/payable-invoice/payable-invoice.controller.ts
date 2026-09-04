@@ -1,8 +1,6 @@
-import type { EstadoPayableInvoice, Prisma } from "@repo/db";
 import type { Request, Response } from "express";
 
 import type {
-  PayableInvoiceSortField,
   RegisterPayableCreditNoteDto,
   RegisterPayableDebitNoteDto,
   RegisterPayableInvoiceDto,
@@ -12,61 +10,34 @@ import type {
 
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./payable-invoice.service.js";
-
-// Express constrains its query generic to ParsedQs, which requires an implicit
-// index signature. Interfaces do not get one; type aliases do.
-// eslint-disable-next-line @typescript-eslint/consistent-type-definitions
-type ListPayableInvoicesQueryParams = {
-  dateFrom?: string;
-  dateTo?: string;
-  estado?: EstadoPayableInvoice;
-  page?: string;
-  proveedorId?: string;
-  search?: string;
-  sortBy?: PayableInvoiceSortField;
-  sortOrder?: Prisma.SortOrder;
-};
+import { listPayableInvoicesSchema } from "./payable-invoice.validator.js";
 
 export const listPayableInvoicesHandler = async (
-  req: Request<
-    Record<string, never>,
-    unknown,
-    unknown,
-    ListPayableInvoicesQueryParams
-  >,
+  req: Request,
   res: Response,
 ) => {
   const { organizationId } = getContext(req);
 
-  const {
-    dateFrom,
-    dateTo,
-    estado,
-    page = "1",
-    proveedorId,
-    search,
-    sortBy = "PIGFechaCreado",
-    sortOrder = "desc",
-  } = req.query;
+  const query = listPayableInvoicesSchema.parse(req.query);
   const limit = 10;
 
   const { payableInvoices, total } = await service.listPayableInvoices({
     limit,
     organizationId,
-    page: Number(page),
-    search,
-    estado,
-    proveedorId: proveedorId ? Number(proveedorId) : undefined,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
-    sortBy,
-    sortOrder,
+    page: query.page,
+    search: query.search,
+    estado: query.estado,
+    proveedorId: query.proveedorId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
   });
 
   res.status(200).json({
     data: payableInvoices,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),

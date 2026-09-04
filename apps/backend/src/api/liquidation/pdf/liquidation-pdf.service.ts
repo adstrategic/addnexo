@@ -4,15 +4,17 @@ import { fileURLToPath } from "node:url";
 
 import type { LiquidationPdfPayload } from "../../../pdf/pdf-contracts.js";
 
-import {
-  BUSINESS_TZ,
-  formatDateMmDdYyyyInTimezone,
-} from "../../../lib/business-dates.js";
+import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { requestLiquidationPdf } from "../../../pdf/pdf-service.client.js";
 import { getLiquidationBySecuencia } from "../liquidation.service.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function formatCivilMmDdYyyy(isoDate: string): string {
+  const [year, month, day] = isoDate.split("-");
+  return `${Number(month)}/${Number(day)}/${year}`;
+}
 
 function getLogoDataUrl(): string {
   const logoPath = path.join(__dirname, "../../../assets/addnexo.png");
@@ -37,11 +39,10 @@ export async function buildLiquidationPdfPayload(
   const liquidation = await getLiquidationBySecuencia(secuencia, organizationId);
 
   return {
-    // PLGFechaRecepcion is a full timestamp, not a date-only value, so its
-    // calendar day is resolved in the business timezone — the same one the
-    // period guard uses to decide which month a reception landed in.
+    // arrivalDate is already a civil `YYYY-MM-DD` from the liquidation service;
+    // toIsoDateOnly is idempotent for that shape.
     arrivalDate: liquidation.arrivalDate
-      ? formatDateMmDdYyyyInTimezone(liquidation.arrivalDate, BUSINESS_TZ)
+      ? formatCivilMmDdYyyy(toIsoDateOnly(liquidation.arrivalDate))
       : null,
     boxesLeft: liquidation.boxesLeft,
     boxesLeftToArrive: liquidation.boxesLeftToArrive,

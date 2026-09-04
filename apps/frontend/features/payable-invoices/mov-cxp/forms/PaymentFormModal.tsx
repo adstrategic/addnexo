@@ -17,7 +17,7 @@ interface PaymentFormModalProps {
   form: UseFormReturn<PayablePaymentFormData>;
   onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
   isLoading?: boolean;
-  invoiceCreatedAt?: Date | null;
+  invoiceCreatedAt?: string | null;
 }
 
 export function PaymentFormModal({

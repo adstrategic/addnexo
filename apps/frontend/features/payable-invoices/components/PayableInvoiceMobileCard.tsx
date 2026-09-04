@@ -11,9 +11,9 @@ interface PayableInvoiceMobileCardProps {
   invoice: ServerPayableInvoice;
   isPeriodClosed: boolean;
   isVoiding: boolean;
-  onRegisterPayment: (secuencia: number, invoiceDate: Date) => void;
-  onCreditNote: (secuencia: number, invoiceDate: Date) => void;
-  onDebitNote: (secuencia: number, invoiceDate: Date) => void;
+  onRegisterPayment: (secuencia: number, invoiceDate: string) => void;
+  onCreditNote: (secuencia: number, invoiceDate: string) => void;
+  onDebitNote: (secuencia: number, invoiceDate: string) => void;
   onVoid: (invoice: ServerPayableInvoice) => void;
 }
 

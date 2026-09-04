@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { civilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+
 // One reception line: a product line of the purchase order plus the quantity
 // that physically arrived. No prices — the reception is costed from the purchase
 // order's negotiated POUValorUnitario, and the supplier invoice reconciles it
@@ -22,7 +24,7 @@ export const registrarPackageListSchema = z.object({
     .trim()
     .min(1, "Package list number is required")
     .max(50, "Package list number must be 50 characters or less"),
-  PLGFechaRecepcion: z.coerce.date({ error: "Reception date is required" }),
+  PLGFechaRecepcion: civilDateToPrismaSchema,
   PLGObservaciones: z
     .string()
     .max(255, "Notes must be 255 characters or less")

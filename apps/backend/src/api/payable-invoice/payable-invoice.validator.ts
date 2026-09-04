@@ -1,6 +1,10 @@
 import { EstadoPayableInvoice, TipoPago } from "@repo/db";
 import { z } from "zod";
 
+import {
+  civilDateToPrismaSchema,
+  optionalCivilDateToPrismaSchema,
+} from "../../lib/civil-date.schema.js";
 import { nullableOptional } from "../../lib/utils.js";
 
 export const PAYABLE_INVOICE_SORT_FIELDS = [
@@ -18,8 +22,8 @@ export const listPayableInvoicesSchema = z.object({
   search: z.string().optional(),
   estado: z.enum(EstadoPayableInvoice).optional(),
   proveedorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
   sortBy: z
     .enum(PAYABLE_INVOICE_SORT_FIELDS)
     .optional()
@@ -57,8 +61,8 @@ const payableInvoiceLineSchema = z.object({
 
 export const registrarPayableInvoiceSchema = z.object({
   PIGNroFactura: supplierInvoiceNumberSchema,
-  PIGFechaCreado: z.coerce.date({ error: "Invoice date is required" }),
-  PIGFechaVencimiento: z.coerce.date().nullish(),
+  PIGFechaCreado: civilDateToPrismaSchema,
+  PIGFechaVencimiento: civilDateToPrismaSchema.nullish(),
   lineas: z
     .array(payableInvoiceLineSchema)
     .min(1, "At least one line is required"),
@@ -88,8 +92,8 @@ const packageListPricingSchema = z.object({
 
 export const registrarPayableInvoiceFromPackageListsSchema = z.object({
   PIGNroFactura: supplierInvoiceNumberSchema,
-  PIGFechaCreado: z.coerce.date({ error: "Invoice date is required" }),
-  PIGFechaVencimiento: z.coerce.date().nullish(),
+  PIGFechaCreado: civilDateToPrismaSchema,
+  PIGFechaVencimiento: civilDateToPrismaSchema.nullish(),
   packageLists: z
     .array(packageListPricingSchema)
     .min(1, "Select at least one package list"),
@@ -127,7 +131,7 @@ const transferPaymentDetailsSchema = z.object({
 const checkPaymentDetailsSchema = z.object({
   CHPBancoId: z.coerce.number().int().positive("Bank is required"),
   CHPNumeroCheque: z.string().min(1, "Check number is required").max(50),
-  CHPFechaCheque: z.coerce.date({ error: "Check date is required" }),
+  CHPFechaCheque: civilDateToPrismaSchema,
 });
 
 // Bounded by MCPValor Decimal(13, 2).
@@ -152,7 +156,7 @@ export const registrarPagoPayableSchema = z
       .string()
       .min(1, "Description is required")
       .max(255, "Description cannot exceed 255 characters"),
-    MCPFecha: z.coerce.date({ error: "Payment date is required" }),
+    MCPFecha: civilDateToPrismaSchema,
     walletDetails: walletPaymentDetailsSchema.optional(),
     creditCardDetails: creditCardPaymentDetailsSchema.optional(),
     transferDetails: transferPaymentDetailsSchema.optional(),
@@ -195,7 +199,7 @@ const notaMovimientoSchema = z.object({
     .string()
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCPFecha: z.coerce.date({ error: "Date is required" }),
+  MCPFecha: civilDateToPrismaSchema,
 });
 
 export const registrarNotaCreditoPayableSchema = notaMovimientoSchema;

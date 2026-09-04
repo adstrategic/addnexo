@@ -145,7 +145,7 @@ export const purchaseOrderPayableInvoiceSummarySchema = z.object({
 export const purchaseOrderPackageListSchema = z.object({
   PLGId: z.number().int().positive().optional(),
   PLGNro: z.string().optional(),
-  PLGFechaRecepcion: prismaDateTimeNullableSchema,
+  PLGFechaRecepcion: z.iso.date().nullable().optional(),
   PLGEstado: z.string().optional(),
   packageListU: z.array(purchaseOrderPackageListLineSchema).optional(),
   payableInvoice: purchaseOrderPayableInvoiceSummarySchema.nullish(),

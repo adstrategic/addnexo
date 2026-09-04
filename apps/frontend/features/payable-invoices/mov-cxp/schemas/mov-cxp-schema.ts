@@ -41,7 +41,7 @@ const checkPaymentDetailsSchema = z.object({
     .int()
     .positive("Bank is required"),
   CHPNumeroCheque: z.string().min(1, "Check number is required").max(50),
-  CHPFechaCheque: z.date({ error: "Check date is required" }),
+  CHPFechaCheque: z.iso.date({ error: "Check date is required" }),
 });
 
 export const payablePaymentFormSchema = z
@@ -73,7 +73,7 @@ export const payablePaymentFormSchema = z
       .string({ error: "Description is required" })
       .min(1, "Description is required")
       .max(255, "Description cannot exceed 255 characters"),
-    MCPFecha: z.date({ error: "Date of registration is required" }),
+    MCPFecha: z.iso.date({ error: "Date of registration is required" }),
     walletDetails: walletPaymentDetailsSchema.optional(),
     creditCardDetails: creditCardPaymentDetailsSchema.optional(),
     transferDetails: transferPaymentDetailsSchema.optional(),
@@ -126,7 +126,7 @@ const notaFormSchema = z.object({
     .string({ error: "Description is required" })
     .min(1, "Description is required")
     .max(255, "Description cannot exceed 255 characters"),
-  MCPFecha: z.date({ error: "Date of registration is required" }),
+  MCPFecha: z.iso.date({ error: "Date of registration is required" }),
 });
 
 export const payableDebitNoteFormSchema = notaFormSchema;
@@ -140,20 +140,7 @@ export type PayableCreditNoteFormData = z.infer<
   typeof payableCreditNoteFormSchema
 >;
 
-// Wire payloads sent to the API. The form keeps `MCPFecha` as a `Date`, but it
-// is serialized to a string (via `combineDateWithCurrentTimeUTC`) before send.
-export type PayablePaymentSubmitData = Omit<PayablePaymentFormData, "MCPFecha"> & {
-  MCPFecha: string;
-};
-export type PayableDebitNoteSubmitData = Omit<
-  PayableDebitNoteFormData,
-  "MCPFecha"
-> & {
-  MCPFecha: string;
-};
-export type PayableCreditNoteSubmitData = Omit<
-  PayableCreditNoteFormData,
-  "MCPFecha"
-> & {
-  MCPFecha: string;
-};
+// Form type = wire type for civil dates.
+export type PayablePaymentSubmitData = PayablePaymentFormData;
+export type PayableDebitNoteSubmitData = PayableDebitNoteFormData;
+export type PayableCreditNoteSubmitData = PayableCreditNoteFormData;

@@ -42,10 +42,8 @@ export function usePayableInvoiceFormLogic() {
       try {
         const invoice = await registerInvoice.mutateAsync({
           PIGNroFactura: data.PIGNroFactura,
-          PIGFechaCreado: data.PIGFechaCreado.toISOString(),
-          PIGFechaVencimiento: data.PIGFechaVencimiento
-            ? data.PIGFechaVencimiento.toISOString()
-            : null,
+          PIGFechaCreado: data.PIGFechaCreado,
+          PIGFechaVencimiento: data.PIGFechaVencimiento ?? null,
           packageLists,
         });
         toast.success("Invoice registered and inventory costs updated");

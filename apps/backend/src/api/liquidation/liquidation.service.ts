@@ -12,6 +12,7 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { toApiNumber } from "../../lib/mappers.js";
 import { getPayableInvoicesByPurchaseOrder } from "../payable-invoice/payable-invoice.service.js";
 import {
@@ -34,8 +35,8 @@ export interface LiquidationSalesRow {
 }
 
 export interface LiquidationData {
-  /** Earliest package-list reception of the purchase order; null when none. */
-  arrivalDate: Date | null;
+  /** Earliest package-list reception (`YYYY-MM-DD`); null when none. */
+  arrivalDate: string | null;
   /** Physical boxes still in stock for the lot; 0 means fully liquidated. */
   boxesLeft: number;
   /**
@@ -248,7 +249,9 @@ export const getLiquidationBySecuencia = async (
   const lote = String(purchaseOrder.POGNro);
 
   // 1. Header: arrival date (first reception) and ordered boxes.
-  const arrivalDate = purchaseOrder.packageLists[0]?.PLGFechaRecepcion ?? null;
+  const firstReception = purchaseOrder.packageLists[0]?.PLGFechaRecepcion;
+  const arrivalDate =
+    firstReception != null ? toIsoDateOnly(firstReception) : null;
   const totalBoxes = purchaseOrder.purchaseOrderU.reduce(
     (sum, item) => sum + toApiNumber(item.POUCantidad),
     0,

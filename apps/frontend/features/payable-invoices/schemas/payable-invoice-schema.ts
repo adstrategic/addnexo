@@ -39,8 +39,8 @@ export const registerPayableInvoiceSchema = z
       .trim()
       .min(1, "Supplier invoice number is required")
       .max(50, "Invoice number must be 50 characters or less"),
-    PIGFechaCreado: z.date({ error: "Invoice date is required" }),
-    PIGFechaVencimiento: z.date().nullable().optional(),
+    PIGFechaCreado: z.iso.date({ error: "Invoice date is required" }),
+    PIGFechaVencimiento: z.iso.date().nullable().optional(),
     packageLists: z
       .array(payableInvoicePackageListSchema)
       .min(1, "Select at least one package list to invoice"),

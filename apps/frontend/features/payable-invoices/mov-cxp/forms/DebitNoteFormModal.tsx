@@ -17,7 +17,7 @@ interface DebitNoteFormModalProps {
   form: UseFormReturn<PayableDebitNoteFormData>;
   onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
   isLoading?: boolean;
-  invoiceCreatedAt?: Date | null;
+  invoiceCreatedAt?: string | null;
 }
 
 export function DebitNoteFormModal({

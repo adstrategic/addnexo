@@ -35,17 +35,9 @@ export const buildPayableInvoiceWhere = ({
   if (proveedorId) where.PIGProveedorId = proveedorId;
 
   if (dateFrom || dateTo) {
-    let nextDay: Date | undefined;
-    if (dateTo) {
-      // The filter sends a calendar day (midnight), so the range closes on the
-      // NEXT day's midnight — otherwise invoices dated later that same day would
-      // fall outside the selected range.
-      nextDay = new Date(dateTo);
-      nextDay.setDate(nextDay.getDate() + 1);
-    }
     where.PIGFechaCreado = {
       ...(dateFrom ? { gte: dateFrom } : {}),
-      ...(nextDay ? { lt: nextDay } : {}),
+      ...(dateTo ? { lte: dateTo } : {}),
     };
   }
 

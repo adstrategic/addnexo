@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapInvcaruniToApi } from "../dispatch-order/dispatch-order.mapper.js";
 import { mapPackageListGToApi } from "../package-list/package-list.mapper.js";
@@ -31,7 +32,22 @@ const PACKAGE_LIST_U_DECIMAL_FIELDS = ["PLUCantidad"] as const;
 
 /** Map a CXP movement (payment / credit note / debit note) for API responses. */
 export function mapMovCXPToApi<T extends Record<string, unknown>>(mov: T): T {
-  return mapDecimalFields(mov, MOV_CXP_DECIMAL_FIELDS);
+  const mapped = mapDecimalFields(mov, MOV_CXP_DECIMAL_FIELDS) as T & {
+    checkPayment?: null | { CHPFechaCheque?: Date | null | string };
+    MCPFecha?: Date | null | string;
+  };
+
+  if (mapped.MCPFecha != null) {
+    mapped.MCPFecha = toIsoDateOnly(mapped.MCPFecha);
+  }
+
+  if (mapped.checkPayment?.CHPFechaCheque != null) {
+    mapped.checkPayment.CHPFechaCheque = toIsoDateOnly(
+      mapped.checkPayment.CHPFechaCheque,
+    );
+  }
+
+  return mapped;
 }
 
 /** Map an array of CXP movements for API/JSON responses. */
@@ -79,6 +95,8 @@ export function mapPayableInvoiceUToApi<T extends PayableInvoiceULike>(
 type PayableInvoiceGLike = Record<string, unknown> & {
   packageLists?: Record<string, unknown>[];
   payableInvoiceU?: PayableInvoiceULike[];
+  PIGFechaCreado?: Date | string;
+  PIGFechaVencimiento?: Date | null | string;
   purchaseOrderG?: null | Record<string, unknown>;
   purchaseOrders?: { purchaseOrderG?: null | Record<string, unknown> }[];
 };
@@ -88,6 +106,13 @@ export function mapPayableInvoiceGToApi<T extends PayableInvoiceGLike>(
   invoice: T,
 ): T {
   const mapped = mapDecimalFields(invoice, PAYABLE_INVOICE_G_DECIMAL_FIELDS);
+
+  if (mapped.PIGFechaCreado != null) {
+    mapped.PIGFechaCreado = toIsoDateOnly(mapped.PIGFechaCreado);
+  }
+  if (mapped.PIGFechaVencimiento != null) {
+    mapped.PIGFechaVencimiento = toIsoDateOnly(mapped.PIGFechaVencimiento);
+  }
 
   if (Array.isArray(mapped.payableInvoiceU)) {
     mapped.payableInvoiceU = mapped.payableInvoiceU.map(

@@ -2277,7 +2277,7 @@ model PackageListG {
   PLGOrgSecuencia Int
 
   PLGEstado         EstadoPackageList @default(PENDING_INVOICE)
-  PLGFechaRecepcion DateTime
+  PLGFechaRecepcion DateTime          @db.Date
   PLGObservaciones  String?           @db.VarChar(255)
 
   // Auditoria
@@ -2361,8 +2361,8 @@ model PayableInvoiceG {
   PIGSaldo           Decimal @db.Decimal(13, 2)
 
   PIGEstado           EstadoPayableInvoice @default(ACTIVE)
-  PIGFechaCreado      DateTime
-  PIGFechaVencimiento DateTime?
+  PIGFechaCreado      DateTime  @db.Date
+  PIGFechaVencimiento DateTime? @db.Date
   PIGFechaPago        DateTime? // Set when the balance reaches zero
 
   // Auditoria
@@ -2531,7 +2531,7 @@ model MovCXP {
   MCPDescripcion  String
   MCPValor        Decimal  @db.Decimal(13, 2)
   MCPTipoPago     TipoPago
-  MCPFecha        DateTime
+  MCPFecha        DateTime @db.Date
   MCPSecuencia    Int
 
   // Auditoria
@@ -2622,7 +2622,7 @@ model CheckPaymentCXP {
 
   CHPBancoId      Int
   CHPNumeroCheque String   @db.VarChar(50)
-  CHPFechaCheque  DateTime
+  CHPFechaCheque  DateTime @db.Date
 
   creadoOModificado DateTime @default(now())
   usuario           String   @db.VarChar(50)

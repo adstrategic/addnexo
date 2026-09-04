@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaCreditoPayable } from "./useMovCXP";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { combineDateWithCurrentTimeUTC, toDateOnly } from "@/lib/date";
+import { toDateParam } from "@/lib/date";
 
 interface UseCreditNoteManagerOptions {
   onAfterSubmit?: () => void;
@@ -19,14 +19,14 @@ interface UseCreditNoteManagerOptions {
 export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
   const [isOpen, setIsOpen] = useState(false);
   const [secuencia, setSecuencia] = useState<number | null>(null);
-  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<Date | null>(null);
+  const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
 
   const registrarMutation = useRegistrarNotaCreditoPayable();
 
   const defaultValues: DefaultValues<PayableCreditNoteFormData> = {
     MCPNroDocumento: "",
     MCPDescripcion: "",
-    MCPFecha: new Date(),
+    MCPFecha: toDateParam(new Date()),
   };
 
   const form = useForm<PayableCreditNoteFormData>({
@@ -36,7 +36,7 @@ export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
     defaultValues,
   });
 
-  const open = (invoiceSecuencia: number, invoiceCreatedAtDate: Date) => {
+  const open = (invoiceSecuencia: number, invoiceCreatedAtDate: string) => {
     setSecuencia(invoiceSecuencia);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
     form.reset(defaultValues);
@@ -55,10 +55,7 @@ export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
       toast.error("No payable invoice selected");
       return;
     }
-    if (
-      invoiceCreatedAt != null &&
-      toDateOnly(data.MCPFecha) < toDateOnly(invoiceCreatedAt)
-    ) {
+    if (invoiceCreatedAt != null && data.MCPFecha < invoiceCreatedAt) {
       form.setError("MCPFecha", {
         message: "Date cannot be before the invoice date",
       });
@@ -67,10 +64,7 @@ export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
     try {
       await registrarMutation.mutateAsync({
         secuencia,
-        data: {
-          ...data,
-          MCPFecha: combineDateWithCurrentTimeUTC(data.MCPFecha),
-        },
+        data,
       });
       toast.success("Credit note registered successfully");
       close();

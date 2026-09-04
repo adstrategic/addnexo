@@ -28,7 +28,7 @@ export const packageListSchema = z
       .trim()
       .min(1, "Package list number is required")
       .max(50, "Package list number must be 50 characters or less"),
-    PLGFechaRecepcion: z.coerce.date({
+    PLGFechaRecepcion: z.iso.date({
       error: "Reception date is required",
     }),
     PLGObservaciones: z.string().max(255).nullish(),

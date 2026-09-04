@@ -1,7 +1,4 @@
-import {
-  prismaDateTimeNullableSchema,
-  prismaDateTimeSchema,
-} from "@/lib/date.schema";
+import { prismaDateTimeNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 
 /** Prisma `EstadoPackageList`. */
@@ -35,8 +32,7 @@ export const packageListResponseSchema = z
     PLGPurchaseOrderGId: z.number().int().positive(),
     PLGPayableInvoiceId: z.number().int().positive().nullable(),
     PLGEstado: packageListStatusSchema,
-    // `PLGFechaRecepcion` / `creadoOModificado` are Prisma `DateTime` (NOT `@db.Date`).
-    PLGFechaRecepcion: prismaDateTimeSchema,
+    PLGFechaRecepcion: z.iso.date(),
     PLGObservaciones: z.string().nullable(),
     creadoOModificado: prismaDateTimeNullableSchema.optional(),
     usuario: z.string().optional(),

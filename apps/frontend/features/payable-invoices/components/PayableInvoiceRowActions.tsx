@@ -24,9 +24,9 @@ interface PayableInvoiceRowActionsProps {
   /** The period is closed, so no new movement may be booked. */
   isPeriodClosed: boolean;
   isVoiding: boolean;
-  onRegisterPayment: (secuencia: number, invoiceDate: Date) => void;
-  onCreditNote: (secuencia: number, invoiceDate: Date) => void;
-  onDebitNote: (secuencia: number, invoiceDate: Date) => void;
+  onRegisterPayment: (secuencia: number, invoiceDate: string) => void;
+  onCreditNote: (secuencia: number, invoiceDate: string) => void;
+  onDebitNote: (secuencia: number, invoiceDate: string) => void;
   onVoid: (invoice: ServerPayableInvoice) => void;
 }
 
@@ -40,7 +40,6 @@ export function PayableInvoiceRowActions({
   onVoid,
 }: PayableInvoiceRowActionsProps) {
   const isActive = invoice.PIGEstado === "ACTIVE";
-  const invoiceDate = new Date(invoice.PIGFechaCreado);
   // SECONDARY invoices only (MAIN package-list invoices have a null PO link).
   const canVoid = isActive && invoice.PIGPurchaseOrderGId != null;
 
@@ -63,21 +62,27 @@ export function PayableInvoiceRowActions({
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={!isActive}
-          onClick={() => onRegisterPayment(invoice.PIGOrgSecuencia, invoiceDate)}
+          onClick={() =>
+            onRegisterPayment(invoice.PIGOrgSecuencia, invoice.PIGFechaCreado)
+          }
         >
           <Banknote className="mr-2 size-4" aria-hidden />
           Register payment
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={!isActive}
-          onClick={() => onCreditNote(invoice.PIGOrgSecuencia, invoiceDate)}
+          onClick={() =>
+            onCreditNote(invoice.PIGOrgSecuencia, invoice.PIGFechaCreado)
+          }
         >
           <FileMinus className="mr-2 size-4" aria-hidden />
           Credit note
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={!isActive}
-          onClick={() => onDebitNote(invoice.PIGOrgSecuencia, invoiceDate)}
+          onClick={() =>
+            onDebitNote(invoice.PIGOrgSecuencia, invoice.PIGFechaCreado)
+          }
         >
           <FilePlus className="mr-2 size-4" aria-hidden />
           Debit note

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useFieldArray, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, Calendar as CalendarIcon } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -19,12 +19,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import {
   Table,
   TableBody,
@@ -34,8 +28,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { LoadingComponent } from "@/components/loading-component";
-import { cn, formatearFecha, formatearMoneda } from "@/lib/utils";
-import { fromDateParam, toDateOnly } from "@/lib/date";
+import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
+import { formatearMoneda } from "@/lib/utils";
+import { fromDateParam, toDateOnly, toDateParam } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 import { usePurchaseOrder } from "@/features/purchase-orders/hooks/usePurchaseOrders";
 import type { PurchaseOrderResponse } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
@@ -174,7 +169,7 @@ function PackageListFormContent({
     ) as Resolver<PackageListFormData>,
     defaultValues: {
       PLGNro: "",
-      PLGFechaRecepcion: new Date(),
+      PLGFechaRecepcion: toDateParam(new Date()),
       PLGObservaciones: "",
       lineas: defaultLines,
     },
@@ -221,7 +216,7 @@ function PackageListFormContent({
         secuencia,
         data: {
           PLGNro: values.PLGNro,
-          PLGFechaRecepcion: values.PLGFechaRecepcion.toISOString(),
+          PLGFechaRecepcion: values.PLGFechaRecepcion,
           PLGObservaciones: values.PLGObservaciones || null,
           lineas,
         },
@@ -289,42 +284,17 @@ function PackageListFormContent({
                 <FormField
                   control={form.control}
                   name="PLGFechaRecepcion"
-                  render={({ field }) => (
+                  render={({ field, fieldState }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Reception date *</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button
-                              variant="outline"
-                              type="button"
-                              className={cn(
-                                "w-full pl-3 text-left font-normal",
-                                !field.value && "text-muted-foreground",
-                              )}
-                            >
-                              {field.value ? (
-                                formatearFecha(field.value)
-                              ) : (
-                                <span>Select date</span>
-                              )}
-                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="start">
-                          <Calendar
-                            mode="single"
-                            selected={field.value}
-                            onSelect={field.onChange}
-                            fromDate={periodoBounds.fromDate}
-                            toDate={periodoBounds.toDate}
-                            defaultMonth={periodoBounds.defaultMonth}
-                            initialFocus
-                          />
-                        </PopoverContent>
-                      </Popover>
-                      <FormMessage />
+                      <DateOnlyField
+                        label="Reception date *"
+                        value={field.value}
+                        onChange={(value) => field.onChange(value ?? "")}
+                        fieldState={fieldState}
+                        fromDate={periodoBounds.fromDate}
+                        toDate={periodoBounds.toDate}
+                        defaultMonth={periodoBounds.defaultMonth}
+                      />
                     </FormItem>
                   )}
                 />

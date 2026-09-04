@@ -1,3 +1,4 @@
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapInvcaruniToApi } from "../dispatch-order/dispatch-order.mapper.js";
 
@@ -24,21 +25,30 @@ export function mapPackageListUListToApi<T extends PackageListULike>(
 }
 
 type PackageListGLike = Record<string, unknown> & {
+  PLGFechaRecepcion?: Date | string | null;
   packageListU?: PackageListULike[];
 };
 
 /**
  * Map a package list header (+ lines) for API/JSON responses. The header itself
  * holds no Decimals — a packing list records what arrived, not what it cost.
+ * `PLGFechaRecepcion` is a calendar day (`@db.Date`) and must leave as
+ * `YYYY-MM-DD`.
  */
 export function mapPackageListGToApi<T extends PackageListGLike>(
   packageList: T,
 ): T {
-  if (!Array.isArray(packageList.packageListU)) return packageList;
-  return {
-    ...packageList,
-    packageListU: mapPackageListUListToApi(packageList.packageListU),
-  };
+  const mapped: PackageListGLike = { ...packageList };
+
+  if (mapped.PLGFechaRecepcion != null) {
+    mapped.PLGFechaRecepcion = toIsoDateOnly(mapped.PLGFechaRecepcion);
+  }
+
+  if (Array.isArray(mapped.packageListU)) {
+    mapped.packageListU = mapPackageListUListToApi(mapped.packageListU);
+  }
+
+  return mapped as T;
 }
 
 /** Map an array of package lists for API/JSON responses. */

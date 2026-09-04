@@ -1,4 +1,3 @@
-import { prismaDateTimeNullableSchema } from "@/lib/date.schema";
 import { z } from "zod";
 
 /** One expense row: a SECONDARY-order invoice line, a note, or a quality loss. */
@@ -19,8 +18,8 @@ export const serverLiquidationSalesRowSchema = z.object({
  * apps/backend/src/api/liquidation/liquidation.service.ts.
  */
 export const serverLiquidationSchema = z.object({
-  /** First package-list reception; null when the lot has none yet. */
-  arrivalDate: prismaDateTimeNullableSchema,
+  /** First package-list reception (`YYYY-MM-DD`); null when the lot has none yet. */
+  arrivalDate: z.iso.date().nullable(),
   /** Physical boxes still in stock; 0 means fully liquidated. */
   boxesLeft: z.number(),
   /** max(0, Σ ordered − Σ arrived). Over-receiving clamps to 0. */

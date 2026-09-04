@@ -8,17 +8,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Button } from "@/components/ui/button";
-import { Calendar as CalendarIcon } from "lucide-react";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
-import { cn, formatearFecha } from "@/lib/utils";
+import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
 import { ClientFormData } from "../../schemas/ClientSchema";
 
 interface BusinessTermsFieldsProps {
@@ -144,43 +134,15 @@ export function BusinessTermsFields({
           control={control}
           name="CFechaIngreso"
           render={({ field, fieldState }) => (
-            <Field>
-              <FieldLabel>Registration Date</FieldLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FieldContent>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full pl-3 text-left font-normal",
-                        !field.value && "text-muted-foreground",
-                      )}
-                      disabled={isLoading}
-                      type="button"
-                    >
-                      {field.value ? (
-                        formatearFecha(field.value)
-                      ) : (
-                        <span>Select date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FieldContent>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value}
-                    onSelect={field.onChange}
-                    disabled={(date) =>
-                      date > new Date() || date < new Date("1900-01-01")
-                    }
-                    initialFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </Field>
+            <DateOnlyField
+              label="Registration Date"
+              value={field.value}
+              onChange={field.onChange}
+              fieldState={fieldState}
+              disabled={isLoading}
+              fromDate="1900-01-01"
+              toDate={new Date()}
+            />
           )}
         />
       </div>

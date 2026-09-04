@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { civilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
 import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN =====
@@ -89,9 +90,7 @@ export const crearClienteSchema = z.object({
 
   CAbonos: z.coerce.number().int().nonnegative().default(0),
 
-  CFechaIngreso: z.coerce.date({
-    error: "Registration date is required",
-  }),
+  CFechaIngreso: civilDateToPrismaSchema,
 });
 
 // Esquema para la actualización (campos opcionales)

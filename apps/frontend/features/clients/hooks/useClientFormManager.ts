@@ -14,7 +14,7 @@ import { useClientBySequence } from "./useClients";
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import { useFormScroll } from "@/hooks/useFormScroll";
 import { handleMutationError } from "@/lib/errors/handle-error";
-import { startOfDay } from "date-fns";
+import { toDateParam } from "@/lib/date";
 
 interface UseClientManagerOptions {
   onAfterSubmit?: () => void;
@@ -50,7 +50,7 @@ export function useClientManager(options?: UseClientManagerOptions) {
     CRecordatorioPostVencido: 5,
     CCupoAutorizado: 0,
     CAbonos: 0,
-    CFechaIngreso: startOfDay(new Date()),
+    CFechaIngreso: toDateParam(new Date()),
   };
 
   const form = useForm<ClientFormData>({
@@ -90,7 +90,7 @@ export function useClientManager(options?: UseClientManagerOptions) {
         CRecordatorioPostVencido: existingClient.CRecordatorioPostVencido,
         CCupoAutorizado: existingClient.CCupoAutorizado,
         CAbonos: existingClient.CAbonos,
-        CFechaIngreso: new Date(existingClient.CFechaIngreso),
+        CFechaIngreso: existingClient.CFechaIngreso,
       });
     }
   }, [existingClient, mode, form]);

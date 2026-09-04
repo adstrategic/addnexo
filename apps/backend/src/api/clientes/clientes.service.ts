@@ -173,7 +173,7 @@ export const createCliente = async (
         CNitCedula: data.CNitCedula,
         CVendedorVId: data.CVendedorVId ?? null,
         CCorreo2: data.CCorreo2 ?? null,
-        CFechaIngreso: data.CFechaIngreso ?? new Date(),
+        CFechaIngreso: data.CFechaIngreso,
         usuario,
       },
       include: {

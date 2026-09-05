@@ -2,6 +2,7 @@ import { EstadoFactura, MovCXCType, Prisma, prisma, TipoPago } from "@repo/db";
 
 import type { BillingDashboardQueryDto } from "./dashboard.validator.js";
 
+import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { roundTo } from "./dio.js";
 
 export interface BillingDashboardRow {
@@ -70,8 +71,6 @@ const toMonthLabel = (date: Date): string =>
     date,
   );
 
-const toDateOnly = (date: Date): string => date.toISOString().slice(0, 10);
-
 const sortMonthKeys = (keys: string[]): string[] =>
   keys.sort(
     (a, b) => new Date(`01 ${a}`).getTime() - new Date(`01 ${b}`).getTime(),
@@ -80,8 +79,15 @@ const sortMonthKeys = (keys: string[]): string[] =>
 const buildBillingWhere = (
   params: BillingDashboardParams,
 ): Prisma.FacturagWhereInput => {
-  const { organizationId, search, status, clientId, vendorId, dateFrom, dateTo } =
-    params;
+  const {
+    organizationId,
+    search,
+    status,
+    clientId,
+    vendorId,
+    dateFrom,
+    dateTo,
+  } = params;
   const where: Prisma.FacturagWhereInput = {
     FGOrganizationId: organizationId,
     FGEstado: { not: EstadoFactura.ANULATED },
@@ -206,8 +212,8 @@ export const getBillingDashboard = async (
       id: String(invoice.FGId),
       invoice_number: `#${String(invoice.FGNro)}`,
       client: toClientName(invoice),
-      issue_date: toDateOnly(invoice.FGFechaCreado),
-      due_date: toDateOnly(invoice.FGFechaVencimiento),
+      issue_date: toIsoDateOnly(invoice.FGFechaCreado),
+      due_date: toIsoDateOnly(invoice.FGFechaVencimiento),
       amount: roundTo(amount, 2),
       tax: roundTo(tax, 2),
       total: roundTo(total, 2),

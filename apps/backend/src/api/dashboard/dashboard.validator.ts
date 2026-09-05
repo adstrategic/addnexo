@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+
 // Period (mes/ano) is intentionally NOT part of the query: it is resolved
 // server-side from the caller's active period via the context middleware.
 export const inventoryDashboardQuerySchema = z.object({
@@ -33,8 +35,8 @@ export const billingDashboardQuerySchema = z.object({
     .default("All"),
   clientId: z.coerce.number().int().positive().optional(),
   vendorId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 export type BillingDashboardQueryDto = z.infer<

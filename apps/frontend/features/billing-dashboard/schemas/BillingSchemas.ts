@@ -12,8 +12,8 @@ export const billingInvoiceSchema = z.object({
   id: z.string(),
   invoice_number: z.string(),
   client: z.string(),
-  issue_date: z.string(),
-  due_date: z.string(),
+  issue_date: z.iso.date(),
+  due_date: z.iso.date(),
   amount: z.number(),
   tax: z.number(),
   total: z.number(),
@@ -86,6 +86,8 @@ export interface BillingDashboardQuery {
   status?: string;
   clientId?: number;
   vendorId?: number;
+  /** Civil date `YYYY-MM-DD`. */
   dateFrom?: string;
+  /** Civil date `YYYY-MM-DD`. */
   dateTo?: string;
 }

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+
 // Schema for creating a reservation
 export const createReservationSchema = z.object({
   dispatchOrderUId: z
@@ -33,12 +35,13 @@ export const createReservationSchema = z.object({
 export const listReservationsSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(10),
+  search: z.string().optional(),
   estado: z.enum(["ACTIVE", "EXPIRED", "RELEASED", "CONSUMED"]).optional(),
-  productoId: z.coerce.number().int().positive().optional(),
+  productId: z.coerce.number().int().positive().optional(),
   dispatchOrderUId: z.coerce.number().int().positive().optional(),
   dispatchOrderId: z.coerce.number().int().positive().optional(),
-  dateFrom: z.coerce.date().optional(),
-  dateTo: z.coerce.date().optional(),
+  dateFrom: optionalCivilDateToPrismaSchema,
+  dateTo: optionalCivilDateToPrismaSchema,
 });
 
 // Schema for getting reservation by ID

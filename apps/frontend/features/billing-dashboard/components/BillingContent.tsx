@@ -6,6 +6,7 @@ import { BarChart2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { fromDateParam, toDateParam } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 import { useBillingDashboard } from "../hooks/useBillingDashboard";
@@ -20,21 +21,6 @@ import { BillingTable } from "./BillingTable";
 import { InvoiceDetailSheet } from "./InvoiceDetailSheet";
 
 const PAGE_SIZE = 10;
-
-function parseDateParam(value: string): Date | undefined {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return undefined;
-  const [y, m, d] = value.split("-").map(Number);
-  if (y === undefined || m === undefined || d === undefined) return undefined;
-  const date = new Date(y, m - 1, d);
-  return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
-function toLocalDateString(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-}
 
 const initialFilters: BillingFilterState = {
   search: "",
@@ -56,8 +42,8 @@ export function BillingContent() {
   const debouncedSearch = useDebouncedValue(filters.search, 300);
 
   const dateRange = useMemo(() => {
-    const from = parseDateParam(filters.dateFrom);
-    const to = parseDateParam(filters.dateTo);
+    const from = filters.dateFrom ? fromDateParam(filters.dateFrom) : undefined;
+    const to = filters.dateTo ? fromDateParam(filters.dateTo) : undefined;
     if (!from && !to) return undefined;
     return { from, to };
   }, [filters.dateFrom, filters.dateTo]);
@@ -110,8 +96,8 @@ export function BillingContent() {
   ) => {
     setFilters((prev) => ({
       ...prev,
-      dateFrom: from ? toLocalDateString(from) : "",
-      dateTo: to ? toLocalDateString(to) : "",
+      dateFrom: from ? toDateParam(from) : "",
+      dateTo: to ? toDateParam(to) : "",
     }));
   };
 

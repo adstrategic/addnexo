@@ -1,11 +1,12 @@
 import type { Request, Response } from "express";
 
-import { EstadoReserva, prisma } from "@repo/db";
+import { prisma } from "@repo/db";
 
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./reservations.service.js";
 import {
   CreateReservationDto,
+  listReservationsSchema,
   ReleaseReservationDto,
 } from "./reservations.validator.js";
 
@@ -13,53 +14,30 @@ import {
  * Handler para listar reservas
  */
 export const listReservationsHandler = async (
-  req: Request<
-    {},
-    {},
-    {},
-    {
-      dateFrom?: string;
-      dateTo?: string;
-      dispatchOrderId?: string;
-      dispatchOrderUId?: string;
-      estado?: EstadoReserva;
-      page?: string;
-      productId?: string;
-      search?: string;
-    }
-  >,
+  req: Request,
   res: Response,
 ) => {
   const { organizationId } = getContext(req);
-  const {
-    page,
-    search,
-    estado,
-    dispatchOrderId,
-    dispatchOrderUId,
-    dateFrom,
-    dateTo,
-    productId,
-  } = req.query;
+  const query = listReservationsSchema.parse(req.query);
   const limit = 10;
 
   const { reservations, total } = await service.listReservations({
-    page: Number(page),
+    page: query.page,
     limit,
-    search,
-    estado,
-    dispatchOrderId: dispatchOrderId ? Number(dispatchOrderId) : undefined,
-    dispatchOrderUId: dispatchOrderUId ? Number(dispatchOrderUId) : undefined,
-    dateFrom: dateFrom ? new Date(dateFrom) : undefined,
-    dateTo: dateTo ? new Date(dateTo) : undefined,
-    productId: productId ? Number(productId) : undefined,
+    search: query.search,
+    estado: query.estado,
+    dispatchOrderId: query.dispatchOrderId,
+    dispatchOrderUId: query.dispatchOrderUId,
+    dateFrom: query.dateFrom,
+    dateTo: query.dateTo,
+    productId: query.productId,
     organizationId,
   });
 
   res.status(200).json({
     data: reservations,
     pagination: {
-      page: Number(page),
+      page: query.page,
       limit,
       totalItems: total,
       totalPages: Math.ceil(total / limit),

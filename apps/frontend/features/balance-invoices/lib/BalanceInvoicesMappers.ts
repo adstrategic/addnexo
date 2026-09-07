@@ -29,9 +29,10 @@ export function toHeaderFormValues(
   };
 }
 
-/** Map a single DB item → items form row */
+/** Map a single DB item → items form row. `FUId` is form-only row identity. */
 export function serverItemToFormItem(item: ServerBalanceInvoicesItem) {
   return {
+    FUId: item.FUId,
     FUInvcaruniId: item.FUInvcaruniId,
     FUVrUnitario: Number(item.FUVrUnitario),
   };
@@ -40,4 +41,17 @@ export function serverItemToFormItem(item: ServerBalanceInvoicesItem) {
 /** Map DB items array → items form rows */
 export function serverItemsToFormItems(items: ServerBalanceInvoicesItem[] | undefined) {
   return (items ?? []).map(serverItemToFormItem);
+}
+
+/**
+ * Header balance derived from the items, mirroring the server's
+ * `updateSaldosFacturaItem`, which sets `facturag.FGSaldo` from the item's
+ * `FUVrNeto`. Kept here so the optimistic patch and the server-confirm path in
+ * `useUpdateBalanceInvoiceItem` can never compute it differently.
+ */
+export function sumFacturauSaldo(items: ServerBalanceInvoicesItem[]): number {
+  return items.reduce(
+    (total, item) => total + Number(item.FUVrNeto ?? item.FUVrUnitario ?? 0),
+    0,
+  );
 }

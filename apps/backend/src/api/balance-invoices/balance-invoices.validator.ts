@@ -9,6 +9,26 @@ import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
+const BALANCE_AMOUNT_LIMIT = 9999999.99;
+
+/**
+ * Importe de una factura de saldo. Solo positivos.
+ *
+ * Se evaluo aceptar negativos para representar un credito a favor del cliente
+ * (un pago por encima del total), pero ese caso no puede llegar por aqui: tanto
+ * `updateSaldosFacturaItem` como `updateSaldosFactura` y `addSaldosFacturaItem`
+ * rechazan cualquier factura con `movCXC`, asi que el item queda congelado en
+ * cuanto existe un pago. Un saldo negativo derivado de pagos tendria que
+ * escribirse desde el flujo de CXC, no desde este endpoint.
+ *
+ * Debe mantenerse en sinergia con `saldosFacturaItemSchema.FUVrUnitario` del
+ * frontend (features/balance-invoices/schemas/BalanceInvoicesSchema.ts).
+ */
+const balanceAmountSchema = z
+  .number({ error: "Unit price is required" })
+  .positive("Balance must be greater than 0")
+  .max(BALANCE_AMOUNT_LIMIT, `Unit price cannot exceed ${BALANCE_AMOUNT_LIMIT}`);
+
 // Esquema para listado de facturas
 export const listSaldosFacturasSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
@@ -55,12 +75,7 @@ export const saldosFacturaItemSchema = z.object({
     })
     .positive("Quantity must be greater than 0")
     .max(999999, "Quantity cannot exceed 999999"),
-  FUVrUnitario: z
-    .number({
-      error: "Unit price is required",
-    })
-    .nonnegative("Unit price cannot be negative")
-    .max(9999999.99, "Unit price cannot exceed 9999999.99"),
+  FUVrUnitario: balanceAmountSchema,
   FUDescuento: z
     .number()
     .min(0, "Discount cannot be negative")
@@ -196,12 +211,7 @@ export const agregarSaldosFacturaItemSchema = z.object({
     })
     .int()
     .positive("Product is required"),
-  FUVrUnitario: z
-    .number({
-      error: "Unit price is required",
-    })
-    .positive("Unit price cannot be negative")
-    .max(9999999.99, "Unit price cannot exceed 9999999.99"),
+  FUVrUnitario: balanceAmountSchema,
   // TODO: Agregar validación para asegurar que el producto pertenezca al grupo 999
   // .refine(async (data) => {
   //   const producto = await prisma.invcaruni.findUnique({

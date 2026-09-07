@@ -16,14 +16,21 @@ import {
 
 const BASE_URL = "/balance-invoices";
 
+/**
+ * Backend handlers wrap their payload in a named key alongside `message`
+ * (`{ message, factura }`, `{ message, items }`). Unwrap it, tolerating a bare
+ * payload so this stays correct if a handler is ever flattened.
+ */
+function unwrap<K extends string>(data: unknown, key: K): unknown {
+  return (data as Record<K, unknown> | null)?.[key] ?? data;
+}
+
 function parseFactura(data: unknown): Factura {
   return balanceInvoiceResponseSchema.parse(data);
 }
 
 function parseFacturaItems(data: unknown): Factura["facturau"] {
-  // Items endpoints return { items: [...] }
-  const payload = (data as { items?: unknown }).items ?? data;
-  return balanceInvoiceItemResponseSchema.array().parse(payload);
+  return balanceInvoiceItemResponseSchema.array().parse(unwrap(data, "items"));
 }
 
 async function obtenerFacturas(params?: {
@@ -80,9 +87,7 @@ async function crearFacturaHeader(
 ): Promise<Factura> {
   try {
     const { data } = await apiClient.post(`${BASE_URL}/headers`, dto);
-    // Create endpoint returns { factura: ... }
-    const payload = (data as { factura?: unknown }).factura ?? data;
-    return parseFactura(payload);
+    return parseFactura(unwrap(data, "factura"));
   } catch (error) {
     handleApiError(error);
   }
@@ -94,7 +99,7 @@ async function actualizarFactura(
 ): Promise<Factura> {
   try {
     const { data } = await apiClient.put(`${BASE_URL}/${id}`, dto);
-    return parseFactura(data);
+    return parseFactura(unwrap(data, "factura"));
   } catch (error) {
     handleApiError(error);
   }
@@ -103,21 +108,6 @@ async function actualizarFactura(
 async function eliminarFactura(id: number): Promise<void> {
   try {
     await apiClient.delete(`${BASE_URL}/${id}`);
-  } catch (error) {
-    handleApiError(error);
-  }
-}
-
-async function agregarFacturaItem(
-  facturaId: number,
-  itemData: { FUInvcaruniId: number; FUVrUnitario: number },
-): Promise<Factura["facturau"]> {
-  try {
-    const { data } = await apiClient.post(
-      `${BASE_URL}/${facturaId}/items`,
-      itemData,
-    );
-    return parseFacturaItems(data);
   } catch (error) {
     handleApiError(error);
   }
@@ -134,17 +124,6 @@ async function actualizarFacturaItem(
       updateData,
     );
     return parseFacturaItems(data);
-  } catch (error) {
-    handleApiError(error);
-  }
-}
-
-async function eliminarFacturaItem(
-  facturaId: number,
-  itemId: number,
-): Promise<void> {
-  try {
-    await apiClient.delete(`${BASE_URL}/${facturaId}/items/${itemId}`);
   } catch (error) {
     handleApiError(error);
   }
@@ -176,9 +155,7 @@ export const facturaApi = {
   crearFacturaHeader,
   actualizarFactura,
   eliminarFactura,
-  agregarFacturaItem,
   actualizarFacturaItem,
-  eliminarFacturaItem,
   downloadFacturaPDF,
   /** @internal Exported for tests — prefer service methods */
   parseFactura,

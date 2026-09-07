@@ -1,10 +1,15 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useOptimisticMutation } from "@/hooks/useOptimisticMutation";
 import { facturaApi } from "../service/BalanceInvoicesService";
+import { sumFacturauSaldo } from "../lib/BalanceInvoicesMappers";
 import type {
   CreateBalanceInvoiceHeaderData,
   UpdateBalanceInvoiceData,
 } from "../schemas/BalanceInvoicesSchema";
-import type { EstadoFacturaValue } from "../schemas/BalanceInvoicesResponseSchema";
+import type {
+  EstadoFacturaValue,
+  Factura,
+} from "../schemas/BalanceInvoicesResponseSchema";
 
 const _all = ["saldos-facturas"] as const;
 
@@ -108,61 +113,66 @@ export function useCreateBalanceInvoiceHeader() {
   });
 }
 
-export function useAddBalanceInvoiceItem() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
-      facturaId,
-      itemData,
-    }: {
-      facturaId: number;
-      itemData: { FUInvcaruniId: number; FUVrUnitario: number };
-    }) => facturaApi.agregarFacturaItem(facturaId, itemData),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: balanceInvoiceKeys.detail(variables.facturaId),
-      });
-    },
-  });
-}
+type UpdateBalanceInvoiceItemVariables = {
+  facturaId: number;
+  itemId: number;
+  updateData: { FUVrUnitario: number };
+};
 
 export function useUpdateBalanceInvoiceItem() {
   const queryClient = useQueryClient();
 
-  return useMutation({
+  return useOptimisticMutation({
     mutationFn: ({
       facturaId,
       itemId,
       updateData,
-    }: {
-      facturaId: number;
-      itemId: number;
-      updateData: { FUVrUnitario?: number };
-    }) => facturaApi.actualizarFacturaItem(facturaId, itemId, updateData),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: balanceInvoiceKeys.detail(variables.facturaId),
-      });
+    }: UpdateBalanceInvoiceItemVariables) =>
+      facturaApi.actualizarFacturaItem(facturaId, itemId, updateData),
+    optimistic: [
+      {
+        queryKey: (vars) => balanceInvoiceKeys.detail(vars.facturaId),
+        apply: (previous, vars) => {
+          const prev = previous as Factura | undefined;
+          if (!prev?.facturau) return previous;
+          // The server writes FUVrNeto = FUVrBruto = FUVrUnitario, then derives
+          // FGSaldo from FUVrNeto (updateSaldosFacturaItem). Mirror that here so
+          // the Totals card stays live without a detail refetch.
+          const facturau = prev.facturau.map((item) =>
+            item.FUId === vars.itemId
+              ? {
+                  ...item,
+                  ...vars.updateData,
+                  FUVrNeto: vars.updateData.FUVrUnitario,
+                  FUVrBruto: vars.updateData.FUVrUnitario,
+                }
+              : item,
+          );
+          return { ...prev, facturau, FGSaldo: sumFacturauSaldo(facturau) };
+        },
+      },
+    ],
+    onSuccess: (data, vars) => {
+      queryClient.setQueryData(
+        balanceInvoiceKeys.detail(vars.facturaId),
+        (prev: Factura | undefined) => {
+          if (!prev) return prev;
+          // PUT /items/:itemId returns ONLY the updated item, not the full list —
+          // merge by FUId rather than replacing the array. Items in `data` absent
+          // from `prev` are deliberately not appended: an update cannot introduce
+          // a row, and appending would duplicate one if `prev` were stale.
+          const byId = new Map(data.map((item) => [item.FUId, item]));
+          const facturau = prev.facturau.map(
+            (item) => byId.get(item.FUId) ?? item,
+          );
+          return { ...prev, facturau, FGSaldo: sumFacturauSaldo(facturau) };
+        },
+      );
     },
+    // List only — detail is already patched; invalidating it would refetch and
+    // reseed the items form while the user is still typing.
+    invalidateKeys: () => [balanceInvoiceKeys.lists()],
+    // Field-level errors (toast + form.setError) are handled in the row catch.
   });
 }
 
-export function useDeleteBalanceInvoiceItem() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
-      facturaId,
-      itemId,
-    }: {
-      facturaId: number;
-      itemId: number;
-    }) => facturaApi.eliminarFacturaItem(facturaId, itemId),
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: balanceInvoiceKeys.detail(variables.facturaId),
-      });
-    },
-  });
-}

@@ -85,8 +85,10 @@ export function useDebouncedFieldUpdate<
     // Set new timeout for debounced update
     timeoutRef.current = setTimeout(() => {
       onUpdateRef.current(fieldName, valueToUpdate);
-      // Update ref to prevent re-triggering
-      lastServerValueRef.current = valueToUpdate;
+      // Do NOT advance lastServerValueRef here. It must only move when
+      // `serverValue` (the React Query cache) actually changes — i.e. after a
+      // successful optimistic confirm or a rollback. Advancing it on fire
+      // would suppress retry after a failed save of the same value.
     }, delayMs);
 
     // Cleanup on unmount or value change

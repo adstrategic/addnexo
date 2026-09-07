@@ -1,30 +1,16 @@
-import { useEffect } from "react";
-import {
-  useForm,
-  useFieldArray,
-  useWatch,
-  type Resolver,
-} from "react-hook-form";
+import { useEffect, useMemo } from "react";
+import { useForm, useFieldArray, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
-  saldosFacturaItemSchema,
-  type BalanceInvoiceItem,
+  balanceExceedsTotalMessage,
+  balanceInvoiceItemFormSchema,
 } from "../../schemas/BalanceInvoicesSchema";
 import type { Factura } from "../../schemas/BalanceInvoicesResponseSchema";
-import {
-  useAddBalanceInvoiceItem,
-  useUpdateBalanceInvoiceItem,
-  useDeleteBalanceInvoiceItem,
-  balanceInvoiceKeys,
-} from "../../hooks/useBalanceInvoices";
-import { useQueryClient } from "@tanstack/react-query";
 
 import { serverItemsToFormItems } from "../../lib/BalanceInvoicesMappers";
-import { toast } from "sonner";
 
 interface UseBalanceInvoicesItemsFormProps {
-  facturaId: number | null;
   dbItems?: Factura["facturau"]; // Items guardados en DB (de React Query)
   enabled?: boolean; // Solo habilitar cuando header esté creado
   FGValorTotal?: number; // Total amount from header form for validation
@@ -34,19 +20,25 @@ interface UseBalanceInvoicesItemsFormProps {
 const createItemsFormSchema = (FGValorTotal?: number) => {
   const baseSchema = z.object({
     items: z
-      .array(saldosFacturaItemSchema)
+      .array(balanceInvoiceItemFormSchema)
       .min(1, "At least one item is required")
       .max(1, "Manual invoices can only have 1 item"), // Para facturas manuales
   });
 
-  // Add validation that each item's FUVrUnitario is less than FGValorTotal
+  // Add validation that each item's FUVrUnitario is less than FGValorTotal.
+  // The rule itself lives in `balanceExceedsTotalMessage` because the row's
+  // autosave gate applies the same check before firing a save.
   if (FGValorTotal !== undefined && FGValorTotal !== null) {
     return baseSchema.superRefine((data, ctx) => {
       data.items.forEach((item, index) => {
-        if (item.FUVrUnitario > FGValorTotal) {
+        const message = balanceExceedsTotalMessage(
+          item.FUVrUnitario,
+          FGValorTotal,
+        );
+        if (message) {
           ctx.addIssue({
             code: "custom",
-            message: `Unit price must be less than or equal to total amount (${FGValorTotal})`,
+            message,
             path: ["items", index, "FUVrUnitario"],
           });
         }
@@ -60,25 +52,30 @@ const createItemsFormSchema = (FGValorTotal?: number) => {
 // Type will be inferred from the schema created by the factory
 export type ItemsFormData = {
   items: Array<{
+    /** Form-only row identity; present once the row is persisted. */
+    FUId?: number;
     FUInvcaruniId: number;
     FUVrUnitario: number;
   }>;
 };
 
 /**
- * Hook independiente para gestionar el formulario de items
- * Separado completamente del formulario del header
+ * Hook independiente para gestionar el formulario de items.
+ * Separado completamente del formulario del header.
+ *
+ * Solo posee el estado del formulario: cada fila guarda su propio campo
+ * (debounce + mutación optimista) desde `BalanceInvoiceItemRow`.
  */
 export function useBalanceInvoicesItemsForm({
-  facturaId,
   dbItems,
   enabled = true,
   FGValorTotal,
 }: UseBalanceInvoicesItemsFormProps) {
-  const queryClient = useQueryClient();
-
-  // Create schema with FGValorTotal validation (memoized)
-  const itemsFormSchema = createItemsFormSchema(FGValorTotal);
+  // Create schema with FGValorTotal validation
+  const itemsFormSchema = useMemo(
+    () => createItemsFormSchema(FGValorTotal),
+    [FGValorTotal],
+  );
 
   // Inicializar formulario INDEPENDIENTE
   const form = useForm<ItemsFormData>({
@@ -97,137 +94,57 @@ export function useBalanceInvoicesItemsForm({
   }, [FGValorTotal, form]);
 
   // Field array para items
-  const { fields, append, remove, replace } = useFieldArray({
+  const { fields, replace } = useFieldArray({
     control: form.control,
     name: "items",
   });
 
   // Sincronizar con items de DB cuando cambian
   useEffect(() => {
-    if (!enabled || !dbItems) {
-      // Si no hay items en DB, limpiar el formulario
-      if (!dbItems || dbItems.length === 0) {
-        replace([]);
-      }
+    if (!enabled) return;
+
+    const serverItems = dbItems ?? [];
+    const currentRows = form.getValues("items") ?? [];
+
+    if (serverItems.length === 0) {
+      // Guarded: an unconditional replace([]) would re-run on every dbItems
+      // identity change, even when the form is already empty.
+      if (currentRows.length > 0) replace([]);
       return;
     }
 
-    replace(serverItemsToFormItems(dbItems));
-  }, [dbItems, enabled, replace]);
-
-  // Mutations
-  const addItemMutation = useAddBalanceInvoiceItem();
-  const updateItemMutation = useUpdateBalanceInvoiceItem();
-  const deleteItemMutation = useDeleteBalanceInvoiceItem();
-
-  /**
-   * Handler para submit usando form.handleSubmit
-   * Retorna Promise para poder usar await en el caller
-   */
-  const submitHandler = async (mode: "add" | "update", itemId?: number) => {
-    if (!facturaId) {
-      toast.error("Error", {
-        description: "Invoice ID is required",
-      });
+    if (!currentRows.length) {
+      replace(serverItemsToFormItems(serverItems));
       return;
     }
 
-    await form.handleSubmit(
-      // onValid - callback async que se ejecuta si la validación pasa
-      async (data) => {
-        try {
-          // The schema enforces exactly one item; guard so TS narrows away undefined.
-          const firstItem = data.items[0];
-          if (!firstItem) return;
+    // Reseed only when the SET of persisted items changed. Pure value edits
+    // (per-field autosave) also update the detail cache, but rebuilding the
+    // field array on those would reset the row the user is actively editing and
+    // steal input focus. Value reconciliation is handled focus-aware in the row.
+    //
+    // Note: unlike dispatch-orders, there is no `merged` reconciliation step
+    // here. That feature preserves local draft rows (DOUId == null); balance
+    // invoices have no add-item UI and therefore no drafts, so a plain replace
+    // on genuine change is correct. Do not "restore parity" by adding one.
+    const serverIds = new Set(serverItems.map((item) => item.FUId));
+    const currentServerIds = currentRows
+      .map((row) => row.FUId)
+      .filter((id): id is number => id != null);
 
-          if (mode === "add") {
-            await addItemMutation.mutateAsync({
-              facturaId,
-              itemData: firstItem, // ✅ Ya parseado por Zod
-            });
+    const sameServerItemSet =
+      currentServerIds.length === serverIds.size &&
+      currentServerIds.every((id) => serverIds.has(id));
 
-            toast.success("Item added", {
-              description: "The item has been added to the invoice",
-            });
-          } else if (mode === "update" && itemId) {
-            await updateItemMutation.mutateAsync({
-              facturaId,
-              itemId,
-              updateData: {
-                FUVrUnitario: firstItem.FUVrUnitario, // ✅ Ya parseado, solo precio
-              },
-            });
+    if (sameServerItemSet) return;
 
-            toast.success("Item updated", {
-              description: "The item has been updated",
-            });
-          }
-        } catch (error: any) {
-          // Error de API
-          form.setError("items.0", {
-            type: "server",
-            message: error.message || `Failed to ${mode} item`,
-          });
-          toast.error(`Error ${mode === "add" ? "adding" : "updating"} item`, {
-            description: error.message || `Failed to ${mode} item`,
-          });
-        }
-      },
-    )();
-  };
-
-  /**
-   * Eliminar un item
-   */
-  const deleteItem = async (index: number, itemId?: number): Promise<void> => {
-    if (!facturaId) return;
-
-    if (itemId) {
-      // Item existe en DB, eliminarlo
-      try {
-        await deleteItemMutation.mutateAsync({
-          facturaId,
-          itemId,
-        });
-
-        // Invalidar query para refrescar items de DB
-        await queryClient.invalidateQueries({
-          queryKey: balanceInvoiceKeys.detail(facturaId),
-        });
-
-        toast.success("Item deleted", {
-          description: "The item has been removed from the invoice",
-        });
-      } catch (error: any) {
-        toast.error("Error deleting item", {
-          description: "Failed to delete item",
-        });
-      }
-    } else {
-      // Item solo está en form, solo removerlo
-      remove(index);
-    }
-  };
-
-  // Observar items para cálculo de totales
-  const watchedItems = useWatch({
-    control: form.control,
-    name: "items",
-  });
+    replace(serverItemsToFormItems(serverItems));
+  }, [dbItems, enabled, replace, form]);
 
   return {
     form,
     fields,
-    append,
-    remove,
-    submitHandler,
-    deleteItem,
-    watchedItems: watchedItems || [],
     errors: form.formState.errors,
     isValid: form.formState.isValid,
-    isSubmitting:
-      addItemMutation.isPending ||
-      updateItemMutation.isPending ||
-      deleteItemMutation.isPending,
   };
 }

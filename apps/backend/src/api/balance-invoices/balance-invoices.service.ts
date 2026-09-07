@@ -516,6 +516,14 @@ export const createSaldosFacturaHeader = async (
  * Agrega un item a una factura existente
  * Para facturas manuales: solo acepta 1 item del grupo 999, cantidad siempre es 1
  * No crea movimientos de inventario
+ *
+ * NOTA: el frontend de balance-invoices NO usa este endpoint. El unico item de
+ * la factura lo crea `createSaldosFacturaHeader` dentro de la misma transaccion
+ * que el header, y el formulario de items exige exactamente 1 item (min/max 1).
+ * Antes de conectarlo a una UI hay dos defectos que corregir: devuelve
+ * `mapFacturagToApi(factura)` (el objeto factura, ademas leido ANTES del create)
+ * en vez de la lista de items que el controller anuncia como `items`; y no
+ * recalcula FGSaldo — el bloque comentado mas abajo era ese recalculo.
  */
 export const addSaldosFacturaItem = async (
   facturaSequence: number,

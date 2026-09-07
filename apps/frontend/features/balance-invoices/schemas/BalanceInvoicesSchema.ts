@@ -11,23 +11,52 @@ export const saldosFacturaItemSchema = z.object({
     .int()
     .positive("Product is required"),
   // Note: FUCantidad is always 1 for manual invoices, not sent in request
+  //
+  // Positive only. Allowing negatives (to represent a credit in the customer's
+  // favour after an overpayment) was considered and rejected: the server freezes
+  // the item as soon as the invoice has any `movCXC`, so a payment-derived
+  // negative balance can never be written through this path anyway.
+  // Mirrored by `balanceAmountSchema` in the backend validator
+  // (apps/backend/src/api/balance-invoices/balance-invoices.validator.ts).
   FUVrUnitario: z
     .number({
       error: "Balance is required",
     })
-    .refine(
-      (val) =>
-        (val > 0 && val <= 9999999.99) || (val < 0 && val >= -9999999.99),
-      {
-        message: "Balance must be greater or less than 0",
-      },
-    ),
+    .positive("Balance must be greater than 0")
+    .max(9999999.99, "Balance cannot exceed 9999999.99"),
 });
 
 // Schema for updating saldos factura item
 export const updateBalanceInvoiceItemSchema = saldosFacturaItemSchema.omit({
   FUInvcaruniId: true,
 });
+
+/**
+ * Items-table row schema. `FUId` is form-only row identity — it lets the table
+ * resolve rows by server id instead of array position, and the items form tell
+ * a persisted row from a draft. It is never sent to the API, which is why it is
+ * added here rather than on `saldosFacturaItemSchema` (that one doubles as the
+ * `facturau` request DTO).
+ */
+export const balanceInvoiceItemFormSchema = saldosFacturaItemSchema.extend({
+  FUId: z.number().int().positive().optional(),
+});
+
+/**
+ * Cross-field rule: an item's balance cannot exceed the header total.
+ * Shared by the items-form resolver (which renders the error live under the
+ * input) and the autosave gate in the row, so the two can never disagree on
+ * the threshold or the message.
+ */
+export function balanceExceedsTotalMessage(
+  value: number,
+  FGValorTotal?: number | null,
+): string | null {
+  if (FGValorTotal === undefined || FGValorTotal === null) return null;
+  return value > FGValorTotal
+    ? `Unit price must be less than or equal to total amount (${FGValorTotal})`
+    : null;
+}
 
 // Base factura schema (matches server request DTO)
 const saldosFacturaBaseSchema = z.object({
@@ -85,13 +114,9 @@ const saldosFacturaBaseSchema = z.object({
   FGTelefono2: nullableOptional(
     z.string().regex(/^\+?[1-9]\d{1,14}$/, "Please enter a valid phone number"),
   ),
-  FGCorreo1: z
-    .string({ error: "Email 1 is required" })
-    .email("Email 1 must be a valid email"),
+  FGCorreo1: z.email("Email 1 must be a valid email"),
 
-  FGCorreo2: nullableOptional(
-    z.string().email("Email 2 must be a valid email"),
-  ),
+  FGCorreo2: nullableOptional(z.email("Email 2 must be a valid email")),
   FGDireccionEntrega: z
     .string()
     .max(100, "Delivery address must be 100 characters or less")

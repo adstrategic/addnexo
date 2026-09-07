@@ -20,7 +20,6 @@ export function BalanceInvoicesItemSection({
   FGValorTotal,
 }: BalanceInvoicesItemSectionProps) {
   const itemsForm = useBalanceInvoicesItemsForm({
-    facturaId,
     dbItems,
     enabled,
     FGValorTotal,
@@ -37,7 +36,6 @@ export function BalanceInvoicesItemSection({
             facturaId={facturaId}
             fields={itemsForm.fields}
             dbItems={dbItems}
-            submitHandler={itemsForm.submitHandler}
             FGValorTotal={FGValorTotal}
           />
         </CardContent>

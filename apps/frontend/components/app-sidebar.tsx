@@ -177,11 +177,7 @@ const sidebarConfig: SidebarGroupConfig[] = [
     label: "Liquidations",
     icon: Calculator,
     color: "text-cyan-400",
-    items: [
-      { path: "/cost-types", label: "Costs Type", icon: SwatchBook },
-      { path: "/cost-per-order", label: "Cost per Order", icon: TicketPercent },
-      { path: "/liquidations", label: "Liquidations", icon: Calculator },
-    ],
+    items: [{ path: "/liquidations", label: "Liquidations", icon: Calculator }],
   },
   {
     key: "organization",

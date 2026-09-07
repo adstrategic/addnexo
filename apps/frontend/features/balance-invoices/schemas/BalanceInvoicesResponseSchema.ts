@@ -46,6 +46,9 @@ export const balanceInvoiceItemResponseSchema = z
     FUCantidad: z.number(),
     FUVrUnitario: z.union([z.number(), z.string()]).transform(Number),
     FUVrBruto: z.union([z.number(), z.string()]).transform(Number).optional(),
+    // Declared (not just passed through by .loose()) so the item-update
+    // confirm path can read it type-safely: the server derives FGSaldo from it.
+    FUVrNeto: z.union([z.number(), z.string()]).transform(Number).optional(),
     FUDescuento: z.union([z.number(), z.string()]).transform(Number).optional(),
     FUDetalle: z.string().optional(),
     invcaruni: invcaruniRelationSchema,

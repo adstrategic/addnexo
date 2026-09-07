@@ -11,13 +11,12 @@ import {
 import type { ServerBalanceInvoicesItem } from "../../schemas/BalanceInvoicesResponseSchema";
 import { BalanceInvoiceItemRow } from "./BalanceInvoicesItemRow";
 import type { ItemsFormData } from "../hooks/useBalanceInvoicesItemsForm";
-import type { FieldArrayWithId } from "react-hook-form";
+import { useFormContext, useWatch, type FieldArrayWithId } from "react-hook-form";
 
 interface BalanceInvoicesItemsTableProps {
   facturaId: number | null;
   fields: FieldArrayWithId<ItemsFormData, "items", "id">[];
   dbItems?: ServerBalanceInvoicesItem[];
-  submitHandler: (mode: "add" | "update", itemId?: number) => Promise<void>;
   FGValorTotal?: number;
 }
 
@@ -25,9 +24,11 @@ export function BalanceInvoicesItemsTable({
   facturaId,
   fields,
   dbItems,
-  submitHandler,
   FGValorTotal,
 }: BalanceInvoicesItemsTableProps) {
+  const { control } = useFormContext<ItemsFormData>();
+  const formItems = useWatch({ control, name: "items" });
+
   return (
     <Table>
       <TableHeader>
@@ -48,17 +49,31 @@ export function BalanceInvoicesItemsTable({
             </TableCell>
           </TableRow>
         ) : (
-          fields.map((field, index) => (
-            <BalanceInvoiceItemRow
-              key={field.id}
-              index={index}
-              field={field}
-              facturaId={facturaId}
-              dbItem={dbItems?.[index]}
-              submitHandler={submitHandler}
-              FGValorTotal={FGValorTotal}
-            />
-          ))
+          fields.map((field, index) => {
+            // Resolve by FUId, not array position, so a row can never autosave
+            // into a different item's id if form and server order diverge.
+            const formRow = formItems?.[index];
+            const existingItem =
+              formRow?.FUId != null
+                ? dbItems?.find((item) => item.FUId === formRow.FUId)
+                : undefined;
+            // useFieldArray regenerates `field.id` on every replace(); keying on
+            // the server id keeps persisted rows mounted across a reseed.
+            const stableKey = existingItem?.FUId
+              ? `item-${existingItem.FUId}`
+              : field.id;
+
+            return (
+              <BalanceInvoiceItemRow
+                key={stableKey}
+                index={index}
+                field={field}
+                facturaId={facturaId}
+                existingItem={existingItem}
+                FGValorTotal={FGValorTotal}
+              />
+            );
+          })
         )}
       </TableBody>
     </Table>

@@ -21,6 +21,7 @@ import { ProductoSelector } from "@/components/shared/selectors/ProductoSelector
 import { LotSelector } from "@/components/shared/selectors/LotSelector";
 import { useFirstAlmacen } from "../../hooks/useFirstAlmacen";
 import { useCostoPromedio } from "@/features/movements/hooks/useCostoPromedio";
+import { useLotesDisponibles } from "@/features/movements/hooks/useLotesDisponibles";
 import { useDebouncedFieldUpdate } from "../hooks/useDebouncedFieldUpdate";
 import {
   useAddDispatchOrderItem,
@@ -163,6 +164,27 @@ export function DispatchOrderItemRow({
     almacenId: almacenId,
   });
 
+  // Remaining stock in this row's lot, for the read-only lot cell. The endpoint
+  // already nets out ACTIVE reservations (including this row's own), so the
+  // figure reads as "still free to take", and a fully-reserved lot drops out of
+  // the list entirely — hence the 0 fallback once the query has resolved.
+  const { data: lotesDelProducto, isLoading: loadingLotes } =
+    useLotesDisponibles({
+      productoId: existingItem?.DOUInvcaruniId,
+      almacenId,
+      enabled: !!existingItem?.DOULote && !!existingItem?.DOUInvcaruniId,
+    });
+
+  const loteDisponibleQty = (() => {
+    if (!existingItem?.DOULote || loadingLotes || !lotesDelProducto) return null;
+    const match = lotesDelProducto.find(
+      (l) =>
+        String(l.KLLote) === String(existingItem.DOULote) &&
+        l.KLNroDocumento === existingItem.DOUNroDocumento,
+    );
+    return match ? Number(match.KLExistenciaFin) : 0;
+  })();
+
   // Validate price on initial load and when values change
   useEffect(() => {
     if (!itemExistsInDb || !existingItem) return;
@@ -183,7 +205,7 @@ export function DispatchOrderItemRow({
     // Check if price < average cost - Set warning
     if (costoPromedio > 0 && currentPrice > 0 && currentPrice < costoPromedio) {
       setPriceWarning(
-        `Unit price is less than average cost (${costoPromedio})`,
+        `Unit price is less than average cost (${costoPromedio.toFixed(2)})`,
       );
     } else {
       setPriceWarning(null);
@@ -737,9 +759,20 @@ export function DispatchOrderItemRow({
           />
         ) : itemExistsInDb ? (
           <div className="text-sm text-muted-foreground">
-            {existingItem?.DOULote
-              ? `Lot ${existingItem.DOULote}${existingItem.DOUNroDocumento ? ` (Doc: ${existingItem.DOUNroDocumento})` : ""}`
-              : "-"}
+            {existingItem?.DOULote ? (
+              <>
+                <div>
+                  {`Lot ${existingItem.DOULote}${existingItem.DOUNroDocumento ? ` (Doc: ${existingItem.DOUNroDocumento})` : ""}`}
+                </div>
+                {loteDisponibleQty !== null && (
+                  <div className="text-xs">
+                    Available: {loteDisponibleQty.toFixed(2)}
+                  </div>
+                )}
+              </>
+            ) : (
+              "-"
+            )}
           </div>
         ) : (
           <div className="text-sm text-muted-foreground">-</div>
@@ -845,7 +878,6 @@ export function DispatchOrderItemRow({
                 {priceWarning && (
                   <p className="text-sm font-medium text-amber-600 dark:text-amber-500 mt-1">
                     ⚠️ {priceWarning}
-                    {costoPromedio > 0 ? ` (${costoPromedio.toFixed(2)})` : ""}
                   </p>
                 )}
                 {fieldState.invalid && (

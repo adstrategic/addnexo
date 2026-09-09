@@ -106,9 +106,18 @@ export function LotSelector({
               type="button"
               disabled={isDisabled}
             >
-              {selectedLote
-                ? `Lot ${selectedLote.KLLote} (Doc: ${selectedLote.KLNroDocumento})`
-                : "Select lot..."}
+              {selectedLote ? (
+                <span className="flex flex-col items-start">
+                  <span>
+                    {`Lot ${selectedLote.KLLote} (Doc: ${selectedLote.KLNroDocumento})`}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    Available: {Number(selectedLote.KLExistenciaFin).toFixed(2)}
+                  </span>
+                </span>
+              ) : (
+                "Select lot..."
+              )}
               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
             </Button>
           </FieldContent>

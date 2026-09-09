@@ -25,6 +25,9 @@ export const movementsKeys = {
     [...movementsKeys.all, "productos", search ?? ""] as const,
   ciudades: (query: string) =>
     [...movementsKeys.all, "ciudades", query] as const,
+  /** Prefix key — invalidate to refresh lot availability for every product/almacen. */
+  lotesDisponiblesAll: () =>
+    [...movementsKeys.all, "lotes-disponibles"] as const,
   lotesDisponibles: (
     productoId?: number,
     almacenId?: number,

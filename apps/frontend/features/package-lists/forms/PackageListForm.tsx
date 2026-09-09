@@ -81,15 +81,19 @@ function PackageListFormContent({
 }) {
   const router = useRouter();
 
-  // Bound the reception-date picker to the active accounting period, and never
-  // earlier than the purchase order itself: goods cannot arrive before the
-  // order was placed. Mirrors the check in registrarPackageList.
+  // Bound the reception-date picker to
+  //   max(PO issue date, first day of period) .. min(today, last day),
+  // mirroring assertReceptionDateAllowed in package-list.dates.ts. Goods cannot
+  // arrive before they were ordered, nor tomorrow; the active period frames the
+  // whole window because that is where the kardex entries are filed.
   const { mes, ano } = usePeriod();
   const purchaseOrderDate = po.POGFechaEmision ?? po.POGFechaCreado;
   const periodoBounds = useMemo(() => {
     const year = ano >= 100 ? ano : 2000 + ano;
     const monthIdx = mes - 1;
     const periodoInicio = new Date(year, monthIdx, 1);
+    const periodoFin = new Date(year, mes, 0);
+    const hoy = toDateOnly(new Date());
     const poDate = toDateOnly(
       purchaseOrderDate instanceof Date
         ? purchaseOrderDate
@@ -98,11 +102,13 @@ function PackageListFormContent({
           : new Date(purchaseOrderDate),
     );
     const fromDate = poDate > periodoInicio ? poDate : periodoInicio;
-    return {
-      fromDate,
-      toDate: new Date(year, mes, 0),
-      defaultMonth: fromDate,
-    };
+    const toDate = hoy < periodoFin ? hoy : periodoFin;
+    // Today when today is inside the window, otherwise its nearest edge — the
+    // period's last day whenever the active period is already in the past. A
+    // raw `new Date()` seeds a value the picker cannot even display as soon as
+    // the active period stops being the current month.
+    const defaultValue = hoy > toDate ? toDate : hoy < fromDate ? fromDate : hoy;
+    return { fromDate, toDate, defaultValue, defaultMonth: defaultValue };
   }, [mes, ano, purchaseOrderDate]);
 
   // Cumulative quantity already received per PO line across prior package lists.
@@ -169,7 +175,7 @@ function PackageListFormContent({
     ) as Resolver<PackageListFormData>,
     defaultValues: {
       PLGNro: "",
-      PLGFechaRecepcion: toDateParam(new Date()),
+      PLGFechaRecepcion: toDateParam(periodoBounds.defaultValue),
       PLGObservaciones: "",
       lineas: defaultLines,
     },

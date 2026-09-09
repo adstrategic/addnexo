@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { purchaseOrderKeys } from "@/features/purchase-orders/hooks/usePurchaseOrders";
+import { movementsKeys } from "@/features/movements/services/movements.services";
 import {
   packageListsService,
   type RegisterPackageListData,
@@ -44,7 +45,9 @@ export function usePackageList(secuencia: number, enabled = true) {
 /**
  * Registers a package list (reception) against an issued MAIN purchase order.
  * Receiving goods changes the PO detail (arrived/remaining) and the list's
- * invoice/status cells, so both purchase-order caches are invalidated.
+ * invoice/status cells, so both purchase-order caches are invalidated. The
+ * reception also creates one inventory entry movement per line, so the
+ * movements lists are invalidated too.
  */
 export function useRegisterPackageList(
   setError?: UseFormSetError<PackageListFormData>,
@@ -67,6 +70,7 @@ export function useRegisterPackageList(
       queryClient.invalidateQueries({
         queryKey: packageListKeys.byPurchaseOrder(variables.secuencia),
       });
+      queryClient.invalidateQueries({ queryKey: movementsKeys.lists() });
       toast.success(
         `Package list #${packageList.PLGNro} registered — inventory received and costed, pending invoice`,
       );

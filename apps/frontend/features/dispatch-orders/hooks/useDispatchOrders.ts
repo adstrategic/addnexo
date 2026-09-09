@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { useOptimisticMutation } from "@/hooks/useOptimisticMutation";
 import { invoiceKeys } from "@/features/invoices/services/invoices.api";
+import { movementsKeys } from "@/features/movements/services/movements.services";
 import { dispatchOrdersService } from "../service/dispatch-orders.service";
 import type {
   DispatchOrderResponse,
@@ -151,6 +152,11 @@ export function useAddDispatchOrderItem() {
       queryClient.invalidateQueries({
         queryKey: dispatchOrderKeys.detail(variables.secuencia),
       });
+      // Items consume/reserve lot stock, so the "Available" figure shown in the
+      // lot column is now stale.
+      queryClient.invalidateQueries({
+        queryKey: movementsKeys.lotesDisponiblesAll(),
+      });
     },
     onError: (err) => handleMutationError(err),
   });
@@ -199,9 +205,13 @@ export function useUpdateDispatchOrderItem() {
         },
       );
     },
-    // List only — detail is already patched; invalidating it would refetch and
-    // reseed the items form while the user is still typing.
-    invalidateKeys: () => [dispatchOrderKeys.lists()],
+    // Detail is deliberately absent — it is already patched, and invalidating it
+    // would refetch and reseed the items form while the user is still typing.
+    // Lot availability is a separate query, so refreshing it steals no focus.
+    invalidateKeys: () => [
+      dispatchOrderKeys.lists(),
+      movementsKeys.lotesDisponiblesAll(),
+    ],
     // Field-level errors (toast + form.setError) are handled in the row catch.
   });
 }
@@ -222,6 +232,10 @@ export function useDeleteDispatchOrderItem() {
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: dispatchOrderKeys.detail(variables.secuencia),
+      });
+      // Removing an item releases its lot stock/reservation.
+      queryClient.invalidateQueries({
+        queryKey: movementsKeys.lotesDisponiblesAll(),
       });
     },
     onError: (err) => handleMutationError(err),

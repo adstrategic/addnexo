@@ -2,13 +2,12 @@ import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { mapDecimalFields } from "../../lib/mappers.js";
 import { mapCatalogoGastoToApi } from "../catalogo-gastos/catalogo-gastos.mapper.js";
 import { mapInvcaruniToApi } from "../dispatch-order/dispatch-order.mapper.js";
+import { mapPackageListGToApi } from "../package-list/package-list.mapper.js";
 
 const PURCHASE_ORDER_U_DECIMAL_FIELDS = [
   "POUCantidad",
   "POUValorUnitario",
 ] as const;
-
-const PACKAGE_LIST_U_DECIMAL_FIELDS = ["PLUCantidad"] as const;
 
 const PAYABLE_INVOICE_G_DECIMAL_FIELDS = [
   "PIGSaldo",
@@ -47,17 +46,8 @@ export function mapPurchaseOrderUListToApi<T extends PurchaseOrderULike>(
 
 type PackageListLike = Record<string, unknown> & {
   packageListU?: Record<string, unknown>[];
+  PLGFechaRecepcion?: Date | string | null;
 };
-
-function mapPackageListShallow<T extends PackageListLike>(pl: T): T {
-  if (!Array.isArray(pl.packageListU)) return pl;
-  return {
-    ...pl,
-    packageListU: pl.packageListU.map((item) =>
-      mapDecimalFields(item, PACKAGE_LIST_U_DECIMAL_FIELDS),
-    ),
-  };
-}
 
 type PurchaseOrderGLike = Record<string, unknown> & {
   children?: PurchaseOrderGLike[];
@@ -89,7 +79,10 @@ export function mapPurchaseOrderGToApi<T extends PurchaseOrderGLike>(
     mapped.children = mapped.children.map(mapPurchaseOrderGToApi);
   }
   if (Array.isArray(mapped.packageLists)) {
-    mapped.packageLists = mapped.packageLists.map(mapPackageListShallow);
+    // Delegate to the package-list mapper so nested receptions get the same
+    // treatment as on their own endpoints: Decimal lines AND the
+    // `PLGFechaRecepcion` calendar day serialized as `YYYY-MM-DD`.
+    mapped.packageLists = mapped.packageLists.map(mapPackageListGToApi);
   }
   if (Array.isArray(mapped.payableInvoices)) {
     mapped.payableInvoices = mapped.payableInvoices.map((inv) =>

@@ -15,10 +15,11 @@ import {
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import {
-  assertMovementDateInPeriod,
   crearMovimientoConTx,
+  validarMesCerrado,
 } from "../movkar/movkar.service.js";
 import { type Period } from "../period/period.service.js";
+import { assertReceptionDateAllowed } from "./package-list.dates.js";
 import {
   mapPackageListGListToApi,
   mapPackageListGToApi,
@@ -183,14 +184,28 @@ export const registerPackageList = async (
         );
       }
 
-      // 2. The entries land in the ACTIVE period regardless of MVFecha, so a
-      //    reception dated outside it would file a June movement under July and
-      //    sort at an extreme of the replay. Reject rather than clamp:
-      //    PLGFechaRecepcion is transcribed from a physical document, and
-      //    silently rewriting it would make the kardex disagree with the paper.
-      //    (Contrast CostVariance.CVFecha, which IS clamped — that value is an
-      //    internal replay-ordering key with no business meaning.)
-      assertMovementDateInPeriod(data.PLGFechaRecepcion, period);
+      // 2. The reception date must fall in
+      //      max(PO issue date, first day of period) .. min(today, last day),
+      //    and the period has to still be open.
+      //
+      //    crearMovimientoConTx checks the closed month too, but only at step 7
+      //    — after the header write. Checking here means a closed period fails
+      //    on its own message instead of surfacing from deep inside the kardex.
+      //
+      //    The entries land in the ACTIVE period regardless of MVFecha, which is
+      //    why the period frames the window at all: a reception dated outside it
+      //    would file a June movement under July and sort at an extreme of the
+      //    replay. Reject rather than clamp: PLGFechaRecepcion is transcribed
+      //    from a physical document, and silently rewriting it would make the
+      //    kardex disagree with the paper. (Contrast CostVariance.CVFecha, which
+      //    IS clamped — an internal replay key with no business meaning.)
+      await validarMesCerrado(organizationId, period.mes, period.ano);
+      assertReceptionDateAllowed({
+        fechaRecepcion: data.PLGFechaRecepcion,
+        period,
+        poFechaCreado: purchaseOrder.POGFechaCreado,
+        poFechaEmision: purchaseOrder.POGFechaEmision,
+      });
 
       // 3. Validate every line maps to a product line of this purchase order.
       //    Deliberately NOT validated: over-receiving vs POUCantidad (the

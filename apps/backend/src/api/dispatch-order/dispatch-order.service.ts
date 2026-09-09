@@ -2132,7 +2132,7 @@ export const updateDispatchOrderItem = async (
       if (costoPromedio > 0 && nuevoPrecioUnitario < costoPromedio) {
         warnings.push({
           field: "DOUVrUnitario",
-          message: `Unit price is less than average cost (${costoPromedio})`,
+          message: `Unit price is less than average cost (${costoPromedio.toFixed(2)})`,
           type: "price_below_cost",
         });
       }
@@ -2332,20 +2332,11 @@ export const updateDispatchOrderItem = async (
           updateWeightSnapshots: true,
         });
 
-        // Retornar el item actualizado y los adicionales creados
-        const itemsResultado = todosLosItems.filter(
-          (item) =>
-            item.DOUId === itemId ||
-            (item.DOUInvcaruniId === itemActual.DOUInvcaruniId &&
-              lotesAdicionales.some(
-                (l) =>
-                  l.lote === item.DOULote &&
-                  l.nroDocumento === item.DOUNroDocumento,
-              )),
-        );
-
+        // Return EVERY item of the order, not just the touched row and its new
+        // FIFO siblings. The client replaces its cached item list with this
+        // payload, so a partial list makes the untouched rows disappear.
         return {
-          items: mapDispatchOrderUListToApi(itemsResultado),
+          items: mapDispatchOrderUListToApi(todosLosItems),
           warnings: warnings.length > 0 ? warnings : undefined,
         };
       } else {
@@ -2427,15 +2418,18 @@ export const updateDispatchOrderItem = async (
           }
         }
 
-        await recalculateDispatchOrderTotals(tx, {
+        const todosLosItems = await recalculateDispatchOrderTotals(tx, {
           dispatchOrderGId: dispatchOrder.DOGId,
           dispatchOrderNro: dispatchOrder.DOGNro,
           organizationId,
           updateWeightSnapshots: true,
         });
 
+        // Full list — see note above: the client replaces its item cache with
+        // this payload. It is also fresher than `itemActualizado`, which was
+        // read before the weight snapshots were written.
         return {
-          items: mapDispatchOrderUListToApi([itemActualizado]),
+          items: mapDispatchOrderUListToApi(todosLosItems),
           warnings: warnings.length > 0 ? warnings : undefined,
         };
       }
@@ -2652,15 +2646,17 @@ export const updateDispatchOrderItem = async (
         }
       }
 
-      await recalculateDispatchOrderTotals(tx, {
+      const todosLosItems = await recalculateDispatchOrderTotals(tx, {
         dispatchOrderGId: dispatchOrder.DOGId,
         dispatchOrderNro: dispatchOrder.DOGNro,
         organizationId,
         updateWeightSnapshots: true,
       });
 
+      // Full list — see note above: the client replaces its item cache with
+      // this payload.
       return {
-        items: mapDispatchOrderUListToApi([itemActualizado]),
+        items: mapDispatchOrderUListToApi(todosLosItems),
         warnings: warnings.length > 0 ? warnings : undefined,
       };
     }

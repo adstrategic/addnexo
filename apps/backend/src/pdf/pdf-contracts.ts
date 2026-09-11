@@ -114,6 +114,8 @@ export interface LiquidationPdfPayload {
   }[];
   expensesSubtotal: number;
   grandTotal: number;
+  /** Prints the "estimated cost" caveat under the inventory subtotal. */
+  inventoryCostIsEstimated: boolean;
   inventorySubtotal: number;
   notes: null | string;
   purchaseOrderNumber: string;

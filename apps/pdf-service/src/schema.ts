@@ -160,6 +160,8 @@ export const liquidationPdfPayloadSchema = z.object({
   ),
   expensesSubtotal: z.number(),
   grandTotal: z.number(),
+  // Prints the "estimated cost" caveat under the inventory subtotal.
+  inventoryCostIsEstimated: z.boolean(),
   inventorySubtotal: z.number(),
   notes: z.string().nullable(),
   purchaseOrderNumber: z.string(),

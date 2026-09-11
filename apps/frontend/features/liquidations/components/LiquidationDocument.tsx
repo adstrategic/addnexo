@@ -1,7 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Download, FileText, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Download,
+  FileText,
+  Loader2,
+  TriangleAlert,
+} from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -70,6 +77,20 @@ export function LiquidationDocument({ secuencia }: Props) {
           </Button>
         </div>
       </div>
+
+      {liquidation?.inventoryCostIsEstimated && (
+        // The goods are costed on arrival at the PO's negotiated price, so the
+        // inventory subtotal is a real figure even with no invoice registered —
+        // just not the final one. The PDF prints the same caveat.
+        <Alert>
+          <TriangleAlert />
+          <AlertDescription>
+            Estimated cost: some receptions on this lot have no payable invoice
+            yet, so their inventory is valued at the price it entered at.
+            Register the payable invoices for the final cost.
+          </AlertDescription>
+        </Alert>
+      )}
 
       <Card className="flex-1 min-h-0">
         <CardContent className="h-full p-0">

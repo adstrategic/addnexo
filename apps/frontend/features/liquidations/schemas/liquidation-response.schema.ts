@@ -28,6 +28,11 @@ export const serverLiquidationSchema = z.object({
   expensesSubtotal: z.number(),
   /** totalSales − totalExpenses. */
   grandTotal: z.number(),
+  /**
+   * True when part of `inventorySubtotal` is the price the goods entered
+   * inventory at, because a reception has no payable invoice yet.
+   */
+  inventoryCostIsEstimated: z.boolean(),
   inventorySubtotal: z.number(),
   notes: z.string().nullable(),
   /** User-facing document number (POGNro), not the URL sequence. */

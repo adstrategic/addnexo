@@ -15,7 +15,6 @@ import type {
   CrearDispatchOrderHeaderDto,
   DispatchOrderItemDto,
   EmitirDispatchOrderDto,
-  ListDispatchOrdersQuery,
 } from "./dispatch-order.validator.js";
 
 import {
@@ -560,45 +559,6 @@ const obtenerTipoMovimientoAnulacion = async (
 };
 
 // ===== HELPER FUNCTIONS PARA RESERVAS =====
-
-/**
- * Obtiene el KardexLoteId a partir del número de lote
- */
-async function getKardexLoteIdByLoteNumber(
-  lote: string,
-  invcaruniId: number,
-  almacenId: number,
-  organizationId: string,
-  tx: Prisma.TransactionClient,
-): Promise<number> {
-  // 1. Buscar kardex
-  const kardex = await tx.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-    },
-  });
-
-  if (!kardex) {
-    throw new EntityNotFoundError("Kardex not found");
-  }
-
-  // 2. Buscar kardexLote por lote number
-  const kardexLote = await tx.kardexLote.findFirst({
-    where: {
-      KLKardexId: kardex.KId,
-      KLLote: lote,
-      KLOrganizationId: organizationId,
-    },
-  });
-
-  if (!kardexLote) {
-    throw new EntityNotFoundError(`KardexLote not found for lot ${lote}`);
-  }
-
-  return kardexLote.KLId;
-}
 
 /**
  * Obtiene el KardexLoteId a partir del número de lote y número de documento.

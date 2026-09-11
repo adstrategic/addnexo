@@ -79,6 +79,16 @@ export function buildLiquidationHtml(payload: LiquidationPdfPayload): string {
   const grandTotalClass =
     payload.grandTotal < 0 ? "amount negative" : "amount";
 
+  // Receptions with no supplier invoice yet are valued at the price the goods
+  // entered inventory at, so the subtotal is a real figure but not the final
+  // one. Saying so on the document keeps it from being read as invoiced cost.
+  const estimatedInventoryRow = payload.inventoryCostIsEstimated
+    ? `
+          <tr>
+            <td class="estimate-note" colspan="2">Estimated cost — valued at the price the inventory entered at. Register the payable invoices for the final cost.</td>
+          </tr>`
+    : "";
+
   const notes = payload.notes?.trim()
     ? ` ${escapeHtml(payload.notes.trim())}`
     : "";
@@ -190,6 +200,12 @@ export function buildLiquidationHtml(payload: LiquidationPdfPayload): string {
         color: #666;
         font-style: italic;
       }
+      .estimate-note {
+        background: #fff8e1;
+        color: #7a5200;
+        font-size: 11px;
+        font-style: italic;
+      }
       .notes {
         min-height: 50px;
       }
@@ -227,7 +243,7 @@ export function buildLiquidationHtml(payload: LiquidationPdfPayload): string {
           <tr class="subtotal-row">
             <td>Subtotal Inventory</td>
             <td class="amount">${formatCurrency(payload.inventorySubtotal)}</td>
-          </tr>
+          </tr>${estimatedInventoryRow}
           ${expenseRows}
           <tr class="subtotal-row">
             <td>Subtotal Expenses</td>

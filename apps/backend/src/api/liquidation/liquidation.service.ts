@@ -17,6 +17,7 @@ import { toApiNumber } from "../../lib/mappers.js";
 import { getPayableInvoicesByPurchaseOrder } from "../payable-invoice/payable-invoice.service.js";
 import {
   computeBoxesLeftToArrive,
+  computeUninvoicedReceptionCost,
   type PayableNoteTotals,
   round2,
   sumNotesByInvoice,
@@ -48,6 +49,13 @@ export interface LiquidationData {
   expensesSubtotal: number;
   /** Total sales - total expenses. */
   grandTotal: number;
+  /**
+   * True when some of `inventorySubtotal` is the price the goods entered
+   * inventory at rather than an invoiced amount, because at least one
+   * reception has no supplier invoice yet. The figure is a valid estimate;
+   * registering the payable invoices is what makes it final.
+   */
+  inventoryCostIsEstimated: boolean;
   inventorySubtotal: number;
   /** Free-text liquidation notes stored on the purchase order; null when none. */
   notes: null | string;
@@ -75,9 +83,16 @@ const liquidationOrderSelect = {
   packageLists: {
     select: {
       packageListU: {
-        select: { PLUCantidad: true, PLUPurchaseOrderUId: true },
+        select: {
+          PLUCantidad: true,
+          // The entry movement carries the cost the goods came in at, which is
+          // what values a reception that has no supplier invoice yet.
+          PLUMovkarId: true,
+          PLUPurchaseOrderUId: true,
+        },
       },
       PLGFechaRecepcion: true,
+      PLGPayableInvoiceId: true,
     },
     // arrivalDate is the first reception, so the ordering is load-bearing.
     orderBy: { PLGFechaRecepcion: "asc" as const },
@@ -87,7 +102,9 @@ const liquidationOrderSelect = {
   POGNro: true,
   POGOrgSecuencia: true,
   POGTipo: true,
-  purchaseOrderU: { select: { POUCantidad: true, POUId: true } },
+  purchaseOrderU: {
+    select: { POUCantidad: true, POUId: true, POUValorUnitario: true },
+  },
 } satisfies Prisma.PurchaseOrderGSelect;
 
 /**
@@ -201,6 +218,32 @@ const loadPayableNotesByInvoice = async (
   return sumNotesByInvoice(movements);
 };
 
+/**
+ * The cost each reception entry movement currently carries
+ * (`Movkar.MVCostoUltimo`), keyed by movement id.
+ *
+ * Read in one batched query rather than through an include, because
+ * `PackageListU.PLUMovkarId` is a plain column and not a relation.
+ */
+const loadEntryCostsByMovement = async (
+  movementIds: number[],
+  organizationId: string,
+): Promise<Map<number, number>> => {
+  if (movementIds.length === 0) return new Map<number, number>();
+
+  const movements = await prisma.movkar.findMany({
+    where: { MVId: { in: movementIds }, MVOrganizationId: organizationId },
+    select: { MVCostoUltimo: true, MVId: true },
+  });
+
+  return new Map(
+    movements.map((movement) => [
+      movement.MVId,
+      toApiNumber(movement.MVCostoUltimo),
+    ]),
+  );
+};
+
 /** Invoices booked against the SECONDARY orders hanging off a MAIN order. */
 const loadSecondaryExpenseInvoices = async (
   purchaseOrderId: number,
@@ -308,17 +351,40 @@ export const getLiquidationBySecuencia = async (
     (invoice) => invoice.PIGEstado !== EstadoPayableInvoice.VOIDED,
   );
 
-  // Notes for both invoice sets in a single ledger read.
-  const notesByInvoice = await loadPayableNotesByInvoice(
-    [...inventoryInvoices, ...secondaryInvoices].map(
-      (invoice) => invoice.PIGId,
-    ),
-    organizationId,
+  // Receptions no live invoice covers yet. A package list pointing at a voided
+  // invoice counts as uncovered too: that invoice is excluded from the totals
+  // above, so its goods would otherwise drop out of the liquidation entirely.
+  const liveInvoiceIds = new Set(
+    inventoryInvoices.map((invoice) => invoice.PIGId),
   );
+  const uninvoicedPackageLists = purchaseOrder.packageLists.filter(
+    (packageList) =>
+      packageList.PLGPayableInvoiceId == null ||
+      !liveInvoiceIds.has(packageList.PLGPayableInvoiceId),
+  );
+  const uninvoicedLines = uninvoicedPackageLists.flatMap(
+    (packageList) => packageList.packageListU,
+  );
+
+  const [notesByInvoice, entryCostByMovement] = await Promise.all([
+    // Notes for both invoice sets in a single ledger read.
+    loadPayableNotesByInvoice(
+      [...inventoryInvoices, ...secondaryInvoices].map(
+        (invoice) => invoice.PIGId,
+      ),
+      organizationId,
+    ),
+    loadEntryCostsByMovement(
+      uninvoicedLines
+        .map((line) => line.PLUMovkarId)
+        .filter((movkarId) => movkarId != null),
+      organizationId,
+    ),
+  ]);
 
   // 2. Inventory subtotal: the invoices that costed this purchase order,
   //    adjusted by their credit/debit notes.
-  const inventorySubtotal = round2(
+  const invoicedInventory = round2(
     inventoryInvoices.reduce((sum, invoice) => {
       const notes = notesByInvoice.get(invoice.PIGId);
       return (
@@ -329,6 +395,25 @@ export const getLiquidationBySecuencia = async (
       );
     }, 0),
   );
+
+  // 2b. Receptions still waiting on their supplier invoice are valued at the
+  //     price the goods entered inventory at. Goods are costed on arrival (at
+  //     the PO's negotiated price) and the invoice only confirms or corrects
+  //     that price, so leaving them out would report a lot that is physically
+  //     in the warehouse as having cost nothing.
+  const estimatedInventory = computeUninvoicedReceptionCost(
+    uninvoicedLines,
+    entryCostByMovement,
+    new Map(
+      purchaseOrder.purchaseOrderU.map((item) => [
+        item.POUId,
+        toApiNumber(item.POUValorUnitario),
+      ]),
+    ),
+  );
+
+  const inventorySubtotal = round2(invoicedInventory + estimatedInventory);
+  const inventoryCostIsEstimated = uninvoicedPackageLists.length > 0;
 
   // 3. Expenses: every line of every invoice registered on the SECONDARY
   //    purchase orders that hang off this one (freight, broker, warehouse...).
@@ -404,6 +489,7 @@ export const getLiquidationBySecuencia = async (
     expenses,
     expensesSubtotal,
     grandTotal: round2(totalSales - totalExpenses),
+    inventoryCostIsEstimated,
     inventorySubtotal,
     notes: purchaseOrder.POGLiquidationNotes,
     purchaseOrderNumber: purchaseOrder.POGNro,

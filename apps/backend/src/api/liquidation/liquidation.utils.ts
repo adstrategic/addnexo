@@ -93,3 +93,46 @@ export const sumNotesByInvoice = (
 
   return byInvoice;
 };
+
+export interface UninvoicedReceptionLine {
+  PLUCantidad: DecimalLike;
+  PLUMovkarId: null | number;
+  PLUPurchaseOrderUId: null | number;
+}
+
+/**
+ * What the receptions still awaiting a supplier invoice cost, valued at the
+ * price the goods actually entered inventory at.
+ *
+ * Goods enter at the PO's negotiated unit price the moment they arrive, so a
+ * lot has a real cost long before the payable invoice shows up — the invoice
+ * only confirms or corrects it. The costed entry movement
+ * (`Movkar.MVCostoUltimo`, reached through `PackageListU.PLUMovkarId`) is the
+ * authoritative source because it also carries any later manual cost fix; the
+ * PO price is the fallback for a line whose movement cannot be resolved, and a
+ * line with neither contributes nothing rather than pretending it was free.
+ */
+export const computeUninvoicedReceptionCost = (
+  lines: UninvoicedReceptionLine[],
+  entryCostByMovkarId: Map<number, number>,
+  orderedPriceByItemId: Map<number, number>,
+): number => {
+  let total = 0;
+
+  for (const line of lines) {
+    const entryCost =
+      line.PLUMovkarId != null
+        ? entryCostByMovkarId.get(line.PLUMovkarId)
+        : undefined;
+    const orderedPrice =
+      line.PLUPurchaseOrderUId != null
+        ? orderedPriceByItemId.get(line.PLUPurchaseOrderUId)
+        : undefined;
+    const unitCost = entryCost ?? orderedPrice;
+    if (unitCost == null) continue;
+
+    total += toApiNumber(line.PLUCantidad) * unitCost;
+  }
+
+  return round2(total);
+};

@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { computeBoxesLeftToArrive, sumNotesByInvoice } from "./liquidation.utils.js";
+import {
+  computeBoxesLeftToArrive,
+  computeUninvoicedReceptionCost,
+  sumNotesByInvoice,
+} from "./liquidation.utils.js";
 
 describe("computeBoxesLeftToArrive", () => {
   it("returns 0 when nothing was ordered", () => {
@@ -140,5 +144,72 @@ describe("sumNotesByInvoice", () => {
       },
     ]);
     assert.deepEqual(result.get(3), { credit: 0, debit: 12.75 });
+  });
+});
+
+describe("computeUninvoicedReceptionCost", () => {
+  it("returns 0 when no reception is pending an invoice", () => {
+    assert.equal(computeUninvoicedReceptionCost([], new Map(), new Map()), 0);
+  });
+
+  it("values a reception at the cost its kardex entry carries", () => {
+    assert.equal(
+      computeUninvoicedReceptionCost(
+        [{ PLUCantidad: 10, PLUMovkarId: 5, PLUPurchaseOrderUId: 1 }],
+        new Map([[5, 12.5]]),
+        new Map([[1, 99]]),
+      ),
+      125,
+    );
+  });
+
+  it("falls back to the negotiated PO price when the entry cost is unavailable", () => {
+    assert.equal(
+      computeUninvoicedReceptionCost(
+        [{ PLUCantidad: 4, PLUMovkarId: null, PLUPurchaseOrderUId: 1 }],
+        new Map(),
+        new Map([[1, 7.25]]),
+      ),
+      29,
+    );
+  });
+
+  it("contributes nothing for a line with no cost source at all", () => {
+    assert.equal(
+      computeUninvoicedReceptionCost(
+        [{ PLUCantidad: 6, PLUMovkarId: null, PLUPurchaseOrderUId: null }],
+        new Map(),
+        new Map(),
+      ),
+      0,
+    );
+  });
+
+  it("sums across lines and rounds the total to two decimals", () => {
+    assert.equal(
+      computeUninvoicedReceptionCost(
+        [
+          { PLUCantidad: 3, PLUMovkarId: 1, PLUPurchaseOrderUId: 1 },
+          { PLUCantidad: 3, PLUMovkarId: 2, PLUPurchaseOrderUId: 2 },
+        ],
+        new Map([
+          [1, 1.005],
+          [2, 2.005],
+        ]),
+        new Map(),
+      ),
+      9.03,
+    );
+  });
+
+  it("accepts Decimal-like string quantities from Prisma", () => {
+    assert.equal(
+      computeUninvoicedReceptionCost(
+        [{ PLUCantidad: "2.50", PLUMovkarId: 9, PLUPurchaseOrderUId: null }],
+        new Map([[9, 4]]),
+        new Map(),
+      ),
+      10,
+    );
   });
 });

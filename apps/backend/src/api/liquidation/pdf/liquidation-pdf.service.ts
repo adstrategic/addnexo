@@ -53,6 +53,7 @@ export async function buildLiquidationPdfPayload(
     expenses: liquidation.expenses,
     expensesSubtotal: liquidation.expensesSubtotal,
     grandTotal: liquidation.grandTotal,
+    inventoryCostIsEstimated: liquidation.inventoryCostIsEstimated,
     inventorySubtotal: liquidation.inventorySubtotal,
     notes: liquidation.notes,
     purchaseOrderNumber: String(liquidation.purchaseOrderNumber),

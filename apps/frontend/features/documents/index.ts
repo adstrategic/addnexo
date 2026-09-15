@@ -44,6 +44,12 @@ export { DocumentsTable } from "./components/DocumentsTable";
 export { DocumentListToolbar } from "./components/DocumentListToolbar";
 export { DocumentTypeTabs } from "./components/DocumentTypeTabs";
 export { DocumentPageHeader } from "./components/layout/DocumentPageHeader";
+export { DocumentList } from "./components/DocumentList";
+export { DocumentViewerDialog } from "./components/DocumentViewerDialog";
+export type {
+  DocumentListItem,
+  GetDocumentUrl,
+} from "./components/document-list-types";
 
 // Utils
 export { getDocumentTypeLabel, getDocumentEntityLabel } from "./lib/utils";

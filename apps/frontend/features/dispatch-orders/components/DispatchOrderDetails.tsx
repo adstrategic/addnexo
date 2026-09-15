@@ -7,8 +7,12 @@ import {
   useDownloadDispatchPdf,
 } from "../hooks/useDispatchOrders";
 import { useDispatchOrderDelete } from "../hooks/useDispatchOrderDelete";
-import { useDispatchOrderDocuments } from "../hooks/useDispatchOrderDocuments";
-import { DispatchOrderDocumentList } from "./DispatchOrderDocumentList";
+import { DocumentList } from "@/features/documents/components/DocumentList";
+import type { GetDocumentUrl } from "@/features/documents/components/document-list-types";
+import {
+  useDispatchOrderDocuments,
+  useDocumentDownloadUrl,
+} from "../hooks/useDispatchOrderDocuments";
 import { DispatchOrderReturnDialog } from "./DispatchOrderReturnDialog";
 import { DispatchOrderDialog } from "./DispatchOrderDialog";
 import { DispatchOrderToInvoiceModal } from "./DispatchOrderToInvoiceModal";
@@ -108,6 +112,14 @@ export function DispatchOrderDetails({
       parseInt(dispatchOrderSequence),
       isDispatched && !!dispatchOrder,
     );
+
+  // Dispatch documents stay on the /dispatch-orders route: it admits
+  // warehouse_manager, while the shared /documents route is admin-only.
+  const dispatchDocumentDownload = useDocumentDownloadUrl();
+  const getDispatchDocumentUrl: GetDocumentUrl = (documentId, download) =>
+    dispatchDocumentDownload
+      .mutateAsync({ documentId, download })
+      .then((result) => result.url);
 
   // Prepare information sections
   const sections: EntitySection[] = dispatchOrder
@@ -514,8 +526,9 @@ export function DispatchOrderDetails({
                 fields: [],
                 customContent: (
                   <div className="mt-4">
-                    <DispatchOrderDocumentList
+                    <DocumentList
                       documents={documentsData.documents}
+                      getDownloadUrl={getDispatchDocumentUrl}
                     />
                   </div>
                 ),

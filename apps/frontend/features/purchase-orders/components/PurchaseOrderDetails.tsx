@@ -34,6 +34,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { DocumentList } from "@/features/documents/components/DocumentList";
+import { useDocumentsForDocument } from "@/features/documents/hooks/useDocuments";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { useRole } from "@/hooks/useRole";
 import {
@@ -111,6 +113,12 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
 
   const downloadPdf = useDownloadPurchaseOrderPdf();
   const reissue = useReissuePurchaseOrder();
+
+  const { data: documentsData } = useDocumentsForDocument(
+    "purchase-order",
+    secuencia,
+    !!po,
+  );
 
   const isDraft = po?.POGEstado === "DRAFT";
   const isIssued = po?.POGEstado === "ISSUED";
@@ -620,6 +628,16 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
               },
             ]
           : []),
+        {
+          title: "Purchase Order Documents",
+          icon: <FileText className="h-5 w-5" />,
+          fields: [],
+          customContent: (
+            <div className="mt-4">
+              <DocumentList documents={documentsData?.documents ?? []} />
+            </div>
+          ),
+        },
       ]
     : [];
 

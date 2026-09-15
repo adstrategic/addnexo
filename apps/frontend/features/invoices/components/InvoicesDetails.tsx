@@ -3,7 +3,7 @@
 import { useInvoice } from "../hooks/useInvoices";
 import { useDocumentsForDocument } from "@/features/documents/hooks/useDocuments";
 import { invoiceUtils } from "../services/invoices.api";
-import { InvoicesDocumentList } from "./InvoicesDocumentList";
+import { DocumentList } from "@/features/documents/components/DocumentList";
 import {
   EntityDetails,
   EntitySection,
@@ -780,7 +780,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                 fields: [],
                 customContent: (
                   <div className="mt-4">
-                    <InvoicesDocumentList
+                    <DocumentList
                       documents={documentsData?.documents ?? []}
                     />
                   </div>

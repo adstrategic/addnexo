@@ -1,33 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Download,
-  Trash2,
-  FileText,
-  Image,
-  File,
-  Loader2,
-  Eye,
-} from "lucide-react";
+import { Download, FileText, Image, File, Loader2, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import type { DispatchOrderDocument } from "../service/dispatch-order-documents.service";
-import { toast } from "sonner";
 import { DocumentViewerDialog } from "./DocumentViewerDialog";
-import { useDocumentDownloadUrl } from "../hooks/useDispatchOrderDocuments";
+import { useDocumentDownloadUrl } from "@/features/documents/hooks/useDocuments";
+import { toast } from "sonner";
+import type {
+  DocumentListItem,
+  GetDocumentUrl,
+} from "./document-list-types";
 
-interface DispatchOrderDocumentListProps {
-  documents: DispatchOrderDocument[];
+interface DocumentListProps {
+  documents: DocumentListItem[];
+  /** Shown when the parent document has no uploads yet. */
+  emptyMessage?: string;
+  /**
+   * How to obtain a signed URL. Defaults to the shared /documents endpoint;
+   * pass an override for entities served by their own route (see GetDocumentUrl).
+   */
+  getDownloadUrl?: GetDocumentUrl;
 }
 
-export function DispatchOrderDocumentList({
+/**
+ * Attached-document list with preview and download, for embedding in an entity
+ * detail page. Takes documents as a prop so the caller owns the query.
+ */
+export function DocumentList({
   documents,
-}: DispatchOrderDocumentListProps) {
-  const [documentToView, setDocumentToView] =
-    useState<DispatchOrderDocument | null>(null);
+  emptyMessage = "No documents uploaded yet",
+  getDownloadUrl,
+}: DocumentListProps) {
+  const [documentToView, setDocumentToView] = useState<DocumentListItem | null>(
+    null,
+  );
+  const [downloadingId, setDownloadingId] = useState<number | null>(null);
 
-  const downloadMutation = useDocumentDownloadUrl();
+  const fallbackDownload = useDocumentDownloadUrl();
+  const resolveUrl: GetDocumentUrl =
+    getDownloadUrl ??
+    ((documentId, download) =>
+      fallbackDownload
+        .mutateAsync({ documentId, download })
+        .then((result) => result.url));
 
   const formatFileSize = (bytes: number): string => {
     if (bytes < 1024) return bytes + " B";
@@ -56,20 +72,23 @@ export function DispatchOrderDocumentList({
   };
 
   const handleDownload = async (documentId: number) => {
+    setDownloadingId(documentId);
     try {
-      const result = await downloadMutation.mutateAsync({
-        documentId,
-        download: true,
-      });
+      const url = await resolveUrl(documentId, true);
       // Open download URL in new tab - it will trigger download due to Content-Disposition header
-      window.open(result.url, "_blank");
+      window.open(url, "_blank");
       toast.success("Download started", {
         description: "The document has been downloaded successfully",
       });
-    } catch (error: any) {
-      toast.error("Failed to download document", {
-        description: error.message || "Failed to download document",
+    } catch (error) {
+      toast.error("Error downloading document", {
+        description:
+          error instanceof Error
+            ? error.message
+            : "Failed to download document",
       });
+    } finally {
+      setDownloadingId(null);
     }
   };
 
@@ -77,7 +96,7 @@ export function DispatchOrderDocumentList({
     return (
       <div className="text-center py-8 text-gray-500">
         <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-        <p>No documents uploaded yet</p>
+        <p>{emptyMessage}</p>
       </div>
     );
   }
@@ -117,10 +136,10 @@ export function DispatchOrderDocumentList({
                     variant="outline"
                     size="sm"
                     onClick={() => handleDownload(doc.DOCId)}
-                    disabled={downloadMutation.isPending}
+                    disabled={downloadingId === doc.DOCId}
                     title="Download document"
                   >
-                    {downloadMutation.isPending ? (
+                    {downloadingId === doc.DOCId ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
                       <Download className="h-4 w-4" />
@@ -137,6 +156,7 @@ export function DispatchOrderDocumentList({
         document={documentToView}
         open={documentToView !== null}
         onOpenChange={(open) => !open && setDocumentToView(null)}
+        getDownloadUrl={getDownloadUrl}
       />
     </>
   );

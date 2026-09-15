@@ -7,6 +7,7 @@
     "dev": "tsx watch src/server.ts",
     "dev:worker": "tsx watch src/worker.ts",
     "build": "tsc",
+    "assets:logo": "node scripts/generate-logo-module.mjs",
     "start": "node dist/server.js",
     "start:worker": "node dist/worker.js",
     "check-types": "tsc --noEmit",

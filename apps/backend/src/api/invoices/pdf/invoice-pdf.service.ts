@@ -1,25 +1,13 @@
-import fs from "fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import type { InvoicePdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
+import { getLogoDataUrl } from "../../../pdf/logo.js";
 import { requestInvoicePdf } from "../../../pdf/pdf-service.client.js";
 import { getFacturaBySecuencia } from "../invoices.service.js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-");
   return `${year}-${month}-${day}`;
-}
-
-function getLogoDataUrl(): string {
-  const logoPath = path.join(__dirname, "../../../assets/addnexo.png");
-  const logoBase64 = fs.readFileSync(logoPath).toString("base64");
-  return `data:image/png;base64,${logoBase64}`;
 }
 
 const INVOICE_COMPANY = {

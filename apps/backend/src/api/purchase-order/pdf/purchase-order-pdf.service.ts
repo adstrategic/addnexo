@@ -1,26 +1,14 @@
-import fs from "fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import type { PurchaseOrderPdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { EntityValidationError } from "../../../errors/EntityErrors.js";
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
+import { getLogoDataUrl } from "../../../pdf/logo.js";
 import { requestPurchaseOrderPdf } from "../../../pdf/pdf-service.client.js";
 import { getPurchaseOrderBySecuencia } from "../purchase-order.service.js";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-");
   return `${Number(month)}/${Number(day)}/${year}`;
-}
-
-function getLogoDataUrl(): string {
-  const logoPath = path.join(__dirname, "../../../assets/addnexo.png");
-  const logoBase64 = fs.readFileSync(logoPath).toString("base64");
-  return `data:image/png;base64,${logoBase64}`;
 }
 
 // Organization stores only a name, so the rest of the letterhead lives here —

@@ -2,6 +2,10 @@ import type { Request, Response } from "express";
 
 import { prisma } from "@repo/db";
 
+import {
+  EntityNotFoundError,
+  EntityValidationError,
+} from "../../errors/EntityErrors.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./documents.service.js";
 import { mapApiDocumentTypeToPrisma } from "./documents.validator.js";
@@ -25,7 +29,7 @@ async function getDocumentIdFromSequence(
         },
       });
       if (!dispatchOrder) {
-        throw new Error("Dispatch order not found");
+        throw new EntityNotFoundError("Dispatch order not found");
       }
       return dispatchOrder.DOGId;
     }
@@ -39,26 +43,29 @@ async function getDocumentIdFromSequence(
         },
       });
       if (!invoice) {
-        throw new Error("Invoice not found");
+        throw new EntityNotFoundError("Invoice not found");
       }
       return invoice.FGId;
     }
     case "PURCHASE_ORDER": {
-      const purchaseOrder = await prisma.paprovee.findUnique({
+      // PurchaseOrderG, not the legacy Paprovee table — same reason
+      // generateDocumentFileName gives: documents are stored against POGId, so a
+      // Paprovee lookup resolves to an unrelated id space (or to nothing at all).
+      const purchaseOrder = await prisma.purchaseOrderG.findUnique({
         where: {
-          PPOrganizationId_PPOrgSecuencia: {
-            PPOrganizationId: organizationId,
-            PPOrgSecuencia: sequence,
+          POGOrganizationId_POGOrgSecuencia: {
+            POGOrganizationId: organizationId,
+            POGOrgSecuencia: sequence,
           },
         },
       });
       if (!purchaseOrder) {
-        throw new Error("Purchase order not found");
+        throw new EntityNotFoundError("Purchase order not found");
       }
-      return purchaseOrder.PPId;
+      return purchaseOrder.POGId;
     }
     default:
-      throw new Error(`Unknown document type`);
+      throw new EntityValidationError("Unknown document type");
   }
 }
 
@@ -91,7 +98,7 @@ export const listDocumentsByTypeHandler = async (
     organizationId,
     Number(page),
     Number(limit),
-    search?.trim() || undefined,
+    search?.trim() ?? undefined,
   );
 
   res.status(200).json(result);

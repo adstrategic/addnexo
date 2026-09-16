@@ -4,6 +4,9 @@ import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { purchaseOrderKeys } from "@/features/purchase-orders/hooks/usePurchaseOrders";
 import { movementsKeys } from "@/features/movements/services/movements.services";
+// Imported from the service module, not the feature index: that index pulls in
+// the payable-invoice hooks, which import this file back.
+import { payableInvoiceKeys } from "@/features/payable-invoices/services/payable-invoice-api";
 import {
   packageListsService,
   type RegisterPackageListData,
@@ -48,6 +51,11 @@ export function usePackageList(secuencia: number, enabled = true) {
  * invoice/status cells, so both purchase-order caches are invalidated. The
  * reception also creates one inventory entry movement per line, so the
  * movements lists are invalidated too.
+ *
+ * A reception is exactly what makes its purchase order invoiceable, so the
+ * payable-invoice form's eligible-PO list is invalidated as well — without it
+ * the form can serve a cached list for up to `staleTime` and claim the order
+ * has nothing pending.
  */
 export function useRegisterPackageList(
   setError?: UseFormSetError<PackageListFormData>,
@@ -71,6 +79,10 @@ export function useRegisterPackageList(
         queryKey: packageListKeys.byPurchaseOrder(variables.secuencia),
       });
       queryClient.invalidateQueries({ queryKey: movementsKeys.lists() });
+      queryClient.invalidateQueries({
+        queryKey: payableInvoiceKeys.all,
+        predicate: (query) => query.queryKey[1] === "eligible-purchase-orders",
+      });
       toast.success(
         `Package list #${packageList.PLGNro} registered — inventory received and costed, pending invoice`,
       );

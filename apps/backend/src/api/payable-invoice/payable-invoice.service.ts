@@ -37,6 +37,7 @@ import {
   ensureKardexForPeriod,
   type Period,
 } from "../period/period.service.js";
+import { mapPurchaseOrderGListToApi } from "../purchase-order/purchase-order.mapper.js";
 import {
   mapMovCXPListToApi,
   mapPayableInvoiceGListToApi,
@@ -270,38 +271,47 @@ export const listEligiblePurchaseOrders = async (
     }
   }
 
-  return purchaseOrders.map((po) => ({
-    ...po,
-    packageLists: po.packageLists.map((pl) => {
-      // Every line of a package list is received in one transaction, so they all
-      // share a period; the first resolvable one answers for the list.
-      const entryPeriod =
-        pl.packageListU
-          .map((item) =>
-            item.PLUMovkarId == null
-              ? undefined
-              : entradaPorMovkar.get(item.PLUMovkarId),
-          )
-          .find((entrada) => entrada != null) ?? null;
+  // This payload is assembled by hand rather than read straight out of a
+  // mapper, so it must be handed to one before it leaves: `PLGFechaRecepcion`
+  // and `POGFechaCreado` are calendar days (`@db.Date`) and the client parses
+  // them with `z.iso.date()`, which rejects an ISO instant — and rejects the
+  // WHOLE array on the first bad day, emptying the selector. The shared
+  // purchase-order mapper already delegates receptions to the package-list
+  // mapper; `entryPeriod` and `receptionPrice` pass through untouched.
+  return mapPurchaseOrderGListToApi(
+    purchaseOrders.map((po) => ({
+      ...po,
+      packageLists: po.packageLists.map((pl) => {
+        // Every line of a package list is received in one transaction, so they
+        // all share a period; the first resolvable one answers for the list.
+        const entryPeriod =
+          pl.packageListU
+            .map((item) =>
+              item.PLUMovkarId == null
+                ? undefined
+                : entradaPorMovkar.get(item.PLUMovkarId),
+            )
+            .find((entrada) => entrada != null) ?? null;
 
-      return {
-        ...pl,
-        entryPeriod: entryPeriod
-          ? { mes: entryPeriod.mes, ano: entryPeriod.ano }
-          : null,
-        // The price each line's goods entered at, which the form offers as the
-        // default so an unchanged invoice needs no cost work at all.
-        packageListU: pl.packageListU.map((item) => ({
-          ...item,
-          PLUCantidad: Number(item.PLUCantidad),
-          receptionPrice:
-            item.PLUMovkarId == null
-              ? 0
-              : (entradaPorMovkar.get(item.PLUMovkarId)?.receptionPrice ?? 0),
-        })),
-      };
-    }),
-  }));
+        return {
+          ...pl,
+          entryPeriod: entryPeriod
+            ? { mes: entryPeriod.mes, ano: entryPeriod.ano }
+            : null,
+          // The price each line's goods entered at, which the form offers as
+          // the default so an unchanged invoice needs no cost work at all.
+          packageListU: pl.packageListU.map((item) => ({
+            ...item,
+            PLUCantidad: Number(item.PLUCantidad),
+            receptionPrice:
+              item.PLUMovkarId == null
+                ? 0
+                : (entradaPorMovkar.get(item.PLUMovkarId)?.receptionPrice ?? 0),
+          })),
+        };
+      }),
+    })),
+  );
 };
 
 // ===== HELPERS DE REGISTRO =====

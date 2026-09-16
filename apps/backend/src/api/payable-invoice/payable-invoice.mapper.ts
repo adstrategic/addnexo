@@ -67,7 +67,11 @@ export function mapCostVarianceToApi<T extends Record<string, unknown>>(
 type PayableInvoiceULike = Record<string, unknown> & {
   costVariance?: null | Record<string, unknown>;
   invcaruni?: null | Record<string, unknown>;
-  packageListU?: null | Record<string, unknown>;
+  packageListU?:
+    | null
+    | (Record<string, unknown> & {
+        packageListG?: null | Record<string, unknown>;
+      });
 };
 
 /** Map a payable invoice line for API/JSON responses. */
@@ -80,10 +84,22 @@ export function mapPayableInvoiceUToApi<T extends PayableInvoiceULike>(
     mapped.invcaruni = mapInvcaruniToApi(mapped.invcaruni);
   }
   if (mapped.packageListU != null) {
-    mapped.packageListU = mapDecimalFields(
+    const reception = mapDecimalFields(
       mapped.packageListU,
       PACKAGE_LIST_U_DECIMAL_FIELDS,
     );
+    // `headerInclude` reaches the reception's HEADER through this line
+    // (payableInvoiceU -> packageListU -> packageListG), and that header carries
+    // `PLGFechaRecepcion`, a calendar day. Delegate to the package-list mapper
+    // so this copy leaves as `YYYY-MM-DD` exactly like the invoice's top-level
+    // `packageLists` do — the client parses both with the same `z.iso.date()`.
+    mapped.packageListU =
+      reception.packageListG == null
+        ? reception
+        : {
+            ...reception,
+            packageListG: mapPackageListGToApi(reception.packageListG),
+          };
   }
   if (mapped.costVariance != null) {
     mapped.costVariance = mapCostVarianceToApi(mapped.costVariance);

@@ -3,6 +3,7 @@ import { Router } from "express";
 import { validateRequest } from "../../core/validateRequest.js";
 import { requirePermission } from "../../middleware/auth.middleware.js";
 import { uploadMultiple } from "../../middleware/upload.middleware.js";
+import { requireInventoryWritablePeriod } from "../period/inventory-period.guard.js";
 import * as controller from "./dispatch-order.controller.js";
 import {
   actualizarCantidadDevueltaSchema,
@@ -20,6 +21,10 @@ const router: Router = Router();
 // Mount-level requireRole(["admin", "warehouse_manager"]) is applied in protected.routes.ts.
 // Per-verb requirePermission below enforces the action-level split: warehouse_manager has
 // create/read/update/dispatch; emit, delete and void (anular) are admin-only.
+//
+// Every write that changes a dispatch order or the inventory behind it also
+// requires the active period to be the current, open period
+// (requireInventoryWritablePeriod). Other periods are read-only here.
 
 router.get(
   "/",
@@ -36,6 +41,7 @@ router.get(
 router.put(
   "/:id",
   requirePermission({ dispatchOrder: ["update"] }),
+  requireInventoryWritablePeriod,
   validateRequest(actualizarDispatchOrderSchema),
   controller.updateDispatchOrderHandler,
 );
@@ -43,6 +49,7 @@ router.put(
 router.patch(
   "/:id/emit",
   requirePermission({ dispatchOrder: ["emit"] }),
+  requireInventoryWritablePeriod,
   validateRequest(emitirDispatchOrderSchema),
   controller.emitDispatchOrderHandler,
 );
@@ -50,6 +57,7 @@ router.patch(
 router.post(
   "/:secuencia/dispatch",
   requirePermission({ dispatchOrder: ["dispatch"] }),
+  requireInventoryWritablePeriod,
   uploadMultiple,
   controller.dispatchOrderHandler,
 );
@@ -81,12 +89,14 @@ router.delete(
 router.delete(
   "/:id",
   requirePermission({ dispatchOrder: ["delete"] }),
+  requireInventoryWritablePeriod,
   controller.deleteDispatchOrderHandler,
 );
 
 router.post(
   "/headers",
   requirePermission({ dispatchOrder: ["create"] }),
+  requireInventoryWritablePeriod,
   validateRequest(crearDispatchOrderHeaderSchema),
   controller.createDispatchOrderHeaderHandler,
 );
@@ -94,6 +104,7 @@ router.post(
 router.post(
   "/:id/items",
   requirePermission({ dispatchOrder: ["create"] }),
+  requireInventoryWritablePeriod,
   validateRequest(agregarDispatchOrderItemSchema),
   controller.addDispatchOrderItemHandler,
 );
@@ -101,6 +112,7 @@ router.post(
 router.put(
   "/:id/items/:itemId",
   requirePermission({ dispatchOrder: ["update"] }),
+  requireInventoryWritablePeriod,
   validateRequest(actualizarDispatchOrderItemSchema),
   controller.updateDispatchOrderItemHandler,
 );
@@ -108,12 +120,14 @@ router.put(
 router.delete(
   "/:id/items/:itemId",
   requirePermission({ dispatchOrder: ["delete"] }),
+  requireInventoryWritablePeriod,
   controller.deleteDispatchOrderItemHandler,
 );
 
 router.patch(
   "/:secuencia/items/:itemId/cantidad-devuelta",
   requirePermission({ dispatchOrder: ["update"] }),
+  requireInventoryWritablePeriod,
   validateRequest(actualizarCantidadDevueltaSchema),
   controller.updateCantidadDevueltaHandler,
 );
@@ -139,6 +153,7 @@ router.get(
 router.post(
   "/:secuencia/devoluciones",
   requirePermission({ dispatchOrder: ["create"] }),
+  requireInventoryWritablePeriod,
   validateRequest(crearDevolucionesSchema),
   controller.crearDevolucionesHandler,
 );
@@ -146,6 +161,7 @@ router.post(
 router.patch(
   "/:secuencia/anular",
   requirePermission({ dispatchOrder: ["void"] }),
+  requireInventoryWritablePeriod,
   validateRequest(anularDispatchOrderSchema),
   controller.anularDispatchOrderHandler,
 );

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRole } from "@/hooks/useRole";
+import { usePeriod } from "@/lib/context/period-context";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,10 +48,13 @@ export function DispatchOrderRowActions({
   isRegeneratingPdf = false,
 }: DispatchOrderRowActionsProps) {
   const { can } = useRole();
+  // Inventory only changes in the current, open period; any other active
+  // period is read-only here (the server enforces the same rule).
+  const { inventoryWritable: canWrite } = usePeriod();
   // Action-level gating: warehouse_manager lacks emit/void/delete.
-  const canEmit = can({ dispatchOrder: ["emit"] });
-  const canVoid = can({ dispatchOrder: ["void"] });
-  const canDelete = can({ dispatchOrder: ["delete"] });
+  const canEmit = canWrite && can({ dispatchOrder: ["emit"] });
+  const canVoid = canWrite && can({ dispatchOrder: ["void"] });
+  const canDelete = canWrite && can({ dispatchOrder: ["delete"] });
 
   const isDraft = dispatchOrder.DOGEstado === "DRAFT";
   const isEmitted = dispatchOrder.DOGEstado === "EMITTED";
@@ -93,7 +97,7 @@ export function DispatchOrderRowActions({
 
         {!isAnulated ? (
           <>
-            {isDraft ? (
+            {isDraft && canWrite ? (
               <>
                 <DropdownMenuItem
                   asChild
@@ -130,7 +134,7 @@ export function DispatchOrderRowActions({
               </>
             ) : null}
 
-            {isEmitted ? (
+            {isEmitted && canWrite ? (
               <>
                 <DropdownMenuItem
                   className="cursor-pointer text-blue-600 focus:text-blue-600 dark:text-blue-400 dark:focus:text-blue-400"
@@ -173,7 +177,7 @@ export function DispatchOrderRowActions({
               </DropdownMenuItem>
             ) : null}
 
-            {isDispatched || isEmitted ? (
+            {(isDispatched || isEmitted) && canWrite ? (
               <DropdownMenuItem
                 className="cursor-pointer text-orange-600 focus:text-orange-600 dark:text-orange-400 dark:focus:text-orange-400"
                 onClick={() => onReturn(dispatchOrder)}

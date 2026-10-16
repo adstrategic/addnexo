@@ -17,9 +17,11 @@ import type {
   EmitirDispatchOrderDto,
 } from "./dispatch-order.validator.js";
 
+import CustomError from "../../errors/CustomError.js";
 import {
   EntityNotFoundError,
   EntityValidationError,
+  FieldValidationError,
   InsufficientStockError,
   InternalError,
 } from "../../errors/EntityErrors.js";
@@ -27,6 +29,7 @@ import {
   sendDispatchOrderDispatchedClientEmailBatch,
   sendDispatchOrderEmailBatch,
 } from "../../lib/email.service.js";
+import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import {
   emailDispatchDispatchedQueue,
@@ -47,12 +50,11 @@ import {
 import {
   crearMovimientoConTx,
   obtenerCostoPromedioProducto,
+  obtenerKardexDelPeriodo,
+  obtenerLoteParaDevolucion,
   obtenerLotesParaSalida,
 } from "../movkar/movkar.service.js";
-import {
-  assertPriorPeriodsClosed,
-  periodFromDate,
-} from "../period/period.service.js";
+import { buildPeriodLabel, type Period } from "../period/period.service.js";
 import {
   consumeReservationsForDispatchOrder,
   getReservedQuantityByLote,
@@ -561,8 +563,60 @@ const obtenerTipoMovimientoAnulacion = async (
 // ===== HELPER FUNCTIONS PARA RESERVAS =====
 
 /**
- * Obtiene el KardexLoteId a partir del número de lote y número de documento.
- * KardexLote is uniquely identified by (KLKardexId, KLCiudadId, KLLote, KLNroDocumento, KLMes, KLAno).
+ * The lot row (lot + document) of `period`. Stock is stored per month, and
+ * inventory only moves in the active period: a product or lot with no record
+ * in that period has nothing to dispatch, whatever older months show.
+ */
+async function findLotInPeriod(
+  tx: Prisma.TransactionClient,
+  params: {
+    almacenId: number;
+    invcaruniId: number;
+    lote: string;
+    nroDocumento: string;
+    organizationId: string;
+    period: Period;
+    productLabel?: string;
+  },
+) {
+  const { almacenId, invcaruniId, lote, nroDocumento, organizationId, period } =
+    params;
+  const periodLabel = buildPeriodLabel(period.mes, period.ano);
+  const product = params.productLabel ?? "this product";
+
+  const kardex = await obtenerKardexDelPeriodo(tx, {
+    almacenId,
+    invcaruniId,
+    organizationId,
+    period,
+  });
+  if (!kardex) {
+    throw new InsufficientStockError(
+      `No stock for ${product} in ${periodLabel}.`,
+    );
+  }
+
+  const kardexLote = await tx.kardexLote.findFirst({
+    where: {
+      KLAno: period.ano,
+      KLKardexId: kardex.KId,
+      KLLote: lote,
+      KLMes: period.mes,
+      KLNroDocumento: nroDocumento,
+      KLOrganizationId: organizationId,
+    },
+  });
+  if (!kardexLote) {
+    throw new EntityNotFoundError(
+      `Lot ${lote} (Doc: ${nroDocumento}) has no stock record for ${product} in ${periodLabel}.`,
+    );
+  }
+  return kardexLote;
+}
+
+/**
+ * KardexLoteId of a lot + document in the active period (reservations attach
+ * to the period's row; period close moves them forward).
  */
 async function getKardexLoteIdByLoteAndDocument(
   lote: string,
@@ -571,34 +625,16 @@ async function getKardexLoteIdByLoteAndDocument(
   almacenId: number,
   organizationId: string,
   tx: Prisma.TransactionClient,
+  period: Period,
 ): Promise<number> {
-  const kardex = await tx.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-    },
+  const kardexLote = await findLotInPeriod(tx, {
+    almacenId,
+    invcaruniId,
+    lote,
+    nroDocumento,
+    organizationId,
+    period,
   });
-
-  if (!kardex) {
-    throw new EntityNotFoundError("Kardex not found");
-  }
-
-  const kardexLote = await tx.kardexLote.findFirst({
-    where: {
-      KLKardexId: kardex.KId,
-      KLLote: lote,
-      KLNroDocumento: nroDocumento,
-      KLOrganizationId: organizationId,
-    },
-  });
-
-  if (!kardexLote) {
-    throw new EntityNotFoundError(
-      `KardexLote not found for lot ${lote} (Doc: ${nroDocumento})`,
-    );
-  }
-
   return kardexLote.KLId;
 }
 
@@ -640,8 +676,9 @@ async function createReservationForItem(
   organizationId: string,
   usuario: string,
   tx: Prisma.TransactionClient,
+  period: Period,
 ) {
-  // 1. Obtener kardexLoteId (lot + document number)
+  // 1. Obtener kardexLoteId (lot + document number) del periodo activo
   const kardexLoteId = await getKardexLoteIdByLoteAndDocument(
     lote,
     nroDocumento,
@@ -649,6 +686,7 @@ async function createReservationForItem(
     almacenId,
     organizationId,
     tx,
+    period,
   );
 
   // 2. Obtener o crear config
@@ -714,63 +752,6 @@ async function createReservationForItem(
     data: { DOUReservado: true },
   });
 }
-
-// ===== VALIDACIÓN DE INVENTARIO =====
-
-/**
- * Valida disponibilidad de stock para los items del dispatch order
- * Basado en COBOL lines 535-540
- */
-export const validateStockAvailability = async (
-  items: DispatchOrderItemDto[],
-  organizationId: string,
-) => {
-  const stockErrors: string[] = [];
-
-  // TODO: fix many request
-  for (const item of items) {
-    const producto = await prisma.invcaruni.findFirst({
-      where: {
-        CKId: item.DOUInvcaruniId,
-        CKOrganizationId: organizationId,
-      },
-    });
-
-    if (!producto) {
-      stockErrors.push(
-        `Product with ID ${item.DOUInvcaruniId} not found in organization`,
-      );
-      continue;
-    }
-
-    // Obtener existencia desde Kardex (suma de todos los almacenes)
-    const kardexRecords = await prisma.kardex.findMany({
-      where: {
-        KInvcaruniId: item.DOUInvcaruniId,
-        KOrganizationId: organizationId,
-      },
-    });
-
-    const existenciaTotal = kardexRecords.reduce(
-      (sum, k) => sum + Number(k.KExistenciaFin),
-      0,
-    );
-
-    // Validar stock disponible (excepto grupo 999, código 00009)
-    if (producto.CKGrupoId !== 999 || producto.CKCodigo !== 9) {
-      if (item.DOUCantidad > existenciaTotal) {
-        stockErrors.push(
-          `Insufficient stock for ${producto.CKDescripcion}. Available: ${existenciaTotal}, Requested: ${item.DOUCantidad}`,
-        );
-      }
-    }
-  }
-
-  return {
-    valid: stockErrors.length === 0,
-    errors: stockErrors,
-  };
-};
 
 // ===== CÁLCULOS DE TOTALES =====
 
@@ -942,10 +923,12 @@ export const emitInvoice = async (
   sequence: number,
   organizationId: string,
   data: EmitirDispatchOrderDto,
+  period: Period,
 ) => {
+  // The route guard only lets inventory change in the current, open period, so
+  // today always falls inside `period` and the exit is booked there.
   const fechaEmision = new Date();
-  const targetPeriod = periodFromDate(fechaEmision);
-  await assertPriorPeriodsClosed(organizationId, targetPeriod);
+  const targetPeriod = period;
 
   const { outboxEventId } = await prisma.$transaction(async (tx) => {
     // 1. Buscar dispatch order
@@ -1063,36 +1046,17 @@ export const emitInvoice = async (
         ? Number(item.invcaruni.CKIva)
         : 0;
 
-      // Validar stock del lote específico
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: item.DOUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
+      // Revalidar el lote contra los registros del periodo en que se emite:
+      // la orden pudo armarse en un mes anterior.
+      const kardexLote = await findLotInPeriod(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: item.DOUInvcaruniId,
+        lote: item.DOULote,
+        nroDocumento: item.DOUNroDocumento,
+        organizationId,
+        period: targetPeriod,
+        productLabel: item.invcaruni.CKDescripcion,
       });
-
-      if (!kardex) {
-        throw new EntityNotFoundError(
-          `No kardex found for product ${item.invcaruni.CKDescripcion}`,
-        );
-      }
-
-      // Validar que el lote existe y tiene suficiente stock
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: item.DOULote,
-          KLNroDocumento: item.DOUNroDocumento,
-          KLOrganizationId: organizationId,
-        },
-      });
-
-      if (!kardexLote) {
-        throw new EntityNotFoundError(
-          `Lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}) not found for product ${item.invcaruni.CKDescripcion}`,
-        );
-      }
 
       // Calculate available stock considering reservations
       // Exclude reservations from this dispatch order since they will be consumed upon emission
@@ -1114,6 +1078,7 @@ export const emitInvoice = async (
         organizationId,
         item.DOUInvcaruniId,
         almacen.ALId,
+        targetPeriod,
         tx,
       );
 
@@ -1540,6 +1505,92 @@ export const regenerateEmittedDispatchOrderPdf = async (
 // ===== NUEVAS FUNCIONES PARA PERSISTENCIA EN TIEMPO REAL =====
 
 /**
+ * Creates a DRAFT dispatch order header inside an open transaction. Shared by
+ * the form flow (header only) and the voice flow (header + items in one tx).
+ */
+const createDispatchOrderHeaderInTx = async (
+  tx: Prisma.TransactionClient,
+  data: CrearDispatchOrderHeaderDto,
+  organizationId: string,
+  usuario: string,
+) => {
+  // 1. Validar que el cliente existe
+  const cliente = await tx.cltemae.findUnique({
+    where: { CId: data.DOGClienteId },
+  });
+  if (cliente?.COrganizationId !== organizationId) {
+    throw new EntityNotFoundError(
+      "Customer not found or does not belong to organization",
+    );
+  }
+
+  // 2. Validar vendedor si se proporciona
+  if (data.DOGVendedorId) {
+    const vendedor = await tx.vendedor.findUnique({
+      where: { VId: data.DOGVendedorId },
+    });
+    if (vendedor?.VOrganizationId !== organizationId) {
+      throw new EntityNotFoundError(
+        "Vendor not found or does not belong to organization",
+      );
+    }
+  }
+
+  // 4. Calcular siguiente secuencia
+  const ultimoSecuencial = await tx.dispatchOrderG.findFirst({
+    where: { DOGOrganizationId: organizationId },
+    orderBy: { DOGOrgSecuencia: "desc" },
+  });
+  const siguienteSecuencial = (ultimoSecuencial?.DOGOrgSecuencia ?? 0) + 1;
+
+  // 5. Crear dispatch order header
+  return tx.dispatchOrderG.create({
+    data: {
+      DOGOrganizationId: organizationId,
+      DOGNro: siguienteSecuencial,
+      DOGOrgSecuencia: siguienteSecuencial,
+      DOGClienteId: data.DOGClienteId,
+      DOGVendedorId: data.DOGVendedorId,
+      DOGPurchaseOrder: data.DOGPurchaseOrder,
+      DOGTipo: data.DOGTipo,
+      DOGZona: data.DOGZona,
+      DOGValorTotalNeto: 0,
+      DOGValorTotalBruto: 0,
+      DOGTotalDescuento: 0,
+      DOGTotalIVA: 0,
+      DOGAprobado: "",
+      DOGDespachado: "",
+      DOGFechaCreado: data.DOGFechaCreado,
+      DOGTelefono1: data.DOGTelefono1,
+      DOGTelefono2: data.DOGTelefono2 ?? null,
+      DOGCorreo1: data.DOGCorreo1,
+      DOGCorreo2: data.DOGCorreo2 ?? null,
+      DOGDireccionEntrega: data.DOGDireccionEntrega,
+      DOGCiudadId: data.DOGCiudadId,
+      DOGCondicion1: data.DOGCondicion1 ?? null,
+      DOGCondicion2: data.DOGCondicion2 ?? null,
+      DOGCondicion3: data.DOGCondicion3 ?? null,
+      DOGEstado: EstadoDispatchOrder.DRAFT,
+      usuario,
+    },
+    include: {
+      cltemae: true,
+      vendedor: true,
+      dispatchOrderU: true,
+      ciudad: {
+        include: {
+          estado: {
+            include: {
+              pais: true,
+            },
+          },
+        },
+      },
+    },
+  });
+};
+
+/**
  * Crea solo el encabezado (header) de una dispatch order en estado DRAFT
  */
 export const createDispatchOrderHeader = async (
@@ -1547,333 +1598,150 @@ export const createDispatchOrderHeader = async (
   organizationId: string,
   usuario: string,
 ) => {
-  return prisma.$transaction(async (tx) => {
-    // 1. Validar que el cliente existe
-    const cliente = await tx.cltemae.findUnique({
-      where: { CId: data.DOGClienteId },
-    });
-    if (cliente?.COrganizationId !== organizationId) {
-      throw new EntityNotFoundError(
-        "Customer not found or does not belong to organization",
-      );
-    }
-
-    // 2. Validar vendedor si se proporciona
-    if (data.DOGVendedorId) {
-      const vendedor = await tx.vendedor.findUnique({
-        where: { VId: data.DOGVendedorId },
-      });
-      if (vendedor?.VOrganizationId !== organizationId) {
-        throw new EntityNotFoundError(
-          "Vendor not found or does not belong to organization",
-        );
-      }
-    }
-
-    // 4. Calcular siguiente secuencia
-    const ultimoSecuencial = await tx.dispatchOrderG.findFirst({
-      where: { DOGOrganizationId: organizationId },
-      orderBy: { DOGOrgSecuencia: "desc" },
-    });
-    const siguienteSecuencial = (ultimoSecuencial?.DOGOrgSecuencia ?? 0) + 1;
-
-    // 5. Crear dispatch order header
-    const dispatchOrder = await tx.dispatchOrderG.create({
-      data: {
-        DOGOrganizationId: organizationId,
-        DOGNro: siguienteSecuencial,
-        DOGOrgSecuencia: siguienteSecuencial,
-        DOGClienteId: data.DOGClienteId,
-        DOGVendedorId: data.DOGVendedorId,
-        DOGPurchaseOrder: data.DOGPurchaseOrder,
-        DOGTipo: data.DOGTipo,
-        DOGZona: data.DOGZona,
-        DOGValorTotalNeto: 0,
-        DOGValorTotalBruto: 0,
-        DOGTotalDescuento: 0,
-        DOGTotalIVA: 0,
-        DOGAprobado: "",
-        DOGDespachado: "",
-        DOGFechaCreado: data.DOGFechaCreado,
-        DOGTelefono1: data.DOGTelefono1,
-        DOGTelefono2: data.DOGTelefono2 ?? null,
-        DOGCorreo1: data.DOGCorreo1,
-        DOGCorreo2: data.DOGCorreo2 ?? null,
-        DOGDireccionEntrega: data.DOGDireccionEntrega,
-        DOGCiudadId: data.DOGCiudadId,
-        DOGCondicion1: data.DOGCondicion1 ?? null,
-        DOGCondicion2: data.DOGCondicion2 ?? null,
-        DOGCondicion3: data.DOGCondicion3 ?? null,
-        DOGEstado: EstadoDispatchOrder.DRAFT,
-        usuario,
-      },
-      include: {
-        cltemae: true,
-        vendedor: true,
-        dispatchOrderU: true,
-        ciudad: {
-          include: {
-            estado: {
-              include: {
-                pais: true,
-              },
-            },
-          },
-        },
-      },
-    });
-
-    return mapDispatchOrderGToApi(dispatchOrder);
-  });
+  const dispatchOrder = await prisma.$transaction((tx) =>
+    createDispatchOrderHeaderInTx(tx, data, organizationId, usuario),
+  );
+  return mapDispatchOrderGToApi(dispatchOrder);
 };
 
+export interface AddDispatchOrderItemInput {
+  DOUCantidad: number;
+  DOUDescuento: number;
+  DOUInvcaruniId: number;
+  DOULote?: string; // lot / PO ref — manual mode & Kardex KLLote
+  DOUNroDocumento?: string;
+  DOUReservar?: boolean; // Checkbox para reservar
+  DOUTieneImpuesto: boolean;
+  DOUVrUnitario: number;
+}
+
 /**
- * Agrega un item a una dispatch order existente
- * Auto mode: usa FIFO para determinar lotes y puede crear múltiples DispatchOrderU
- * Manual mode: valida lote específico y crea un solo DispatchOrderU
+ * Adds an item inside an open transaction (see addDispatchOrderItem). Also
+ * returns the rows it created, so callers can report which lots were used.
  */
-export const addDispatchOrderItem = async (
+const addDispatchOrderItemInTx = async (
+  tx: Prisma.TransactionClient,
   dispatchOrderId: number,
-  item: {
-    DOUCantidad: number;
-    DOUDescuento: number;
-    DOUInvcaruniId: number;
-    DOULote?: string; // lot / PO ref — manual mode & Kardex KLLote
-    DOUNroDocumento?: string;
-    DOUReservar?: boolean; // Checkbox para reservar
-    DOUTieneImpuesto: boolean;
-    DOUVrUnitario: number;
-  },
+  item: AddDispatchOrderItemInput,
   modoSalida: "AUTOMATICO" | "MANUAL",
   organizationId: string,
   usuario: string,
+  period: Period,
 ) => {
-  return prisma.$transaction(async (tx) => {
-    // 1. Validar que la dispatch order existe y está en DRAFT
-    const dispatchOrder = await tx.dispatchOrderG.findUnique({
-      where: {
-        DOGOrganizationId_DOGOrgSecuencia: {
-          DOGOrganizationId: organizationId,
-          DOGOrgSecuencia: dispatchOrderId,
-        },
+  // 1. Validar que la dispatch order existe y está en DRAFT
+  const dispatchOrder = await tx.dispatchOrderG.findUnique({
+    where: {
+      DOGOrganizationId_DOGOrgSecuencia: {
+        DOGOrganizationId: organizationId,
+        DOGOrgSecuencia: dispatchOrderId,
       },
-      include: {
-        dispatchOrderU: true,
-      },
-    });
+    },
+    include: {
+      dispatchOrderU: true,
+    },
+  });
 
-    if (!dispatchOrder) {
-      throw new EntityNotFoundError("Dispatch order not found");
-    }
+  if (!dispatchOrder) {
+    throw new EntityNotFoundError("Dispatch order not found");
+  }
 
-    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
-      throw new EntityValidationError(
-        "Can only add items to DRAFT dispatch orders",
-      );
-    }
-
-    // 2. Validar que el producto existe
-    const producto = await tx.invcaruni.findFirst({
-      where: {
-        CKId: item.DOUInvcaruniId,
-        CKOrganizationId: organizationId,
-      },
-    });
-
-    if (!producto) {
-      throw new EntityNotFoundError("Product not found");
-    }
-
-    // 3. Obtener almacén (necesario para validar lotes)
-    const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
-
-    // Obtener tipo de movimiento de dispatch order
-    const tipoMovimiento = await obtenerTipoMovimientoDispatchOrder(
-      organizationId,
-      tx,
+  if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
+    throw new EntityValidationError(
+      "Can only add items to DRAFT dispatch orders",
     );
+  }
 
-    // 4. Obtener costo promedio del producto para almacenar en el item
-    const { costoPromedio } = await obtenerCostoPromedioProducto(
+  // 2. Validar que el producto existe
+  const producto = await tx.invcaruni.findFirst({
+    where: {
+      CKId: item.DOUInvcaruniId,
+      CKOrganizationId: organizationId,
+    },
+  });
+
+  if (!producto) {
+    throw new EntityNotFoundError("Product not found");
+  }
+
+  // 3. Obtener almacén (necesario para validar lotes)
+  const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+
+  // Obtener tipo de movimiento de dispatch order
+  const tipoMovimiento = await obtenerTipoMovimientoDispatchOrder(
+    organizationId,
+    tx,
+  );
+
+  // 4. Obtener costo promedio del producto para almacenar en el item
+  const { costoPromedio } = await obtenerCostoPromedioProducto(
+    organizationId,
+    item.DOUInvcaruniId,
+    almacen.ALId,
+    period,
+    tx,
+  );
+
+  // 5. Procesar según modo
+  const itemsACrear: {
+    DOUCantidad: number;
+    DOUCostoPromedio: number;
+    DOUDescuento: number;
+    DOUDetalle: string;
+    DOUDispatchOrderGId: number;
+    DOUInvcaruniId: number;
+    DOULote: string;
+    DOUModoSalida: "AUTOMATICO" | "MANUAL";
+    DOUNro: number;
+    DOUNroDocumento: string;
+    DOUOrganizationId: string;
+    DOUReservado: boolean;
+    DOUTieneImpuesto: boolean;
+    DOUTipoMovimientoId: number;
+    DOUVrBruto: number;
+    DOUVrNeto: number;
+    DOUVrUnitario: number;
+    usuario: string;
+  }[] = [];
+
+  if (modoSalida === "AUTOMATICO") {
+    // Modo automático: usar FIFO para determinar lotes
+    const distribucionLotes = await obtenerLotesParaSalida(
+      tx,
       organizationId,
       item.DOUInvcaruniId,
       almacen.ALId,
-      tx,
+      period,
+      item.DOUCantidad,
+      dispatchOrder.dispatchOrderU
+        .filter(
+          (line) =>
+            line.DOUInvcaruniId === item.DOUInvcaruniId &&
+            line.DOULote &&
+            line.DOUNroDocumento,
+        )
+        .map((line) => ({
+          lote: line.DOULote,
+          nroDocumento: line.DOUNroDocumento,
+        })),
+      dispatchOrder.DOGId, // exclude this order's reservations
     );
 
-    // 5. Procesar según modo
-    const itemsACrear: {
-      DOUCantidad: number;
-      DOUCostoPromedio: number;
-      DOUDescuento: number;
-      DOUDetalle: string;
-      DOUDispatchOrderGId: number;
-      DOUInvcaruniId: number;
-      DOULote: string;
-      DOUModoSalida: "AUTOMATICO" | "MANUAL";
-      DOUNro: number;
-      DOUNroDocumento: string;
-      DOUOrganizationId: string;
-      DOUReservado: boolean;
-      DOUTieneImpuesto: boolean;
-      DOUTipoMovimientoId: number;
-      DOUVrBruto: number;
-      DOUVrNeto: number;
-      DOUVrUnitario: number;
-      usuario: string;
-    }[] = [];
+    // Calcular valores financieros
+    const productoTieneIva = Number(producto.CKIva) > 0;
+    const precioUnitario = item.DOUVrUnitario;
+    const descuento = item.DOUDescuento;
 
-    if (modoSalida === "AUTOMATICO") {
-      // Modo automático: usar FIFO para determinar lotes
-      const distribucionLotes = await obtenerLotesParaSalida(
-        tx,
-        organizationId,
-        item.DOUInvcaruniId,
-        almacen.ALId,
-        item.DOUCantidad,
-        dispatchOrder.dispatchOrderU
-          .filter(
-            (line) =>
-              line.DOUInvcaruniId === item.DOUInvcaruniId &&
-              line.DOULote &&
-              line.DOUNroDocumento,
-          )
-          .map((line) => ({
-            lote: line.DOULote,
-            nroDocumento: line.DOUNroDocumento,
-          })),
-        dispatchOrder.DOGId, // exclude this order's reservations
-      );
-
-      // Calcular valores financieros
-      const productoTieneIva = Number(producto.CKIva) > 0;
-      const precioUnitario = item.DOUVrUnitario;
-      const descuento = item.DOUDescuento;
-
-      // Crear un DispatchOrderU por cada lote usado
-      for (const { lote, nroDocumento, cantidad } of distribucionLotes) {
-        // Calcular net price (before discount and tax)
-        const precioBruto = cantidad * precioUnitario;
-
-        // Calculate subtotal with discount applied
-        let subtotalNeto = precioBruto;
-        if (descuento > 0) {
-          const valorDescuento = precioUnitario * (descuento / 100);
-          const precioConDescuento = precioUnitario - valorDescuento;
-          subtotalNeto = cantidad * precioConDescuento;
-        }
-
-        // Calculate IVA if applicable
-        let valorIva = 0;
-        if (productoTieneIva && item.DOUTieneImpuesto) {
-          valorIva = subtotalNeto * (Number(producto.CKIva) / 100);
-        }
-
-        // Calculate total price (with tax)
-        const precioNeto = subtotalNeto + valorIva;
-
-        itemsACrear.push({
-          DOUNro: dispatchOrder.DOGNro,
-          DOUOrganizationId: organizationId,
-          DOUInvcaruniId: item.DOUInvcaruniId,
-          DOUDispatchOrderGId: dispatchOrder.DOGId,
-          DOUTipoMovimientoId: tipoMovimiento.TId,
-          DOUCantidad: cantidad,
-          DOUVrBruto: precioBruto,
-          DOUVrNeto: precioNeto,
-          DOUVrUnitario: precioUnitario,
-          DOUDescuento: descuento,
-          DOUTieneImpuesto: item.DOUTieneImpuesto,
-          DOUDetalle: "",
-          DOUReservado: false,
-          DOULote: lote,
-          DOUNroDocumento: nroDocumento || "",
-          DOUModoSalida: modoSalida,
-          DOUCostoPromedio: costoPromedio,
-          usuario,
-        });
-      }
-    } else {
-      // Modo manual: validar lote específico
-      if (!item.DOULote || !item.DOUNroDocumento) {
-        throw new EntityValidationError(
-          "Lot and document number are required for manual mode",
-        );
-      }
-
-      // Intentional behavior: allow repeated product+lot+document lines so users can
-      // split commercial conditions (price/quantity/discount) across independent rows.
-      // Stock validation below remains the source of truth for availability safety.
-
-      // Validar que el lote tiene suficiente stock
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: item.DOUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
-      });
-
-      if (!kardex) {
-        throw new EntityNotFoundError("No kardex found for this product");
-      }
-
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: item.DOULote,
-          KLNroDocumento: item.DOUNroDocumento,
-          KLOrganizationId: organizationId,
-        },
-      });
-
-      if (!kardexLote) {
-        throw new EntityNotFoundError(
-          `Lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}) not found for product ${producto.CKDescripcion}`,
-        );
-      }
-
-      // Calculate available stock considering reservations
-      const reservedQty = await getReservedQuantityByLote(
-        kardexLote.KLId,
-        organizationId,
-        tx,
-      );
-      const onHand = Number(kardexLote.KLExistenciaFin);
-      const existenciaDisponible = onHand - reservedQty;
-      const requestedTotal = calculateRequestedTotalForLot({
-        existingItems: dispatchOrder.dispatchOrderU.map((row) => ({
-          DOUId: row.DOUId,
-          DOUInvcaruniId: row.DOUInvcaruniId,
-          DOULote: row.DOULote,
-          DOUNroDocumento: row.DOUNroDocumento,
-          DOUCantidad: Number(row.DOUCantidad),
-        })),
-        invcaruniId: item.DOUInvcaruniId,
-        lote: item.DOULote,
-        nroDocumento: item.DOUNroDocumento,
-        requestedQuantity: item.DOUCantidad,
-      });
-      if (requestedTotal > existenciaDisponible) {
-        throw new InsufficientStockError(
-          `Not enough stock in lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}). Available: ${existenciaDisponible}, requested in this order: ${requestedTotal}.`,
-        );
-      }
-
-      // Calcular valores financieros
-      const productoTieneIva = Number(producto.CKIva) > 0;
-      const precioUnitario = item.DOUVrUnitario;
-      const descuento = item.DOUDescuento;
-
+    // Crear un DispatchOrderU por cada lote usado
+    for (const { lote, nroDocumento, cantidad } of distribucionLotes) {
       // Calcular net price (before discount and tax)
-      const precioBruto = item.DOUCantidad * precioUnitario;
+      const precioBruto = cantidad * precioUnitario;
 
       // Calculate subtotal with discount applied
       let subtotalNeto = precioBruto;
       if (descuento > 0) {
         const valorDescuento = precioUnitario * (descuento / 100);
         const precioConDescuento = precioUnitario - valorDescuento;
-        subtotalNeto = item.DOUCantidad * precioConDescuento;
+        subtotalNeto = cantidad * precioConDescuento;
       }
 
       // Calculate IVA if applicable
@@ -1891,7 +1759,7 @@ export const addDispatchOrderItem = async (
         DOUInvcaruniId: item.DOUInvcaruniId,
         DOUDispatchOrderGId: dispatchOrder.DOGId,
         DOUTipoMovimientoId: tipoMovimiento.TId,
-        DOUCantidad: item.DOUCantidad,
+        DOUCantidad: cantidad,
         DOUVrBruto: precioBruto,
         DOUVrNeto: precioNeto,
         DOUVrUnitario: precioUnitario,
@@ -1899,78 +1767,433 @@ export const addDispatchOrderItem = async (
         DOUTieneImpuesto: item.DOUTieneImpuesto,
         DOUDetalle: "",
         DOUReservado: false,
-        DOULote: item.DOULote,
-        DOUNroDocumento: item.DOUNroDocumento,
+        DOULote: lote,
+        DOUNroDocumento: nroDocumento || "",
         DOUModoSalida: modoSalida,
         DOUCostoPromedio: costoPromedio,
         usuario,
       });
     }
+  } else {
+    // Modo manual: validar lote específico
+    if (!item.DOULote || !item.DOUNroDocumento) {
+      throw new EntityValidationError(
+        "Lot and document number are required for manual mode",
+      );
+    }
 
-    // 5. Crear los items usando createMany para insertar en bloque
-    await tx.dispatchOrderU.createMany({
-      data: itemsACrear,
-    });
+    // Intentional behavior: allow repeated product+lot+document lines so users can
+    // split commercial conditions (price/quantity/discount) across independent rows.
+    // Stock validation below remains the source of truth for availability safety.
 
-    // 6. Crear reservas si DOUReservar === true
-    // if (item.DOUReservar === true) {
-    //   // Obtener items recién creados
-    //   const itemsCreados = await tx.dispatchOrderU.findMany({
-    //     where: {
-    //       DOUNro: dispatchOrder.DOGNro,
-    //       DOUOrganizationId: organizationId,
-    //       DOUInvcaruniId: item.DOUInvcaruniId,
-    //     },
-    //     orderBy: { DOUId: "asc" }, // El primero es el original
-    //   });
-
-    //   if (modoSalida === "MANUAL") {
-    //     // Solo hay un item, crear reserva
-    //     const itemCreado = itemsCreados[0];
-    //     if (itemCreado.DOULote) {
-    //       await createReservationForItem(
-    //         itemCreado.DOUId,
-    //         itemCreado.DOUInvcaruniId,
-    //         itemCreado.DOULote,
-    //         itemCreado.DOUCantidad,
-    //         almacen.ALId,
-    //         organizationId,
-    //         usuario,
-    //         tx
-    //       );
-    //     }
-    //   } else {
-    //     // Modo AUTOMATICO: solo el primer item (original) tiene reserva
-    //     const itemOriginal = itemsCreados[0];
-    //     if (itemOriginal.DOULote) {
-    //       await createReservationForItem(
-    //         itemOriginal.DOUId,
-    //         itemOriginal.DOUInvcaruniId,
-    //         itemOriginal.DOULote,
-    //         itemOriginal.DOUCantidad,
-    //         almacen.ALId,
-    //         organizationId,
-    //         usuario,
-    //         tx
-    //       );
-    //     }
-    //   }
-    // }
-
-    // 7. Recalcular totales del header y snapshots de peso (solo DRAFT)
-    const todosLosItems = await recalculateDispatchOrderTotals(tx, {
-      dispatchOrderGId: dispatchOrder.DOGId,
-      dispatchOrderNro: dispatchOrder.DOGNro,
+    // Validar que el lote tiene suficiente stock en el periodo activo
+    const kardexLote = await findLotInPeriod(tx, {
+      almacenId: almacen.ALId,
+      invcaruniId: item.DOUInvcaruniId,
+      lote: item.DOULote,
+      nroDocumento: item.DOUNroDocumento,
       organizationId,
-      updateWeightSnapshots: true,
+      period,
+      productLabel: producto.CKDescripcion,
     });
 
-    // Normalize Prisma Decimal fields to numbers before returning to the
-    // controller, matching every other dispatch-order mutation/read path.
-    // Without this the raw Decimals serialize as strings and the client's
-    // strict z.number() schema rejects the (already-committed) response.
-    return mapDispatchOrderUListToApi(todosLosItems);
+    // Calculate available stock considering reservations
+    const reservedQty = await getReservedQuantityByLote(
+      kardexLote.KLId,
+      organizationId,
+      tx,
+    );
+    const onHand = Number(kardexLote.KLExistenciaFin);
+    const existenciaDisponible = onHand - reservedQty;
+    const requestedTotal = calculateRequestedTotalForLot({
+      existingItems: dispatchOrder.dispatchOrderU.map((row) => ({
+        DOUId: row.DOUId,
+        DOUInvcaruniId: row.DOUInvcaruniId,
+        DOULote: row.DOULote,
+        DOUNroDocumento: row.DOUNroDocumento,
+        DOUCantidad: Number(row.DOUCantidad),
+      })),
+      invcaruniId: item.DOUInvcaruniId,
+      lote: item.DOULote,
+      nroDocumento: item.DOUNroDocumento,
+      requestedQuantity: item.DOUCantidad,
+    });
+    if (requestedTotal > existenciaDisponible) {
+      throw new InsufficientStockError(
+        `Not enough stock in lot ${item.DOULote} (Doc: ${item.DOUNroDocumento}). Available: ${existenciaDisponible}, requested in this order: ${requestedTotal}.`,
+      );
+    }
+
+    // Calcular valores financieros
+    const productoTieneIva = Number(producto.CKIva) > 0;
+    const precioUnitario = item.DOUVrUnitario;
+    const descuento = item.DOUDescuento;
+
+    // Calcular net price (before discount and tax)
+    const precioBruto = item.DOUCantidad * precioUnitario;
+
+    // Calculate subtotal with discount applied
+    let subtotalNeto = precioBruto;
+    if (descuento > 0) {
+      const valorDescuento = precioUnitario * (descuento / 100);
+      const precioConDescuento = precioUnitario - valorDescuento;
+      subtotalNeto = item.DOUCantidad * precioConDescuento;
+    }
+
+    // Calculate IVA if applicable
+    let valorIva = 0;
+    if (productoTieneIva && item.DOUTieneImpuesto) {
+      valorIva = subtotalNeto * (Number(producto.CKIva) / 100);
+    }
+
+    // Calculate total price (with tax)
+    const precioNeto = subtotalNeto + valorIva;
+
+    itemsACrear.push({
+      DOUNro: dispatchOrder.DOGNro,
+      DOUOrganizationId: organizationId,
+      DOUInvcaruniId: item.DOUInvcaruniId,
+      DOUDispatchOrderGId: dispatchOrder.DOGId,
+      DOUTipoMovimientoId: tipoMovimiento.TId,
+      DOUCantidad: item.DOUCantidad,
+      DOUVrBruto: precioBruto,
+      DOUVrNeto: precioNeto,
+      DOUVrUnitario: precioUnitario,
+      DOUDescuento: descuento,
+      DOUTieneImpuesto: item.DOUTieneImpuesto,
+      DOUDetalle: "",
+      DOUReservado: false,
+      DOULote: item.DOULote,
+      DOUNroDocumento: item.DOUNroDocumento,
+      DOUModoSalida: modoSalida,
+      DOUCostoPromedio: costoPromedio,
+      usuario,
+    });
+  }
+
+  // 5. Crear los items usando createMany para insertar en bloque
+  await tx.dispatchOrderU.createMany({
+    data: itemsACrear,
   });
+
+  // 6. Crear reservas si DOUReservar === true
+  // if (item.DOUReservar === true) {
+  //   // Obtener items recién creados
+  //   const itemsCreados = await tx.dispatchOrderU.findMany({
+  //     where: {
+  //       DOUNro: dispatchOrder.DOGNro,
+  //       DOUOrganizationId: organizationId,
+  //       DOUInvcaruniId: item.DOUInvcaruniId,
+  //     },
+  //     orderBy: { DOUId: "asc" }, // El primero es el original
+  //   });
+
+  //   if (modoSalida === "MANUAL") {
+  //     // Solo hay un item, crear reserva
+  //     const itemCreado = itemsCreados[0];
+  //     if (itemCreado.DOULote) {
+  //       await createReservationForItem(
+  //         itemCreado.DOUId,
+  //         itemCreado.DOUInvcaruniId,
+  //         itemCreado.DOULote,
+  //         itemCreado.DOUCantidad,
+  //         almacen.ALId,
+  //         organizationId,
+  //         usuario,
+  //         tx
+  //       );
+  //     }
+  //   } else {
+  //     // Modo AUTOMATICO: solo el primer item (original) tiene reserva
+  //     const itemOriginal = itemsCreados[0];
+  //     if (itemOriginal.DOULote) {
+  //       await createReservationForItem(
+  //         itemOriginal.DOUId,
+  //         itemOriginal.DOUInvcaruniId,
+  //         itemOriginal.DOULote,
+  //         itemOriginal.DOUCantidad,
+  //         almacen.ALId,
+  //         organizationId,
+  //         usuario,
+  //         tx
+  //       );
+  //     }
+  //   }
+  // }
+
+  // 7. Recalcular totales del header y snapshots de peso (solo DRAFT)
+  const todosLosItems = await recalculateDispatchOrderTotals(tx, {
+    dispatchOrderGId: dispatchOrder.DOGId,
+    dispatchOrderNro: dispatchOrder.DOGNro,
+    organizationId,
+    updateWeightSnapshots: true,
+  });
+
+  // Normalize Prisma Decimal fields to numbers before returning to the
+  // controller, matching every other dispatch-order mutation/read path.
+  // Without this the raw Decimals serialize as strings and the client's
+  // strict z.number() schema rejects the (already-committed) response.
+  return {
+    created: itemsACrear,
+    items: mapDispatchOrderUListToApi(todosLosItems),
+  };
+};
+
+/**
+ * Agrega un item a una dispatch order existente
+ * Auto mode: usa FIFO para determinar lotes y puede crear múltiples DispatchOrderU
+ * Manual mode: valida lote específico y crea un solo DispatchOrderU
+ */
+export const addDispatchOrderItem = async (
+  dispatchOrderId: number,
+  item: AddDispatchOrderItemInput,
+  modoSalida: "AUTOMATICO" | "MANUAL",
+  organizationId: string,
+  usuario: string,
+  period: Period,
+) => {
+  const { items } = await prisma.$transaction((tx) =>
+    addDispatchOrderItemInTx(
+      tx,
+      dispatchOrderId,
+      item,
+      modoSalida,
+      organizationId,
+      usuario,
+      period,
+    ),
+  );
+  return items;
+};
+
+// ===== CREACIÓN CON ITEMS (voz) =====
+
+/**
+ * For a lot the user named without a document number: picks the oldest
+ * reception (KLNroDocumento) of that lot that can cover the quantity, using
+ * the same stock rule as manual mode (on hand − reserved − already requested
+ * on this order).
+ */
+export const pickLotDocumentForQuantity = async (
+  tx: Prisma.TransactionClient,
+  params: {
+    almacenId: number;
+    cantidad: number;
+    dispatchOrderGId: number;
+    lote: string;
+    organizationId: string;
+    period: Period;
+    productId: number;
+  },
+): Promise<string> => {
+  const {
+    almacenId,
+    cantidad,
+    dispatchOrderGId,
+    lote,
+    organizationId,
+    period,
+    productId,
+  } = params;
+  const periodLabel = buildPeriodLabel(period.mes, period.ano);
+
+  // Only the active period's records count, as in manual mode.
+  const kardex = await obtenerKardexDelPeriodo(tx, {
+    almacenId,
+    invcaruniId: productId,
+    organizationId,
+    period,
+  });
+  if (!kardex) {
+    throw new InsufficientStockError(
+      `No stock for this product in ${periodLabel}.`,
+    );
+  }
+
+  const lotRows = await tx.kardexLote.findMany({
+    orderBy: [{ KLFechaUltimaEntrada: "asc" }, { KLId: "asc" }],
+    where: {
+      KLAno: period.ano,
+      KLKardexId: kardex.KId,
+      KLLote: lote,
+      KLMes: period.mes,
+      KLOrganizationId: organizationId,
+    },
+  });
+  if (lotRows.length === 0) {
+    throw new EntityNotFoundError(
+      `Lot ${lote} has no stock record for this product in ${periodLabel}`,
+    );
+  }
+
+  const existingLines = await tx.dispatchOrderU.findMany({
+    select: {
+      DOUCantidad: true,
+      DOUId: true,
+      DOUInvcaruniId: true,
+      DOULote: true,
+      DOUNroDocumento: true,
+    },
+    where: { DOUDispatchOrderGId: dispatchOrderGId },
+  });
+  const existingItems = existingLines.map((row) => ({
+    ...row,
+    DOUCantidad: Number(row.DOUCantidad),
+  }));
+
+  let bestAvailable = 0;
+  for (const row of lotRows) {
+    const reserved = await getReservedQuantityByLote(
+      row.KLId,
+      organizationId,
+      tx,
+    );
+    const available = Number(row.KLExistenciaFin) - reserved;
+    const requested = calculateRequestedTotalForLot({
+      existingItems,
+      invcaruniId: productId,
+      lote,
+      nroDocumento: row.KLNroDocumento,
+      requestedQuantity: cantidad,
+    });
+    if (requested <= available) return row.KLNroDocumento;
+    bestAvailable = Math.max(
+      bestAvailable,
+      available - (requested - cantidad),
+    );
+  }
+
+  throw new InsufficientStockError(
+    `Not enough stock in lot ${lote}. Available: ${Math.max(0, bestAvailable)}, requested: ${cantidad}.`,
+  );
+};
+
+export interface VoiceDispatchItemRequest {
+  /** Spoken position, used to key failures for the UI. */
+  index: number;
+  item: AddDispatchOrderItemInput;
+  /** How the item is named in failure reasons (its spoken text). */
+  label: string;
+  /** Lot the user named; null means automatic FIFO allocation. */
+  lote: null | string;
+  /** Document number the user named, if any (manual mode only). */
+  nroDocumento: null | string;
+}
+
+export type VoiceDispatchItemOutcome =
+  | {
+      index: number;
+      lots: { cantidad: number; lote: string; nroDocumento: string }[];
+      mode: "AUTOMATICO" | "MANUAL";
+      ok: true;
+    }
+  | { index: number; ok: false; reason: string };
+
+/**
+ * Creates a DRAFT dispatch order and adds every item it can, in ONE
+ * transaction. Each item runs inside a savepoint: a business failure (stock,
+ * unknown lot...) rolls back only that item and is reported; the others are
+ * kept. If no item can be added the whole order is rolled back.
+ *
+ * Items without a lot use AUTOMATICO (FIFO, may split across lots); items with
+ * a lot use MANUAL on that lot, picking the oldest document that can cover the
+ * quantity when none was given.
+ */
+export const createDispatchOrderWithItems = async (
+  header: CrearDispatchOrderHeaderDto,
+  requests: VoiceDispatchItemRequest[],
+  organizationId: string,
+  usuario: string,
+  period: Period,
+) => {
+  if (requests.length === 0) {
+    throw new EntityValidationError("At least one item is required");
+  }
+
+  return withUniqueRetry(() =>
+    prisma.$transaction(async (tx) => {
+      const order = await createDispatchOrderHeaderInTx(
+        tx,
+        header,
+        organizationId,
+        usuario,
+      );
+      const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+
+      const outcomes: VoiceDispatchItemOutcome[] = [];
+      for (const request of requests) {
+        await tx.$executeRaw`SAVEPOINT voice_item`;
+        try {
+          const modo = request.lote ? "MANUAL" : "AUTOMATICO";
+          const nroDocumento =
+            request.lote && !request.nroDocumento
+              ? await pickLotDocumentForQuantity(tx, {
+                  almacenId: almacen.ALId,
+                  cantidad: request.item.DOUCantidad,
+                  dispatchOrderGId: order.DOGId,
+                  lote: request.lote,
+                  organizationId,
+                  period,
+                  productId: request.item.DOUInvcaruniId,
+                })
+              : request.nroDocumento;
+
+          const { created } = await addDispatchOrderItemInTx(
+            tx,
+            order.DOGOrgSecuencia,
+            {
+              ...request.item,
+              DOULote: request.lote ?? undefined,
+              DOUNroDocumento: nroDocumento ?? undefined,
+            },
+            modo,
+            organizationId,
+            usuario,
+            period,
+          );
+          await tx.$executeRaw`RELEASE SAVEPOINT voice_item`;
+          outcomes.push({
+            index: request.index,
+            lots: created.map((row) => ({
+              cantidad: row.DOUCantidad,
+              lote: row.DOULote,
+              nroDocumento: row.DOUNroDocumento,
+            })),
+            mode: modo,
+            ok: true,
+          });
+        } catch (err) {
+          await tx.$executeRaw`ROLLBACK TO SAVEPOINT voice_item`;
+          if (!(err instanceof CustomError)) throw err;
+          outcomes.push({
+            index: request.index,
+            ok: false,
+            reason: `${request.label}: ${err.message}`,
+          });
+        }
+      }
+
+      if (!outcomes.some((o) => o.ok)) {
+        throw new FieldValidationError({
+          fields: Object.fromEntries(
+            outcomes.map((o) => [
+              `items.${String(o.index)}`,
+              [o.ok ? "" : o.reason],
+            ]),
+          ),
+          message:
+            "No dispatch order was created. None of the items could be added.",
+          statusCode: 400,
+        });
+      }
+
+      return {
+        DOGNro: order.DOGNro,
+        DOGOrgSecuencia: order.DOGOrgSecuencia,
+        outcomes,
+      };
+    }),
+  );
 };
 
 /**
@@ -1991,6 +2214,7 @@ export const updateDispatchOrderItem = async (
   },
   organizationId: string,
   usuario: string,
+  period: Period,
 ) => {
   return prisma.$transaction(async (tx) => {
     // 1. Validar dispatch order
@@ -2084,6 +2308,7 @@ export const updateDispatchOrderItem = async (
         organizationId,
         itemActual.DOUInvcaruniId,
         almacen.ALId,
+        period,
         tx,
       );
       const costoPromedio = costoPromedioData.costoPromedio;
@@ -2114,6 +2339,7 @@ export const updateDispatchOrderItem = async (
           organizationId,
           itemActual.DOUInvcaruniId,
           almacen.ALId,
+          period,
           nuevaCantidad,
           undefined, // skipLotes
           dispatchOrder.DOGId, // exclude this order's reservations
@@ -2189,6 +2415,7 @@ export const updateDispatchOrderItem = async (
               organizationId,
               itemActual.DOUInvcaruniId,
               almacen.ALId,
+              period,
               tx,
             );
 
@@ -2264,6 +2491,7 @@ export const updateDispatchOrderItem = async (
               organizationId,
               usuario,
               tx,
+              period,
             );
           }
         } else if (tieneReserva) {
@@ -2374,6 +2602,7 @@ export const updateDispatchOrderItem = async (
               organizationId,
               usuario,
               tx,
+              period,
             );
           }
         }
@@ -2398,39 +2627,22 @@ export const updateDispatchOrderItem = async (
       const nuevoLote = itemActual.DOULote;
       const nuevoNroDocumento = itemActual.DOUNroDocumento;
 
-      // Validar stock del lote
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: itemActual.DOUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
-      });
-
-      if (!kardex) {
-        throw new EntityNotFoundError("No kardex found for this product");
-      }
-
       if (!nuevoLote || !nuevoNroDocumento) {
         throw new EntityValidationError(
           "Lot and document number are required for manual mode",
         );
       }
 
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: nuevoLote,
-          KLNroDocumento: nuevoNroDocumento,
-          KLOrganizationId: organizationId,
-        },
+      // Validar stock del lote en el periodo activo
+      const kardexLote = await findLotInPeriod(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: itemActual.DOUInvcaruniId,
+        lote: nuevoLote,
+        nroDocumento: nuevoNroDocumento,
+        organizationId,
+        period,
+        productLabel: itemActual.invcaruni.CKDescripcion,
       });
-
-      if (!kardexLote) {
-        throw new EntityNotFoundError(
-          `Lot ${nuevoLote} (Doc: ${nuevoNroDocumento}) not found for product ${itemActual.invcaruni.CKDescripcion}`,
-        );
-      }
 
       // Calculate available stock considering reservations (exclude current item's reservation)
       const reservedQty = await getReservedQuantityByLote(
@@ -2602,6 +2814,7 @@ export const updateDispatchOrderItem = async (
             organizationId,
             usuario,
             tx,
+            period,
           );
         }
       }
@@ -3044,10 +3257,11 @@ export const crearDevoluciones = async (
   }[],
   organizationId: string,
   usuario: string,
+  period: Period,
 ) => {
+  // The route guard only lets inventory change in the current, open period.
   const fechaDevolucion = new Date();
-  const targetPeriod = periodFromDate(fechaDevolucion);
-  await assertPriorPeriodsClosed(organizationId, targetPeriod);
+  const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
     // 1. Validar dispatch order
@@ -3264,29 +3478,15 @@ export const crearDevoluciones = async (
     for (const movimiento of movimientosACrear) {
       const { itemOriginal, cantidad, lote } = movimiento;
 
-      // Validar kardex y lote
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: itemOriginal.DOUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
-      });
-
-      if (!kardex) {
-        throw new EntityNotFoundError(
-          `No kardex found for product ${itemOriginal.invcaruni.CKDescripcion}`,
-        );
-      }
-
-      // Find KardexLote by lot AND document number (from the original dispatch order item)
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: itemOriginal.DOULote,
-          KLNroDocumento: itemOriginal.DOUNroDocumento, // From original dispatch order item
-          KLOrganizationId: organizationId,
-        },
+      // Lot row of this period, or the latest earlier one: a lot that sold
+      // out last month is not carried forward, but goods can return into it.
+      const kardexLote = await obtenerLoteParaDevolucion(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: itemOriginal.DOUInvcaruniId,
+        lote: itemOriginal.DOULote,
+        nroDocumento: itemOriginal.DOUNroDocumento,
+        organizationId,
+        period: targetPeriod,
       });
 
       if (!kardexLote) {
@@ -3435,11 +3635,12 @@ export const anularDispatchOrder = async (
   dispatchOrderId: number,
   organizationId: string,
   usuario: string,
+  period: Period,
   razonAnulacion?: string,
 ) => {
+  // The route guard only lets inventory change in the current, open period.
   const fechaAnulacion = new Date();
-  const targetPeriod = periodFromDate(fechaAnulacion);
-  await assertPriorPeriodsClosed(organizationId, targetPeriod);
+  const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
     // 1. Validar dispatch order
@@ -3679,28 +3880,15 @@ export const anularDispatchOrder = async (
         );
       }
 
-      // Validar kardex y lote
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: itemOriginal.DOUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
-      });
-
-      if (!kardex) {
-        throw new EntityNotFoundError(
-          `No kardex found for product ${itemOriginal.invcaruni.CKDescripcion}`,
-        );
-      }
-
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: itemOriginal.DOULote,
-          KLNroDocumento: itemOriginal.DOUNroDocumento,
-          KLOrganizationId: organizationId,
-        },
+      // Lot row of this period, or the latest earlier one (sold-out lots are
+      // not carried forward, but the voided goods return into them).
+      const kardexLote = await obtenerLoteParaDevolucion(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: itemOriginal.DOUInvcaruniId,
+        lote: itemOriginal.DOULote,
+        nroDocumento: itemOriginal.DOUNroDocumento,
+        organizationId,
+        period: targetPeriod,
       });
 
       if (!kardexLote) {

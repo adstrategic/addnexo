@@ -387,6 +387,24 @@ type KardexWithLots = Prisma.KardexGetPayload<{
  * rather than duplicated — the period being closed is the authority on the
  * balances being carried.
  */
+/**
+ * Reservations point at one month's lot row. When a lot is carried into the
+ * next period its ACTIVE reservations move with it, so the reserved stock
+ * keeps counting against the new month's balance. Lots with no balance are
+ * not carried, and an active reservation can never exceed the balance, so
+ * nothing is left behind.
+ */
+async function moveActiveReservations(
+  tx: Prisma.TransactionClient,
+  fromKardexLoteId: number,
+  toKardexLoteId: number,
+): Promise<void> {
+  await tx.inventoryReservation.updateMany({
+    data: { IRKardexLoteId: toKardexLoteId },
+    where: { IREstado: "ACTIVE", IRKardexLoteId: fromKardexLoteId },
+  });
+}
+
 async function carryKardexForward(
   tx: Prisma.TransactionClient,
   kardex: KardexWithLots,
@@ -549,10 +567,11 @@ async function carryKardexForward(
             }
           : { ...carriedLote, usuario },
       });
+      await moveActiveReservations(tx, lote.KLId, existingLote.KLId);
       continue;
     }
 
-    await tx.kardexLote.create({
+    const createdLote = await tx.kardexLote.create({
       data: {
         KLKardexId: targetKardex.KId,
         KLOrganizationId: lote.KLOrganizationId,
@@ -569,6 +588,7 @@ async function carryKardexForward(
         usuario,
       },
     });
+    await moveActiveReservations(tx, lote.KLId, createdLote.KLId);
     lotsCreated += 1;
   }
 

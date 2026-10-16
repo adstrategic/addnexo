@@ -25,6 +25,7 @@ import reminderConfigRoutes from "../api/reminder-config/reminder-config.routes.
 import movementTypesRoutes from "../api/tmovkar/tmovkar.routes.js";
 import unidadesRoutes from "../api/unidades/unidades.routes.js";
 import vendorsRoutes from "../api/vendedores/vendedores.routes.js";
+import voiceRoutes from "../api/voice/voice.routes.js";
 import {
   requireActiveOrganization,
   requireRole,
@@ -101,6 +102,15 @@ apiRouter.use("/payable-invoices", requireRole(["admin"]), payableInvoiceRoutes)
 // supplier cost and margin, so it is admin-only even though its per-verb gate
 // reuses the purchaseOrder permission.
 apiRouter.use("/liquidations", requireRole(["admin"]), liquidationRoutes);
+
+// Create by voice (global mic in the app header). Same roles as the features it
+// creates; each sub-route re-checks that feature's create permission, so a
+// warehouse_manager only reaches what its role may create.
+apiRouter.use(
+  "/voice",
+  requireRole(["admin", "warehouse_manager"]),
+  voiceRoutes,
+);
 
 apiRouter.get("/", (req, res) => {
   res.json({ message: "API v1 is running" });

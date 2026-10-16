@@ -7,6 +7,7 @@ import {
   TipoPropositoMovkar,
 } from "@repo/db";
 
+import type { Period } from "../period/period.service.js";
 import type {
   CrearFacturaDto,
   RegistrarNotaCreditoConDevolucionDto,
@@ -28,13 +29,12 @@ import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import { sumReturnsByOriginalItemId } from "../dispatch-order/dispatch-order.utils.js";
 import {
+  assertMovementDateInPeriod,
   crearMovimientoConTx,
-  obtenerCostoPromedioProducto,
+  obtenerKardexParaDevolucion,
+  obtenerLoteParaDevolucion,
 } from "../movkar/movkar.service.js";
-import {
-  assertPriorPeriodsClosed,
-  periodFromDate,
-} from "../period/period.service.js";
+import { assertInventoryPeriodWritable } from "../period/inventory-period.guard.js";
 import { mapFacturaGToApi } from "./invoices.mapper.js";
 import { sumFacturaReturnsByOriginalItemId } from "./invoices.utils.js";
 
@@ -1492,9 +1492,13 @@ export const registrarNotaCreditoConDevolucion = async (
   data: RegistrarNotaCreditoConDevolucionDto,
   organizationId: string,
   usuario: string,
+  period: Period,
 ) => {
-  const targetPeriod = periodFromDate(data.MCFecha);
-  await assertPriorPeriodsClosed(organizationId, targetPeriod);
+  // A return moves inventory: only in the current, open period, and dated
+  // inside it (same rule as dispatch returns and receptions).
+  await assertInventoryPeriodWritable(organizationId, period);
+  assertMovementDateInPeriod(data.MCFecha, period);
+  const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
     // 1. Validar factura
@@ -1721,28 +1725,15 @@ export const registrarNotaCreditoConDevolucion = async (
     for (const movimiento of movimientosACrear) {
       const { itemOriginal, cantidad, lote, loteNroDocumento } = movimiento;
 
-      // Validar kardex y lote
-      const kardex = await tx.kardex.findFirst({
-        where: {
-          KOrganizationId: organizationId,
-          KInvcaruniId: itemOriginal.FUInvcaruniId,
-          KAlmacenId: almacen.ALId,
-        },
-      });
-
-      if (!kardex) {
-        throw new EntityValidationError(
-          `No kardex found for product ${itemOriginal.invcaruni.CKDescripcion}`,
-        );
-      }
-
-      const kardexLote = await tx.kardexLote.findFirst({
-        where: {
-          KLKardexId: kardex.KId,
-          KLLote: lote,
-          KLNroDocumento: loteNroDocumento,
-          KLOrganizationId: organizationId,
-        },
+      // Lot row of this period, or the latest earlier one: a lot that sold
+      // out last month is not carried forward, but goods can return into it.
+      const kardexLote = await obtenerLoteParaDevolucion(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: itemOriginal.FUInvcaruniId,
+        lote,
+        nroDocumento: loteNroDocumento,
+        organizationId,
+        period: targetPeriod,
       });
 
       if (!kardexLote) {
@@ -1756,13 +1747,17 @@ export const registrarNotaCreditoConDevolucion = async (
         ? Number(itemOriginal.invcaruni.CKIva)
         : 0;
 
-      // Obtener costo promedio
-      const costoPromedio = await obtenerCostoPromedioProducto(
+      // Costo promedio del periodo (o del último periodo anterior si el
+      // producto no tiene registro en este mes).
+      const kardexCosto = await obtenerKardexParaDevolucion(tx, {
+        almacenId: almacen.ALId,
+        invcaruniId: itemOriginal.FUInvcaruniId,
         organizationId,
-        itemOriginal.FUInvcaruniId,
-        almacen.ALId,
-        tx,
-      );
+        period: targetPeriod,
+      });
+      const costoPromedio = {
+        costoPromedio: Number(kardexCosto?.KCostoPromedio ?? 0),
+      };
 
       // Crear movimiento de ENTRADA
       await crearMovimientoConTx(

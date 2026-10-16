@@ -6,7 +6,9 @@
     "BETTER_AUTH_SECRET",
     "AWS_*",
     "RESEND_*",
-    "REDIS_*"
+    "REDIS_*",
+    "ANTHROPIC_API_KEY",
+    "OPENAI_API_KEY"
   ],
   "ui": "tui",
   "tasks": {

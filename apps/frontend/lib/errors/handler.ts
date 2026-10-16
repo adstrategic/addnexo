@@ -34,6 +34,16 @@ export class ApiError extends Error {
 export function handleApiError(error: unknown): never {
   // Frontend Zod parse failure (response didn't match expected schema)
   if (error instanceof ZodError) {
+    // The user-facing message is generic; in development, show which fields
+    // of the response did not match so the cause is visible immediately.
+    if (process.env.NODE_ENV !== "production") {
+      console.error(
+        "[api] Response did not match the expected schema:",
+        error.issues.map(
+          (issue) => `${issue.path.join(".") || "(root)"}: ${issue.message}`,
+        ),
+      );
+    }
     throw new ApiError(
       500,
       "INTERNAL_ERROR",

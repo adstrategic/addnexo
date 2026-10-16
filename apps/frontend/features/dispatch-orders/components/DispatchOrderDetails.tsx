@@ -60,6 +60,8 @@ import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { TipoPropositoMovkar } from "@/features/movement-types";
 import { toast } from "sonner";
 import { useRole } from "@/hooks/useRole";
+import { usePeriod } from "@/lib/context/period-context";
+import { InventoryReadOnlyBanner } from "@/components/period/InventoryReadOnlyBanner";
 import { INVOICE_CONVERSION_ENABLED } from "../lib/utils";
 
 interface DispatchOrderDetailsProps {
@@ -80,10 +82,13 @@ export function DispatchOrderDetails({
     onAfterDelete: () => router.push("/dispatch-orders"),
   });
   const { can } = useRole();
+  // Inventory only changes in the current, open period; any other active
+  // period is read-only here (the server enforces the same rule).
+  const { inventoryWritable: canWrite } = usePeriod();
   // Action-level gating: warehouse_manager lacks emit/void/delete.
-  const canEmit = can({ dispatchOrder: ["emit"] });
-  const canVoid = can({ dispatchOrder: ["void"] });
-  const canDelete = can({ dispatchOrder: ["delete"] });
+  const canEmit = canWrite && can({ dispatchOrder: ["emit"] });
+  const canVoid = canWrite && can({ dispatchOrder: ["void"] });
+  const canDelete = canWrite && can({ dispatchOrder: ["delete"] });
   const canViewPrices = can({ dispatchOrder: ["read"] });
   const isDraft = dispatchOrder?.DOGEstado === "DRAFT";
   const isEmitted = dispatchOrder?.DOGEstado === "EMITTED";
@@ -551,8 +556,8 @@ export function DispatchOrderDetails({
           },
         ]
       : []),
-    ...(isAnulated
-      ? [] // No further actions available for anulated orders
+    ...(isAnulated || !canWrite
+      ? [] // No write actions for anulated orders or in a read-only period
       : [
         ...(isDraft
           ? [
@@ -680,6 +685,9 @@ export function DispatchOrderDetails({
 
   return (
     <>
+      <div className="mx-auto w-full max-w-7xl px-4 pt-4 md:px-8">
+        <InventoryReadOnlyBanner />
+      </div>
       <EntityDetails
         title={
           dispatchOrder

@@ -6,6 +6,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { PeriodDropdown } from "@/components/shared/PeriodDropdown";
 import { useSidebar } from "@/components/ui/sidebar";
+import { VoiceCreateButton } from "@/features/voice";
 
 interface LayoutWrapperProps {
   children: React.ReactNode;
@@ -22,14 +23,17 @@ function LayoutContent({ children }: LayoutWrapperProps) {
           open ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-full"
         }`}
       >
-        <div className="w-52 h-52 bg-gradient-to-tr from-[#1ECAD3]/40 via-[#1ECAD3]/20 to-transparent rounded-full blur-2xl"></div>
+        <div className="w-52 h-52 bg-linear-to-tr from-[#1ECAD3]/40 via-[#1ECAD3]/20 to-transparent rounded-full blur-2xl"></div>
       </div>
 
       <AppSidebar />
-      <div className="flex flex-1 flex-col overflow-hidden relative z-10 bg-gradient-to-b from-[#F8FAFC] via-[#F8FAFC] to-[#B8F0F3]">
+      <div className="flex flex-1 flex-col overflow-hidden relative z-10 bg-linear-to-b from-[#F8FAFC] via-[#F8FAFC] to-[#B8F0F3]">
         <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/40 bg-white/50 px-4 backdrop-blur-sm">
           <SidebarTrigger />
-          <PeriodDropdown />
+          <div className="flex items-center gap-2">
+            <VoiceCreateButton />
+            <PeriodDropdown />
+          </div>
         </header>
         <main className="flex-1 overflow-auto">{children}</main>
       </div>

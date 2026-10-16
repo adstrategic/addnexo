@@ -204,7 +204,7 @@ export const registrarNotaCreditoConDevolucionHandler = async (
   req: Request<{ id: string }, {}, RegistrarNotaCreditoConDevolucionDto>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { id } = req.params;
   const data = req.body;
 
@@ -213,6 +213,7 @@ export const registrarNotaCreditoConDevolucionHandler = async (
     data,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(200).json(result);

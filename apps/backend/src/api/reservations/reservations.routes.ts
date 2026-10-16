@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { validateRequest } from "../../core/validateRequest.js";
+import { requireInventoryWritablePeriod } from "../period/inventory-period.guard.js";
 import * as controller from "./reservations.controller.js";
 import {
   createReservationSchema,
@@ -15,6 +16,7 @@ router.get("/", controller.listReservationsHandler);
 // POST /api/inventario/reservations - Create reservation
 router.post(
   "/",
+  requireInventoryWritablePeriod,
   validateRequest(createReservationSchema),
   controller.createReservationHandler,
 );

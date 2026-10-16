@@ -1,5 +1,6 @@
 "use client";
 
+import { InventoryReadOnlyBanner } from "@/components/period/InventoryReadOnlyBanner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { useDispatchOrders } from "../hooks/useDispatchOrders";
@@ -124,6 +125,8 @@ export function DispatchOrdersContent() {
         description="Manage outbound shipments from draft through dispatch"
         actions={<DispatchOrderActions />}
       />
+
+      <InventoryReadOnlyBanner />
 
       <Card className="overflow-hidden border-border shadow-sm">
         <CardContent className="space-y-0 p-0">

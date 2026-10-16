@@ -22,6 +22,10 @@ export type PeriodContextValue = {
   ano: number;
   label: string;
   closed: boolean;
+  /** False when inventory can't change in the active period (read-only). */
+  inventoryWritable: boolean;
+  /** User-facing reason inventory is read-only, when it is. */
+  inventoryReadOnlyReason: string | null;
   loading: boolean;
   setActivePeriod: (mes: number, ano: number) => Promise<void>;
   refreshPeriod: () => Promise<void>;
@@ -60,6 +64,8 @@ function applyActivePeriod(
     ano: data.ano,
     label: data.label,
     closed: data.closed,
+    inventoryWritable: data.inventoryWritable ?? true,
+    inventoryReadOnlyReason: data.inventoryReadOnlyReason ?? null,
     loading: false,
   }));
 }
@@ -77,6 +83,9 @@ export function PeriodProvider({ children }: { children: React.ReactNode }) {
       new Date().getFullYear() % 100,
     ),
     closed: false,
+    // Optimistic until the server answers; it enforces the rule anyway.
+    inventoryWritable: true,
+    inventoryReadOnlyReason: null,
     loading: true,
   });
 

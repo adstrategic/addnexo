@@ -41,3 +41,9 @@ yarn-error.log*
 .cursor/
 .vscode/
 .claude/
+
+auth-ref/
+error-handling-port/
+voice-creation-reference/
+outreach/
+.agents

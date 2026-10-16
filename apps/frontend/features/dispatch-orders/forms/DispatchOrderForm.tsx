@@ -17,6 +17,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ErrorBoundary } from "@/components/error-boundary";
+import { InventoryReadOnlyBanner } from "@/components/period/InventoryReadOnlyBanner";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface DispatchOrderFormProps {
   mode: "create" | "edit" | "emit";
@@ -25,6 +27,9 @@ interface DispatchOrderFormProps {
 
 export function DispatchOrderForm({ mode, sequence }: DispatchOrderFormProps) {
   const router = useRouter();
+  // Inventory only changes in the current, open period: in any other active
+  // period the whole form is shown read-only.
+  const { inventoryWritable } = usePeriod();
 
   const {
     dispatchOrder: currentDispatchOrder,
@@ -143,60 +148,64 @@ export function DispatchOrderForm({ mode, sequence }: DispatchOrderFormProps) {
 
       <Separator />
 
+      <InventoryReadOnlyBanner />
+
       {rootError?.message && (
         <Alert variant="destructive">
           <AlertDescription>{rootError.message}</AlertDescription>
         </Alert>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Dispatch Order Information</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <DispatchOrderHeaderFields
-            setValue={form.setValue}
-            control={form.control}
-            dispatchOrder={currentDispatchOrder}
-          />
-        </CardContent>
-      </Card>
-
-      {mode === "create" && !isHeaderCreated && (
+      <fieldset disabled={!inventoryWritable} className="min-w-0 space-y-6">
         <Card>
-          <CardContent className="py-8 text-center text-muted-foreground">
-            <p>Please create the order header first to add items</p>
+          <CardHeader>
+            <CardTitle>Dispatch Order Information</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <DispatchOrderHeaderFields
+              setValue={form.setValue}
+              control={form.control}
+              dispatchOrder={currentDispatchOrder}
+            />
           </CardContent>
         </Card>
-      )}
 
-      {(mode !== "create" || (isHeaderCreated && currentOrderId)) && (
-        <FormProvider {...itemsForm}>
-          <DispatchOrderItemsSection
-            orderId={currentOrderId || sequence || 0}
-            fields={fields}
-            DOGPago="CONTADO"
-            details={currentDispatchOrder?.dispatchOrderU}
-            onAppend={appendDraftRow}
-            onRemove={remove}
-          />
-        </FormProvider>
-      )}
+        {mode === "create" && !isHeaderCreated && (
+          <Card>
+            <CardContent className="py-8 text-center text-muted-foreground">
+              <p>Please create the order header first to add items</p>
+            </CardContent>
+          </Card>
+        )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Totals</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <DispatchOrderTotals dispatchOrder={currentDispatchOrder} />
-        </CardContent>
-      </Card>
+        {(mode !== "create" || (isHeaderCreated && currentOrderId)) && (
+          <FormProvider {...itemsForm}>
+            <DispatchOrderItemsSection
+              orderId={currentOrderId || sequence || 0}
+              fields={fields}
+              DOGPago="CONTADO"
+              details={currentDispatchOrder?.dispatchOrderU}
+              onAppend={appendDraftRow}
+              onRemove={remove}
+            />
+          </FormProvider>
+        )}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Totals</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <DispatchOrderTotals dispatchOrder={currentDispatchOrder} />
+          </CardContent>
+        </Card>
+      </fieldset>
 
       <div className="flex items-center justify-end gap-3">
         <Button type="button" variant="outline" onClick={() => router.back()}>
           Cancel
         </Button>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting || !inventoryWritable}>
           {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
           {submitButtonText}
         </Button>

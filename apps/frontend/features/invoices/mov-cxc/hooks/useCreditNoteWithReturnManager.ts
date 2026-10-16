@@ -11,6 +11,7 @@ import { useRegistrarNotaCreditoConDevolucion } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
 import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UseCreditNoteWithReturnManagerOptions {
   onAfterSubmit?: () => void;
@@ -23,6 +24,10 @@ export function useCreditNoteWithReturnManager(
   const [isOpen, setIsOpen] = useState(false);
   const [invoiceId, setInvoiceId] = useState<number | null>(null);
   const [invoiceCreatedAt, setInvoiceCreatedAt] = useState<string | null>(null);
+
+  // A return puts goods back into inventory: only in the current, open
+  // period (the server enforces the same rule).
+  const { inventoryWritable, inventoryReadOnlyReason } = usePeriod();
 
   // === MUTATIONS ===
   const registrarNotaCreditoConDevolucionMutation =
@@ -47,6 +52,12 @@ export function useCreditNoteWithReturnManager(
 
   // Open modal for a specific invoice
   const open = (invoiceId: number, invoiceCreatedAtDate: string) => {
+    if (!inventoryWritable) {
+      toast.error("Inventory returns are unavailable in this period", {
+        description: inventoryReadOnlyReason ?? undefined,
+      });
+      return;
+    }
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
     form.reset(defaultValues);

@@ -208,90 +208,162 @@ export const listMainPurchaseOrders = async (
 
 // ===== CREACIÓN DE HEADER =====
 
+/**
+ * Creates a DRAFT purchase order header inside an open transaction. Shared by
+ * the form flow (header only) and the voice flow (header + items in one tx).
+ */
+const createHeaderInTx = async (
+  tx: Prisma.TransactionClient,
+  data: CreatePurchaseOrderHeaderDto,
+  organizationId: string,
+  usuario: string,
+) => {
+  // 1. Validar proveedor
+  const proveedor = await tx.mproved.findFirst({
+    where: { MPId: data.POGProveedorId, MPOrganizationId: organizationId },
+  });
+  if (!proveedor) {
+    throw new EntityNotFoundError(
+      "Supplier not found or does not belong to organization",
+    );
+  }
+
+  // 2. Validar parent (solo para SECONDARY) — debe ser una MAIN existente
+  if (data.POGTipo === TipoPurchaseOrder.SECONDARY) {
+    if (!data.POGParentPurchaseOrderId) {
+      throw new EntityValidationError(
+        "A secondary purchase order requires a main purchase order",
+      );
+    }
+    const parent = await tx.purchaseOrderG.findFirst({
+      where: {
+        POGId: data.POGParentPurchaseOrderId,
+        POGOrganizationId: organizationId,
+        POGTipo: TipoPurchaseOrder.MAIN,
+      },
+      select: { POGId: true },
+    });
+    if (!parent) {
+      throw new EntityValidationError(
+        "The selected main purchase order is invalid",
+      );
+    }
+  }
+
+  // 3. Siguiente secuencia / número. Read-modify-write; the unique
+  //    constraint is the guard and withUniqueRetry handles the loser.
+  const ultimo = await tx.purchaseOrderG.findFirst({
+    where: { POGOrganizationId: organizationId },
+    orderBy: { POGOrgSecuencia: "desc" },
+    select: { POGOrgSecuencia: true },
+  });
+  const ultimoNro = await tx.purchaseOrderG.findFirst({
+    where: { POGOrganizationId: organizationId },
+    orderBy: { POGNro: "desc" },
+    select: { POGNro: true },
+  });
+
+  return tx.purchaseOrderG.create({
+    data: {
+      POGOrganizationId: organizationId,
+      POGProveedorId: data.POGProveedorId,
+      POGCiudadId: data.POGCiudadId ?? proveedor.MPCiudadId,
+      POGNro: (ultimoNro?.POGNro ?? 0) + 1,
+      POGOrgSecuencia: (ultimo?.POGOrgSecuencia ?? 0) + 1,
+      POGTipo: data.POGTipo,
+      POGParentPurchaseOrderId:
+        data.POGTipo === TipoPurchaseOrder.SECONDARY
+          ? data.POGParentPurchaseOrderId
+          : null,
+      POGEstado: EstadoPurchaseOrder.DRAFT,
+      POGFechaCreado: data.POGFechaCreado,
+      // Supplier defaults, editable per purchase order.
+      POGCorreo1: data.POGCorreo1 || proveedor.MPCorreo1,
+      POGCorreo2: data.POGCorreo2 ?? proveedor.MPCorreo2,
+      POGTelefono1: data.POGTelefono1 ?? proveedor.MPTelefono1,
+      POGContacto: data.POGContacto ?? null,
+      POGObservaciones: data.POGObservaciones ?? null,
+      POGFechaEnvio: data.POGFechaEnvio ?? null,
+      POGTerminosPago: data.POGTerminosPago ?? null,
+      POGTerminoVenta: data.POGTerminoVenta ?? null,
+      POGTerminosNegociacion: data.POGTerminosNegociacion ?? null,
+      usuario,
+    },
+    include: headerInclude,
+  });
+};
+
 export const createPurchaseOrderHeader = async (
   data: CreatePurchaseOrderHeaderDto,
   organizationId: string,
   usuario: string,
 ) => {
   const purchaseOrder = await withUniqueRetry(() =>
-    prisma.$transaction(async (tx) => {
-      // 1. Validar proveedor
-      const proveedor = await tx.mproved.findFirst({
-        where: { MPId: data.POGProveedorId, MPOrganizationId: organizationId },
-      });
-      if (!proveedor) {
-        throw new EntityNotFoundError(
-          "Supplier not found or does not belong to organization",
-        );
-      }
-
-      // 2. Validar parent (solo para SECONDARY) — debe ser una MAIN existente
-      if (data.POGTipo === TipoPurchaseOrder.SECONDARY) {
-        if (!data.POGParentPurchaseOrderId) {
-          throw new EntityValidationError(
-            "A secondary purchase order requires a main purchase order",
-          );
-        }
-        const parent = await tx.purchaseOrderG.findFirst({
-          where: {
-            POGId: data.POGParentPurchaseOrderId,
-            POGOrganizationId: organizationId,
-            POGTipo: TipoPurchaseOrder.MAIN,
-          },
-          select: { POGId: true },
-        });
-        if (!parent) {
-          throw new EntityValidationError(
-            "The selected main purchase order is invalid",
-          );
-        }
-      }
-
-      // 3. Siguiente secuencia / número. Read-modify-write; the unique
-      //    constraint is the guard and withUniqueRetry handles the loser.
-      const ultimo = await tx.purchaseOrderG.findFirst({
-        where: { POGOrganizationId: organizationId },
-        orderBy: { POGOrgSecuencia: "desc" },
-        select: { POGOrgSecuencia: true },
-      });
-      const ultimoNro = await tx.purchaseOrderG.findFirst({
-        where: { POGOrganizationId: organizationId },
-        orderBy: { POGNro: "desc" },
-        select: { POGNro: true },
-      });
-
-      return tx.purchaseOrderG.create({
-        data: {
-          POGOrganizationId: organizationId,
-          POGProveedorId: data.POGProveedorId,
-          POGCiudadId: data.POGCiudadId ?? proveedor.MPCiudadId,
-          POGNro: (ultimoNro?.POGNro ?? 0) + 1,
-          POGOrgSecuencia: (ultimo?.POGOrgSecuencia ?? 0) + 1,
-          POGTipo: data.POGTipo,
-          POGParentPurchaseOrderId:
-            data.POGTipo === TipoPurchaseOrder.SECONDARY
-              ? data.POGParentPurchaseOrderId
-              : null,
-          POGEstado: EstadoPurchaseOrder.DRAFT,
-          POGFechaCreado: data.POGFechaCreado,
-          // Supplier defaults, editable per purchase order.
-          POGCorreo1: data.POGCorreo1 || proveedor.MPCorreo1,
-          POGCorreo2: data.POGCorreo2 ?? proveedor.MPCorreo2,
-          POGTelefono1: data.POGTelefono1 ?? proveedor.MPTelefono1,
-          POGContacto: data.POGContacto ?? null,
-          POGObservaciones: data.POGObservaciones ?? null,
-          POGFechaEnvio: data.POGFechaEnvio ?? null,
-          POGTerminosPago: data.POGTerminosPago ?? null,
-          POGTerminoVenta: data.POGTerminoVenta ?? null,
-          POGTerminosNegociacion: data.POGTerminosNegociacion ?? null,
-          usuario,
-        },
-        include: headerInclude,
-      });
-    }),
+    prisma.$transaction((tx) =>
+      createHeaderInTx(tx, data, organizationId, usuario),
+    ),
   );
 
   return mapPurchaseOrderGToApi(purchaseOrder);
+};
+
+/** A MAIN product line already resolved and validated by the caller. */
+export interface ResolvedMainItem {
+  POUCantidad: number;
+  POUInvcaruniId: number;
+  POUValorUnitario: number;
+}
+
+/**
+ * Creates a DRAFT MAIN purchase order and all of its product lines in ONE
+ * transaction, so a failure part-way never leaves a header without items.
+ * Used by create-by-voice; the form keeps its header-then-items flow.
+ */
+export const createPurchaseOrderWithItems = async (
+  data: CreatePurchaseOrderHeaderDto,
+  items: ResolvedMainItem[],
+  organizationId: string,
+  usuario: string,
+) => {
+  if (data.POGTipo !== TipoPurchaseOrder.MAIN) {
+    throw new EntityValidationError(
+      "Only main purchase orders can be created with items in one step",
+    );
+  }
+  if (items.length === 0) {
+    throw new EntityValidationError("At least one item is required");
+  }
+
+  return withUniqueRetry(() =>
+    prisma.$transaction(async (tx) => {
+      const header = await createHeaderInTx(tx, data, organizationId, usuario);
+
+      // Same guard as addPurchaseOrderItem: every product must belong to the org.
+      const productIds = [...new Set(items.map((i) => i.POUInvcaruniId))];
+      const found = await tx.invcaruni.count({
+        where: { CKId: { in: productIds }, CKOrganizationId: organizationId },
+      });
+      if (found !== productIds.length) {
+        throw new EntityNotFoundError("Product not found");
+      }
+
+      await tx.purchaseOrderU.createMany({
+        data: items.map((item, index) => ({
+          POUOrganizationId: organizationId,
+          POUPurchaseOrderGId: header.POGId,
+          POUInvcaruniId: item.POUInvcaruniId,
+          POUCatalogoGastosId: null,
+          POUNro: index + 1,
+          POUDescripcion: "",
+          POUCantidad: item.POUCantidad,
+          POUValorUnitario: item.POUValorUnitario,
+          usuario,
+        })),
+      });
+
+      return { POGNro: header.POGNro, POGOrgSecuencia: header.POGOrgSecuencia };
+    }),
+  );
 };
 
 // ===== ACTUALIZACIÓN DE HEADER =====

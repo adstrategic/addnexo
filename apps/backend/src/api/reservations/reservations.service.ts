@@ -6,6 +6,9 @@ import type {
   ReleaseReservationDto,
 } from "./reservations.validator.js";
 
+import { EntityValidationError } from "../../errors/EntityErrors.js";
+import { buildPeriodLabel, type Period } from "../period/period.service.js";
+
 // Helper function to get or create reservation config
 async function getOrCreateReservationConfig(
   organizationId: string,
@@ -92,6 +95,7 @@ export async function createReservation(
   data: CreateReservationDto,
   organizationId: string,
   usuario: string,
+  period: Period,
 ) {
   return prisma.$transaction(async (innerTx) => {
     // 1. Get or create reservation config
@@ -137,12 +141,21 @@ export async function createReservation(
       throw new Error("Kardex lote does not match product or organization");
     }
 
+    // Stock is stored per month: only the active period's lot row can be
+    // reserved (period close moves active reservations forward).
+    if (kardexLote.KLMes !== period.mes || kardexLote.KLAno !== period.ano) {
+      throw new EntityValidationError(
+        `This lot record is not from ${buildPeriodLabel(period.mes, period.ano)}. Reserve against the active period's stock.`,
+      );
+    }
+
     // 4. Check available stock (existence - reserved)
     const reservedQty = await getReservedQuantityByLote(
       data.kardexLoteId,
       organizationId,
       innerTx,
-      data.dispatchOrderUId,
+      undefined, // excludeDispatchOrderGId
+      data.dispatchOrderUId, // exclude this item's own reservation
     );
 
     const existenciaDisponible =

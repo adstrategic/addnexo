@@ -65,9 +65,22 @@ export const listDispatchOrdersParamsSchema = z.object({
   dateTo: z.iso.date().optional(),
 });
 
+/**
+ * Payment conditions are nullable columns. The form saves "" when left blank,
+ * but other paths (e.g. create by voice, older rows) can store null — read
+ * both as "" so the form and details always get a string.
+ */
+const paymentConditionResponseSchema = z
+  .string()
+  .nullish()
+  .transform((value) => value ?? "");
+
 /** Full dispatch order from list/detail/mutation APIs */
 export const dispatchOrderResponseSchema = dispatchOrderHeaderSchema
   .extend({
+    DOGCondicion1: paymentConditionResponseSchema,
+    DOGCondicion2: paymentConditionResponseSchema,
+    DOGCondicion3: paymentConditionResponseSchema,
     DOGId: z.number().int().positive(),
     DOGOrgSecuencia: z.number().int().positive(),
     DOGNro: z.number().int(),

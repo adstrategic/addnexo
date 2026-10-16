@@ -117,6 +117,30 @@ export class InternalError extends CustomError<ErrorCode> {
 }
 
 /**
+ * Service unavailable error (503)
+ * Thrown when an optional external integration (e.g. an AI provider key) is not
+ * configured, so the feature cannot run on this server.
+ */
+export class ServiceUnavailableError extends CustomError<ErrorCode> {
+  constructor(message = "Service unavailable") {
+    super({ code: "SERVICE_UNAVAILABLE", message, statusCode: 503 });
+    this.name = "ServiceUnavailableError";
+  }
+}
+
+/**
+ * Upstream service error (502)
+ * Thrown when an external provider (e.g. the AI or transcription API) rejects
+ * or fails a request, so the user gets a clear message instead of a 500.
+ */
+export class UpstreamServiceError extends CustomError<ErrorCode> {
+  constructor(message = "An external service failed. Please try again.") {
+    super({ code: "UPSTREAM_ERROR", message, statusCode: 502 });
+    this.name = "UpstreamServiceError";
+  }
+}
+
+/**
  * Subscription required error (402)
  * Thrown when the workspace has no active subscription.
  * Pass optional readOnly and/or redirectTo so the global handler includes them in the response.

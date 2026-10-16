@@ -135,9 +135,7 @@ export const obtenerCostoPromedioHandler = async (
     organizationId,
     invcaruniId,
     almacenId,
-    undefined,
-    mes,
-    ano,
+    { ano, mes },
   );
 
   res.status(200).json(resultado);

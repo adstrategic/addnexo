@@ -3,7 +3,20 @@ import type { Request, Response } from "express";
 import type { ClosePeriodDto, SetActiveDto } from "./period.validator.js";
 
 import { getContext } from "../../middleware/context.middleware.js";
+import { checkInventoryPeriodWritable } from "./inventory-period.guard.js";
 import * as service from "./period.service.js";
+
+/**
+ * Whether inventory may change in a period, with the user-facing reason when
+ * not. Mirrors the server-side route guard so the UI can disable actions.
+ */
+async function inventoryStatus(organizationId: string, mes: number, ano: number) {
+  const check = await checkInventoryPeriodWritable(organizationId, { ano, mes });
+  return {
+    inventoryReadOnlyReason: check.ok ? null : check.reason,
+    inventoryWritable: check.ok,
+  };
+}
 
 export const listAvailablePeriodsHandler = async (
   req: Request,
@@ -24,6 +37,7 @@ export const getActivePeriodHandler = async (req: Request, res: Response) => {
     label: service.buildPeriodLabel(mes, ano),
     closed,
     userId,
+    ...(await inventoryStatus(organizationId, mes, ano)),
   });
 };
 
@@ -47,6 +61,7 @@ export const setActivePeriodHandler = async (
     ano: period.ano,
     label: service.buildPeriodLabel(period.mes, period.ano),
     closed,
+    ...(await inventoryStatus(organizationId, period.mes, period.ano)),
   });
 };
 

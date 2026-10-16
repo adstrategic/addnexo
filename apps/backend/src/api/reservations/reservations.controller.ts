@@ -52,13 +52,14 @@ export const createReservationHandler = async (
   req: Request<{}, {}, CreateReservationDto>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const data = req.body;
 
   const reservation = await service.createReservation(
     data,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(201).json({

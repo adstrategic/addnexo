@@ -10,7 +10,6 @@ import {
 import type {
   BuscarMovimientosOptions,
   CrearMovimientoDto,
-  ValidarExistenciasDto,
 } from "./movkar.validator.js";
 
 import {
@@ -25,37 +24,109 @@ import {
   type Period,
 } from "../period/period.service.js";
 import { getReservedQuantityByLote } from "../reservations/reservations.service.js";
+import { pickReturnPeriodRow } from "./kardex-period.js";
 
 // ===============================================
 // SERVICIOS DE CONSULTA
 // ===============================================
 
-// Función para obtener costo promedio (para uso del frontend)
+/**
+ * Kardex (product + warehouse) of exactly `period`, or null. Read-only: unlike
+ * obtenerOCrearKardex it never creates a row — a product with no record in the
+ * period has no stock to take out in that period.
+ */
+export async function obtenerKardexDelPeriodo(
+  tx: Prisma.TransactionClient,
+  params: {
+    almacenId: number;
+    invcaruniId: number;
+    organizationId: string;
+    period: Period;
+  },
+): Promise<Kardex | null> {
+  return tx.kardex.findUnique({
+    where: {
+      kardex_business_key: {
+        KAlmacenId: params.almacenId,
+        KAno: params.period.ano,
+        KInvcaruniId: params.invcaruniId,
+        KMes: params.period.mes,
+        KOrganizationId: params.organizationId,
+      },
+    },
+  });
+}
+
+/**
+ * For returns: the Kardex of `period`, else the latest one from an earlier
+ * period. A sold-out lot is not carried into later months, but goods can still
+ * be returned into it; its lot key and last average cost live in that row.
+ */
+export async function obtenerKardexParaDevolucion(
+  tx: Prisma.TransactionClient,
+  params: {
+    almacenId: number;
+    invcaruniId: number;
+    organizationId: string;
+    period: Period;
+  },
+): Promise<Kardex | null> {
+  const rows = await tx.kardex.findMany({
+    where: {
+      KAlmacenId: params.almacenId,
+      KInvcaruniId: params.invcaruniId,
+      KOrganizationId: params.organizationId,
+    },
+  });
+  return pickReturnPeriodRow(rows, params.period) ?? null;
+}
+
+/**
+ * For returns and voids: the lot row (lot + document) of `period`, else the
+ * latest one from an earlier period. Returning into a lot that sold out in an
+ * earlier month is valid even though the lot was not carried forward.
+ */
+export async function obtenerLoteParaDevolucion(
+  tx: Prisma.TransactionClient,
+  params: {
+    almacenId: number;
+    invcaruniId: number;
+    lote: string;
+    nroDocumento: string;
+    organizationId: string;
+    period: Period;
+  },
+): Promise<KardexLote | null> {
+  const rows = await tx.kardexLote.findMany({
+    where: {
+      KAlmacenId: params.almacenId,
+      KLInvcaruniId: params.invcaruniId,
+      KLLote: params.lote,
+      KLNroDocumento: params.nroDocumento,
+      KLOrganizationId: params.organizationId,
+    },
+  });
+  const picked = pickReturnPeriodRow(
+    rows.map((row) => ({ KAno: row.KLAno, KMes: row.KLMes, row })),
+    params.period,
+  );
+  return picked?.row ?? null;
+}
+
+/** Average cost of a product in `period` (0 when it has no record there). */
 export const obtenerCostoPromedioProducto = async (
   organizationId: string,
   invcaruniId: number,
   almacenId: number,
+  period: Period,
   tx?: Prisma.TransactionClient,
-  mes?: number,
-  ano?: number,
 ) => {
-  const db = tx ?? prisma;
-  const kardex = await db.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-      // Kardex holds one record per product+warehouse+period; scope to the active
-      // period when provided so we never return a stale cost from a prior month.
-      ...(mes !== undefined && ano !== undefined
-        ? { KMes: mes, KAno: ano }
-        : {}),
-    },
-    select: {
-      KCostoPromedio: true,
-    },
+  const kardex = await obtenerKardexDelPeriodo(tx ?? prisma, {
+    almacenId,
+    invcaruniId,
+    organizationId,
+    period,
   });
-
   return {
     costoPromedio: Number(kardex?.KCostoPromedio ?? 0),
   };
@@ -337,48 +408,6 @@ export const validarTipoMovimiento = async (
   return tipoMovimiento;
 };
 
-export const validarExistencias = async (
-  data: ValidarExistenciasDto & {
-    almacenId: number;
-    invcaruniId: number;
-    organizationId: string;
-  },
-) => {
-  const { tipoMovimiento, organizationId, invcaruniId, almacenId } = data;
-
-  // Solo validar para salidas (tipo 2)
-  if (tipoMovimiento !== 2) {
-    return { valido: true, existenciaActual: 0 };
-  }
-
-  // NUEVA LÓGICA: Buscar en Kardex padre para obtener existencias totales
-  const kardex = await prisma.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-    },
-  });
-
-  if (!kardex) {
-    throw new EntityNotFoundError("Kardex record not found - please verify");
-  }
-
-  const existenciaTotal = Number(kardex.KExistenciaFin);
-
-  // Uses parent kardex aggregate (matches legacy COBOL path). When
-  // getReservedQuantityByLote is implemented, reconcile with lot-level availability.
-  if (existenciaTotal <= 0) {
-    throw new EntityValidationError("Cannot make outputs with zero stock");
-  }
-
-  if (data.cantidad > existenciaTotal) {
-    throw new EntityValidationError("Insufficient stock in total inventory");
-  }
-
-  return { valido: true, existenciaActual: existenciaTotal };
-};
-
 export const obtenerUltimoLoteDisponible = async (
   organizationId: string,
   invcaruniId: number,
@@ -612,6 +641,7 @@ export const crearMovimientoConTx = async (
       organizationId,
       invcaruniId,
       almacenId,
+      period,
     );
 
     const dataConCosto = {
@@ -694,23 +724,19 @@ export const crearMovimientosBulk = async (
 // FUNCIONES AUXILIARES
 // ===============================================
 
-// Función para obtener costo promedio y costo último del kardex padre
+// Costo promedio y costo último del kardex padre DEL PERIODO de la salida.
 async function obtenerCostosKardex(
   tx: Prisma.TransactionClient,
   organizationId: string,
   invcaruniId: number,
   almacenId: number,
+  period: Period,
 ): Promise<{ costoPromedio: number; costoUltimo: number }> {
-  const kardex = await tx.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-    },
-    select: {
-      KCostoPromedio: true,
-      KCostoUltimo: true,
-    },
+  const kardex = await obtenerKardexDelPeriodo(tx, {
+    almacenId,
+    invcaruniId,
+    organizationId,
+    period,
   });
 
   return {
@@ -1577,6 +1603,7 @@ async function buscarLotesConInventario(
  * @param organizationId - ID de la organización
  * @param invcaruniId - ID del producto
  * @param almacenId - ID del almacén
+ * @param period - Periodo activo: solo se usan el kardex y los lotes de ese mes
  * @param cantidadSolicitada - Cantidad total a distribuir
  * @param skipLotes - Lotes a omitir en esta distribución (mismo producto/kardex; no mezclar SKUs distintos)
  * @param excludeDispatchOrderGId - Optional dispatch order header ID; reservations from this order are excluded when computing available stock
@@ -1587,27 +1614,25 @@ export async function obtenerLotesParaSalida(
   organizationId: string,
   invcaruniId: number,
   almacenId: number,
+  period: Period,
   cantidadSolicitada: number,
   skipLotes?: { lote: string; nroDocumento: string }[],
   excludeDispatchOrderGId?: number,
 ): Promise<{ cantidad: number; lote: string; nroDocumento: string }[]> {
-  // 1. Obtener o crear kardex padre
-  const kardex = await tx.kardex.findFirst({
-    where: {
-      KOrganizationId: organizationId,
-      KInvcaruniId: invcaruniId,
-      KAlmacenId: almacenId,
-    },
+  // 1. Kardex padre del periodo activo. Sin registro en el periodo no hay
+  //    existencias que despachar: nunca se lee un mes cerrado.
+  const kardex = await obtenerKardexDelPeriodo(tx, {
+    almacenId,
+    invcaruniId,
+    organizationId,
+    period,
   });
 
-  if (!kardex) {
-    throw new EntityNotFoundError("Kardex record not found for this product");
-  }
-
   // 2. Validar existencia física total
-  const existenciaTotal = Number(kardex.KExistenciaFin);
-  if (existenciaTotal <= 0) {
-    throw new EntityValidationError("Cannot make outputs with zero stock");
+  if (!kardex || Number(kardex.KExistenciaFin) <= 0) {
+    throw new InsufficientStockError(
+      `No stock for this product in ${buildPeriodLabel(period.mes, period.ano)}.`,
+    );
   }
 
   // 3. Buscar lotes con inventario disponible (ordenados FIFO)

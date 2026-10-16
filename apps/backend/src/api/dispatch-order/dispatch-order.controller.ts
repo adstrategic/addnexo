@@ -112,7 +112,7 @@ export const emitDispatchOrderHandler = async (
   req: Request<{ id: string }, {}, EmitirDispatchOrderDto>,
   res: Response,
 ) => {
-  const { organizationId } = getContext(req);
+  const { ano, mes, organizationId } = getContext(req);
   const { id } = req.params;
   const data = req.body;
 
@@ -120,6 +120,7 @@ export const emitDispatchOrderHandler = async (
     Number(id),
     organizationId,
     data,
+    { ano, mes },
   );
 
   res.status(200).json(dispatchOrder);
@@ -260,7 +261,7 @@ export const addDispatchOrderItemHandler = async (
   req: Request<{ id: string }, {}, AgregarDispatchOrderItemDto>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { id } = req.params;
   const itemData = req.body;
 
@@ -282,6 +283,7 @@ export const addDispatchOrderItemHandler = async (
     modoSalida,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(201).json({ items });
@@ -298,7 +300,7 @@ export const updateDispatchOrderItemHandler = async (
   >,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { id, itemId } = req.params;
   const updateData = req.body;
 
@@ -318,6 +320,7 @@ export const updateDispatchOrderItemHandler = async (
     updateData,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(200).json({
@@ -463,7 +466,7 @@ export const crearDevolucionesHandler = async (
   req: Request<{ secuencia: string }, {}, CrearDevolucionesDto>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
   const { devoluciones } = req.body;
 
@@ -472,6 +475,7 @@ export const crearDevolucionesHandler = async (
     devoluciones,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(201).json({ items });
@@ -484,7 +488,7 @@ export const anularDispatchOrderHandler = async (
   req: Request<{ secuencia: string }, {}, AnularDispatchOrderDto>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
   const { razonAnulacion } = req.body;
 
@@ -492,6 +496,7 @@ export const anularDispatchOrderHandler = async (
     Number(secuencia),
     organizationId,
     userEmail,
+    { ano, mes },
     razonAnulacion,
   );
 

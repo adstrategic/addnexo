@@ -18,6 +18,13 @@ export type AvailablePeriod = PeriodWithLabel & {
 
 export type ActivePeriodResponse = PeriodWithLabel & {
   closed: boolean;
+  /**
+   * Whether inventory may change in this period (current month, open, and
+   * every earlier month closed). The server enforces the same rule.
+   */
+  inventoryWritable?: boolean;
+  /** Why inventory is read-only in this period, when it is. */
+  inventoryReadOnlyReason?: string | null;
 };
 
 export type ClosingStatusResponse = {

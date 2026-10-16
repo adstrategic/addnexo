@@ -170,12 +170,6 @@ export const buscarMovimientosSchema = z.object({
   ),
 });
 
-export const validarExistenciasSchema = z.object({
-  kardexLoteId: z.number().int().min(1),
-  cantidad: z.number().min(0.01),
-  tipoMovimiento: z.number().int().min(1).max(2), // 1=Entrada, 2=Salida
-});
-
 // export const crearMovimientoCompletoSchema = z.object({
 //   // Datos del movimiento
 //   movimiento: movimientoKardexSchema,
@@ -196,7 +190,6 @@ export type CrearMovimientosBulkDto = z.infer<
 >;
 
 export type BuscarMovimientosOptions = z.infer<typeof buscarMovimientosSchema>;
-export type ValidarExistenciasDto = z.infer<typeof validarExistenciasSchema>;
 export type CrearMovimientoDto = z.infer<typeof crearMovimientoSchema>;
 
 // Schemas auxiliares para operaciones específicas

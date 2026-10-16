@@ -4,5 +4,7 @@ export type ErrorCode =
   | "ERR_NF"
   | "ERR_VALID"
   | "INTERNAL_ERROR"
+  | "SERVICE_UNAVAILABLE"
+  | "UPSTREAM_ERROR"
   | "SUBSCRIPTION_REQUIRED"
   | "UNAUTHORIZED";

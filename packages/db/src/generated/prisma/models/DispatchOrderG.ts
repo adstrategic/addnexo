@@ -81,6 +81,7 @@ export type DispatchOrderGMinAggregateOutputType = {
   DOGAprobado: string | null
   DOGDespachado: string | null
   DOGEmittedPdfNeedsWarehouseRefresh: boolean | null
+  DOGEmittedItemsSignature: string | null
   DOGFechaCreado: Date | null
   DOGFechaEmision: Date | null
   DOGFechaDespacho: Date | null
@@ -119,6 +120,7 @@ export type DispatchOrderGMaxAggregateOutputType = {
   DOGAprobado: string | null
   DOGDespachado: string | null
   DOGEmittedPdfNeedsWarehouseRefresh: boolean | null
+  DOGEmittedItemsSignature: string | null
   DOGFechaCreado: Date | null
   DOGFechaEmision: Date | null
   DOGFechaDespacho: Date | null
@@ -157,6 +159,7 @@ export type DispatchOrderGCountAggregateOutputType = {
   DOGAprobado: number
   DOGDespachado: number
   DOGEmittedPdfNeedsWarehouseRefresh: number
+  DOGEmittedItemsSignature: number
   DOGFechaCreado: number
   DOGFechaEmision: number
   DOGFechaDespacho: number
@@ -231,6 +234,7 @@ export type DispatchOrderGMinAggregateInputType = {
   DOGAprobado?: true
   DOGDespachado?: true
   DOGEmittedPdfNeedsWarehouseRefresh?: true
+  DOGEmittedItemsSignature?: true
   DOGFechaCreado?: true
   DOGFechaEmision?: true
   DOGFechaDespacho?: true
@@ -269,6 +273,7 @@ export type DispatchOrderGMaxAggregateInputType = {
   DOGAprobado?: true
   DOGDespachado?: true
   DOGEmittedPdfNeedsWarehouseRefresh?: true
+  DOGEmittedItemsSignature?: true
   DOGFechaCreado?: true
   DOGFechaEmision?: true
   DOGFechaDespacho?: true
@@ -307,6 +312,7 @@ export type DispatchOrderGCountAggregateInputType = {
   DOGAprobado?: true
   DOGDespachado?: true
   DOGEmittedPdfNeedsWarehouseRefresh?: true
+  DOGEmittedItemsSignature?: true
   DOGFechaCreado?: true
   DOGFechaEmision?: true
   DOGFechaDespacho?: true
@@ -432,6 +438,7 @@ export type DispatchOrderGGroupByOutputType = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh: boolean
+  DOGEmittedItemsSignature: string | null
   DOGFechaCreado: Date
   DOGFechaEmision: Date | null
   DOGFechaDespacho: Date | null
@@ -493,6 +500,7 @@ export type DispatchOrderGWhereInput = {
   DOGAprobado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGDespachado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFilter<"DispatchOrderG"> | boolean
+  DOGEmittedItemsSignature?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGFechaCreado?: Prisma.DateTimeFilter<"DispatchOrderG"> | Date | string
   DOGFechaEmision?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
   DOGFechaDespacho?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
@@ -537,6 +545,7 @@ export type DispatchOrderGOrderByWithRelationInput = {
   DOGAprobado?: Prisma.SortOrder
   DOGDespachado?: Prisma.SortOrder
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.SortOrder
+  DOGEmittedItemsSignature?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGFechaCreado?: Prisma.SortOrder
   DOGFechaEmision?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGFechaDespacho?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -586,6 +595,7 @@ export type DispatchOrderGWhereUniqueInput = Prisma.AtLeast<{
   DOGAprobado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGDespachado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFilter<"DispatchOrderG"> | boolean
+  DOGEmittedItemsSignature?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGFechaCreado?: Prisma.DateTimeFilter<"DispatchOrderG"> | Date | string
   DOGFechaEmision?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
   DOGFechaDespacho?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
@@ -630,6 +640,7 @@ export type DispatchOrderGOrderByWithAggregationInput = {
   DOGAprobado?: Prisma.SortOrder
   DOGDespachado?: Prisma.SortOrder
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.SortOrder
+  DOGEmittedItemsSignature?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGFechaCreado?: Prisma.SortOrder
   DOGFechaEmision?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGFechaDespacho?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -676,6 +687,7 @@ export type DispatchOrderGScalarWhereWithAggregatesInput = {
   DOGAprobado?: Prisma.StringWithAggregatesFilter<"DispatchOrderG"> | string
   DOGDespachado?: Prisma.StringWithAggregatesFilter<"DispatchOrderG"> | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolWithAggregatesFilter<"DispatchOrderG"> | boolean
+  DOGEmittedItemsSignature?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
   DOGFechaCreado?: Prisma.DateTimeWithAggregatesFilter<"DispatchOrderG"> | Date | string
   DOGFechaEmision?: Prisma.DateTimeNullableWithAggregatesFilter<"DispatchOrderG"> | Date | string | null
   DOGFechaDespacho?: Prisma.DateTimeNullableWithAggregatesFilter<"DispatchOrderG"> | Date | string | null
@@ -709,6 +721,7 @@ export type DispatchOrderGCreateInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -753,6 +766,7 @@ export type DispatchOrderGUncheckedCreateInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -788,6 +802,7 @@ export type DispatchOrderGUpdateInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -832,6 +847,7 @@ export type DispatchOrderGUncheckedUpdateInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -872,6 +888,7 @@ export type DispatchOrderGCreateManyInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -905,6 +922,7 @@ export type DispatchOrderGUpdateManyMutationInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -943,6 +961,7 @@ export type DispatchOrderGUncheckedUpdateManyInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1001,6 +1020,7 @@ export type DispatchOrderGCountOrderByAggregateInput = {
   DOGAprobado?: Prisma.SortOrder
   DOGDespachado?: Prisma.SortOrder
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.SortOrder
+  DOGEmittedItemsSignature?: Prisma.SortOrder
   DOGFechaCreado?: Prisma.SortOrder
   DOGFechaEmision?: Prisma.SortOrder
   DOGFechaDespacho?: Prisma.SortOrder
@@ -1056,6 +1076,7 @@ export type DispatchOrderGMaxOrderByAggregateInput = {
   DOGAprobado?: Prisma.SortOrder
   DOGDespachado?: Prisma.SortOrder
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.SortOrder
+  DOGEmittedItemsSignature?: Prisma.SortOrder
   DOGFechaCreado?: Prisma.SortOrder
   DOGFechaEmision?: Prisma.SortOrder
   DOGFechaDespacho?: Prisma.SortOrder
@@ -1094,6 +1115,7 @@ export type DispatchOrderGMinOrderByAggregateInput = {
   DOGAprobado?: Prisma.SortOrder
   DOGDespachado?: Prisma.SortOrder
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.SortOrder
+  DOGEmittedItemsSignature?: Prisma.SortOrder
   DOGFechaCreado?: Prisma.SortOrder
   DOGFechaEmision?: Prisma.SortOrder
   DOGFechaDespacho?: Prisma.SortOrder
@@ -1356,6 +1378,7 @@ export type DispatchOrderGCreateWithoutOrganizationInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1398,6 +1421,7 @@ export type DispatchOrderGUncheckedCreateWithoutOrganizationInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1467,6 +1491,7 @@ export type DispatchOrderGScalarWhereInput = {
   DOGAprobado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGDespachado?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFilter<"DispatchOrderG"> | boolean
+  DOGEmittedItemsSignature?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGFechaCreado?: Prisma.DateTimeFilter<"DispatchOrderG"> | Date | string
   DOGFechaEmision?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
   DOGFechaDespacho?: Prisma.DateTimeNullableFilter<"DispatchOrderG"> | Date | string | null
@@ -1500,6 +1525,7 @@ export type DispatchOrderGCreateWithoutCiudadInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1542,6 +1568,7 @@ export type DispatchOrderGUncheckedCreateWithoutCiudadInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1603,6 +1630,7 @@ export type DispatchOrderGCreateWithoutVendedorInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1645,6 +1673,7 @@ export type DispatchOrderGUncheckedCreateWithoutVendedorInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1706,6 +1735,7 @@ export type DispatchOrderGCreateWithoutCltemaeInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1748,6 +1778,7 @@ export type DispatchOrderGUncheckedCreateWithoutCltemaeInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1809,6 +1840,7 @@ export type DispatchOrderGCreateWithoutDispatchOrderUInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1852,6 +1884,7 @@ export type DispatchOrderGUncheckedCreateWithoutDispatchOrderUInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -1902,6 +1935,7 @@ export type DispatchOrderGUpdateWithoutDispatchOrderUInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1945,6 +1979,7 @@ export type DispatchOrderGUncheckedUpdateWithoutDispatchOrderUInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1979,6 +2014,7 @@ export type DispatchOrderGCreateWithoutFacturagInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2022,6 +2058,7 @@ export type DispatchOrderGUncheckedCreateWithoutFacturagInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2072,6 +2109,7 @@ export type DispatchOrderGUpdateWithoutFacturagInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2115,6 +2153,7 @@ export type DispatchOrderGUncheckedUpdateWithoutFacturagInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2153,6 +2192,7 @@ export type DispatchOrderGCreateManyOrganizationInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2186,6 +2226,7 @@ export type DispatchOrderGUpdateWithoutOrganizationInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2228,6 +2269,7 @@ export type DispatchOrderGUncheckedUpdateWithoutOrganizationInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2267,6 +2309,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutOrganizationInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2304,6 +2347,7 @@ export type DispatchOrderGCreateManyCiudadInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2337,6 +2381,7 @@ export type DispatchOrderGUpdateWithoutCiudadInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2379,6 +2424,7 @@ export type DispatchOrderGUncheckedUpdateWithoutCiudadInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2418,6 +2464,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutCiudadInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2455,6 +2502,7 @@ export type DispatchOrderGCreateManyVendedorInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2488,6 +2536,7 @@ export type DispatchOrderGUpdateWithoutVendedorInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2530,6 +2579,7 @@ export type DispatchOrderGUncheckedUpdateWithoutVendedorInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2569,6 +2619,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutVendedorInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2606,6 +2657,7 @@ export type DispatchOrderGCreateManyCltemaeInput = {
   DOGAprobado: string
   DOGDespachado: string
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: string | null
   DOGFechaCreado: Date | string
   DOGFechaEmision?: Date | string | null
   DOGFechaDespacho?: Date | string | null
@@ -2639,6 +2691,7 @@ export type DispatchOrderGUpdateWithoutCltemaeInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2681,6 +2734,7 @@ export type DispatchOrderGUncheckedUpdateWithoutCltemaeInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2720,6 +2774,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutCltemaeInput = {
   DOGAprobado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGDespachado?: Prisma.StringFieldUpdateOperationsInput | string
   DOGEmittedPdfNeedsWarehouseRefresh?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOGEmittedItemsSignature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGFechaCreado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   DOGFechaEmision?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   DOGFechaDespacho?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2789,6 +2844,7 @@ export type DispatchOrderGSelect<ExtArgs extends runtime.Types.Extensions.Intern
   DOGAprobado?: boolean
   DOGDespachado?: boolean
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: boolean
   DOGFechaCreado?: boolean
   DOGFechaEmision?: boolean
   DOGFechaDespacho?: boolean
@@ -2834,6 +2890,7 @@ export type DispatchOrderGSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   DOGAprobado?: boolean
   DOGDespachado?: boolean
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: boolean
   DOGFechaCreado?: boolean
   DOGFechaEmision?: boolean
   DOGFechaDespacho?: boolean
@@ -2876,6 +2933,7 @@ export type DispatchOrderGSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   DOGAprobado?: boolean
   DOGDespachado?: boolean
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: boolean
   DOGFechaCreado?: boolean
   DOGFechaEmision?: boolean
   DOGFechaDespacho?: boolean
@@ -2918,6 +2976,7 @@ export type DispatchOrderGSelectScalar = {
   DOGAprobado?: boolean
   DOGDespachado?: boolean
   DOGEmittedPdfNeedsWarehouseRefresh?: boolean
+  DOGEmittedItemsSignature?: boolean
   DOGFechaCreado?: boolean
   DOGFechaEmision?: boolean
   DOGFechaDespacho?: boolean
@@ -2935,7 +2994,7 @@ export type DispatchOrderGSelectScalar = {
   usuario?: boolean
 }
 
-export type DispatchOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOGId" | "DOGOrganizationId" | "DOGPurchaseOrderId" | "DOGVendedorId" | "DOGClienteId" | "DOGCiudadId" | "DOGNro" | "DOGOrgSecuencia" | "DOGPurchaseOrder" | "DOGTipo" | "DOGZona" | "DOGValorTotalNeto" | "DOGValorTotalBruto" | "DOGTotalDescuento" | "DOGTotalIVA" | "DOGPesoTotalKg" | "DOGEstado" | "DOGAprobado" | "DOGDespachado" | "DOGEmittedPdfNeedsWarehouseRefresh" | "DOGFechaCreado" | "DOGFechaEmision" | "DOGFechaDespacho" | "DOGFechaFacturacion" | "DOGTelefono1" | "DOGTelefono2" | "DOGCorreo1" | "DOGCorreo2" | "DOGDireccionEntrega" | "DOGPickup" | "DOGCondicion1" | "DOGCondicion2" | "DOGCondicion3" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderG"]>
+export type DispatchOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOGId" | "DOGOrganizationId" | "DOGPurchaseOrderId" | "DOGVendedorId" | "DOGClienteId" | "DOGCiudadId" | "DOGNro" | "DOGOrgSecuencia" | "DOGPurchaseOrder" | "DOGTipo" | "DOGZona" | "DOGValorTotalNeto" | "DOGValorTotalBruto" | "DOGTotalDescuento" | "DOGTotalIVA" | "DOGPesoTotalKg" | "DOGEstado" | "DOGAprobado" | "DOGDespachado" | "DOGEmittedPdfNeedsWarehouseRefresh" | "DOGEmittedItemsSignature" | "DOGFechaCreado" | "DOGFechaEmision" | "DOGFechaDespacho" | "DOGFechaFacturacion" | "DOGTelefono1" | "DOGTelefono2" | "DOGCorreo1" | "DOGCorreo2" | "DOGDireccionEntrega" | "DOGPickup" | "DOGCondicion1" | "DOGCondicion2" | "DOGCondicion3" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderG"]>
 export type DispatchOrderGInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   cltemae?: boolean | Prisma.CltemaeDefaultArgs<ExtArgs>
@@ -2989,9 +3048,14 @@ export type $DispatchOrderGPayload<ExtArgs extends runtime.Types.Extensions.Inte
     DOGAprobado: string
     DOGDespachado: string
     /**
-     * After a return on EMITTED, warehouse PDF/email must be refreshed before dispatch.
+     * The items differ from the last (re-)emission: the order must be re-emitted before dispatch.
      */
     DOGEmittedPdfNeedsWarehouseRefresh: boolean
+    /**
+     * SHA-256 of the items as of the last (re-)emission; detects real changes (5 -> 6 -> 5 is none).
+     * NULL on orders emitted before inventory moved to dispatch (legacy: stock already left at emit).
+     */
+    DOGEmittedItemsSignature: string | null
     DOGFechaCreado: Date
     DOGFechaEmision: Date | null
     DOGFechaDespacho: Date | null
@@ -3459,6 +3523,7 @@ export interface DispatchOrderGFieldRefs {
   readonly DOGAprobado: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGDespachado: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGEmittedPdfNeedsWarehouseRefresh: Prisma.FieldRef<"DispatchOrderG", 'Boolean'>
+  readonly DOGEmittedItemsSignature: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGFechaCreado: Prisma.FieldRef<"DispatchOrderG", 'DateTime'>
   readonly DOGFechaEmision: Prisma.FieldRef<"DispatchOrderG", 'DateTime'>
   readonly DOGFechaDespacho: Prisma.FieldRef<"DispatchOrderG", 'DateTime'>

@@ -2,7 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, FileText, MapPin, Phone, Plus, User, Warehouse } from "lucide-react";
+import {
+  ArrowLeft,
+  FileText,
+  MapPin,
+  Phone,
+  Plus,
+  User,
+  Warehouse,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAlmacenBySequence } from "../hooks/useAlmacenes";
 import { useAlmacenManager } from "../hooks/useAlmacenManager";
@@ -60,7 +68,8 @@ export function AlmacenDetail({ almacenSequence }: AlmacenDetailProps) {
         <div className="space-y-1">
           <h2 className="text-lg font-semibold">Warehouse not found</h2>
           <p className="text-sm text-muted-foreground">
-            The warehouse you are looking for does not exist or has been deleted.
+            The warehouse you are looking for does not exist or has been
+            deleted.
           </p>
         </div>
         <Button asChild variant="outline" className="cursor-pointer">

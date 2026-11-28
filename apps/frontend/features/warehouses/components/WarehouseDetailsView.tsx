@@ -4,12 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Edit,
-  Trash2,
-  Warehouse,
-} from "lucide-react";
+import { ArrowLeft, Edit, Trash2, Warehouse } from "lucide-react";
 import type { EntityAction } from "@/components/shared/EntityDetails";
 
 interface DetailField {
@@ -37,9 +32,7 @@ interface WarehouseDetailsViewProps {
 function DetailFieldRow({ label, value, icon }: DetailField) {
   return (
     <div className="flex items-start gap-3">
-      {icon ? (
-        <div className="mt-0.5 text-muted-foreground">{icon}</div>
-      ) : null}
+      {icon ? <div className="mt-0.5 text-muted-foreground">{icon}</div> : null}
       <div className="min-w-0 flex-1">
         <p className="text-sm font-medium text-foreground">{label}</p>
         <div className="text-sm text-muted-foreground">{value ?? "—"}</div>

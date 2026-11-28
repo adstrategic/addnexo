@@ -7480,6 +7480,7 @@ export const DispatchOrderGScalarFieldEnum = {
   DOGAprobado: 'DOGAprobado',
   DOGDespachado: 'DOGDespachado',
   DOGEmittedPdfNeedsWarehouseRefresh: 'DOGEmittedPdfNeedsWarehouseRefresh',
+  DOGEmittedItemsSignature: 'DOGEmittedItemsSignature',
   DOGFechaCreado: 'DOGFechaCreado',
   DOGFechaEmision: 'DOGFechaEmision',
   DOGFechaDespacho: 'DOGFechaDespacho',

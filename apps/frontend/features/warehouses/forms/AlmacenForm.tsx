@@ -141,7 +141,7 @@ export function AlmacenForm({
                 <FieldContent>
                   <Input
                     placeholder="Ex: 123 Main St"
-                    maxLength={50}
+                    maxLength={200}
                     disabled={isLoading}
                     {...field}
                   />

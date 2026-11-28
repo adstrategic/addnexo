@@ -8,7 +8,10 @@ import {
 } from "@/components/ui/dialog";
 import { AlmacenForm } from "./AlmacenForm";
 import { LoadingComponent } from "@/components/loading-component";
-import type { AlmacenResponse, CreateAlmacenDto } from "../schemas/almacenes.schema";
+import type {
+  AlmacenResponse,
+  CreateAlmacenDto,
+} from "../schemas/almacenes.schema";
 import { ErrorBoundary } from "@/components/error-boundary";
 import type { UseFormReturn } from "react-hook-form";
 import { cn } from "@/lib/utils";

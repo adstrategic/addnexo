@@ -80,7 +80,7 @@ export const dispatchOrderBaseSchema = z.object({
   DOGCorreo2: nullableOptional(z.email("Email 2 must be a valid email")),
   DOGDireccionEntrega: z
     .string()
-    .max(100, "Delivery address must be 100 characters or less")
+    .max(200, "Delivery address must be 200 characters or less")
     .default(""),
   // Warehouse the goods are picked up from. Empty = the first warehouse's address.
   DOGPickup: nullableOptional(

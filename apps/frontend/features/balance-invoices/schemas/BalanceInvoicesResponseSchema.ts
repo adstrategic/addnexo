@@ -65,8 +65,14 @@ export const balanceInvoiceResponseSchema = z
     FGClienteId: z.number().int().positive(),
     FGPurchaseOrder: z.string().nullable().optional(),
     FGPago: tipoPagoSchema,
-    FGValorTotalNeto: z.union([z.number(), z.string()]).transform(Number).optional(),
-    FGValorTotalBruto: z.union([z.number(), z.string()]).transform(Number).optional(),
+    FGValorTotalNeto: z
+      .union([z.number(), z.string()])
+      .transform(Number)
+      .optional(),
+    FGValorTotalBruto: z
+      .union([z.number(), z.string()])
+      .transform(Number)
+      .optional(),
     FGSaldo: z.union([z.number(), z.string()]).transform(Number).optional(),
     FGCondicion1: z.string().nullable().optional(),
     FGCondicion2: z.string().nullable().optional(),
@@ -101,11 +107,17 @@ export const balanceInvoiceNextNumberResponseSchema = z.object({
 
 export type EstadoFacturaValue = z.infer<typeof estadoFacturaSchema>;
 export type TipoPago = z.infer<typeof tipoPagoSchema>;
-export type ServerBalanceInvoicesItem = z.infer<typeof balanceInvoiceItemResponseSchema>;
+export type ServerBalanceInvoicesItem = z.infer<
+  typeof balanceInvoiceItemResponseSchema
+>;
 export type Factura = z.infer<typeof balanceInvoiceResponseSchema>;
 export type ServerFactura = Factura;
-export type ServerFacturasResponse = z.infer<typeof balanceInvoiceListResponseSchema>;
-export type ServerNextNumberResponse = z.infer<typeof balanceInvoiceNextNumberResponseSchema>;
+export type ServerFacturasResponse = z.infer<
+  typeof balanceInvoiceListResponseSchema
+>;
+export type ServerNextNumberResponse = z.infer<
+  typeof balanceInvoiceNextNumberResponseSchema
+>;
 export type ServerCreateFacturaResponse = { factura: ServerFactura };
 export type ServerUpdateFacturaResponse = ServerFactura;
 export type ServerEmitFacturaResponse = ServerFactura;

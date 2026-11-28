@@ -49,7 +49,7 @@ export const crearClienteSchema = z.object({
   CDireccion: z
     .string({ error: "Address is required" })
     .min(1, "Address cannot be empty")
-    .max(30, "Address cannot exceed 30 characters"),
+    .max(200, "Address cannot exceed 200 characters"),
 
   CTelefono1: z
     .string()

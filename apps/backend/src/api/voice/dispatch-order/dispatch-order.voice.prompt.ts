@@ -12,7 +12,6 @@ import { optionalText } from "../shared/voice-tool-schema.js";
 
 export const SUBMIT_DISPATCH_ORDER_TOOL_NAME = "submit_dispatch_order";
 
-
 /**
  * Single extraction tool. Client, phone 1, email 1, city and warehouse are
  * NOT here: the server owns them. `strict` guarantees the arguments match.
@@ -23,9 +22,15 @@ export const SUBMIT_DISPATCH_ORDER_TOOL: BetaTool = {
   input_schema: {
     additionalProperties: false,
     properties: {
-      DOGCondicion1: optionalText("Payment condition line 1, max 40 characters."),
-      DOGCondicion2: optionalText("Payment condition line 2, max 40 characters."),
-      DOGCondicion3: optionalText("Payment condition line 3, max 40 characters."),
+      DOGCondicion1: optionalText(
+        "Payment condition line 1, max 40 characters.",
+      ),
+      DOGCondicion2: optionalText(
+        "Payment condition line 2, max 40 characters.",
+      ),
+      DOGCondicion3: optionalText(
+        "Payment condition line 3, max 40 characters.",
+      ),
       DOGCorreo2: optionalText("Secondary email."),
       DOGDireccionEntrega: optionalText(
         "Delivery address only if the speaker gave one different from the client's; empty keeps the client's address.",
@@ -70,8 +75,7 @@ export const SUBMIT_DISPATCH_ORDER_TOOL: BetaTool = {
               type: ["integer", "null"],
             },
             quantity: {
-              description:
-                "Quantity exactly as spoken, or null if not said.",
+              description: "Quantity exactly as spoken, or null if not said.",
               type: ["number", "null"],
             },
             spokenText: {
@@ -108,7 +112,8 @@ export const SUBMIT_DISPATCH_ORDER_TOOL: BetaTool = {
         type: "array",
       },
       vendorId: {
-        description: "Id from the vendor list when vendorMatchStatus is matched, else null.",
+        description:
+          "Id from the vendor list when vendorMatchStatus is matched, else null.",
         type: ["integer", "null"],
       },
       vendorMatchStatus: {
@@ -117,9 +122,7 @@ export const SUBMIT_DISPATCH_ORDER_TOOL: BetaTool = {
         enum: ["not_mentioned", "matched", "not_found"],
         type: "string",
       },
-      vendorSpokenName: optionalText(
-        "The vendor name as spoken, if any.",
-      ),
+      vendorSpokenName: optionalText("The vendor name as spoken, if any."),
     },
     required: [
       "items",

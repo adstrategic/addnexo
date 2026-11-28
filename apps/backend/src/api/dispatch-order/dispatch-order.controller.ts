@@ -134,7 +134,7 @@ export const dispatchOrderHandler = async (
   req: Request<{ secuencia: string }>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
   const files = req.files as Express.Multer.File[];
 
@@ -149,6 +149,7 @@ export const dispatchOrderHandler = async (
     files,
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(200).json(result.dispatchOrder);
@@ -161,13 +162,14 @@ export const regenerateEmittedDispatchOrderPdfHandler = async (
   req: Request<{ secuencia: string }>,
   res: Response,
 ) => {
-  const { organizationId, userEmail } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
 
   const dispatchOrder = await service.regenerateEmittedDispatchOrderPdf(
     Number(secuencia),
     organizationId,
     userEmail,
+    { ano, mes },
   );
 
   res.status(200).json(dispatchOrder);
@@ -336,13 +338,15 @@ export const deleteDispatchOrderItemHandler = async (
   req: Request<{ id: string; itemId: string }>,
   res: Response,
 ) => {
-  const { organizationId } = getContext(req);
+  const { ano, mes, organizationId, userEmail } = getContext(req);
   const { id, itemId } = req.params;
 
   await service.deleteDispatchOrderItem(
     Number(id),
     Number(itemId),
     organizationId,
+    userEmail,
+    { ano, mes },
   );
 
   res.status(204).send();

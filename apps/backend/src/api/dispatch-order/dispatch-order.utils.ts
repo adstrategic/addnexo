@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 interface ItemLike {
   DOUCantidad: number;
   DOUInvcaruniId: number;
@@ -199,3 +201,42 @@ export const sumReturnsByOriginalItemId = <
 
   return totalsByOriginalId;
 };
+
+/** Minimal shape of a dispatch order line for the emitted-items signature. */
+export interface SignatureItemLike {
+  DOUCantidad: unknown;
+  DOUDescuento: unknown;
+  DOUDispatchAsInvcaruniId?: null | number;
+  DOUInvcaruniId: number;
+  DOULote: null | string;
+  DOUNroDocumento: null | string;
+  DOUTieneImpuesto: boolean;
+  DOUVrUnitario: unknown;
+}
+
+/**
+ * Fingerprint (SHA-256) of an order's items: what was promised to the warehouse and
+ * the client. Row order and ids are ignored and numbers are compared by value, so
+ * editing a quantity and putting it back (5 -> 6 -> 5) is NOT a change.
+ */
+export function computeItemsSignature(
+  items: readonly SignatureItemLike[],
+): string {
+  const rows = items
+    .map((item) =>
+      [
+        String(item.DOUInvcaruniId),
+        item.DOUDispatchAsInvcaruniId == null
+          ? ""
+          : String(item.DOUDispatchAsInvcaruniId),
+        item.DOULote ?? "",
+        item.DOUNroDocumento ?? "",
+        String(Number(item.DOUCantidad)),
+        String(Number(item.DOUVrUnitario)),
+        String(Number(item.DOUDescuento)),
+        item.DOUTieneImpuesto ? "1" : "0",
+      ].join("|"),
+    )
+    .sort();
+  return createHash("sha256").update(rows.join("\n")).digest("hex");
+}

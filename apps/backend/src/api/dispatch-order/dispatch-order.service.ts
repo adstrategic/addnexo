@@ -57,6 +57,7 @@ import {
 } from "./dispatch-order.mapper.js";
 import {
   calculateRequestedTotalForLot,
+  computeItemsSignature,
   sumReturnsByOriginalItemId,
 } from "./dispatch-order.utils.js";
 import { generateDispatchOrderDocument } from "./pdf/dispatch-order-pdf.service.js";
@@ -320,8 +321,10 @@ const obtenerTipoMovimientoFactura = async (
   organizationId: string,
   tx: Prisma.TransactionClient,
 ) => {
-  // Try to find by purpose first
+  // Same pick as obtenerTipoMovimientoDispatchOrder (items are created with that
+  // one): with several DISPATCH_ORDER types both must agree on the first.
   const tipoMovimiento = await tx.tmovkar.findFirst({
+    orderBy: { TOrgSecuencia: "asc" },
     where: {
       TOrganizationId: organizationId,
       TProposito: TipoPropositoMovkar.DISPATCH_ORDER,
@@ -687,6 +690,9 @@ async function createReservationForItem(
     period,
   );
 
+  // Lock the lot so two orders can't both see the same "available" stock.
+  await lockKardexLotes(tx, [kardexLoteId]);
+
   // 2. Obtener o crear config
   const config = await getOrCreateReservationConfig(organizationId, tx);
 
@@ -749,6 +755,301 @@ async function createReservationForItem(
     where: { DOUId: dispatchOrderUId },
     data: { DOUReservado: true },
   });
+}
+
+// ===== CONCURRENCIA, ESTADOS Y RESERVAS DE ÓRDENES EMITIDAS =====
+
+/**
+ * Row lock on the order header. Every operation that changes an order (emit, dispatch,
+ * item edits, re-emit, void, returns, header update) takes it first, so two of them on
+ * the same order run one after the other instead of both reading the old state (e.g. a
+ * double click on "Dispatch" discharging the inventory twice).
+ */
+async function lockDispatchOrder(
+  tx: Prisma.TransactionClient,
+  organizationId: string,
+  sequence: number,
+): Promise<void> {
+  await tx.$queryRaw`SELECT "DOGId" FROM "business"."dispatch_order_g"
+    WHERE "DOGOrganizationId" = ${organizationId} AND "DOGOrgSecuencia" = ${sequence}
+    FOR UPDATE`;
+}
+
+/**
+ * Row locks on the lots an operation is about to validate or move (and their parent
+ * kardex), always kardex first and in ascending id order so concurrent operations
+ * can't deadlock. Prevents two orders from both seeing the same "available" stock.
+ */
+async function lockKardexLotes(
+  tx: Prisma.TransactionClient,
+  kardexLoteIds: number[],
+): Promise<void> {
+  const ids = [...new Set(kardexLoteIds)].sort((a, b) => a - b);
+  if (ids.length === 0) return;
+  const lots = await tx.kardexLote.findMany({
+    select: { KLKardexId: true },
+    where: { KLId: { in: ids } },
+  });
+  const kardexIds = [...new Set(lots.map((l) => l.KLKardexId))].sort(
+    (a, b) => a - b,
+  );
+  for (const id of kardexIds) {
+    await tx.$queryRaw`SELECT "KId" FROM "business"."kardex" WHERE "KId" = ${id} FOR UPDATE`;
+  }
+  for (const id of ids) {
+    await tx.$queryRaw`SELECT "KLId" FROM "business"."kardex_lote" WHERE "KLId" = ${id} FOR UPDATE`;
+  }
+}
+
+/**
+ * Items can be edited while the order is a DRAFT and, items only, while it is EMITTED
+ * (the header stays locked; see updateDispatchOrder). A real change on an EMITTED order
+ * must be re-emitted before it can be dispatched.
+ */
+const ITEM_EDITABLE_STATES: EstadoDispatchOrder[] = [
+  EstadoDispatchOrder.DRAFT,
+  EstadoDispatchOrder.EMITTED,
+];
+
+const LEGACY_EMITTED_MESSAGE =
+  "This order was emitted before inventory moved to dispatch time: its stock already left the warehouse. Dispatch it as is, or void it and create a new one.";
+
+/**
+ * Orders emitted before inventory moved to dispatch time already discharged their stock
+ * at emit: they have no items signature and their exit movements exist. They keep the
+ * old behaviour (dispatch only changes the state, void restores stock) and their items
+ * can't be edited or re-emitted.
+ */
+async function isLegacyEmittedOrder(
+  tx: Prisma.TransactionClient,
+  order: {
+    DOGClienteId: number;
+    DOGEmittedItemsSignature: null | string;
+    DOGEstado: EstadoDispatchOrder;
+    DOGNro: number;
+    DOGOrganizationId: string;
+  },
+): Promise<boolean> {
+  if (
+    order.DOGEstado !== EstadoDispatchOrder.EMITTED ||
+    order.DOGEmittedItemsSignature !== null
+  ) {
+    return false;
+  }
+  const tipoMovimiento = await obtenerTipoMovimientoFactura(
+    order.DOGOrganizationId,
+    tx,
+  );
+  const exits = await tx.movkar.count({
+    where: {
+      MVClienteId: order.DOGClienteId,
+      MVNroDocumento: order.DOGNro.toString(),
+      MVOrganizationId: order.DOGOrganizationId,
+      MVTipoMovimientoId: tipoMovimiento.TId,
+    },
+  });
+  return exits > 0;
+}
+
+/** Item edits are only allowed in DRAFT and (non-legacy) EMITTED orders. */
+async function assertItemsEditable(
+  tx: Prisma.TransactionClient,
+  order: Parameters<typeof isLegacyEmittedOrder>[1],
+  action: "add" | "delete" | "update",
+): Promise<void> {
+  if (!ITEM_EDITABLE_STATES.includes(order.DOGEstado)) {
+    const verb = { add: "add", delete: "delete", update: "update" }[action];
+    throw new EntityValidationError(
+      `Can only ${verb} items in DRAFT or EMITTED dispatch orders`,
+    );
+  }
+  if (await isLegacyEmittedOrder(tx, order)) {
+    throw new EntityValidationError(LEGACY_EMITTED_MESSAGE);
+  }
+}
+
+/**
+ * Validations shared by emit, re-emit and dispatch: there must be items, every price
+ * above 0 and every item with a lot assigned.
+ */
+function assertItemsReadyToEmit(
+  items: {
+    DOULote: null | string;
+    DOUVrUnitario: unknown;
+    invcaruni: { CKDescripcion: string };
+  }[],
+): void {
+  if (items.length === 0) {
+    throw new EntityValidationError("Dispatch order has no items");
+  }
+  if (items.some((item) => Number(item.DOUVrUnitario) === 0)) {
+    throw new EntityValidationError("Unit price cannot be 0");
+  }
+  for (const item of items) {
+    if (!item.DOULote) {
+      throw new EntityValidationError(
+        `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned. All items must have a lot before emitting.`,
+      );
+    }
+  }
+}
+
+/**
+ * Makes the ACTIVE reservations of an order match its current items: one reservation
+ * per item for exactly its quantity, on the active period's lot row. Reservations that
+ * already match are kept (no churn); the rest are released and re-created, which
+ * re-validates the available stock. Used when emitting and after any item edit on an
+ * EMITTED order, so an emitted order's stock stays held until it is dispatched.
+ */
+async function syncReservationsWithItems(
+  tx: Prisma.TransactionClient,
+  dispatchOrderGId: number,
+  organizationId: string,
+  usuario: string,
+  period: Period,
+): Promise<void> {
+  const items = await tx.dispatchOrderU.findMany({
+    include: { invcaruni: { select: { CKDescripcion: true } } },
+    orderBy: { DOUId: "asc" },
+    where: {
+      DOUDispatchOrderGId: dispatchOrderGId,
+      DOUOrganizationId: organizationId,
+    },
+  });
+  if (items.length === 0) return;
+
+  const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+  const active = await tx.inventoryReservation.findMany({
+    where: {
+      IRDispatchOrderUId: { in: items.map((i) => i.DOUId) },
+      IREstado: EstadoReserva.ACTIVE,
+      IROrganizationId: organizationId,
+    },
+  });
+
+  // 1. Resolve each item's lot row and decide which reservations still match.
+  const keep = new Set<number>();
+  const lotIdByItem = new Map<number, number>();
+  for (const item of items) {
+    if (!item.DOULote || !item.DOUNroDocumento) {
+      throw new EntityValidationError(
+        `Item ${item.invcaruni.CKDescripcion} does not have a lot and package list assigned`,
+      );
+    }
+    const kardexLote = await findLotInPeriod(tx, {
+      almacenId: almacen.ALId,
+      invcaruniId: item.DOUInvcaruniId,
+      lote: item.DOULote,
+      nroDocumento: item.DOUNroDocumento,
+      organizationId,
+      period,
+      productLabel: item.invcaruni.CKDescripcion,
+    });
+    lotIdByItem.set(item.DOUId, kardexLote.KLId);
+    const mine = active.filter((r) => r.IRDispatchOrderUId === item.DOUId);
+    const match = mine.find(
+      (r) =>
+        r.IRKardexLoteId === kardexLote.KLId &&
+        Number(r.IRCantidadReservada) === Number(item.DOUCantidad),
+    );
+    if (match && mine.length === 1) keep.add(item.DOUId);
+  }
+  await lockKardexLotes(tx, [...lotIdByItem.values()]);
+
+  // 2. Release every reservation that no longer matches its item.
+  const toRelease = active.filter((r) => !keep.has(r.IRDispatchOrderUId));
+  if (toRelease.length > 0) {
+    await tx.inventoryReservation.updateMany({
+      data: {
+        IREstado: EstadoReserva.RELEASED,
+        IRFechaLiberacion: new Date(),
+        IRMotivo: "Released: dispatch order items changed",
+      },
+      where: { IRId: { in: toRelease.map((r) => r.IRId) } },
+    });
+  }
+
+  // 3. Create the missing ones (validates stock against everything still reserved).
+  for (const item of items) {
+    if (keep.has(item.DOUId)) continue;
+    await createReservationForItem(
+      item.DOUId,
+      item.DOUInvcaruniId,
+      item.DOULote ?? "",
+      item.DOUNroDocumento ?? "",
+      Number(item.DOUCantidad),
+      almacen.ALId,
+      organizationId,
+      usuario,
+      tx,
+      period,
+    );
+  }
+}
+
+/**
+ * Runs after any item add/update/delete. For EMITTED orders it re-syncs the reservations
+ * (more quantity reserves more and re-validates stock; less frees it for other orders
+ * at once) and recomputes whether the items really differ from the last emission (so
+ * 5 -> 6 -> 5 is NOT a change). No-op for any other state. Returns whether it ran.
+ */
+async function refreshEmittedOrderAfterItemChange(
+  tx: Prisma.TransactionClient,
+  dispatchOrderSequence: number,
+  organizationId: string,
+  usuario: string,
+  period: Period,
+): Promise<boolean> {
+  const order = await tx.dispatchOrderG.findUnique({
+    include: { dispatchOrderU: true },
+    where: {
+      DOGOrganizationId_DOGOrgSecuencia: {
+        DOGOrganizationId: organizationId,
+        DOGOrgSecuencia: dispatchOrderSequence,
+      },
+    },
+  });
+  if (order?.DOGEstado !== EstadoDispatchOrder.EMITTED) return false;
+
+  await syncReservationsWithItems(
+    tx,
+    order.DOGId,
+    organizationId,
+    usuario,
+    period,
+  );
+
+  await tx.dispatchOrderG.update({
+    data: {
+      DOGEmittedPdfNeedsWarehouseRefresh:
+        computeItemsSignature(order.dispatchOrderU) !==
+        order.DOGEmittedItemsSignature,
+    },
+    where: { DOGId: order.DOGId },
+  });
+  return true;
+}
+
+/** Every item of an order, shaped like the item-mutation responses. */
+async function readOrderItemsForApi(
+  tx: Prisma.TransactionClient,
+  dispatchOrderNro: number,
+  organizationId: string,
+) {
+  const items = await tx.dispatchOrderU.findMany({
+    include: {
+      dispatchAsInvcaruni: true,
+      invcaruni: true,
+      tipoMovimiento: { select: { TProposito: true } },
+    },
+    orderBy: [
+      { invcaruni: { CKDescripcion: "asc" } },
+      { DOULote: "asc" },
+      { DOUId: "asc" },
+    ],
+    where: { DOUNro: dispatchOrderNro, DOUOrganizationId: organizationId },
+  });
+  return mapDispatchOrderUListToApi(items);
 }
 
 // ===== CÁLCULOS DE TOTALES =====
@@ -863,6 +1164,7 @@ export const updateDispatchOrder = async (
   organizationId: string,
 ) => {
   return prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, id);
     // 1. Buscar dispatch order
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: {
@@ -877,12 +1179,29 @@ export const updateDispatchOrder = async (
       throw new EntityNotFoundError("Dispatch order not found");
     }
 
-    // 2. Validar que esté en DRAFT
+    // 2. Validar que esté en DRAFT (an emitted order's header is locked)
     if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
       throw new EntityValidationError("Can only update DRAFT dispatch orders");
     }
 
-    const { ...updateHeaderData } = data;
+    // Drop the fields that don't change anything: the client may send them all.
+    const sameValue = (current: unknown, next: unknown) => {
+      if (current instanceof Date) {
+        return new Date(next as Date | string).getTime() === current.getTime();
+      }
+      return (current ?? null) === (next ?? null);
+    };
+    const updateHeaderData = Object.fromEntries(
+      Object.entries(data).filter(
+        ([key, value]) =>
+          value !== undefined &&
+          !sameValue((dispatchOrder as Record<string, unknown>)[key], value),
+      ),
+    ) as typeof data;
+
+    if (Object.keys(updateHeaderData).length === 0) {
+      return getDispatchOrderBySecuencia(id, organizationId);
+    }
 
     // 4. Actualizar header
     const dispatchOrderActualizada = await tx.dispatchOrderG.update({
@@ -915,39 +1234,35 @@ export const updateDispatchOrder = async (
 };
 
 /**
- * Emite una dispatch order (cambia estado a EMITTED y crea movimientos de inventario)
- * Basado en COBOL CRUZAFAI call line 778-781
+ * Emits a dispatch order (DRAFT -> EMITTED). Emitting only freezes the document: it
+ * reserves the stock of every item, stores the items signature and sends the PDF.
+ * NO inventory movement is created here: stock leaves the warehouse when the order is
+ * dispatched (see `dispatchOrder`).
  */
 export const emitInvoice = async (
   sequence: number,
   organizationId: string,
   data: EmitirDispatchOrderDto,
   period: Period,
+  emails?: string[],
 ) => {
-  // The route guard only lets inventory change in the current, open period, so
-  // today always falls inside `period` and the exit is booked there.
-  const fechaEmision = new Date();
-  const targetPeriod = period;
-
   const { outboxEventId } = await prisma.$transaction(async (tx) => {
-    // 1. Buscar dispatch order
+    await lockDispatchOrder(tx, organizationId, sequence);
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
-      where: {
-        DOGOrganizationId_DOGOrgSecuencia: {
-          DOGOrganizationId: organizationId,
-          DOGOrgSecuencia: sequence,
-        },
-      },
       include: {
         dispatchOrderU: {
-          include: {
-            invcaruni: true,
-          },
+          include: { invcaruni: true },
           orderBy: [
             { invcaruni: { CKDescripcion: "asc" } },
             { DOULote: "asc" },
             { DOUId: "asc" },
           ],
+        },
+      },
+      where: {
+        DOGOrganizationId_DOGOrgSecuencia: {
+          DOGOrganizationId: organizationId,
+          DOGOrgSecuencia: sequence,
         },
       },
     });
@@ -955,46 +1270,14 @@ export const emitInvoice = async (
     if (!dispatchOrder) {
       throw new EntityNotFoundError("Dispatch order not found");
     }
-
-    // 2. Validar que esté en DRAFT
     if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
       throw new EntityValidationError("Dispatch order is already emitted");
     }
 
-    const { dispatchOrderU, ...updateHeaderData } = data;
+    const { dispatchOrderU: _items, ...updateHeaderData } = data;
+    assertItemsReadyToEmit(dispatchOrder.dispatchOrderU);
 
-    if (
-      !dispatchOrder.dispatchOrderU ||
-      dispatchOrder.dispatchOrderU.length === 0
-    ) {
-      throw new EntityValidationError("Dispatch order has no items");
-    }
-
-    if (
-      dispatchOrder.dispatchOrderU.some(
-        (item) => Number(item.DOUVrUnitario) === 0,
-      )
-    ) {
-      throw new EntityValidationError("Unit price cannot be 0");
-    }
-
-    // 3. Validar que todos los items tengan DOULote asignado
-    for (const item of dispatchOrder.dispatchOrderU) {
-      if (!item.DOULote) {
-        throw new EntityValidationError(
-          `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned. All items must have a lot before emitting.`,
-        );
-      }
-    }
-
-    // 4. Obtener datos necesarios para movimientos de inventario
-    const tipoMovimientoFactura = await obtenerTipoMovimientoFactura(
-      organizationId,
-      tx,
-    );
-    const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
-
-    // Snapshot final de pesos antes de emitir.
+    // Final weight snapshot before emitting.
     await recalculateDispatchOrderTotals(tx, {
       dispatchOrderGId: dispatchOrder.DOGId,
       dispatchOrderNro: dispatchOrder.DOGNro,
@@ -1002,154 +1285,45 @@ export const emitInvoice = async (
       updateWeightSnapshots: true,
     });
 
-    // 5. Cambiar estado a EMITTED y actualizar fecha de emisión
-    const dispatchOrderEmitida = await tx.dispatchOrderG.update({
-      where: {
-        DOGOrganizationId_DOGOrgSecuencia: {
-          DOGOrganizationId: organizationId,
-          DOGOrgSecuencia: sequence,
-        },
-      },
+    const emitted = await tx.dispatchOrderG.update({
       data: {
         ...updateHeaderData,
-        DOGEstado: EstadoDispatchOrder.EMITTED,
-        DOGFechaEmision: fechaEmision,
+        DOGEmittedItemsSignature: computeItemsSignature(
+          dispatchOrder.dispatchOrderU,
+        ),
         DOGEmittedPdfNeedsWarehouseRefresh: false,
+        DOGEstado: EstadoDispatchOrder.EMITTED,
+        DOGFechaEmision: new Date(),
       },
-      include: {
-        dispatchOrderU: {
-          include: {
-            invcaruni: true,
-          },
-          orderBy: [
-            { invcaruni: { CKDescripcion: "asc" } },
-            { DOULote: "asc" },
-            { DOUId: "asc" },
-          ],
-        },
-      },
+      where: { DOGId: dispatchOrder.DOGId },
     });
 
-    // 6. Crear movimientos de inventario (Movkar) para cada item
-    // Como cada item ya tiene DOULote asignado, siempre se trata como modo manual
-    for (const item of dispatchOrderEmitida.dispatchOrderU) {
-      // Validar que el item tenga DOULote
-      if (!item.DOULote) {
-        throw new EntityValidationError(
-          `Item ${item.invcaruni.CKDescripcion} does not have a lot assigned`,
-        );
-      }
-
-      // Calcular MVImpuesto: solo si DOUTieneImpuesto es true, usar CKIva del producto
-      const mvImpuesto = item.DOUTieneImpuesto
-        ? Number(item.invcaruni.CKIva)
-        : 0;
-
-      // Revalidar el lote contra los registros del periodo en que se emite:
-      // la orden pudo armarse en un mes anterior.
-      const kardexLote = await findLotInPeriod(tx, {
-        almacenId: almacen.ALId,
-        invcaruniId: item.DOUInvcaruniId,
-        lote: item.DOULote,
-        nroDocumento: item.DOUNroDocumento,
-        organizationId,
-        period: targetPeriod,
-        productLabel: item.invcaruni.CKDescripcion,
-      });
-
-      // Calculate available stock considering reservations
-      // Exclude reservations from this dispatch order since they will be consumed upon emission
-      const reservedQty = await getReservedQuantityByLote(
-        kardexLote.KLId,
-        organizationId,
-        tx,
-        dispatchOrder.DOGId, // excludeDispatchOrderGId - exclude all reservations from this dispatch order
-      );
-      const onHand = Number(kardexLote.KLExistenciaFin);
-      const existenciaDisponible = onHand - reservedQty;
-      if (Number(item.DOUCantidad) > existenciaDisponible) {
-        throw new EntityValidationError(
-          `Insufficient stock in lot ${item.DOULote} for product ${item.invcaruni.CKDescripcion}: on-hand ${onHand}, reserved ${reservedQty}, available ${existenciaDisponible}`,
-        );
-      }
-
-      const costoPromedio = await obtenerCostoPromedioProducto(
-        organizationId,
-        item.DOUInvcaruniId,
-        almacen.ALId,
-        targetPeriod,
-        tx,
-      );
-
-      await tx.dispatchOrderU.update({
-        where: { DOUId: item.DOUId },
-        data: { DOUCostoPromedio: costoPromedio.costoPromedio },
-      });
-
-      try {
-        // Crear movimiento en modo manual usando el lote del item
-        await crearMovimientoConTx(
-          tx,
-          {
-            MVTipoMovimientoId: tipoMovimientoFactura.TId,
-            MVCantidad: Number(item.DOUCantidad),
-            MVClienteId: dispatchOrderEmitida.DOGClienteId,
-            MVProveedorId: null,
-            MVNroDocumento: dispatchOrderEmitida.DOGNro.toString(),
-            MVFecha: fechaEmision,
-            MVCostoPrecio: Number(item.DOUVrUnitario),
-            MVCostoSalida: costoPromedio.costoPromedio,
-            MVDescuento: Number(item.DOUDescuento),
-            MVImpuesto: mvImpuesto,
-            MVEsCostoTemporalCero: false,
-            modoSalida: "manual", // Siempre manual porque cada item ya tiene su lote
-            lotesManual: [
-              {
-                lote: item.DOULote,
-                nroDocumento: item.DOUNroDocumento,
-                cantidad: Number(item.DOUCantidad),
-              },
-            ],
-            // kardexLoteId: 1, // Valor dummy requerido por el validador
-            invcaruniId: item.DOUInvcaruniId,
-            almacenId: almacen.ALId,
-            organizationId: organizationId,
-            ciudadId: dispatchOrderEmitida.DOGCiudadId,
-          },
-          dispatchOrderEmitida.usuario,
-          false,
-          targetPeriod,
-        );
-      } catch (error: unknown) {
-        const msg = error instanceof Error ? error.message : String(error);
-        throw new InternalError(
-          `Error creating inventory movement for product ${item.invcaruni.CKDescripcion}: ${msg}`,
-        );
-      }
-    }
-
-    // Consume all reservations for this dispatch order
-    await consumeReservationsForDispatchOrder(
+    // Hold the stock of EVERY item until dispatch. This also validates availability
+    // (against other orders' reservations): if it is gone, the whole emit fails.
+    await syncReservationsWithItems(
+      tx,
       dispatchOrder.DOGId,
       organizationId,
-      tx,
+      emitted.usuario,
+      period,
     );
 
-    // Create outbox event for async processing (PDF, S3, Email)
+    // Outbox: PDF, S3 and emails run after the commit.
     const outboxEvent = await tx.outboxEvent.create({
       data: {
-        organizationId: organizationId,
-        eventType: "DISPATCH_ORDER_EMITTED",
+        aggregateId: emitted.DOGId,
         aggregateType: "DISPATCH_ORDER",
-        aggregateId: dispatchOrderEmitida.DOGId,
+        eventType: "DISPATCH_ORDER_EMITTED",
+        maxAttempts: 3,
+        organizationId,
         payload: {
-          secuencia: dispatchOrderEmitida.DOGOrgSecuencia,
-          nro: dispatchOrderEmitida.DOGNro,
-          usuario: dispatchOrderEmitida.usuario,
-          organizationId: organizationId,
+          nro: emitted.DOGNro,
+          organizationId,
+          secuencia: emitted.DOGOrgSecuencia,
+          usuario: emitted.usuario,
+          ...(emails?.length ? { emails } : {}),
         },
         status: "PENDING",
-        maxAttempts: 3,
       },
     });
 
@@ -1165,109 +1339,274 @@ export const emitInvoice = async (
       );
     });
 
-  // Re-fetch through the read path so the response shape matches exactly what
-  // the frontend schema expects (cltemae, vendedor, ciudad, nested item
-  // relations and netted returns). The emit query above only includes the
-  // relations needed for inventory movements, which is why mapping it directly
-  // produced a payload the client could not parse.
+  // Re-fetch through the read path so the response shape matches what the client
+  // schema expects (relations and netted returns).
   return getDispatchOrderBySecuencia(sequence, organizationId);
 };
 
 /**
- * Despacha una dispatch order (EMITTED -> DISPATCHED)
- * Sube documentos firmados y cambia el estado
+ * Takes the stock of an emitted order out of the warehouse: one exit movement per item
+ * on its lot of the active period, with the average cost stored on the item (the
+ * invoice copies it). Locks every lot first; each item may use its own order's
+ * reservation, never another order's.
+ */
+async function dischargeInventoryForDispatch(
+  tx: Prisma.TransactionClient,
+  order: {
+    DOGCiudadId: number;
+    DOGClienteId: number;
+    DOGId: number;
+    DOGNro: number;
+    dispatchOrderU: (Prisma.DispatchOrderUGetPayload<{
+      include: { invcaruni: true };
+    }> & { DOULote: null | string; DOUNroDocumento: null | string })[];
+  },
+  tipoMovimientoId: number,
+  organizationId: string,
+  usuario: string,
+  period: Period,
+): Promise<void> {
+  const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+  const fechaDespacho = new Date();
+
+  // 1. Resolve and lock every lot this order discharges.
+  const lotIdByItem = new Map<number, number>();
+  for (const item of order.dispatchOrderU) {
+    const kardexLote = await findLotInPeriod(tx, {
+      almacenId: almacen.ALId,
+      invcaruniId: item.DOUInvcaruniId,
+      lote: item.DOULote ?? "",
+      nroDocumento: item.DOUNroDocumento ?? "",
+      organizationId,
+      period,
+      productLabel: item.invcaruni.CKDescripcion,
+    });
+    lotIdByItem.set(item.DOUId, kardexLote.KLId);
+  }
+  await lockKardexLotes(tx, [...lotIdByItem.values()]);
+
+  // 2. Guard against discharging the same order twice.
+  const existingExits = await tx.movkar.count({
+    where: {
+      MVClienteId: order.DOGClienteId,
+      MVNroDocumento: order.DOGNro.toString(),
+      MVOrganizationId: organizationId,
+      MVTipoMovimientoId: tipoMovimientoId,
+    },
+  });
+  if (existingExits > 0) {
+    throw new EntityValidationError(
+      "Inventory movements already exist for this dispatch order. It cannot be dispatched again.",
+    );
+  }
+
+  // 3. One exit per item. Stock is re-read per item, so two lines of this order on
+  // the same lot see each other's exits.
+  for (const item of order.dispatchOrderU) {
+    const product = item.invcaruni.CKDescripcion;
+    const kardexLoteId = lotIdByItem.get(item.DOUId);
+    const kardexLote =
+      kardexLoteId === undefined
+        ? null
+        : await tx.kardexLote.findUnique({ where: { KLId: kardexLoteId } });
+    if (!kardexLote) {
+      throw new EntityNotFoundError(
+        `Lot ${item.DOULote ?? ""} (PL: ${item.DOUNroDocumento ?? ""}) not found for product ${product}`,
+      );
+    }
+
+    const reservedByOthers = await getReservedQuantityByLote(
+      kardexLote.KLId,
+      organizationId,
+      tx,
+      order.DOGId,
+    );
+    const onHand = Number(kardexLote.KLExistenciaFin);
+    const available = onHand - reservedByOthers;
+    if (Number(item.DOUCantidad) > available) {
+      throw new InsufficientStockError(
+        `Insufficient stock in lot ${item.DOULote ?? ""} for product ${product}: on-hand ${String(onHand)}, reserved ${String(reservedByOthers)}, available ${String(available)}`,
+      );
+    }
+
+    const { costoPromedio } = await obtenerCostoPromedioProducto(
+      organizationId,
+      item.DOUInvcaruniId,
+      almacen.ALId,
+      period,
+      tx,
+    );
+    await tx.dispatchOrderU.update({
+      data: { DOUCostoPromedio: costoPromedio },
+      where: { DOUId: item.DOUId },
+    });
+
+    try {
+      await crearMovimientoConTx(
+        tx,
+        {
+          almacenId: almacen.ALId,
+          ciudadId: order.DOGCiudadId,
+          // This order's own reservation is what the dispatch consumes.
+          excludeReservationsOfDispatchOrderGId: order.DOGId,
+          invcaruniId: item.DOUInvcaruniId,
+          lotesManual: [
+            {
+              cantidad: Number(item.DOUCantidad),
+              lote: item.DOULote ?? "",
+              nroDocumento: item.DOUNroDocumento ?? "",
+            },
+          ],
+          modoSalida: "manual", // every item already has its lot
+          MVCantidad: Number(item.DOUCantidad),
+          MVClienteId: order.DOGClienteId,
+          MVCostoPrecio: Number(item.DOUVrUnitario),
+          MVCostoSalida: costoPromedio,
+          MVDescuento: Number(item.DOUDescuento),
+          MVEsCostoTemporalCero: false,
+          MVFecha: fechaDespacho,
+          MVImpuesto: item.DOUTieneImpuesto ? Number(item.invcaruni.CKIva) : 0,
+          MVNroDocumento: order.DOGNro.toString(),
+          MVProveedorId: null,
+          MVTipoMovimientoId: tipoMovimientoId,
+          organizationId,
+        },
+        usuario,
+        false,
+        period,
+      );
+    } catch (error: unknown) {
+      const msg = error instanceof Error ? error.message : String(error);
+      // Keep business errors (stock, closed period...) as 4xx, with the product.
+      if (error instanceof CustomError) {
+        throw new EntityValidationError(`${product}: ${msg}`);
+      }
+      throw new InternalError(
+        `Error creating inventory movement for product ${product}: ${msg}`,
+      );
+    }
+  }
+}
+
+/**
+ * Dispatches an order (EMITTED -> DISPATCHED). This is where the inventory leaves the
+ * warehouse: exit movements, average cost per item and the reservations consumed. The
+ * signed documents are uploaded last, so any failure rolls everything back.
+ *
+ * Legacy orders (emitted before this change) already discharged at emit: dispatching
+ * them only changes the state, as before.
  */
 export const dispatchOrder = async (
   sequence: number,
   files: Express.Multer.File[],
   organizationId: string,
   usuario: string,
+  period: Period,
 ) => {
-  const result = await prisma.$transaction(async (tx) => {
-    // 1. Buscar dispatch order
-    const dispatchOrder = await tx.dispatchOrderG.findUnique({
-      where: {
-        DOGOrganizationId_DOGOrgSecuencia: {
-          DOGOrganizationId: organizationId,
-          DOGOrgSecuencia: sequence,
-        },
-      },
-    });
-
-    if (!dispatchOrder) {
-      throw new EntityNotFoundError("Dispatch order not found");
-    }
-
-    // 2. Validar que esté en EMITTED
-    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.EMITTED) {
-      throw new EntityValidationError(
-        `Cannot dispatch order in ${dispatchOrder.DOGEstado} state. Order must be EMITTED.`,
-      );
-    }
-
-    if (dispatchOrder.DOGEmittedPdfNeedsWarehouseRefresh) {
-      throw new EntityValidationError(
-        "Regenerate the dispatch PDF and notify the warehouse before dispatching.",
-      );
-    }
-
-    // 3. Validar que haya al menos un documento
-    if (files.length === 0) {
-      throw new EntityValidationError(
-        "At least one document is required to dispatch",
-      );
-    }
-
-    // 4. Subir documentos a S3 y guardar metadata
-    // Note: This happens outside the transaction since S3 operations are not transactional
-    // If S3 upload fails, the transaction will rollback
-    const uploadedDocuments = await uploadDocument(
-      files,
-      DocumentType.DISPATCH_ORDER,
-      dispatchOrder.DOGId,
-      organizationId,
-      usuario,
-    );
-
-    // 5. Cambiar estado a DISPATCHED y actualizar fecha de despacho
-    const fechaDespacho = new Date();
-    const dispatchOrderDespachada = await tx.dispatchOrderG.update({
-      where: {
-        DOGOrganizationId_DOGOrgSecuencia: {
-          DOGOrganizationId: organizationId,
-          DOGOrgSecuencia: sequence,
-        },
-      },
-      data: {
-        DOGEstado: EstadoDispatchOrder.DISPATCHED,
-        DOGFechaDespacho: fechaDespacho,
-      },
-      include: {
-        cltemae: true,
-        vendedor: true,
-        dispatchOrderU: {
-          include: {
-            invcaruni: true,
-            dispatchAsInvcaruni: true,
+  const result = await prisma.$transaction(
+    async (tx) => {
+      await lockDispatchOrder(tx, organizationId, sequence);
+      const order = await tx.dispatchOrderG.findUnique({
+        include: {
+          dispatchOrderU: {
+            include: { invcaruni: true },
+            orderBy: [
+              { invcaruni: { CKDescripcion: "asc" } },
+              { DOULote: "asc" },
+              { DOUId: "asc" },
+            ],
           },
-          orderBy: [
-            { invcaruni: { CKDescripcion: "asc" } },
-            { DOULote: "asc" },
-            { DOUId: "asc" },
-          ],
         },
-      },
-    });
+        where: {
+          DOGOrganizationId_DOGOrgSecuencia: {
+            DOGOrganizationId: organizationId,
+            DOGOrgSecuencia: sequence,
+          },
+        },
+      });
 
-    return {
-      dispatchOrder: dispatchOrderDespachada,
-      documents: uploadedDocuments,
-    };
-  });
+      if (!order) {
+        throw new EntityNotFoundError("Dispatch order not found");
+      }
+      if (order.DOGEstado !== EstadoDispatchOrder.EMITTED) {
+        throw new EntityValidationError(
+          `Cannot dispatch order in ${order.DOGEstado} state. Order must be EMITTED.`,
+        );
+      }
+
+      if (!(await isLegacyEmittedOrder(tx, order))) {
+        const changed =
+          order.DOGEmittedPdfNeedsWarehouseRefresh ||
+          // Defense in depth: the flag could be stale, so compare the content too.
+          (order.DOGEmittedItemsSignature !== null &&
+            computeItemsSignature(order.dispatchOrderU) !==
+              order.DOGEmittedItemsSignature);
+        if (changed) {
+          throw new EntityValidationError(
+            "The items changed after the last emission. Re-emit the dispatch order before dispatching.",
+          );
+        }
+        assertItemsReadyToEmit(order.dispatchOrderU);
+
+        const tipoMovimiento = await obtenerTipoMovimientoFactura(
+          organizationId,
+          tx,
+        );
+        await dischargeInventoryForDispatch(
+          tx,
+          order,
+          tipoMovimiento.TId,
+          organizationId,
+          order.usuario,
+          period,
+        );
+        // The stock is physically out: the reservations are done.
+        await consumeReservationsForDispatchOrder(
+          order.DOGId,
+          organizationId,
+          tx,
+        );
+      }
+
+      const dispatched = await tx.dispatchOrderG.update({
+        data: {
+          DOGEstado: EstadoDispatchOrder.DISPATCHED,
+          DOGFechaDespacho: new Date(),
+        },
+        include: {
+          cltemae: true,
+          dispatchOrderU: {
+            include: { dispatchAsInvcaruni: true, invcaruni: true },
+            orderBy: [
+              { invcaruni: { CKDescripcion: "asc" } },
+              { DOULote: "asc" },
+              { DOUId: "asc" },
+            ],
+          },
+          vendedor: true,
+        },
+        where: { DOGId: order.DOGId },
+      });
+
+      // Signed documents last: if the upload fails everything rolls back.
+      const documents =
+        files.length > 0
+          ? await uploadDocument(
+              files,
+              DocumentType.DISPATCH_ORDER,
+              order.DOGId,
+              organizationId,
+              usuario,
+            )
+          : [];
+
+      return { dispatchOrder: dispatched, documents };
+    },
+    { maxWait: 10_000, timeout: 60_000 },
+  );
 
   // The client already received the document when the order was emitted, so
-  // dispatching sends no email. Map decimals to numbers for the API response so the
-  // client can parse the order with the same schema as every other endpoint.
+  // dispatching sends no email.
   return {
     dispatchOrder: mapDispatchOrderGToApi(result.dispatchOrder),
     documents: result.documents,
@@ -1275,15 +1614,23 @@ export const dispatchOrder = async (
 };
 
 /**
- * Regenerates the programmatic dispatch-order PDF after returns on EMITTED,
- * replaces prior auto-generated S3 rows, emails warehouse managers, and clears the refresh flag.
+ * Re-emits an EMITTED order whose items changed: re-validates and re-syncs the
+ * reservations, regenerates the document, replaces the auto-generated S3 rows and
+ * emails the warehouse (pick list) and the client. The items signature is the source of
+ * truth: re-emit is rejected when nothing really changed since the last emission.
  */
 export const regenerateEmittedDispatchOrderPdf = async (
   sequence: number,
   organizationId: string,
   usuario: string,
+  period: Period,
+  emails?: string[],
 ) => {
   const dispatchOrder = await prisma.dispatchOrderG.findUnique({
+    include: {
+      cltemae: { select: { CNombreCliente: true, CRazonSocial: true } },
+      dispatchOrderU: { include: { invcaruni: true } },
+    },
     where: {
       DOGOrganizationId_DOGOrgSecuencia: {
         DOGOrganizationId: organizationId,
@@ -1295,27 +1642,39 @@ export const regenerateEmittedDispatchOrderPdf = async (
   if (!dispatchOrder) {
     throw new EntityNotFoundError("Dispatch order not found");
   }
-
   if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.EMITTED) {
     throw new EntityValidationError(
-      "Can only regenerate the emitted PDF when the dispatch order is in EMITTED state.",
+      "Can only re-emit a dispatch order that is in EMITTED state.",
     );
   }
+  if (await isLegacyEmittedOrder(prisma, dispatchOrder)) {
+    throw new EntityValidationError(LEGACY_EMITTED_MESSAGE);
+  }
+  assertItemsReadyToEmit(dispatchOrder.dispatchOrderU);
 
-  if (!dispatchOrder.DOGEmittedPdfNeedsWarehouseRefresh) {
+  const sentSignature = computeItemsSignature(dispatchOrder.dispatchOrderU);
+  if (sentSignature === dispatchOrder.DOGEmittedItemsSignature) {
     throw new EntityValidationError(
-      "Warehouse PDF refresh is not required for this dispatch order.",
+      "There are no changes since the last emission. Nothing to re-emit.",
     );
   }
 
-  // Recalculate weight snapshots only for the EMITTED regeneration flow.
+  // Refresh weight snapshots and re-validate the reservations (and so the stock).
   await prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, sequence);
     await recalculateDispatchOrderTotals(tx, {
       dispatchOrderGId: dispatchOrder.DOGId,
       dispatchOrderNro: dispatchOrder.DOGNro,
       organizationId,
       updateWeightSnapshots: true,
     });
+    await syncReservationsWithItems(
+      tx,
+      dispatchOrder.DOGId,
+      organizationId,
+      usuario,
+      period,
+    );
   });
 
   // The single document (client variant) + the warehouse pick list for the email body.
@@ -1331,8 +1690,8 @@ export const regenerateEmittedDispatchOrderPdf = async (
   );
   const previousAutoPdfKeys = (
     await prisma.document.findMany({
-      where: autoPdfWhere,
       select: { DOCFileKey: true },
+      where: autoPdfWhere,
     })
   ).map((d) => d.DOCFileKey);
 
@@ -1349,46 +1708,39 @@ export const regenerateEmittedDispatchOrderPdf = async (
       await tx.document.deleteMany({ where: autoPdfWhere });
       await tx.document.create({
         data: {
-          DOCOrganizationId: organizationId,
-          DOCDocumentType: DocumentType.DISPATCH_ORDER,
           DOCDocumentId: dispatchOrder.DOGId,
-          DOCFileName: uploadMeta.systemFileName,
-          DOCOriginalFileName: uploadMeta.DOCOriginalFileName,
+          DOCDocumentType: DocumentType.DISPATCH_ORDER,
           DOCFileKey: uploadMeta.s3Key,
+          DOCFileName: uploadMeta.systemFileName,
           DOCFileSize: uploadMeta.DOCFileSize,
           DOCMimeType: uploadMeta.DOCMimeType,
+          DOCOrganizationId: organizationId,
+          DOCOriginalFileName: uploadMeta.DOCOriginalFileName,
           DOCUploadedBy: usuario,
         },
-      });
-      await tx.dispatchOrderG.update({
-        where: { DOGId: dispatchOrder.DOGId },
-        data: { DOGEmittedPdfNeedsWarehouseRefresh: false },
       });
     });
   } catch (err) {
     await deleteS3ObjectsBestEffort([uploadMeta.s3Key]);
     throw err;
   }
-
   await deleteS3ObjectsBestEffort(previousAutoPdfKeys);
 
-  const [warehouseManagerEmails, branding, cliente] = await Promise.all([
+  const [warehouseManagerEmails, branding] = await Promise.all([
     getOrganizationMemberEmails(organizationId, "warehouse_manager"),
     getOrgBranding(organizationId),
-    prisma.cltemae.findUnique({
-      select: { CNombreCliente: true, CRazonSocial: true },
-      where: { CId: dispatchOrder.DOGClienteId },
-    }),
   ]);
   const clientName =
-    cliente?.CRazonSocial?.trim() || cliente?.CNombreCliente || "Client";
+    dispatchOrder.cltemae.CRazonSocial?.trim() ||
+    dispatchOrder.cltemae.CNombreCliente;
   const warehouseEmails = normalizeDispatchRecipientEmails(
     warehouseManagerEmails,
   );
-  const clientEmails = normalizeDispatchRecipientEmails([
-    dispatchOrder.DOGCorreo1,
-    dispatchOrder.DOGCorreo2,
-  ]);
+  const clientEmails = normalizeDispatchRecipientEmails(
+    emails?.length
+      ? emails
+      : [dispatchOrder.DOGCorreo1, dispatchOrder.DOGCorreo2],
+  );
 
   // Same document to both; the warehouse also gets the pick list in the body. Send to
   // both before failing, so a problem on one side doesn't leave the other uninformed.
@@ -1428,9 +1780,22 @@ export const regenerateEmittedDispatchOrderPdf = async (
     );
   }
 
-  await prisma.dispatchOrderG.update({
-    where: { DOGId: dispatchOrder.DOGId },
-    data: { DOGEmittedPdfNeedsWarehouseRefresh: false },
+  // Only once the emails went out: the content just sent becomes the last emitted one.
+  // If someone edited the items while the document was being generated and sent, the
+  // flag stays on, so the newest content still has to be re-emitted.
+  await prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, sequence);
+    const latestItems = await tx.dispatchOrderU.findMany({
+      where: { DOUDispatchOrderGId: dispatchOrder.DOGId },
+    });
+    await tx.dispatchOrderG.update({
+      data: {
+        DOGEmittedItemsSignature: sentSignature,
+        DOGEmittedPdfNeedsWarehouseRefresh:
+          computeItemsSignature(latestItems) !== sentSignature,
+      },
+      where: { DOGId: dispatchOrder.DOGId },
+    });
   });
 
   return getDispatchOrderBySecuencia(sequence, organizationId);
@@ -1592,11 +1957,7 @@ const addDispatchOrderItemInTx = async (
     throw new EntityNotFoundError("Dispatch order not found");
   }
 
-  if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
-    throw new EntityValidationError(
-      "Can only add items to DRAFT dispatch orders",
-    );
-  }
+  await assertItemsEditable(tx, dispatchOrder, "add");
 
   // 2. Validar que el producto existe
   const producto = await tx.invcaruni.findFirst({
@@ -1659,18 +2020,16 @@ const addDispatchOrderItemInTx = async (
       almacen.ALId,
       period,
       item.DOUCantidad,
+      // Units this order already takes from each lot (its other lines of the same
+      // product): a lot it already uses can still supply its free rest.
       dispatchOrder.dispatchOrderU
-        .filter(
-          (line) =>
-            line.DOUInvcaruniId === item.DOUInvcaruniId &&
-            line.DOULote &&
-            line.DOUNroDocumento,
-        )
+        .filter((line) => line.DOUInvcaruniId === item.DOUInvcaruniId)
         .map((line) => ({
+          cantidad: Number(line.DOUCantidad),
           lote: line.DOULote,
           nroDocumento: line.DOUNroDocumento,
         })),
-      dispatchOrder.DOGId, // exclude this order's reservations
+      dispatchOrder.DOGId, // this order's reservations are counted as its lines
     );
 
     // Calcular valores financieros
@@ -1744,11 +2103,13 @@ const addDispatchOrderItemInTx = async (
       productLabel: producto.CKDescripcion,
     });
 
-    // Calculate available stock considering reservations
+    // Available = on hand minus OTHER orders' reservations. This order's own lines
+    // (reserved or not) are counted in the requested total below, never twice.
     const reservedQty = await getReservedQuantityByLote(
       kardexLote.KLId,
       organizationId,
       tx,
+      dispatchOrder.DOGId,
     );
     const onHand = Number(kardexLote.KLExistenciaFin);
     const existenciaDisponible = onHand - reservedQty;
@@ -1899,8 +2260,9 @@ export const addDispatchOrderItem = async (
   usuario: string,
   period: Period,
 ) => {
-  const { items } = await prisma.$transaction((tx) =>
-    addDispatchOrderItemInTx(
+  return prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, dispatchOrderId);
+    const { created, items } = await addDispatchOrderItemInTx(
       tx,
       dispatchOrderId,
       item,
@@ -1908,9 +2270,20 @@ export const addDispatchOrderItem = async (
       organizationId,
       usuario,
       period,
-    ),
-  );
-  return items;
+    );
+    // EMITTED: reserve the new lines and flag the order for re-emit.
+    const refreshed = await refreshEmittedOrderAfterItemChange(
+      tx,
+      dispatchOrderId,
+      organizationId,
+      usuario,
+      period,
+    );
+    const nro = created[0]?.DOUNro;
+    return refreshed && nro !== undefined
+      ? readOrderItemsForApi(tx, nro, organizationId)
+      : items;
+  });
 };
 
 // ===== CREACIÓN CON ITEMS (voz) =====
@@ -2145,7 +2518,58 @@ export const createDispatchOrderWithItems = async (
  * Puede actualizar: cantidad, precio, descuento, impuesto, lote (manual), detalle
  * Si es modo automático y cambia la cantidad, puede dividirse en múltiples items
  */
+type UpdateDispatchOrderItemData = Parameters<
+  typeof updateDispatchOrderItemInTx
+>[3];
+
+/**
+ * Updates one item (DRAFT or EMITTED order) under the order's row lock. On an EMITTED
+ * order the reservations follow the new quantities and the order is flagged for
+ * re-emit when its content really changed.
+ */
 export const updateDispatchOrderItem = async (
+  dispatchOrderId: number,
+  itemId: number,
+  updateData: UpdateDispatchOrderItemData,
+  organizationId: string,
+  usuario: string,
+  period: Period,
+) =>
+  prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, dispatchOrderId);
+    const result = await updateDispatchOrderItemInTx(
+      tx,
+      dispatchOrderId,
+      itemId,
+      updateData,
+      organizationId,
+      usuario,
+      period,
+    );
+    if (result.unchanged) {
+      return { items: result.items, warnings: result.warnings };
+    }
+    const refreshed = await refreshEmittedOrderAfterItemChange(
+      tx,
+      dispatchOrderId,
+      organizationId,
+      usuario,
+      period,
+    );
+    return {
+      items: refreshed
+        ? await readOrderItemsForApi(
+            tx,
+            result.dispatchOrderNro,
+            organizationId,
+          )
+        : result.items,
+      warnings: result.warnings,
+    };
+  });
+
+const updateDispatchOrderItemInTx = async (
+  tx: Prisma.TransactionClient,
   dispatchOrderId: number,
   itemId: number,
   updateData: {
@@ -2160,8 +2584,13 @@ export const updateDispatchOrderItem = async (
   organizationId: string,
   usuario: string,
   period: Period,
-) => {
-  return prisma.$transaction(async (tx) => {
+): Promise<{
+  dispatchOrderNro: number;
+  items: ReturnType<typeof mapDispatchOrderUListToApi>;
+  unchanged?: boolean;
+  warnings?: { field: string; message: string; type: string }[];
+}> => {
+  {
     // 1. Validar dispatch order
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: {
@@ -2176,11 +2605,8 @@ export const updateDispatchOrderItem = async (
       throw new EntityNotFoundError("Dispatch order not found");
     }
 
-    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
-      throw new EntityValidationError(
-        "Can only update items in DRAFT dispatch orders",
-      );
-    }
+    await assertItemsEditable(tx, dispatchOrder, "update");
+    const isEmitted = dispatchOrder.DOGEstado === EstadoDispatchOrder.EMITTED;
 
     // 2. Obtener item actual
     const itemActual = await tx.dispatchOrderU.findUnique({
@@ -2205,6 +2631,43 @@ export const updateDispatchOrderItem = async (
       );
     }
 
+    // 2.1. No-op guard: if every field sent equals the stored value, write nothing.
+    // Numbers compare by value ("5" equals 5). On EMITTED the reserve flag is ignored:
+    // every line of an emitted order is reserved.
+    const unchanged =
+      (
+        [
+          ["DOUCantidad", itemActual.DOUCantidad],
+          ["DOUVrUnitario", itemActual.DOUVrUnitario],
+          ["DOUDescuento", itemActual.DOUDescuento],
+        ] as const
+      ).every(
+        ([key, stored]) =>
+          updateData[key] === undefined ||
+          Number(updateData[key]) === Number(stored),
+      ) &&
+      (updateData.DOUTieneImpuesto === undefined ||
+        updateData.DOUTieneImpuesto === itemActual.DOUTieneImpuesto) &&
+      (updateData.DOUDetalle === undefined ||
+        updateData.DOUDetalle === itemActual.DOUDetalle) &&
+      (updateData.DOUDispatchAsInvcaruniId === undefined ||
+        updateData.DOUDispatchAsInvcaruniId ===
+          itemActual.DOUDispatchAsInvcaruniId) &&
+      (isEmitted ||
+        updateData.DOUReservar === undefined ||
+        updateData.DOUReservar === itemActual.DOUReservado);
+    if (unchanged) {
+      return {
+        dispatchOrderNro: dispatchOrder.DOGNro,
+        items: await readOrderItemsForApi(
+          tx,
+          dispatchOrder.DOGNro,
+          organizationId,
+        ),
+        unchanged: true,
+      };
+    }
+
     const modoSalida = itemActual.DOUModoSalida;
 
     // 2.5. Verificar reservas activas del item
@@ -2218,7 +2681,10 @@ export const updateDispatchOrderItem = async (
 
     // Si el usuario envía explícitamente DOUReservar, usar ese valor
     // Si no envía nada (undefined), mantener el estado actual del item
-    const quiereReservar = updateData.DOUReservar ?? itemActual.DOUReservado;
+    // Every line of an EMITTED order stays reserved until dispatch.
+    const quiereReservar = isEmitted
+      ? true
+      : (updateData.DOUReservar ?? itemActual.DOUReservado);
 
     // 3. Determinar valores finales (usar nuevos valores o mantener actuales)
     const nuevaCantidad =
@@ -2324,8 +2790,26 @@ export const updateDispatchOrderItem = async (
           almacen.ALId,
           period,
           nuevaCantidad,
-          undefined, // skipLotes
-          dispatchOrder.DOGId, // exclude this order's reservations
+          // Units this order's other lines of the same product already take.
+          (
+            await tx.dispatchOrderU.findMany({
+              select: {
+                DOUCantidad: true,
+                DOULote: true,
+                DOUNroDocumento: true,
+              },
+              where: {
+                DOUDispatchOrderGId: dispatchOrder.DOGId,
+                DOUId: { not: itemActual.DOUId },
+                DOUInvcaruniId: itemActual.DOUInvcaruniId,
+              },
+            })
+          ).map((line) => ({
+            cantidad: Number(line.DOUCantidad),
+            lote: line.DOULote,
+            nroDocumento: line.DOUNroDocumento,
+          })),
+          dispatchOrder.DOGId, // this order's reservations are counted as its lines
         );
 
         // 2. Buscar el lote original del item en la distribución
@@ -2509,6 +2993,7 @@ export const updateDispatchOrderItem = async (
         // FIFO siblings. The client replaces its cached item list with this
         // payload, so a partial list makes the untouched rows disappear.
         return {
+          dispatchOrderNro: dispatchOrder.DOGNro,
           items: mapDispatchOrderUListToApi(todosLosItems),
           warnings: warnings.length > 0 ? warnings : undefined,
         };
@@ -2604,6 +3089,7 @@ export const updateDispatchOrderItem = async (
         // this payload. It is also fresher than `itemActualizado`, which was
         // read before the weight snapshots were written.
         return {
+          dispatchOrderNro: dispatchOrder.DOGNro,
           items: mapDispatchOrderUListToApi(todosLosItems),
           warnings: warnings.length > 0 ? warnings : undefined,
         };
@@ -2635,8 +3121,9 @@ export const updateDispatchOrderItem = async (
         kardexLote.KLId,
         organizationId,
         tx,
-        undefined, // excludeDispatchOrderGId
-        itemActual.DOUId, // exclude this item's reservation
+        // Other orders' reservations only: this order's lines (siblings included)
+        // are counted in requestedTotal below.
+        dispatchOrder.DOGId,
       );
 
       const siblingsInOrder = await tx.dispatchOrderU.findMany({
@@ -2816,11 +3303,12 @@ export const updateDispatchOrderItem = async (
       // Full list — see note above: the client replaces its item cache with
       // this payload.
       return {
+        dispatchOrderNro: dispatchOrder.DOGNro,
         items: mapDispatchOrderUListToApi(todosLosItems),
         warnings: warnings.length > 0 ? warnings : undefined,
       };
     }
-  });
+  }
 };
 
 /**
@@ -2830,8 +3318,11 @@ export const deleteDispatchOrderItem = async (
   dispatchOrderId: number,
   itemId: number,
   organizationId: string,
+  usuario: string,
+  period: Period,
 ) => {
   return prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, dispatchOrderId);
     // 1. Validar dispatch order
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: {
@@ -2846,10 +3337,17 @@ export const deleteDispatchOrderItem = async (
       throw new EntityNotFoundError("Dispatch order not found");
     }
 
-    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DRAFT) {
-      throw new EntityValidationError(
-        "Can only delete items from DRAFT dispatch orders",
-      );
+    await assertItemsEditable(tx, dispatchOrder, "delete");
+
+    if (dispatchOrder.DOGEstado === EstadoDispatchOrder.EMITTED) {
+      const itemCount = await tx.dispatchOrderU.count({
+        where: { DOUDispatchOrderGId: dispatchOrder.DOGId },
+      });
+      if (itemCount <= 1) {
+        throw new EntityValidationError(
+          "An emitted dispatch order must keep at least one item. Void the order instead.",
+        );
+      }
     }
 
     // 2. Validar item
@@ -2893,6 +3391,15 @@ export const deleteDispatchOrderItem = async (
       organizationId,
       updateWeightSnapshots: true,
     });
+
+    // EMITTED: the deleted line's stock is free again and the order needs a re-emit.
+    await refreshEmittedOrderAfterItemChange(
+      tx,
+      dispatchOrderId,
+      organizationId,
+      usuario,
+      period,
+    );
   });
 };
 
@@ -3114,13 +3621,11 @@ export const obtenerItemsDisponiblesParaDevolucion = async (
       throw new EntityNotFoundError("Dispatch order not found");
     }
 
-    // 2. Validar que esté en estado DISPATCHED o EMITTED
-    if (
-      dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED &&
-      dispatchOrder.DOGEstado !== EstadoDispatchOrder.EMITTED
-    ) {
+    // 2. Only DISPATCHED orders: an emitted order has not left the warehouse yet
+    // (edit its items and re-emit instead).
+    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED) {
       throw new EntityValidationError(
-        "Returns can only be created for DISPATCHED or EMITTED dispatch orders",
+        "Returns can only be created for DISPATCHED dispatch orders",
       );
     }
 
@@ -3251,6 +3756,7 @@ export const crearDevoluciones = async (
   const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, dispatchOrderId);
     // 1. Validar dispatch order
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: {
@@ -3265,16 +3771,11 @@ export const crearDevoluciones = async (
       throw new EntityNotFoundError("Dispatch order not found");
     }
 
-    const wasEmittedAtReturnStart =
-      dispatchOrder.DOGEstado === EstadoDispatchOrder.EMITTED;
-
-    // 2. Validar que esté en estado DISPATCHED o EMITTED
-    if (
-      dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED &&
-      dispatchOrder.DOGEstado !== EstadoDispatchOrder.EMITTED
-    ) {
+    // 2. Only DISPATCHED orders: on EMITTED nothing has left the warehouse yet
+    // (edit the items and re-emit instead).
+    if (dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED) {
       throw new EntityValidationError(
-        "Returns can only be created for DISPATCHED or EMITTED dispatch orders",
+        "Returns can only be created for DISPATCHED dispatch orders",
       );
     }
 
@@ -3516,14 +4017,13 @@ export const crearDevoluciones = async (
       );
     }
 
-    // 10. Recalcular totales del dispatch order
-    // Recalcular snapshots de peso solo cuando la devolucion inicia en EMITTED.
-    // En DISPATCHED se preserva el snapshot historico existente.
+    // 10. Recalcular totales del dispatch order. The weight snapshot is historical
+    // (what was dispatched) and is never recalculated on a return.
     const todosLosItems = await recalculateDispatchOrderTotals(tx, {
       dispatchOrderGId: dispatchOrder.DOGId,
       dispatchOrderNro: dispatchOrder.DOGNro,
       organizationId,
-      updateWeightSnapshots: wasEmittedAtReturnStart,
+      updateWeightSnapshots: false,
     });
 
     // 10.5. Check if all items are fully returned and mark as ANULATED if so
@@ -3588,11 +4088,6 @@ export const crearDevoluciones = async (
           DOGEmittedPdfNeedsWarehouseRefresh: false,
         },
       });
-    } else if (wasEmittedAtReturnStart) {
-      await tx.dispatchOrderG.update({
-        where: { DOGId: dispatchOrder.DOGId },
-        data: { DOGEmittedPdfNeedsWarehouseRefresh: true },
-      });
     }
 
     // 11. Retornar items creados
@@ -3630,6 +4125,7 @@ export const anularDispatchOrder = async (
   const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
+    await lockDispatchOrder(tx, organizationId, dispatchOrderId);
     // 1. Validar dispatch order
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: {
@@ -3668,258 +4164,288 @@ export const anularDispatchOrder = async (
       );
     }
 
-    // 4. Obtener tipos de movimiento
-    const tipoMovimientoSalida = await obtenerTipoMovimientoFactura(
-      organizationId,
-      tx,
-    );
-    const tipoMovimientoEntrada = await obtenerTipoMovimientoAnulacion(
-      organizationId,
-      tx,
-    );
+    // EMITTED (non-legacy): nothing has left the warehouse, so voiding only releases
+    // the reserved stock. No movements. Legacy emitted orders already discharged at
+    // emit, so they take the DISPATCHED path below and get their stock back.
+    const releaseOnly =
+      dispatchOrder.DOGEstado === EstadoDispatchOrder.EMITTED &&
+      !(await isLegacyEmittedOrder(tx, dispatchOrder));
 
-    // 5. Obtener almacén
-    const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
+    if (releaseOnly) {
+      const itemIds = dispatchOrder.dispatchOrderU.map((item) => item.DOUId);
+      await tx.inventoryReservation.updateMany({
+        data: {
+          IREstado: EstadoReserva.RELEASED,
+          IRFechaLiberacion: fechaAnulacion,
+          IRMotivo: "Released: dispatch order voided",
+        },
+        where: {
+          IRDispatchOrderUId: { in: itemIds },
+          IREstado: EstadoReserva.ACTIVE,
+        },
+      });
+      await tx.dispatchOrderU.updateMany({
+        data: { DOUReservado: false },
+        where: { DOUId: { in: itemIds } },
+      });
+    } else {
+      // 4. Obtener tipos de movimiento
+      const tipoMovimientoSalida = await obtenerTipoMovimientoFactura(
+        organizationId,
+        tx,
+      );
+      const tipoMovimientoEntrada = await obtenerTipoMovimientoAnulacion(
+        organizationId,
+        tx,
+      );
 
-    // 6. Obtener items originales (solo items de salida, no devoluciones)
-    const itemsOriginales = dispatchOrder.dispatchOrderU.filter(
-      (item) =>
-        item.tipoMovimiento.TTipo === 2 && // Exit type
-        item.tipoMovimiento.TProposito === TipoPropositoMovkar.DISPATCH_ORDER,
-    );
+      // 5. Obtener almacén
+      const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
 
-    if (itemsOriginales.length === 0) {
-      throw new EntityValidationError("No original items found to annul");
-    }
+      // 6. Obtener items originales (solo items de salida, no devoluciones)
+      const itemsOriginales = dispatchOrder.dispatchOrderU.filter(
+        (item) =>
+          item.tipoMovimiento.TTipo === 2 && // Exit type
+          item.tipoMovimiento.TProposito === TipoPropositoMovkar.DISPATCH_ORDER,
+      );
 
-    // 7. Obtener items de devolución existentes para calcular cantidad ya devuelta
-    const itemsDevolucion = dispatchOrder.dispatchOrderU.filter(
-      (item) =>
-        item.tipoMovimiento.TProposito ===
-        TipoPropositoMovkar.DISPATCH_ORDER_DEVOLUCION,
-    );
-
-    const devolucionesAsignadasPorDOUId = sumReturnsByOriginalItemId(
-      itemsOriginales
-        .filter((item) => item.DOULote && item.DOUNroDocumento)
-        .map((item) => ({
-          DOUId: item.DOUId,
-          DOUInvcaruniId: item.DOUInvcaruniId,
-          DOULote: item.DOULote,
-          DOUNroDocumento: item.DOUNroDocumento,
-          DOUCantidad: Number(item.DOUCantidad),
-        })),
-      itemsDevolucion
-        .filter((item) => item.DOULote && item.DOUNroDocumento)
-        .map((item) => ({
-          DOUOriginalItemId:
-            (item as { DOUOriginalItemId?: null | number }).DOUOriginalItemId ??
-            null,
-          DOUInvcaruniId: item.DOUInvcaruniId,
-          DOULote: item.DOULote,
-          DOUNroDocumento: item.DOUNroDocumento,
-          DOUCantidad: Number(item.DOUCantidad),
-        })),
-    );
-
-    // 9. Calcular items para anular (solo los que tienen cantidad restante)
-    const itemsParaAnular: {
-      cantidadRestante: number;
-      itemOriginal: (typeof itemsOriginales)[0];
-      movimientoSalida?: { MVCostoSalida: null | number | Prisma.Decimal };
-    }[] = [];
-
-    for (const item of itemsOriginales) {
-      if (!item.DOULote || !item.DOUNroDocumento) {
-        // Items without lot/document can't be annulled (shouldn't happen for EMITTED/DISPATCHED)
-        continue;
+      if (itemsOriginales.length === 0) {
+        throw new EntityValidationError("No original items found to annul");
       }
 
-      const cantidadYaDevuelta =
-        devolucionesAsignadasPorDOUId.get(item.DOUId) ?? 0;
-      const cantidadRestante = Number(item.DOUCantidad) - cantidadYaDevuelta;
+      // 7. Obtener items de devolución existentes para calcular cantidad ya devuelta
+      const itemsDevolucion = dispatchOrder.dispatchOrderU.filter(
+        (item) =>
+          item.tipoMovimiento.TProposito ===
+          TipoPropositoMovkar.DISPATCH_ORDER_DEVOLUCION,
+      );
 
-      if (cantidadRestante > 0) {
-        itemsParaAnular.push({
-          itemOriginal: item,
-          cantidadRestante,
+      const devolucionesAsignadasPorDOUId = sumReturnsByOriginalItemId(
+        itemsOriginales
+          .filter((item) => item.DOULote && item.DOUNroDocumento)
+          .map((item) => ({
+            DOUId: item.DOUId,
+            DOUInvcaruniId: item.DOUInvcaruniId,
+            DOULote: item.DOULote,
+            DOUNroDocumento: item.DOUNroDocumento,
+            DOUCantidad: Number(item.DOUCantidad),
+          })),
+        itemsDevolucion
+          .filter((item) => item.DOULote && item.DOUNroDocumento)
+          .map((item) => ({
+            DOUOriginalItemId:
+              (item as { DOUOriginalItemId?: null | number })
+                .DOUOriginalItemId ?? null,
+            DOUInvcaruniId: item.DOUInvcaruniId,
+            DOULote: item.DOULote,
+            DOUNroDocumento: item.DOUNroDocumento,
+            DOUCantidad: Number(item.DOUCantidad),
+          })),
+      );
+
+      // 9. Calcular items para anular (solo los que tienen cantidad restante)
+      const itemsParaAnular: {
+        cantidadRestante: number;
+        itemOriginal: (typeof itemsOriginales)[0];
+        movimientoSalida?: { MVCostoSalida: null | number | Prisma.Decimal };
+      }[] = [];
+
+      for (const item of itemsOriginales) {
+        if (!item.DOULote || !item.DOUNroDocumento) {
+          // Items without lot/document can't be annulled (shouldn't happen for EMITTED/DISPATCHED)
+          continue;
+        }
+
+        const cantidadYaDevuelta =
+          devolucionesAsignadasPorDOUId.get(item.DOUId) ?? 0;
+        const cantidadRestante = Number(item.DOUCantidad) - cantidadYaDevuelta;
+
+        if (cantidadRestante > 0) {
+          itemsParaAnular.push({
+            itemOriginal: item,
+            cantidadRestante,
+          });
+        }
+      }
+
+      if (itemsParaAnular.length === 0) {
+        throw new EntityValidationError(
+          "All items have already been returned. Nothing to annul.",
+        );
+      }
+
+      // 10. Obtener movimientos de salida originales para obtener el costo
+      const movimientosSalida = await tx.movkar.findMany({
+        where: {
+          MVOrganizationId: organizationId,
+          MVNroDocumento: dispatchOrder.DOGNro.toString(),
+          MVTipoMovimientoId: tipoMovimientoSalida.TId,
+          MVClienteId: dispatchOrder.DOGClienteId,
+        },
+      });
+
+      // Crear colas de movimientos por producto+lote+documento para asignacion 1:1 deterministica
+      const movimientosPorItem = new Map<
+        string,
+        (typeof movimientosSalida)[0][]
+      >();
+      for (const movimiento of movimientosSalida) {
+        const key = `${movimiento.MVInvcaruniId}-${movimiento.MVLote}-${movimiento.MVLoteNroDocumento || ""}`;
+        const rows = movimientosPorItem.get(key) ?? [];
+        rows.push(movimiento);
+        movimientosPorItem.set(key, rows);
+      }
+      for (const rows of movimientosPorItem.values()) {
+        rows.sort((a, b) => a.MVId - b.MVId);
+      }
+
+      const itemsParaAnularOrdenados = [...itemsParaAnular].sort(
+        (a, b) => a.itemOriginal.DOUId - b.itemOriginal.DOUId,
+      );
+      for (const item of itemsParaAnularOrdenados) {
+        const key = `${item.itemOriginal.DOUInvcaruniId}-${item.itemOriginal.DOULote}-${item.itemOriginal.DOUNroDocumento}`;
+        const queue = movimientosPorItem.get(key) ?? [];
+        const movimientoSalida = queue.shift();
+        if (!movimientoSalida) {
+          throw new EntityNotFoundError(
+            `Original exit movement not found for item ${item.itemOriginal.invcaruni.CKDescripcion}, lot ${item.itemOriginal.DOULote}`,
+          );
+        }
+        item.movimientoSalida = movimientoSalida;
+        movimientosPorItem.set(key, queue);
+      }
+
+      // 11. Crear DispatchOrderU items de devolución (con valores negativos)
+      const itemsACrear = [];
+
+      for (const {
+        itemOriginal,
+        cantidadRestante,
+      } of itemsParaAnularOrdenados) {
+        // Calcular valores financieros (similar a crearDevoluciones)
+        const precioUnitario = Number(itemOriginal.DOUVrUnitario);
+        const descuento = Number(itemOriginal.DOUDescuento);
+        const productoTieneIva = Number(itemOriginal.invcaruni.CKIva) > 0;
+
+        const precioBruto = cantidadRestante * precioUnitario;
+        let subtotalNeto = precioBruto;
+        if (descuento > 0) {
+          const valorDescuento = precioUnitario * (descuento / 100);
+          const precioConDescuento = precioUnitario - valorDescuento;
+          subtotalNeto = cantidadRestante * precioConDescuento;
+        }
+
+        let valorIva = 0;
+        if (productoTieneIva && itemOriginal.DOUTieneImpuesto) {
+          valorIva =
+            subtotalNeto * (Number(itemOriginal.invcaruni.CKIva) / 100);
+        }
+
+        const precioNeto = subtotalNeto + valorIva;
+
+        itemsACrear.push({
+          DOUNro: dispatchOrder.DOGNro,
+          DOUOrganizationId: organizationId,
+          DOUInvcaruniId: itemOriginal.DOUInvcaruniId,
+          DOUDispatchOrderGId: dispatchOrder.DOGId,
+          DOUTipoMovimientoId: tipoMovimientoEntrada.TId, // Tipo de entrada
+          DOUCantidad: cantidadRestante,
+          DOUVrBruto: -precioBruto, // NEGATIVO para que reste del total
+          DOUVrNeto: -precioNeto, // NEGATIVO para que reste del total
+          DOUVrUnitario: precioUnitario,
+          DOUDescuento: descuento,
+          DOUTieneImpuesto: itemOriginal.DOUTieneImpuesto,
+          DOUDetalle: razonAnulacion
+            ? `Annulment of dispatch order ${dispatchOrder.DOGNro}. Reason: ${razonAnulacion}`
+            : `Annulment of dispatch order ${dispatchOrder.DOGNro}`,
+          DOUReservado: false,
+          DOULote: itemOriginal.DOULote,
+          DOUNroDocumento: itemOriginal.DOUNroDocumento,
+          DOUModoSalida: "MANUAL" as const,
+          DOUOriginalItemId: itemOriginal.DOUId,
+          DOUCostoPromedio: Number(itemOriginal.DOUCostoPromedio),
+          usuario,
         });
       }
-    }
 
-    if (itemsParaAnular.length === 0) {
-      throw new EntityValidationError(
-        "All items have already been returned. Nothing to annul.",
-      );
-    }
-
-    // 10. Obtener movimientos de salida originales para obtener el costo
-    const movimientosSalida = await tx.movkar.findMany({
-      where: {
-        MVOrganizationId: organizationId,
-        MVNroDocumento: dispatchOrder.DOGNro.toString(),
-        MVTipoMovimientoId: tipoMovimientoSalida.TId,
-        MVClienteId: dispatchOrder.DOGClienteId,
-      },
-    });
-
-    // Crear colas de movimientos por producto+lote+documento para asignacion 1:1 deterministica
-    const movimientosPorItem = new Map<
-      string,
-      (typeof movimientosSalida)[0][]
-    >();
-    for (const movimiento of movimientosSalida) {
-      const key = `${movimiento.MVInvcaruniId}-${movimiento.MVLote}-${movimiento.MVLoteNroDocumento || ""}`;
-      const rows = movimientosPorItem.get(key) ?? [];
-      rows.push(movimiento);
-      movimientosPorItem.set(key, rows);
-    }
-    for (const rows of movimientosPorItem.values()) {
-      rows.sort((a, b) => a.MVId - b.MVId);
-    }
-
-    const itemsParaAnularOrdenados = [...itemsParaAnular].sort(
-      (a, b) => a.itemOriginal.DOUId - b.itemOriginal.DOUId,
-    );
-    for (const item of itemsParaAnularOrdenados) {
-      const key = `${item.itemOriginal.DOUInvcaruniId}-${item.itemOriginal.DOULote}-${item.itemOriginal.DOUNroDocumento}`;
-      const queue = movimientosPorItem.get(key) ?? [];
-      const movimientoSalida = queue.shift();
-      if (!movimientoSalida) {
-        throw new EntityNotFoundError(
-          `Original exit movement not found for item ${item.itemOriginal.invcaruni.CKDescripcion}, lot ${item.itemOriginal.DOULote}`,
-        );
-      }
-      item.movimientoSalida = movimientoSalida;
-      movimientosPorItem.set(key, queue);
-    }
-
-    // 11. Crear DispatchOrderU items de devolución (con valores negativos)
-    const itemsACrear = [];
-
-    for (const { itemOriginal, cantidadRestante } of itemsParaAnularOrdenados) {
-      // Calcular valores financieros (similar a crearDevoluciones)
-      const precioUnitario = Number(itemOriginal.DOUVrUnitario);
-      const descuento = Number(itemOriginal.DOUDescuento);
-      const productoTieneIva = Number(itemOriginal.invcaruni.CKIva) > 0;
-
-      const precioBruto = cantidadRestante * precioUnitario;
-      let subtotalNeto = precioBruto;
-      if (descuento > 0) {
-        const valorDescuento = precioUnitario * (descuento / 100);
-        const precioConDescuento = precioUnitario - valorDescuento;
-        subtotalNeto = cantidadRestante * precioConDescuento;
-      }
-
-      let valorIva = 0;
-      if (productoTieneIva && itemOriginal.DOUTieneImpuesto) {
-        valorIva = subtotalNeto * (Number(itemOriginal.invcaruni.CKIva) / 100);
-      }
-
-      const precioNeto = subtotalNeto + valorIva;
-
-      itemsACrear.push({
-        DOUNro: dispatchOrder.DOGNro,
-        DOUOrganizationId: organizationId,
-        DOUInvcaruniId: itemOriginal.DOUInvcaruniId,
-        DOUDispatchOrderGId: dispatchOrder.DOGId,
-        DOUTipoMovimientoId: tipoMovimientoEntrada.TId, // Tipo de entrada
-        DOUCantidad: cantidadRestante,
-        DOUVrBruto: -precioBruto, // NEGATIVO para que reste del total
-        DOUVrNeto: -precioNeto, // NEGATIVO para que reste del total
-        DOUVrUnitario: precioUnitario,
-        DOUDescuento: descuento,
-        DOUTieneImpuesto: itemOriginal.DOUTieneImpuesto,
-        DOUDetalle: razonAnulacion
-          ? `Annulment of dispatch order ${dispatchOrder.DOGNro}. Reason: ${razonAnulacion}`
-          : `Annulment of dispatch order ${dispatchOrder.DOGNro}`,
-        DOUReservado: false,
-        DOULote: itemOriginal.DOULote,
-        DOUNroDocumento: itemOriginal.DOUNroDocumento,
-        DOUModoSalida: "MANUAL" as const,
-        DOUOriginalItemId: itemOriginal.DOUId,
-        DOUCostoPromedio: Number(itemOriginal.DOUCostoPromedio),
-        usuario,
-      });
-    }
-
-    // 12. Crear items de devolución
-    await tx.dispatchOrderU.createMany({
-      data: itemsACrear,
-    });
-
-    // 13. Crear movimientos de entrada para cada item restante
-    for (const {
-      itemOriginal,
-      cantidadRestante,
-      movimientoSalida,
-    } of itemsParaAnularOrdenados) {
-      // Validar que el item tenga lote (ya validado arriba, pero por seguridad)
-      if (!itemOriginal.DOULote || !itemOriginal.DOUNroDocumento) {
-        throw new EntityValidationError(
-          `Item ${itemOriginal.invcaruni.CKDescripcion} does not have a lot and document assigned`,
-        );
-      }
-
-      if (!movimientoSalida) {
-        throw new EntityNotFoundError(
-          `Original exit movement not found for item ${itemOriginal.invcaruni.CKDescripcion}, lot ${itemOriginal.DOULote}`,
-        );
-      }
-
-      // Lot row of this period, or the latest earlier one (sold-out lots are
-      // not carried forward, but the voided goods return into them).
-      const kardexLote = await obtenerLoteParaDevolucion(tx, {
-        almacenId: almacen.ALId,
-        invcaruniId: itemOriginal.DOUInvcaruniId,
-        lote: itemOriginal.DOULote,
-        nroDocumento: itemOriginal.DOUNroDocumento,
-        organizationId,
-        period: targetPeriod,
+      // 12. Crear items de devolución
+      await tx.dispatchOrderU.createMany({
+        data: itemsACrear,
       });
 
-      if (!kardexLote) {
-        throw new EntityNotFoundError(
-          `Lot ${itemOriginal.DOULote} (Doc: ${itemOriginal.DOUNroDocumento}) not found for product ${itemOriginal.invcaruni.CKDescripcion}`,
-        );
-      }
+      // 13. Crear movimientos de entrada para cada item restante
+      for (const {
+        itemOriginal,
+        cantidadRestante,
+        movimientoSalida,
+      } of itemsParaAnularOrdenados) {
+        // Validar que el item tenga lote (ya validado arriba, pero por seguridad)
+        if (!itemOriginal.DOULote || !itemOriginal.DOUNroDocumento) {
+          throw new EntityValidationError(
+            `Item ${itemOriginal.invcaruni.CKDescripcion} does not have a lot and document assigned`,
+          );
+        }
 
-      // Calcular MVImpuesto
-      const mvImpuesto = itemOriginal.DOUTieneImpuesto
-        ? Number(itemOriginal.invcaruni.CKIva)
-        : 0;
+        if (!movimientoSalida) {
+          throw new EntityNotFoundError(
+            `Original exit movement not found for item ${itemOriginal.invcaruni.CKDescripcion}, lot ${itemOriginal.DOULote}`,
+          );
+        }
 
-      // Usar el costo de salida original (MVCostoSalida) para la entrada
-      // Esto evita recalcular el costo promedio
-      const costoSalidaOriginal = Number(movimientoSalida.MVCostoSalida);
-
-      // Crear movimiento de ENTRADA usando el mismo costo de salida
-      await crearMovimientoConTx(
-        tx,
-        {
-          MVTipoMovimientoId: tipoMovimientoEntrada.TId,
-          MVCantidad: cantidadRestante, // Usar cantidad restante, no la original
-          MVClienteId: null,
-          MVProveedorId: null,
-          MVNroDocumento: dispatchOrder.DOGNro.toString(),
-          MVFecha: fechaAnulacion,
-          MVCostoPrecio: Number(itemOriginal.DOUVrUnitario),
-          MVCostoSalida: costoSalidaOriginal, // Usar el costo original de salida
-          MVDescuento: Number(itemOriginal.DOUDescuento),
-          MVImpuesto: mvImpuesto,
-          MVEsCostoTemporalCero: false,
-          MVLote: itemOriginal.DOULote,
-          MVLoteNroDocumento: itemOriginal.DOUNroDocumento,
-          invcaruniId: itemOriginal.DOUInvcaruniId,
+        // Lot row of this period, or the latest earlier one (sold-out lots are
+        // not carried forward, but the voided goods return into them).
+        const kardexLote = await obtenerLoteParaDevolucion(tx, {
           almacenId: almacen.ALId,
-          organizationId: organizationId,
-          ciudadId: kardexLote.KLCiudadId,
-        },
-        usuario,
-        true, // devolucionDeCliente = true para usar DISPATCH_ORDER_DEVOLUCION
-        targetPeriod,
-      );
-    }
+          invcaruniId: itemOriginal.DOUInvcaruniId,
+          lote: itemOriginal.DOULote,
+          nroDocumento: itemOriginal.DOUNroDocumento,
+          organizationId,
+          period: targetPeriod,
+        });
+
+        if (!kardexLote) {
+          throw new EntityNotFoundError(
+            `Lot ${itemOriginal.DOULote} (Doc: ${itemOriginal.DOUNroDocumento}) not found for product ${itemOriginal.invcaruni.CKDescripcion}`,
+          );
+        }
+
+        // Calcular MVImpuesto
+        const mvImpuesto = itemOriginal.DOUTieneImpuesto
+          ? Number(itemOriginal.invcaruni.CKIva)
+          : 0;
+
+        // Usar el costo de salida original (MVCostoSalida) para la entrada
+        // Esto evita recalcular el costo promedio
+        const costoSalidaOriginal = Number(movimientoSalida.MVCostoSalida);
+
+        // Crear movimiento de ENTRADA usando el mismo costo de salida
+        await crearMovimientoConTx(
+          tx,
+          {
+            MVTipoMovimientoId: tipoMovimientoEntrada.TId,
+            MVCantidad: cantidadRestante, // Usar cantidad restante, no la original
+            MVClienteId: null,
+            MVProveedorId: null,
+            MVNroDocumento: dispatchOrder.DOGNro.toString(),
+            MVFecha: fechaAnulacion,
+            MVCostoPrecio: Number(itemOriginal.DOUVrUnitario),
+            MVCostoSalida: costoSalidaOriginal, // Usar el costo original de salida
+            MVDescuento: Number(itemOriginal.DOUDescuento),
+            MVImpuesto: mvImpuesto,
+            MVEsCostoTemporalCero: false,
+            MVLote: itemOriginal.DOULote,
+            MVLoteNroDocumento: itemOriginal.DOUNroDocumento,
+            invcaruniId: itemOriginal.DOUInvcaruniId,
+            almacenId: almacen.ALId,
+            organizationId: organizationId,
+            ciudadId: kardexLote.KLCiudadId,
+          },
+          usuario,
+          true, // devolucionDeCliente = true para usar DISPATCH_ORDER_DEVOLUCION
+          targetPeriod,
+        );
+      }
+    } // end: DISPATCHED / legacy path
 
     // 15. Actualizar estado del dispatch order a ANULATED y recalcular totales
     await tx.dispatchOrderG.update({

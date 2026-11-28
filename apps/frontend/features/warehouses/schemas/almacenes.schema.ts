@@ -30,7 +30,7 @@ export const createAlmacenSchema = z.object({
   ALDireccion: z
     .string({ message: "The address is required." })
     .min(1)
-    .max(50),
+    .max(200, "Address must be 200 characters or less"),
   ALTelefono: z
     .string()
     .min(1, "The phone is required.")

@@ -65,6 +65,8 @@ router.post(
 router.post(
   "/:secuencia/regenerate-emitted-pdf",
   requirePermission({ dispatchOrder: ["create"] }),
+  // Re-emit re-syncs reservations on the active period's lot rows.
+  requireInventoryWritablePeriod,
   controller.regenerateEmittedDispatchOrderPdfHandler,
 );
 

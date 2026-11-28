@@ -1,4 +1,9 @@
-import { EstadoReserva, prisma, type Prisma } from "@repo/db";
+import {
+  EstadoDispatchOrder,
+  EstadoReserva,
+  prisma,
+  type Prisma,
+} from "@repo/db";
 
 import type {
   CreateReservationDto,
@@ -457,7 +462,7 @@ export async function consumeReservationsForDispatchOrder(
       data: {
         IREstado: EstadoReserva.CONSUMED,
         IRFechaLiberacion: new Date(),
-        IRMotivo: "Consumida al emitir dispatch order",
+        IRMotivo: "Consumed on dispatch",
       },
     });
 
@@ -484,6 +489,11 @@ export async function releaseExpiredReservations(
     where: {
       IREstado: EstadoReserva.ACTIVE,
       IRFechaExpiracion: { lte: today },
+      // An EMITTED order holds its stock until it is dispatched or voided: only
+      // DRAFT (opt-in) reservations expire.
+      dispatchOrderU: {
+        dispatchOrderG: { DOGEstado: { not: EstadoDispatchOrder.EMITTED } },
+      },
     },
     include: {
       dispatchOrderU: true,

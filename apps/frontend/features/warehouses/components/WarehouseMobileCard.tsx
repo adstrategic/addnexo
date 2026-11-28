@@ -39,7 +39,9 @@ export function WarehouseMobileCard({
                 {warehouse.ALNombre}
               </Link>
               {location ? (
-                <p className="mt-0.5 text-xs text-muted-foreground">{location}</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {location}
+                </p>
               ) : null}
             </div>
 

@@ -13,7 +13,8 @@
     "start:analyst": "node dist/analyst-agent.js start",
     "check-types": "tsc --noEmit",
     "lint": "eslint .",
-    "test": "node --import tsx --test \"src/**/*.test.ts\""
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test:dispatch-integration": "bash scripts/test-dispatch-integration.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.133.0",

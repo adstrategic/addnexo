@@ -60,7 +60,9 @@ const MANGO: VoiceStockProduct = {
   unit: "CAJA",
 };
 
-function ctx(overrides: Partial<VoiceDispatchContext> = {}): VoiceDispatchContext {
+function ctx(
+  overrides: Partial<VoiceDispatchContext> = {},
+): VoiceDispatchContext {
   return {
     client: CLIENT,
     period: JULY,
@@ -73,7 +75,9 @@ function ctx(overrides: Partial<VoiceDispatchContext> = {}): VoiceDispatchContex
   };
 }
 
-function item(overrides: Partial<VoiceDispatchItemInput> = {}): VoiceDispatchItemInput {
+function item(
+  overrides: Partial<VoiceDispatchItemInput> = {},
+): VoiceDispatchItemInput {
   return {
     candidateProductIds: [],
     discountPercent: null,
@@ -172,13 +176,13 @@ void describe("validateVoiceDispatchOrder — header", () => {
     );
   });
 
-  void it("cuts a spoken delivery address to the 50-character column", () => {
+  void it("cuts a spoken delivery address to the 200-character column", () => {
     const outcome = validateVoiceDispatchOrder(
-      input({ DOGDireccionEntrega: "x".repeat(80) }),
+      input({ DOGDireccionEntrega: "x".repeat(250) }),
       ctx(),
     );
     assert.equal(outcome.status, "ok");
-    assert.equal(outcome.header.DOGDireccionEntrega.length, 50);
+    assert.equal(outcome.header.DOGDireccionEntrega.length, 200);
   });
 
   void it("rejects a spoken date outside the active period for retry", () => {
@@ -195,10 +199,7 @@ void describe("validateVoiceDispatchOrder — items", () => {
   void it("an item without a lot is automatic; with a lot it is manual", () => {
     const outcome = validateVoiceDispatchOrder(
       input({
-        items: [
-          item(),
-          item({ lot: "lote 120", spokenText: "lima lote 120" }),
-        ],
+        items: [item(), item({ lot: "lote 120", spokenText: "lima lote 120" })],
       }),
       ctx(),
     );
@@ -293,7 +294,9 @@ void describe("validateVoiceDispatchOrder — items", () => {
 
 // ===== Service orchestration with injected dependencies =====
 
-type CreateArgs = Parameters<VoiceDispatchOrderDeps["createDispatchOrderWithItems"]>;
+type CreateArgs = Parameters<
+  VoiceDispatchOrderDeps["createDispatchOrderWithItems"]
+>;
 
 function fakeDeps(
   toolInputs: unknown[],
@@ -313,7 +316,8 @@ function fakeDeps(
                 [o.ok ? "" : o.reason],
               ]),
             ),
-            message: "No dispatch order was created. None of the items could be added.",
+            message:
+              "No dispatch order was created. None of the items could be added.",
             statusCode: 400,
           }),
         );
@@ -346,7 +350,8 @@ const PARAMS = {
   clienteId: CLIENT.id,
   organizationId: "org_1",
   period: JULY,
-  transcript: "10 cajas de lima Tahiti de México a 30 y 5 de mango lote 125 a 40",
+  transcript:
+    "10 cajas de lima Tahiti de México a 30 y 5 de mango lote 125 a 40",
   usuario: "user@example.com",
 };
 
@@ -371,7 +376,11 @@ void describe("createDispatchOrderFromVoice", () => {
       (requests) =>
         requests.map((r) =>
           r.lote
-            ? { index: r.index, ok: false, reason: `${r.label}: Not enough stock in lot 125.` }
+            ? {
+                index: r.index,
+                ok: false,
+                reason: `${r.label}: Not enough stock in lot 125.`,
+              }
             : {
                 index: r.index,
                 lots: [
@@ -423,11 +432,17 @@ void describe("createDispatchOrderFromVoice", () => {
         })),
     );
 
-    await assert.rejects(createDispatchOrderFromVoice(PARAMS, deps), (err: unknown) => {
-      assert.ok(err instanceof FieldValidationError);
-      assert.deepEqual(Object.keys(err.fields ?? {}).sort(), ["items.0", "items.1"]);
-      return true;
-    });
+    await assert.rejects(
+      createDispatchOrderFromVoice(PARAMS, deps),
+      (err: unknown) => {
+        assert.ok(err instanceof FieldValidationError);
+        assert.deepEqual(Object.keys(err.fields ?? {}).sort(), [
+          "items.0",
+          "items.1",
+        ]);
+        return true;
+      },
+    );
   });
 
   void it("does not persist when the model never calls the tool", async () => {
@@ -443,7 +458,10 @@ void describe("createDispatchOrderFromVoice", () => {
     const { calls, deps } = fakeDeps([input()], () => []);
     deps.loadClient = () =>
       Promise.resolve({ ...CLIENT, vendorId: null, vendorName: null });
-    await assert.rejects(createDispatchOrderFromVoice(PARAMS, deps), /order details are invalid/);
+    await assert.rejects(
+      createDispatchOrderFromVoice(PARAMS, deps),
+      /order details are invalid/,
+    );
     assert.equal(calls.length, 0);
   });
 

@@ -100,9 +100,8 @@ export const defaultVoiceDispatchOrderDeps: VoiceDispatchOrderDeps = {
   // Imported lazily: the dispatch order service pulls in the BullMQ queues,
   // which open a Redis connection at import time.
   createDispatchOrderWithItems: async (...args) => {
-    const service = await import(
-      "../../dispatch-order/dispatch-order.service.js"
-    );
+    const service =
+      await import("../../dispatch-order/dispatch-order.service.js");
     return service.createDispatchOrderWithItems(...args);
   },
   isAnthropicConfigured,
@@ -302,7 +301,8 @@ export async function createDispatchOrderFromVoice(
     case "header_invalid":
       throw new FieldValidationError({
         fields: final.headerErrors,
-        message: "No dispatch order was created. Some order details are invalid.",
+        message:
+          "No dispatch order was created. Some order details are invalid.",
         statusCode: 400,
       });
     case "no_items":
@@ -312,7 +312,8 @@ export async function createDispatchOrderFromVoice(
     case "no_valid_items":
       throw new FieldValidationError({
         fields: failedItemsToFields(final.failed),
-        message: "No dispatch order was created. None of the items could be added.",
+        message:
+          "No dispatch order was created. None of the items could be added.",
         statusCode: 400,
       });
     case "ok":

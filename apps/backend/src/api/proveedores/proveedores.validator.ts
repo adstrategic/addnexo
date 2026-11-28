@@ -28,7 +28,10 @@ export const crearProveedorSchema = z.object({
   // Basado en tu esquema original
   MPDescripcion: z.string().min(1, "The description is required").max(40),
   MPResponsable: z.string().min(1, "The responsible is required").max(30),
-  MPDireccion: z.string().min(1, "The address is required").max(50),
+  MPDireccion: z
+    .string()
+    .min(1, "The address is required")
+    .max(200, "Address must be 200 characters or less"),
   MPCiudadId: z
     .number({
       error: "You need to assign a city",

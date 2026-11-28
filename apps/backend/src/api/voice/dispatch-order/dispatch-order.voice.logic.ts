@@ -17,8 +17,8 @@ import {
   quoteSpoken,
 } from "../shared/voice-text.js";
 
-// DispatchOrderG.DOGDireccionEntrega is VarChar(50) in the database.
-const MAX_ADDRESS_LENGTH = 50;
+// DispatchOrderG.DOGDireccionEntrega is VarChar(200) in the database.
+const MAX_ADDRESS_LENGTH = 200;
 
 // ===== Context the server owns =====
 
@@ -84,7 +84,13 @@ export const voiceDispatchItemInputSchema = z.object({
     .nullable()
     .default(null)
     .transform((value) =>
-      value === "yes" ? true : value === "no" ? false : value === "unspecified" ? null : value,
+      value === "yes"
+        ? true
+        : value === "no"
+          ? false
+          : value === "unspecified"
+            ? null
+            : value,
     ),
 });
 
@@ -105,7 +111,9 @@ export const voiceDispatchOrderInputSchema = z.object({
   vendorSpokenName: nullableString,
 });
 
-export type VoiceDispatchItemInput = z.infer<typeof voiceDispatchItemInputSchema>;
+export type VoiceDispatchItemInput = z.infer<
+  typeof voiceDispatchItemInputSchema
+>;
 export type VoiceDispatchOrderInput = z.infer<
   typeof voiceDispatchOrderInputSchema
 >;
@@ -296,7 +304,11 @@ export function classifyVoiceDispatchItem(
   | { item: ResolvedVoiceDispatchItem; ok: true } {
   const label = quoteSpoken(item.spokenText, index);
   const fail = (reason: string) => ({
-    failed: { index, reason: `${label}: ${reason}`, spokenText: item.spokenText },
+    failed: {
+      index,
+      reason: `${label}: ${reason}`,
+      spokenText: item.spokenText,
+    },
     ok: false as const,
   });
 

@@ -7,7 +7,10 @@ export const almacenSchema = z.object({
     })
     .int()
     .positive("The selected city is not valid"),
-  ALDireccion: z.string({ error: "The address is required." }).min(1).max(50),
+  ALDireccion: z
+    .string({ error: "The address is required." })
+    .min(1)
+    .max(200, "Address must be 200 characters or less"),
   ALNombre: z
     .string({ error: "The name is required." })
     .min(1, "The name cannot be empty.")

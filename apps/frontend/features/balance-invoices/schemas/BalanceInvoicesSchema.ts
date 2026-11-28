@@ -119,7 +119,7 @@ const saldosFacturaBaseSchema = z.object({
   FGCorreo2: nullableOptional(z.email("Email 2 must be a valid email")),
   FGDireccionEntrega: z
     .string()
-    .max(100, "Delivery address must be 100 characters or less")
+    .max(200, "Delivery address must be 200 characters or less")
     .default(""),
   FGCiudadId: z
     .number({

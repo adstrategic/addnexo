@@ -547,6 +547,12 @@ export const validarProveedorCliente = async (
 export const crearMovimientoConTx = async (
   tx: Prisma.TransactionClient,
   data: CrearMovimientoDto & {
+    /**
+     * Exits only: stock reserved by this dispatch order counts as available (the
+     * dispatch of that order is what consumes it). Every other reservation is
+     * protected. Not settable from the API: only the dispatch flow passes it.
+     */
+    excludeReservationsOfDispatchOrderGId?: number;
     MVLoteNroDocumento?: string;
     organizationId: string;
   },
@@ -1356,7 +1362,7 @@ async function procesarEntrada(
 async function procesarSalida(
   tx: Prisma.TransactionClient,
   kardex: Kardex,
-  data: CrearMovimientoDto,
+  data: CrearMovimientoDto & { excludeReservationsOfDispatchOrderGId?: number },
   tipoMovimiento: Tmovkar,
   organizationId: string,
   invcaruniId: number,
@@ -1401,6 +1407,7 @@ async function procesarSalida(
       movimientosCreados = await procesarSalidaManual(
         tx,
         kardex.KId,
+        data.excludeReservationsOfDispatchOrderGId,
         lotesManualToUse,
         data.MVNroDocumento,
         data.MVTipoMovimientoId,
@@ -1436,6 +1443,7 @@ async function procesarSalida(
       movimientosCreados = await procesarSalidaFIFO(
         tx,
         kardex.KId,
+        data.excludeReservationsOfDispatchOrderGId,
         data.MVCantidad,
         data.MVNroDocumento,
         data.MVTipoMovimientoId,
@@ -1605,7 +1613,7 @@ async function buscarLotesConInventario(
  * @param almacenId - ID del almacén
  * @param period - Periodo activo: solo se usan el kardex y los lotes de ese mes
  * @param cantidadSolicitada - Cantidad total a distribuir
- * @param skipLotes - Lotes a omitir en esta distribución (mismo producto/kardex; no mezclar SKUs distintos)
+ * @param committedInOrder - Units this order already holds per lot (subtracted from availability)
  * @param excludeDispatchOrderGId - Optional dispatch order header ID; reservations from this order are excluded when computing available stock
  * @returns Array de objetos con { lote, cantidad } indicando cómo se distribuiría la cantidad
  */
@@ -1616,7 +1624,12 @@ export async function obtenerLotesParaSalida(
   almacenId: number,
   period: Period,
   cantidadSolicitada: number,
-  skipLotes?: { lote: string; nroDocumento: string }[],
+  /**
+   * Units this same order already has on each lot (its other lines). They are
+   * subtracted from that lot's availability instead of skipping the lot entirely,
+   * so a lot the order already uses can still supply its free rest.
+   */
+  committedInOrder?: { cantidad: number; lote: string; nroDocumento: string }[],
   excludeDispatchOrderGId?: number,
 ): Promise<{ cantidad: number; lote: string; nroDocumento: string }[]> {
   // 1. Kardex padre del periodo activo. Sin registro en el periodo no hay
@@ -1636,18 +1649,13 @@ export async function obtenerLotesParaSalida(
   }
 
   // 3. Buscar lotes con inventario disponible (ordenados FIFO)
-  let lotesDisponibles = await buscarLotesConInventario(tx, kardex.KId);
-
-  if (skipLotes && skipLotes.length > 0) {
-    lotesDisponibles = lotesDisponibles.filter(
-      (lote) =>
-        !skipLotes.some(
-          (skip) =>
-            skip.lote === lote.KLLote &&
-            skip.nroDocumento === lote.KLNroDocumento,
-        ),
-    );
-  }
+  const lotesDisponibles = await buscarLotesConInventario(tx, kardex.KId);
+  const committedFor = (lote: { KLLote: string; KLNroDocumento: string }) =>
+    (committedInOrder ?? [])
+      .filter(
+        (c) => c.lote === lote.KLLote && c.nroDocumento === lote.KLNroDocumento,
+      )
+      .reduce((sum, c) => sum + c.cantidad, 0);
 
   if (lotesDisponibles.length === 0) {
     throw new EntityValidationError("No lots with available inventory");
@@ -1665,9 +1673,10 @@ export async function obtenerLotesParaSalida(
       excludeDispatchOrderGId,
     );
     const fisico = Number(lote.KLExistenciaFin);
+    const committed = committedFor(lote);
     totalFisicoEnLotes += fisico;
-    totalReservadoEnLotes += reservedQty;
-    const existenciaDisponible = fisico - reservedQty;
+    totalReservadoEnLotes += reservedQty + committed;
+    const existenciaDisponible = fisico - reservedQty - committed;
     if (existenciaDisponible > 0) {
       totalDisponible += existenciaDisponible;
     }
@@ -1706,8 +1715,9 @@ export async function obtenerLotesParaSalida(
       tx,
       excludeDispatchOrderGId,
     );
-    const existenciaDisponible = Number(lote.KLExistenciaFin) - reservedQty;
-    if (existenciaDisponible <= 0) continue; // Lot fully reserved, skip
+    const existenciaDisponible =
+      Number(lote.KLExistenciaFin) - reservedQty - committedFor(lote);
+    if (existenciaDisponible <= 0) continue; // Lot fully reserved / used, skip
 
     const cantidadADescontar = Math.min(cantidadRestante, existenciaDisponible);
 
@@ -1730,9 +1740,68 @@ export async function obtenerLotesParaSalida(
   return distribucion;
 }
 
+/**
+ * Row-locks the parent kardex and the given lots (kardex first, then lots by ascending
+ * id: the same order as the dispatch-order flow) so an exit and a reservation or
+ * dispatch on the same lot can't interleave.
+ */
+export async function lockKardexAndLots(
+  tx: Prisma.TransactionClient,
+  kardexId: number,
+  loteIds: number[],
+): Promise<void> {
+  await tx.$queryRaw`SELECT "KId" FROM "business"."kardex" WHERE "KId" = ${kardexId} FOR UPDATE`;
+  for (const id of [...new Set(loteIds)].sort((a, b) => a - b)) {
+    await tx.$queryRaw`SELECT "KLId" FROM "business"."kardex_lote" WHERE "KLId" = ${id} FOR UPDATE`;
+  }
+}
+
+/**
+ * Units of a lot held by ACTIVE dispatch-order reservations (optionally ignoring one
+ * order), and the order numbers holding them, for an actionable error message.
+ */
+export async function reservedOnLot(
+  tx: Prisma.TransactionClient,
+  kardexLoteId: number,
+  organizationId: string,
+  excludeDispatchOrderGId?: number,
+): Promise<{ orders: number[]; qty: number }> {
+  const rows = await tx.inventoryReservation.findMany({
+    select: {
+      dispatchOrderU: {
+        select: { dispatchOrderG: { select: { DOGNro: true } } },
+      },
+      IRCantidadReservada: true,
+    },
+    where: {
+      IREstado: "ACTIVE",
+      IRKardexLoteId: kardexLoteId,
+      IROrganizationId: organizationId,
+      ...(excludeDispatchOrderGId
+        ? {
+            dispatchOrderU: {
+              DOUDispatchOrderGId: { not: excludeDispatchOrderGId },
+            },
+          }
+        : {}),
+    },
+  });
+  return {
+    orders: [
+      ...new Set(rows.map((r) => r.dispatchOrderU.dispatchOrderG.DOGNro)),
+    ].sort((a, b) => a - b),
+    qty: rows.reduce((sum, r) => sum + r.IRCantidadReservada, 0),
+  };
+}
+
+function formatOrderList(orders: number[]): string {
+  return orders.map((nro) => `#${String(nro)}`).join(", ");
+}
+
 async function procesarSalidaManual(
   tx: Prisma.TransactionClient,
   kardexId: number,
+  excludeDispatchOrderGId: number | undefined,
   lotesManual: { cantidad: number; lote: string; nroDocumento: string }[],
   nroDocumento: string,
   tipoMovimientoId: number,
@@ -1754,6 +1823,21 @@ async function procesarSalidaManual(
 ): Promise<Movkar[]> {
   const movimientosCreados: Movkar[] = [];
 
+  // Lock every lot first, then read fresh stock under the lock.
+  const lotIds: number[] = [];
+  for (const loteEspecificado of lotesManual) {
+    const found = await tx.kardexLote.findFirst({
+      select: { KLId: true },
+      where: {
+        KLKardexId: kardexId,
+        KLLote: loteEspecificado.lote,
+        KLNroDocumento: loteEspecificado.nroDocumento,
+      },
+    });
+    if (found) lotIds.push(found.KLId);
+  }
+  await lockKardexAndLots(tx, kardexId, lotIds);
+
   for (const loteEspecificado of lotesManual) {
     const kardexLote = await tx.kardexLote.findFirst({
       where: {
@@ -1773,9 +1857,23 @@ async function procesarSalidaManual(
     }
 
     const existenciaLote = Number(kardexLote.KLExistenciaFin);
-    if (loteEspecificado.cantidad > existenciaLote) {
-      throw new EntityValidationError(
-        `Lot ${loteEspecificado.lote} (Doc: ${loteEspecificado.nroDocumento}) only has ${existenciaLote} units available.`,
+    // Reserved stock belongs to emitted dispatch orders: no other exit (manual
+    // adjustment, quality loss...) may take it. KLExistenciaFin is re-read per line
+    // and earlier lines of this same exit were already applied to it, so several
+    // lines on one lot add up without extra bookkeeping.
+    const reserved = await reservedOnLot(
+      tx,
+      kardexLote.KLId,
+      organizationId,
+      excludeDispatchOrderGId,
+    );
+    const libre = existenciaLote - reserved.qty;
+    if (loteEspecificado.cantidad > libre) {
+      throw new InsufficientStockError(
+        reserved.qty > 0
+          ? `Lot ${loteEspecificado.lote} (PL: ${loteEspecificado.nroDocumento}): only ${String(Math.max(0, libre))} of ${String(existenciaLote)} units are free; ${String(reserved.qty)} are reserved by dispatch order(s) ${formatOrderList(reserved.orders)}. Edit or void those orders first. Requested: ${String(loteEspecificado.cantidad)}`
+          : `Lot ${loteEspecificado.lote} (PL: ${loteEspecificado.nroDocumento}) only has ${String(existenciaLote)} units available.`,
+        "MVCantidad",
       );
     }
 
@@ -1810,6 +1908,7 @@ async function procesarSalidaManual(
 async function procesarSalidaFIFO(
   tx: Prisma.TransactionClient,
   kardexId: number,
+  excludeDispatchOrderGId: number | undefined,
   cantidadSolicitada: number,
   nroDocumento: string,
   tipoMovimientoId: number,
@@ -1829,6 +1928,13 @@ async function procesarSalidaFIFO(
   costoUltimoKardex: number,
   period: Period,
 ): Promise<Movkar[]> {
+  const candidatos = await buscarLotesConInventario(tx, kardexId);
+  await lockKardexAndLots(
+    tx,
+    kardexId,
+    candidatos.map((l) => l.KLId),
+  );
+  // Re-read under the lock (FIFO order preserved).
   const lotesDisponibles = await buscarLotesConInventario(tx, kardexId);
 
   if (lotesDisponibles.length === 0) {
@@ -1837,11 +1943,23 @@ async function procesarSalidaFIFO(
 
   const movimientosCreados: Movkar[] = [];
   let cantidadRestante = cantidadSolicitada;
+  let totalReservado = 0;
+  const ordenesConReserva = new Set<number>();
 
   for (const lote of lotesDisponibles) {
     if (cantidadRestante <= 0) break;
 
-    const existenciaLote = Number(lote.KLExistenciaFin);
+    // Skip what emitted dispatch orders have reserved on this lot.
+    const reserved = await reservedOnLot(
+      tx,
+      lote.KLId,
+      organizationId,
+      excludeDispatchOrderGId,
+    );
+    totalReservado += reserved.qty;
+    reserved.orders.forEach((nro) => ordenesConReserva.add(nro));
+    const existenciaLote = Number(lote.KLExistenciaFin) - reserved.qty;
+    if (existenciaLote <= 0) continue;
     const cantidadADescontar = Math.min(cantidadRestante, existenciaLote);
 
     const movimiento = await crearMovimientoPorLote(
@@ -1871,8 +1989,11 @@ async function procesarSalidaFIFO(
   }
 
   if (cantidadRestante > 0) {
-    throw new EntityValidationError(
-      `Insufficient inventory. Shortage: ${cantidadRestante}`,
+    throw new InsufficientStockError(
+      totalReservado > 0
+        ? `Insufficient free inventory. Shortage: ${String(cantidadRestante)}; ${String(totalReservado)} units are reserved by dispatch order(s) ${formatOrderList([...ordenesConReserva].sort((a, b) => a - b))}.`
+        : `Insufficient inventory. Shortage: ${String(cantidadRestante)}`,
+      "MVCantidad",
     );
   }
 

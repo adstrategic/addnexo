@@ -16,4 +16,3 @@ export function AlmacenActions({ onOpenCreateModal }: AlmacenActionsProps) {
     </Button>
   );
 }
-

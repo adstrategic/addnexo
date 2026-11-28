@@ -68,6 +68,7 @@ import {
   sumReturnsByOriginalItemId,
 } from "./dispatch-order.utils.js";
 import { generateDispatchOrderPDF } from "./pdf/dispatch-order-pdf.service.js";
+import { getOrgBranding } from "../../lib/org-branding.js";
 
 // ===== INTERFACES =====
 
@@ -1215,17 +1216,13 @@ export async function notifyClientDispatchedWithEmitPdfFromS3(params: {
   }
 
   const pdfBuffer = await getObjectBuffer(pdfDoc.DOCFileKey);
-  const organization = await prisma.organization.findUnique({
-    where: { id: organizationId },
-    select: { name: true },
-  });
 
   const emailResult = await sendDispatchOrderDispatchedClientEmailBatch(
     clientEmails,
     DOGNro,
-    organization?.name,
     clientDisplayName,
     pdfBuffer,
+    await getOrgBranding(organizationId),
   );
 
   if (
@@ -1475,15 +1472,11 @@ export const regenerateEmittedDispatchOrderPdf = async (
   const emails = filterPendingEmails(warehouseManagerEmails, {});
 
   if (emails.length > 0) {
-    const organization = await prisma.organization.findUnique({
-      where: { id: organizationId },
-      select: { name: true },
-    });
     const result = await sendDispatchOrderEmailBatch(
       emails,
       dispatchOrder.DOGNro,
-      organization?.name,
       pdfBuffer,
+      await getOrgBranding(organizationId),
     );
     if (result.transientFailures.length > 0) {
       throw new InternalError(

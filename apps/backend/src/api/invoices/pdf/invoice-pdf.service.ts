@@ -1,7 +1,7 @@
 import type { InvoicePdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
-import { getLogoDataUrl } from "../../../pdf/logo.js";
+import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestInvoicePdf } from "../../../pdf/pdf-service.client.js";
 import { getFacturaBySecuencia } from "../invoices.service.js";
 
@@ -58,6 +58,8 @@ export async function buildInvoicePdfPayload(
   const discount = Number(factura.FGTotalDescuento);
   const total = Number(factura.FGValorTotalNeto);
 
+  const branding = await getOrgBranding(organizationId);
+
   return {
     client: {
       address: clientAddress,
@@ -68,7 +70,9 @@ export async function buildInvoicePdfPayload(
     },
     company: {
       ...INVOICE_COMPANY,
-      logoDataUrl: getLogoDataUrl(),
+      logoDataUrl: branding.logoOrInitialsDataUrl,
+      // The faded watermark only makes sense for a real logo, not the initials tile.
+      showWatermark: branding.logo !== null,
     },
     invoice: {
       dueDate,

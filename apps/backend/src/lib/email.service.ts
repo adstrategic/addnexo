@@ -1,11 +1,7 @@
 import { Resend } from "resend";
 
 import { BUSINESS_TZ } from "./business-dates.js";
-
-const STATEMENT_TEMPLATE_ALIAS =
-  process.env.RESEND_STATEMENT_TEMPLATE_ALIAS ?? "statement-addnexo";
-
-const STATEMENT_EMAIL_BCC = ["adstrategicbusiness@gmail.com"];
+import { internalCopyBcc } from "./internal-email-copies.js";
 
 let resendClient: null | Resend = null;
 
@@ -207,173 +203,229 @@ export async function sendAuthOrganizationInvitationEmail({
   }
 }
 
+// ===============================================
+// BRANDING (per organization)
+// ===============================================
+
+/** What a document email needs from the sending organization's settings. */
+export interface EmailBranding {
+  initials: string;
+  /** Hidden copies (BCC) configured by the organization. */
+  internalCopyEmails: readonly string[];
+  logo: null | { buffer: Buffer; mimeType: string };
+  /** Organization name: subject prefix, header and sign-off. */
+  name: string;
+}
+
+export interface SendDocumentEmailOptions {
+  /** Resends go only to the chosen recipients, without the internal copies. */
+  skipInternalCopy?: boolean;
+}
+
+/** Content-ID of the inline logo attachment referenced as `cid:` in the header. */
+export const EMAIL_LOGO_CID = "org-logo";
+
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+/** Subject prefixed with the organization name ("Acme Foods Invoice #12 - ..."). */
+export function brandedSubject(
+  branding: EmailBranding,
+  subject: string,
+): string {
+  const name = branding.name.trim();
+  return name ? `${name} ${subject}` : subject;
+}
+
 /**
- * Envía notificaciones por email a los bodegueros cuando se emite un dispatch order
- * @param emails - Array de emails de los bodegueros
- * @param dispatchOrderNumber - Número de la dispatch order emitida
- * @param organizationName - Nombre de la organización (opcional)
- * @param pdfBuffer - Buffer del PDF de la dispatch order para adjuntar (opcional)
+ * Email header: the organization logo inline (CID attachment), or an initials badge
+ * built from plain HTML (SVG and data URLs are blocked by Gmail/Outlook).
  */
-export async function sendDispatchOrderNotification(
-  emails: string[],
-  dispatchOrderNumber: number,
-  organizationName?: string,
-  pdfBuffer?: Buffer,
-): Promise<void> {
-  if (!process.env.RESEND_API_KEY) {
-    console.warn("RESEND_API_KEY is not configured. No emails will be sent.");
-    return;
+export function emailHeaderHtml(branding: EmailBranding): string {
+  const name = escapeHtml(branding.name);
+  if (branding.logo) {
+    return `<div style="margin: 0 0 24px;"><img src="cid:${EMAIL_LOGO_CID}" alt="${name}" width="140" style="display: block; width: 140px; max-width: 140px; height: auto; border: 0;" /></div>`;
   }
-
-  if (!process.env.RESEND_FROM_EMAIL) {
-    console.warn(
-      "RESEND_FROM_EMAIL is not configured. No emails will be sent.",
-    );
-    return;
-  }
-
-  if (emails.length === 0) {
-    console.log("No warehouse staff to notify.");
-    return;
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `New Dispatch Order Issued - #${dispatchOrderNumber}`;
-
-  const organizationText = organizationName
-    ? ` from organization ${organizationName}`
+  const nameCell = name
+    ? `<td style="padding-left: 12px; font-family: Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111827;">${name}</td>`
     : "";
+  return `<div style="margin: 0 0 24px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width: 48px; height: 48px; background: #1f2937; border-radius: 8px; color: #ffffff; font-family: Arial, sans-serif; font-size: 20px; font-weight: 700; text-align: center; vertical-align: middle;">${escapeHtml(branding.initials)}</td>${nameCell}</tr></table></div>`;
+}
 
-  const htmlContent = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">New Dispatch Order Issued</h2>
-      <p>Hello,</p>
-      <p>A new dispatch order${organizationText} has been issued that requires your review.</p>
-      <p><strong>Dispatch Order Number:</strong> #${dispatchOrderNumber}</p>
-      <p>Please review the dispatch order document attached.</p>
-      <p>Regards,<br>Inventory System</p>
+function brandingAttachments(branding: EmailBranding) {
+  if (!branding.logo) return [];
+  const ext = branding.logo.mimeType === "image/png" ? "png" : "jpg";
+  return [
+    {
+      content: branding.logo.buffer.toString("base64"),
+      contentId: EMAIL_LOGO_CID,
+      filename: `logo.${ext}`,
+    },
+  ];
+}
+
+/** Standard document email body: header, content and sign-off with the organization name. */
+function brandedLayout(branding: EmailBranding, innerHtml: string): string {
+  const signOff = escapeHtml(branding.name.trim() || "The team");
+  return `
+    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #111827;">
+      ${emailHeaderHtml(branding)}
+      ${innerHtml}
+      <p>Regards,<br>${signOff}</p>
     </div>
   `;
+}
 
-  const textContent = `A new dispatch order${organizationText} has been issued that requires your review.\n\nDispatch Order Number: #${dispatchOrderNumber}\n\n`;
+function signOffText(branding: EmailBranding): string {
+  return `Regards,\n${branding.name.trim() || "The team"}`;
+}
 
-  // Preparar attachments si hay PDF
-  const attachments = pdfBuffer
-    ? [
-        {
-          content: pdfBuffer.toString("base64"),
-          filename: `dispatch-order-${dispatchOrderNumber}.pdf`,
-        },
-      ]
-    : undefined;
+// ===============================================
+// BATCH SENDER (one email per recipient)
+// ===============================================
 
-  const emailPromises = emails.map((email) =>
-    resend.emails.send({
+function emptyBatchResult(): BatchEmailResult {
+  return { permanentFailures: [], success: [], transientFailures: [] };
+}
+
+function errorMessage(error: unknown, fallback: string): string {
+  if (error && typeof error === "object") {
+    const { message, name } = error as { message?: unknown; name?: unknown };
+    if (typeof message === "string" && message) return message;
+    if (typeof name === "string" && name) return name;
+  }
+  return fallback;
+}
+
+/**
+ * Sends the same document email to each recipient separately (recipients never see
+ * each other). The organization's internal copies go as BCC on the first payload
+ * only, so each copy address gets one email per document.
+ */
+async function sendBrandedBatch(params: {
+  attachments: { content: string; filename: string }[];
+  branding: EmailBranding;
+  emails: string[];
+  html: string;
+  label: string;
+  options?: SendDocumentEmailOptions;
+  subject: string;
+  text: string;
+}): Promise<BatchEmailResult> {
+  const { branding, emails, label, options } = params;
+
+  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
+    console.warn(`Email service not configured. ${label} emails not sent.`);
+    return {
+      permanentFailures: emails.map((email) => ({
+        email,
+        error: "Email service not configured",
+      })),
+      success: [],
+      transientFailures: [],
+    };
+  }
+
+  const validEmails = emails.filter((email) => email && email !== "N/A");
+  if (validEmails.length === 0) return emptyBatchResult();
+
+  const fromEmail = process.env.RESEND_FROM_EMAIL;
+  const subject = brandedSubject(branding, params.subject);
+  const attachments = [...params.attachments, ...brandingAttachments(branding)];
+
+  const payloads = validEmails.map((email, index) => {
+    const bcc = internalCopyBcc(
+      branding.internalCopyEmails,
+      {
+        isFirstPayload: index === 0,
+        skipInternalCopy: options?.skipInternalCopy,
+      },
+      validEmails,
+    );
+    return {
+      attachments,
       from: fromEmail,
+      html: params.html,
+      subject,
+      text: params.text,
       to: email,
-      subject: subject,
-      html: htmlContent,
-      text: textContent,
-      ...(attachments && { attachments }),
-    }),
+      ...(bcc.length > 0 ? { bcc } : {}),
+    };
+  });
+
+  const results = await Promise.allSettled(
+    payloads.map((payload) => resend.emails.send(payload)),
   );
 
-  const results = await Promise.allSettled(emailPromises);
-}
-
-/**
- * Sends invoice email to client with PDF attachment
- */
-export async function sendInvoiceEmail(
-  email: string,
-  invoiceNumber: number,
-  clienteNombre: string,
-  pdfBuffer: Buffer,
-  organizationId?: string,
-): Promise<void> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn("Email service not configured. Invoice email not sent.");
-    return;
-  }
-
-  if (!email || email === "N/A") {
-    console.log(`No valid email address for invoice #${invoiceNumber}`);
-    return;
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `Invoice #${invoiceNumber} - ${clienteNombre}`;
-
-  const htmlContent = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">Invoice #${invoiceNumber}</h2>
-      <p>Dear ${clienteNombre},</p>
-      <p>Please find attached your invoice #${invoiceNumber}.</p>
-      <p>If you have any questions, please don't hesitate to contact us.</p>
-      <p>Regards,<br>ADDNEXO</p>
-    </div>
-  `;
-
-  const textContent = `Dear ${clienteNombre},\n\nPlease find attached your invoice #${invoiceNumber}.\n\nRegards,\nADDNEXO`;
-
-  await resend.emails.send({
-    from: fromEmail,
-    to: email,
-    subject: subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [
-      {
-        content: pdfBuffer.toString("base64"),
-        filename: `invoice-${invoiceNumber}.pdf`,
-      },
-    ],
+  const outcome = emptyBatchResult();
+  results.forEach((result, index) => {
+    const email = validEmails[index] ?? "unknown";
+    if (result.status === "rejected") {
+      const error: unknown = result.reason;
+      if (isTransientError(error)) {
+        outcome.transientFailures.push({
+          email,
+          error: errorMessage(error, "Transient error"),
+        });
+      } else {
+        outcome.permanentFailures.push({
+          email,
+          error: errorMessage(error, "Permanent error"),
+        });
+      }
+      return;
+    }
+    // The Resend SDK reports API errors in the resolved value instead of throwing.
+    const apiError: unknown = (result.value as undefined | { error?: unknown })
+      ?.error;
+    if (apiError) {
+      if (isTransientError(apiError)) {
+        outcome.transientFailures.push({
+          email,
+          error: errorMessage(apiError, "Transient error"),
+        });
+      } else {
+        outcome.permanentFailures.push({
+          email,
+          error: errorMessage(apiError, "Permanent error"),
+        });
+      }
+      return;
+    }
+    outcome.success.push(email);
   });
+  return outcome;
 }
 
-const STATEMENT_EMAIL_SUBJECT_PREFIX = "Your statement from ADDNEXO";
+function pdfAttachment(buffer: Buffer, filename: string) {
+  return { content: buffer.toString("base64"), filename };
+}
 
-/** Calendar day the statement is sent (America/Bogota), same TZ as the PDF statement date. */
+// ===============================================
+// STATEMENTS
+// ===============================================
+
+/** Calendar day the statement is sent (business timezone), same as the PDF statement date. */
 function formatStatementSendDate(sentAt: Date = new Date()): string {
   return sentAt.toLocaleDateString("en-US", {
-    month: "2-digit",
     day: "2-digit",
-    year: "numeric",
+    month: "2-digit",
     timeZone: BUSINESS_TZ,
+    year: "numeric",
   });
 }
 
-function buildStatementEmailSubject(sentAt: Date = new Date()): string {
-  return `${STATEMENT_EMAIL_SUBJECT_PREFIX} - ${formatStatementSendDate(sentAt)}`;
-}
-
-/** Resend `amount` template variable (string, en-US, max 2 decimal places). */
 function formatStatementAmount(total: number): string {
   return Number(total.toFixed(2)).toLocaleString("en-US", {
-    minimumFractionDigits: 2,
     maximumFractionDigits: 2,
+    minimumFractionDigits: 2,
   });
-}
-
-function buildStatementTemplateVariables(options: {
-  amount: number;
-  clientName: string;
-  sentAt?: Date;
-  toEmail: string;
-}) {
-  const { toEmail, clientName, amount, sentAt = new Date() } = options;
-  const email = toEmail.trim();
-  const name = clientName.trim() || "Customer";
-  const date = formatStatementSendDate(sentAt);
-
-  return {
-    client_email: email,
-    client_name: name,
-    customer_email: email,
-    customer_name: name,
-    date,
-    amount: formatStatementAmount(amount),
-  };
 }
 
 function statementPdfFilename(
@@ -385,1011 +437,297 @@ function statementPdfFilename(
   return `statement-${safeName}-${datePart}.pdf`;
 }
 
-async function sendStatementEmailWithTemplate(options: {
-  amount: number;
-  bcc?: string[];
-  clientName: string;
-  pdfBuffer: Buffer;
-  toEmail: string;
-}): Promise<void> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    // Throw (instead of silent return) so the queue job fails visibly rather
-    // than being marked "completed" without an email ever being sent.
-    throw new Error(
-      "Email service not configured: RESEND_API_KEY and/or RESEND_FROM_EMAIL are missing. Statement email not sent.",
-    );
-  }
-
-  const { toEmail, clientName, amount, pdfBuffer, bcc } = options;
-  const sentAt = new Date();
-  const subject = buildStatementEmailSubject(sentAt);
-
-  if (!toEmail || toEmail === "N/A") {
-    throw new Error(
-      `No valid email address for statement to ${clientName} (received "${toEmail}").`,
-    );
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const filename = statementPdfFilename(clientName, sentAt);
-
-  const { data, error } = await resend.emails.send({
-    from: fromEmail,
-    to: toEmail,
-    ...(bcc?.length ? { bcc } : {}),
-    subject,
-    template: {
-      id: STATEMENT_TEMPLATE_ALIAS,
-      variables: buildStatementTemplateVariables({
-        toEmail,
-        clientName,
-        amount,
-        sentAt,
-      }),
-    },
-    attachments: [
-      {
-        content: pdfBuffer.toString("base64"),
-        filename,
-      },
-    ],
-  });
-
-  if (error) {
-    console.error(
-      `[statement-email] Resend rejected statement to ${toEmail} (template=${STATEMENT_TEMPLATE_ALIAS}):`,
-      error,
-    );
-    throw error;
-  }
-
-  console.info(
-    `[statement-email] sent to ${toEmail} (Resend id=${data?.id ?? "unknown"}, template=${STATEMENT_TEMPLATE_ALIAS})`,
-  );
-}
-
 /**
- * Sends statement email to client with PDF attachment (Resend template).
+ * Sends the account statement PDF to one client address. Throws on failure (instead
+ * of returning) so queue jobs fail visibly rather than completing without an email.
  */
 export async function sendStatementEmail(
   toEmail: string,
   clientName: string,
   amount: number,
   pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
 ): Promise<void> {
-  await sendStatementEmailWithTemplate({
-    toEmail,
-    clientName,
-    amount,
-    pdfBuffer,
-    bcc: STATEMENT_EMAIL_BCC,
-  });
-}
-
-/** Same subject and template as {@link sendStatementEmail}; optional BCC skip for tests. */
-export async function sendStatementScheduledReminderEmail(
-  toEmail: string,
-  clientName: string,
-  amount: number,
-  pdfBuffer: Buffer,
-  options?: { skipBcc?: boolean },
-): Promise<void> {
-  await sendStatementEmailWithTemplate({
-    toEmail,
-    clientName,
-    amount,
-    pdfBuffer,
-    ...(options?.skipBcc ? {} : { bcc: STATEMENT_EMAIL_BCC }),
-  });
-}
-
-/**
- * Builds HTML content for invoice email
- */
-function buildInvoiceEmailHtml(
-  invoiceNumber: number,
-  clienteNombre: string,
-): string {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">Invoice #${invoiceNumber}</h2>
-      <p>Dear ${clienteNombre},</p>
-      <p>Please find attached your invoice #${invoiceNumber}.</p>
-      <p>If you have any questions, please don't hesitate to contact us.</p>
-      <p>Regards,<br>ADDNEXO</p>
-    </div>
-  `;
-}
-
-/**
- * Builds text content for invoice email
- */
-function buildInvoiceEmailText(
-  invoiceNumber: number,
-  clienteNombre: string,
-): string {
-  return `Dear ${clienteNombre},\n\nPlease find attached your invoice #${invoiceNumber}.\n\nRegards,\nADDNEXO`;
-}
-
-function buildInvoiceDueTodayEmailHtml(
-  invoiceNumber: number,
-  clienteNombre: string,
-): string {
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">Invoice #${invoiceNumber} — payment due today</h2>
-      <p>Dear ${clienteNombre},</p>
-      <p>This invoice is <strong>due for payment today</strong>. Please find your invoice #${invoiceNumber} attached.</p>
-      <p>If you have any questions, please don't hesitate to contact us.</p>
-      <p>Regards,<br>ADDNEXO</p>
-    </div>
-  `;
-}
-
-function buildInvoiceDueTodayEmailText(
-  invoiceNumber: number,
-  clienteNombre: string,
-): string {
-  return `Dear ${clienteNombre},\n\nThis invoice is due for payment today. Please find attached your invoice #${invoiceNumber}.\n\nRegards,\nADDNEXO`;
-}
-
-/**
- * Sends invoice PDF emails with copy indicating payment is due today (cron use).
- */
-export async function sendInvoiceDueTodayEmailBatch(
-  emails: string[],
-  invoiceNumber: number,
-  clienteNombre: string,
-  pdfBuffer: Buffer,
-): Promise<BatchEmailResult> {
   if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn(
-      "Email service not configured. Invoice due-today emails not sent.",
+    throw new Error(
+      "Email service not configured: RESEND_API_KEY and/or RESEND_FROM_EMAIL are missing. Statement email not sent.",
     );
-    return {
-      success: [],
-      permanentFailures: emails.map((email) => ({
-        email,
-        error: "Email service not configured",
-      })),
-      transientFailures: [],
-    };
   }
-
-  const validEmails = emails.filter((email) => email && email !== "N/A");
-
-  if (validEmails.length === 0) {
-    return {
-      success: [],
-      permanentFailures: [],
-      transientFailures: [],
-    };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `Invoice #${invoiceNumber} — due today - ${clienteNombre}`;
-  const htmlContent = buildInvoiceDueTodayEmailHtml(
-    invoiceNumber,
-    clienteNombre,
-  );
-  const textContent = buildInvoiceDueTodayEmailText(
-    invoiceNumber,
-    clienteNombre,
-  );
-  const attachment = {
-    content: pdfBuffer.toString("base64"),
-    filename: `invoice-${invoiceNumber}.pdf`,
-  };
-
-  const emailPayloads = validEmails.map((email) => ({
-    from: fromEmail,
-    to: email,
-    subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [attachment],
-  }));
-
-  try {
-    const emailPromises = emailPayloads.map((payload, index) =>
-      resend.emails
-        .send(payload)
-        .then(() => ({ email: validEmails[index], success: true }))
-        .catch((error: any) => ({
-          email: validEmails[index],
-          success: false,
-          error,
-        })),
+  if (!toEmail || toEmail === "N/A") {
+    throw new Error(
+      `No valid email address for statement to ${clientName} (received "${toEmail}").`,
     );
-
-    const results = await Promise.allSettled(emailPromises);
-
-    const success: string[] = [];
-    const permanentFailures: { email: string; error: string }[] = [];
-    const transientFailures: { email: string; error: string }[] = [];
-
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const emailResult = result.value;
-        if (emailResult.success) {
-          success.push(emailResult.email!);
-        } else {
-          const errorResult = emailResult as {
-            email: string;
-            error: any;
-            success: false;
-          };
-          if (isTransientError(errorResult.error)) {
-            transientFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Transient error",
-            });
-          } else {
-            permanentFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Permanent error",
-            });
-          }
-        }
-      } else {
-        transientFailures.push({
-          email: "unknown",
-          error: result.reason?.message || "Promise rejection",
-        });
-      }
-    }
-
-    return {
-      success,
-      permanentFailures,
-      transientFailures,
-    };
-  } catch (error: any) {
-    if (isTransientError(error)) {
-      return {
-        success: [],
-        permanentFailures: [],
-        transientFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Network error",
-        })),
-      };
-    }
-    return {
-      success: [],
-      permanentFailures: validEmails.map((email) => ({
-        email,
-        error: error.message || "Unknown error",
-      })),
-      transientFailures: [],
-    };
   }
+
+  const sentAt = new Date();
+  const date = formatStatementSendDate(sentAt);
+  const name = clientName.trim() || "Customer";
+  const balance = formatStatementAmount(amount);
+
+  const result = await sendBrandedBatch({
+    attachments: [
+      pdfAttachment(pdfBuffer, statementPdfFilename(clientName, sentAt)),
+    ],
+    branding,
+    emails: [toEmail.trim()],
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">Account statement</h2>
+      <p>Dear ${escapeHtml(name)},</p>
+      <p>Please find attached your account statement as of ${date}.</p>
+      <p><strong>Balance:</strong> $${balance}</p>
+      <p>If you have any questions, please don't hesitate to contact us.</p>`,
+    ),
+    label: "Statement",
+    options,
+    subject: `Statement - ${date}`,
+    text: `Dear ${name},\n\nPlease find attached your account statement as of ${date}.\n\nBalance: $${balance}\n\nIf you have any questions, please don't hesitate to contact us.\n\n${signOffText(branding)}`,
+  });
+
+  const failure = [...result.permanentFailures, ...result.transientFailures][0];
+  if (failure) {
+    throw new Error(
+      `Statement email to ${failure.email} failed: ${failure.error}`,
+    );
+  }
+  console.info(`[statement-email] sent to ${toEmail}`);
 }
 
-/**
- * Sends invoice emails in batch using Resend batch API
- * Returns detailed results for each email (success, permanent failure, transient failure)
- */
+/** Scheduled reminder: same email as {@link sendStatementEmail}. */
+export const sendStatementScheduledReminderEmail = sendStatementEmail;
+
+// ===============================================
+// INVOICES
+// ===============================================
+
+/** Sends the invoice PDF to each client address. */
 export async function sendInvoiceEmailBatch(
   emails: string[],
   invoiceNumber: number,
   clienteNombre: string,
   pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
 ): Promise<BatchEmailResult> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn("Email service not configured. Invoice emails not sent.");
-    return {
-      success: [],
-      permanentFailures: emails.map((email) => ({
-        email,
-        error: "Email service not configured",
-      })),
-      transientFailures: [],
-    };
-  }
-
-  // Filter out invalid emails
-  const validEmails = emails.filter((email) => email && email !== "N/A");
-
-  if (validEmails.length === 0) {
-    return {
-      success: [],
-      permanentFailures: [],
-      transientFailures: [],
-    };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `Invoice #${invoiceNumber} - ${clienteNombre}`;
-  const htmlContent = buildInvoiceEmailHtml(invoiceNumber, clienteNombre);
-  const textContent = buildInvoiceEmailText(invoiceNumber, clienteNombre);
-  const attachment = {
-    content: pdfBuffer.toString("base64"),
-    filename: `invoice-${invoiceNumber}.pdf`,
-  };
-
-  // Prepare batch email payloads
-  const emailPayloads = validEmails.map((email) => ({
-    from: fromEmail,
-    to: email,
-    subject: subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [attachment],
-  }));
-
-  try {
-    // Send emails in parallel using Promise.allSettled
-    // This provides similar performance to batch API while being compatible
-    const emailPromises = emailPayloads.map((payload, index) =>
-      resend.emails
-        .send(payload)
-        .then(() => ({ email: validEmails[index], success: true }))
-        .catch((error: any) => ({
-          email: validEmails[index],
-          success: false,
-          error,
-        })),
-    );
-
-    const results = await Promise.allSettled(emailPromises);
-
-    // Process results
-    const success: string[] = [];
-    const permanentFailures: { email: string; error: string }[] = [];
-    const transientFailures: { email: string; error: string }[] = [];
-
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const emailResult = result.value;
-        if (emailResult.success) {
-          success.push(emailResult.email!);
-        } else {
-          // Type guard: if success is false, error must exist
-          const errorResult = emailResult as {
-            email: string;
-            error: any;
-            success: false;
-          };
-          // Classify the error
-          if (isTransientError(errorResult.error)) {
-            transientFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Transient error",
-            });
-          } else {
-            permanentFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Permanent error",
-            });
-          }
-        }
-      } else {
-        // Promise itself was rejected - treat as transient
-        transientFailures.push({
-          email: "unknown",
-          error: result.reason?.message || "Promise rejection",
-        });
-      }
-    }
-
-    return {
-      success,
-      permanentFailures,
-      transientFailures,
-    };
-  } catch (error: any) {
-    // Network or other errors - classify
-    if (isTransientError(error)) {
-      return {
-        success: [],
-        permanentFailures: [],
-        transientFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Network error",
-        })),
-      };
-    } else {
-      return {
-        success: [],
-        permanentFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Unknown error",
-        })),
-        transientFailures: [],
-      };
-    }
-  }
+  const name = escapeHtml(clienteNombre);
+  return sendBrandedBatch({
+    attachments: [pdfAttachment(pdfBuffer, `invoice-${invoiceNumber}.pdf`)],
+    branding,
+    emails,
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">Invoice #${invoiceNumber}</h2>
+      <p>Dear ${name},</p>
+      <p>Please find attached your invoice #${invoiceNumber}.</p>
+      <p>If you have any questions, please don't hesitate to contact us.</p>`,
+    ),
+    label: "Invoice",
+    options,
+    subject: `Invoice #${invoiceNumber} - ${clienteNombre}`,
+    text: `Dear ${clienteNombre},\n\nPlease find attached your invoice #${invoiceNumber}.\n\nIf you have any questions, please don't hesitate to contact us.\n\n${signOffText(branding)}`,
+  });
 }
 
-/**
- * Builds HTML content for dispatch order email
- */
-function buildDispatchOrderEmailHtml(
-  dispatchOrderNumber: number,
-  organizationName?: string,
-): string {
-  const organizationText = organizationName
-    ? ` from organization ${organizationName}`
-    : "";
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">New Dispatch Order Issued</h2>
-      <p>Hello,</p>
-      <p>A new dispatch order${organizationText} has been issued that requires your review.</p>
-      <p><strong>Dispatch Order Number:</strong> #${dispatchOrderNumber}</p>
-      <p>Please review the dispatch order document attached.</p>
-      <p>Regards,<br>Inventory System</p>
-    </div>
-  `;
-}
-
-/**
- * Builds text content for dispatch order email
- */
-function buildDispatchOrderEmailText(
-  dispatchOrderNumber: number,
-  organizationName?: string,
-): string {
-  const organizationText = organizationName
-    ? ` from organization ${organizationName}`
-    : "";
-  return `A new dispatch order${organizationText} has been issued that requires your review.\n\nDispatch Order Number: #${dispatchOrderNumber}\n\nPlease review the dispatch order document attached.\n\nRegards,\nInventory System`;
-}
-
-function buildDispatchOrderDispatchedClientEmailHtml(
-  dispatchOrderNumber: number,
-  organizationName: string | undefined,
-  clientName: string,
-): string {
-  const organizationText = organizationName ? ` (${organizationName})` : "";
-  return `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #333;">Dispatch Order #${dispatchOrderNumber}</h2>
-      <p>Dear ${clientName},</p>
-      <p>Your dispatch order #${dispatchOrderNumber}${organizationText} has been dispatched.</p>
-      <p>Please find the dispatch order document attached.</p>
-      <p>If you have any questions, please don't hesitate to contact us.</p>
-      <p>Regards,<br>ADDNEXO</p>
-    </div>
-  `;
-}
-
-function buildDispatchOrderDispatchedClientEmailText(
-  dispatchOrderNumber: number,
-  organizationName: string | undefined,
-  clientName: string,
-): string {
-  const organizationText = organizationName ? ` (${organizationName})` : "";
-  return `Dear ${clientName},\n\nYour dispatch order #${dispatchOrderNumber}${organizationText} has been dispatched.\n\nPlease find the dispatch order document attached.\n\nIf you have any questions, please don't hesitate to contact us.\n\nRegards,\nADDNEXO`;
-}
-
-/**
- * Sends dispatched dispatch-order emails to the client (Resend, same attachment to each address).
- */
-export async function sendDispatchOrderDispatchedClientEmailBatch(
+/** Invoice PDF with copy saying payment is due today (cron). */
+export async function sendInvoiceDueTodayEmailBatch(
   emails: string[],
-  dispatchOrderNumber: number,
-  organizationName: string | undefined,
-  clientName: string,
+  invoiceNumber: number,
+  clienteNombre: string,
   pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
 ): Promise<BatchEmailResult> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn(
-      "Email service not configured. Dispatch order client emails not sent.",
-    );
-    return {
-      success: [],
-      permanentFailures: emails.map((email) => ({
-        email,
-        error: "Email service not configured",
-      })),
-      transientFailures: [],
-    };
-  }
-
-  const validEmails = emails.filter((email) => email && email !== "N/A");
-
-  if (validEmails.length === 0) {
-    return {
-      success: [],
-      permanentFailures: [],
-      transientFailures: [],
-    };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `Dispatch Order #${dispatchOrderNumber} — Dispatched`;
-  const htmlContent = buildDispatchOrderDispatchedClientEmailHtml(
-    dispatchOrderNumber,
-    organizationName,
-    clientName,
-  );
-  const textContent = buildDispatchOrderDispatchedClientEmailText(
-    dispatchOrderNumber,
-    organizationName,
-    clientName,
-  );
-  const attachment = {
-    content: pdfBuffer.toString("base64"),
-    filename: `dispatch-order-${dispatchOrderNumber}.pdf`,
-  };
-
-  const emailPayloads = validEmails.map((email) => ({
-    from: fromEmail,
-    to: email,
-    subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [attachment],
-  }));
-
-  try {
-    const emailPromises = emailPayloads.map((payload, index) =>
-      resend.emails
-        .send(payload)
-        .then(() => ({ email: validEmails[index], success: true }))
-        .catch((error: any) => ({
-          email: validEmails[index],
-          success: false,
-          error,
-        })),
-    );
-
-    const results = await Promise.allSettled(emailPromises);
-
-    const success: string[] = [];
-    const permanentFailures: { email: string; error: string }[] = [];
-    const transientFailures: { email: string; error: string }[] = [];
-
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const emailResult = result.value;
-        if (emailResult.success) {
-          success.push(emailResult.email!);
-        } else {
-          const errorResult = emailResult as {
-            email: string;
-            error: any;
-            success: false;
-          };
-          if (isTransientError(errorResult.error)) {
-            transientFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Transient error",
-            });
-          } else {
-            permanentFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Permanent error",
-            });
-          }
-        }
-      } else {
-        transientFailures.push({
-          email: "unknown",
-          error: result.reason?.message || "Promise rejection",
-        });
-      }
-    }
-
-    return {
-      success,
-      permanentFailures,
-      transientFailures,
-    };
-  } catch (error: any) {
-    if (isTransientError(error)) {
-      return {
-        success: [],
-        permanentFailures: [],
-        transientFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Network error",
-        })),
-      };
-    }
-    return {
-      success: [],
-      permanentFailures: validEmails.map((email) => ({
-        email,
-        error: error.message || "Unknown error",
-      })),
-      transientFailures: [],
-    };
-  }
+  const name = escapeHtml(clienteNombre);
+  return sendBrandedBatch({
+    attachments: [pdfAttachment(pdfBuffer, `invoice-${invoiceNumber}.pdf`)],
+    branding,
+    emails,
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">Invoice #${invoiceNumber} — payment due today</h2>
+      <p>Dear ${name},</p>
+      <p>This invoice is <strong>due for payment today</strong>. Please find your invoice #${invoiceNumber} attached.</p>
+      <p>If you have any questions, please don't hesitate to contact us.</p>`,
+    ),
+    label: "Invoice due-today",
+    options,
+    subject: `Invoice #${invoiceNumber} — due today - ${clienteNombre}`,
+    text: `Dear ${clienteNombre},\n\nThis invoice is due for payment today. Please find attached your invoice #${invoiceNumber}.\n\n${signOffText(branding)}`,
+  });
 }
 
-/**
- * Sends dispatch order emails in batch using Resend
- * Returns detailed results for each email (success, permanent failure, transient failure)
- */
+// ===============================================
+// DISPATCH ORDERS
+// ===============================================
+
+/** Emitted dispatch order PDF to the organization's warehouse managers. */
 export async function sendDispatchOrderEmailBatch(
   emails: string[],
   dispatchOrderNumber: number,
-  organizationName: string | undefined,
   pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
 ): Promise<BatchEmailResult> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn(
-      "Email service not configured. Dispatch order emails not sent.",
-    );
-    return {
-      success: [],
-      permanentFailures: emails.map((email) => ({
-        email,
-        error: "Email service not configured",
-      })),
-      transientFailures: [],
-    };
-  }
-
-  // Filter out invalid emails
-  const validEmails = emails.filter((email) => email && email !== "N/A");
-
-  if (validEmails.length === 0) {
-    return {
-      success: [],
-      permanentFailures: [],
-      transientFailures: [],
-    };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `New Dispatch Order Issued - #${dispatchOrderNumber}`;
-  const htmlContent = buildDispatchOrderEmailHtml(
-    dispatchOrderNumber,
-    organizationName,
-  );
-  const textContent = buildDispatchOrderEmailText(
-    dispatchOrderNumber,
-    organizationName,
-  );
-  const attachment = {
-    content: pdfBuffer.toString("base64"),
-    filename: `dispatch-order-${dispatchOrderNumber}.pdf`,
-  };
-
-  // Prepare batch email payloads
-  const emailPayloads = validEmails.map((email) => ({
-    from: fromEmail,
-    to: email,
-    subject: subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [attachment],
-  }));
-
-  try {
-    // Send emails in parallel using Promise.allSettled
-    // This provides similar performance to batch API while being compatible
-    const emailPromises = emailPayloads.map((payload, index) =>
-      resend.emails
-        .send(payload)
-        .then(() => ({ email: validEmails[index], success: true }))
-        .catch((error: any) => ({
-          email: validEmails[index],
-          success: false,
-          error,
-        })),
-    );
-
-    const results = await Promise.allSettled(emailPromises);
-
-    // Process results
-    const success: string[] = [];
-    const permanentFailures: { email: string; error: string }[] = [];
-    const transientFailures: { email: string; error: string }[] = [];
-
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const emailResult = result.value;
-        if (emailResult.success) {
-          success.push(emailResult.email!);
-        } else {
-          // Type guard: if success is false, error must exist
-          const errorResult = emailResult as {
-            email: string;
-            error: any;
-            success: false;
-          };
-          // Classify the error
-          if (isTransientError(errorResult.error)) {
-            transientFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Transient error",
-            });
-          } else {
-            permanentFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Permanent error",
-            });
-          }
-        }
-      } else {
-        // Promise itself was rejected - treat as transient
-        transientFailures.push({
-          email: "unknown",
-          error: result.reason?.message || "Promise rejection",
-        });
-      }
-    }
-
-    return {
-      success,
-      permanentFailures,
-      transientFailures,
-    };
-  } catch (error: any) {
-    // Network or other errors - classify
-    if (isTransientError(error)) {
-      return {
-        success: [],
-        permanentFailures: [],
-        transientFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Network error",
-        })),
-      };
-    } else {
-      return {
-        success: [],
-        permanentFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Unknown error",
-        })),
-        transientFailures: [],
-      };
-    }
-  }
+  return sendBrandedBatch({
+    attachments: [
+      pdfAttachment(pdfBuffer, `dispatch-order-${dispatchOrderNumber}.pdf`),
+    ],
+    branding,
+    emails,
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">New Dispatch Order Issued</h2>
+      <p>Hello,</p>
+      <p>A new dispatch order has been issued that requires your review.</p>
+      <p><strong>Dispatch Order Number:</strong> #${dispatchOrderNumber}</p>
+      <p>Please review the dispatch order document attached.</p>`,
+    ),
+    label: "Dispatch order",
+    options,
+    subject: `New Dispatch Order Issued - #${dispatchOrderNumber}`,
+    text: `A new dispatch order has been issued that requires your review.\n\nDispatch Order Number: #${dispatchOrderNumber}\n\nPlease review the dispatch order document attached.\n\n${signOffText(branding)}`,
+  });
 }
 
-/**
- * Sends an issued purchase order (with PDF) to the supplier email(s).
- * Mirrors sendDispatchOrderEmailBatch but for the buy side.
- */
+/** Dispatched dispatch order PDF to the client. */
+export async function sendDispatchOrderDispatchedClientEmailBatch(
+  emails: string[],
+  dispatchOrderNumber: number,
+  clientName: string,
+  pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
+): Promise<BatchEmailResult> {
+  const name = escapeHtml(clientName);
+  return sendBrandedBatch({
+    attachments: [
+      pdfAttachment(pdfBuffer, `dispatch-order-${dispatchOrderNumber}.pdf`),
+    ],
+    branding,
+    emails,
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">Dispatch Order #${dispatchOrderNumber}</h2>
+      <p>Dear ${name},</p>
+      <p>Your dispatch order #${dispatchOrderNumber} has been dispatched.</p>
+      <p>Please find the dispatch order document attached.</p>
+      <p>If you have any questions, please don't hesitate to contact us.</p>`,
+    ),
+    label: "Dispatch order client",
+    options,
+    subject: `Dispatch Order #${dispatchOrderNumber} — Dispatched`,
+    text: `Dear ${clientName},\n\nYour dispatch order #${dispatchOrderNumber} has been dispatched.\n\nPlease find the dispatch order document attached.\n\nIf you have any questions, please don't hesitate to contact us.\n\n${signOffText(branding)}`,
+  });
+}
+
+// ===============================================
+// PURCHASE ORDERS
+// ===============================================
+
+/** Issued purchase order PDF to the supplier address(es). */
 export async function sendPurchaseOrderEmailBatch(
   emails: string[],
   purchaseOrderNumber: number,
-  organizationName: string | undefined,
   pdfBuffer: Buffer,
+  branding: EmailBranding,
+  options?: SendDocumentEmailOptions,
 ): Promise<BatchEmailResult> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn(
-      "Email service not configured. Purchase order emails not sent.",
-    );
-    return {
-      success: [],
-      permanentFailures: emails.map((email) => ({
-        email,
-        error: "Email service not configured",
-      })),
-      transientFailures: [],
-    };
-  }
-
-  const validEmails = emails.filter((email) => email && email !== "N/A");
-  if (validEmails.length === 0) {
-    return { success: [], permanentFailures: [], transientFailures: [] };
-  }
-
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `New Purchase Order Issued - #${purchaseOrderNumber}`;
-  const orgLine = organizationName ? ` from ${organizationName}` : "";
-  const htmlContent = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2>New Purchase Order #${purchaseOrderNumber}</h2>
+  const org = branding.name.trim();
+  const orgLine = org ? ` from ${org}` : "";
+  return sendBrandedBatch({
+    attachments: [
+      pdfAttachment(pdfBuffer, `purchase-order-${purchaseOrderNumber}.pdf`),
+    ],
+    branding,
+    emails,
+    html: brandedLayout(
+      branding,
+      `<h2 style="color: #333;">New Purchase Order #${purchaseOrderNumber}</h2>
       <p>Hello,</p>
-      <p>A new purchase order${orgLine} has been issued. The details are attached as a PDF.</p>
-      <p>Thank you.</p>
-    </div>`;
-  const textContent = `New Purchase Order #${purchaseOrderNumber}\n\nA new purchase order${orgLine} has been issued. The details are attached as a PDF.`;
-  const attachment = {
-    content: pdfBuffer.toString("base64"),
-    filename: `purchase-order-${purchaseOrderNumber}.pdf`,
-  };
-
-  const emailPayloads = validEmails.map((email) => ({
-    from: fromEmail,
-    to: email,
-    subject,
-    html: htmlContent,
-    text: textContent,
-    attachments: [attachment],
-  }));
-
-  try {
-    const emailPromises = emailPayloads.map((payload, index) =>
-      resend.emails
-        .send(payload)
-        .then(() => ({ email: validEmails[index], success: true }))
-        .catch((error: any) => ({
-          email: validEmails[index],
-          success: false,
-          error,
-        })),
-    );
-
-    const results = await Promise.allSettled(emailPromises);
-
-    const success: string[] = [];
-    const permanentFailures: { email: string; error: string }[] = [];
-    const transientFailures: { email: string; error: string }[] = [];
-
-    for (const result of results) {
-      if (result.status === "fulfilled") {
-        const emailResult = result.value;
-        if (emailResult.success) {
-          success.push(emailResult.email!);
-        } else {
-          const errorResult = emailResult as {
-            email: string;
-            error: any;
-            success: false;
-          };
-          if (isTransientError(errorResult.error)) {
-            transientFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Transient error",
-            });
-          } else {
-            permanentFailures.push({
-              email: errorResult.email,
-              error:
-                errorResult.error?.message ||
-                errorResult.error?.name ||
-                "Permanent error",
-            });
-          }
-        }
-      } else {
-        transientFailures.push({
-          email: "unknown",
-          error: result.reason?.message || "Promise rejection",
-        });
-      }
-    }
-
-    return { success, permanentFailures, transientFailures };
-  } catch (error: any) {
-    if (isTransientError(error)) {
-      return {
-        success: [],
-        permanentFailures: [],
-        transientFailures: validEmails.map((email) => ({
-          email,
-          error: error.message || "Network error",
-        })),
-      };
-    }
-    return {
-      success: [],
-      permanentFailures: validEmails.map((email) => ({
-        email,
-        error: error.message || "Unknown error",
-      })),
-      transientFailures: [],
-    };
-  }
+      <p>A new purchase order${escapeHtml(orgLine)} has been issued. The details are attached as a PDF.</p>`,
+    ),
+    label: "Purchase order",
+    options,
+    subject: `New Purchase Order Issued - #${purchaseOrderNumber}`,
+    text: `New Purchase Order #${purchaseOrderNumber}\n\nA new purchase order${orgLine} has been issued. The details are attached as a PDF.\n\n${signOffText(branding)}`,
+  });
 }
 
+// ===============================================
+// INTERNAL NOTIFICATIONS
+// ===============================================
+
 /**
- * Sends admin notification when invoice email delivery fails permanently
+ * Tells the organization's admins that invoice delivery failed permanently.
+ * Never throws: a notification failure must not break the worker.
  */
 export async function sendAdminInvoiceFailureNotification(
+  adminEmails: string[],
   invoiceNumber: number,
   clienteNombre: string,
   failedEmails: { email: string; error: string }[],
-  organizationId?: string,
+  branding: EmailBranding,
 ): Promise<void> {
-  if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
-    console.warn("Email service not configured. Admin notification not sent.");
+  if (adminEmails.length === 0) {
+    console.warn(
+      `[invoice-email] No admins to notify about failed delivery of invoice #${invoiceNumber}.`,
+    );
     return;
   }
 
-  const adminEmail = "adstrategicbusiness@gmail.com";
-  const fromEmail = process.env.RESEND_FROM_EMAIL;
-  const subject = `Invoice Email Delivery Failed - Invoice #${invoiceNumber}`;
-
-  // Build list of failed emails with errors
-  const failedEmailsList = failedEmails
+  const timestamp = new Date().toLocaleString("en-US", {
+    timeZone: BUSINESS_TZ,
+  });
+  const rows = failedEmails
     .map(
       (f) => `
     <tr>
-      <td style="padding: 8px; border-bottom: 1px solid #ddd;">${f.email}</td>
-      <td style="padding: 8px; border-bottom: 1px solid #ddd;">${f.error}</td>
-    </tr>
-  `,
+      <td style="padding: 8px; border-bottom: 1px solid #ddd;">${escapeHtml(f.email)}</td>
+      <td style="padding: 8px; border-bottom: 1px solid #ddd;">${escapeHtml(f.error)}</td>
+    </tr>`,
     )
     .join("");
 
-  const htmlContent = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-      <h2 style="color: #d32f2f;">Invoice Email Delivery Failed</h2>
-      <p>Dear Admin,</p>
-      <p>The system was unable to deliver invoice emails to the following recipients:</p>
-      
-      <div style="margin: 20px 0;">
-        <p><strong>Invoice Number:</strong> #${invoiceNumber}</p>
-        <p><strong>Client Name:</strong> ${clienteNombre}</p>
-        <p><strong>Timestamp:</strong> ${new Date().toLocaleString()}</p>
-      </div>
-
-      <h3 style="color: #333; margin-top: 30px;">Failed Email Addresses:</h3>
-      <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
-        <thead>
-          <tr style="background-color: #f5f5f5;">
-            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Email Address</th>
-            <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Error</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${failedEmailsList}
-        </tbody>
-      </table>
-
-      <p style="margin-top: 30px; color: #666; font-size: 14px;">
-        <strong>Action Required:</strong> Please verify the email addresses for this client and update them if necessary.
-      </p>
-
-      <p style="margin-top: 20px;">
-        Regards,<br>
-        Inventory System
-      </p>
-    </div>
-  `;
-
-  const textContent = `Invoice Email Delivery Failed
-
-Invoice Number: #${invoiceNumber}
-Client Name: ${clienteNombre}
-Timestamp: ${new Date().toLocaleString()}
-
-Failed Email Addresses:
-${failedEmails.map((f) => `  - ${f.email}: ${f.error}`).join("\n")}
-
-Action Required: Please verify the email addresses for this client and update them if necessary.
-
-Regards,
-Inventory System`;
-
   try {
-    await resend.emails.send({
-      from: fromEmail,
-      to: adminEmail,
-      subject: subject,
-      html: htmlContent,
-      text: textContent,
+    const result = await sendBrandedBatch({
+      attachments: [],
+      // Internal message: no hidden copies.
+      branding,
+      emails: adminEmails,
+      html: brandedLayout(
+        branding,
+        `<h2 style="color: #d32f2f;">Invoice Email Delivery Failed</h2>
+        <p>The system was unable to deliver invoice emails to the following recipients:</p>
+        <div style="margin: 20px 0;">
+          <p><strong>Invoice Number:</strong> #${invoiceNumber}</p>
+          <p><strong>Client Name:</strong> ${escapeHtml(clienteNombre)}</p>
+          <p><strong>Timestamp:</strong> ${timestamp}</p>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+          <thead>
+            <tr style="background-color: #f5f5f5;">
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Email Address</th>
+              <th style="padding: 12px; text-align: left; border-bottom: 2px solid #ddd;">Error</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p style="color: #666; font-size: 14px;"><strong>Action Required:</strong> Please verify the email addresses for this client and update them if necessary.</p>`,
+      ),
+      label: "Admin invoice failure",
+      options: { skipInternalCopy: true },
+      subject: `Invoice Email Delivery Failed - Invoice #${invoiceNumber}`,
+      text: `Invoice Email Delivery Failed\n\nInvoice Number: #${invoiceNumber}\nClient Name: ${clienteNombre}\nTimestamp: ${timestamp}\n\nFailed Email Addresses:\n${failedEmails.map((f) => `  - ${f.email}: ${f.error}`).join("\n")}\n\nAction Required: Please verify the email addresses for this client and update them if necessary.\n\n${signOffText(branding)}`,
     });
+    const failed = [...result.permanentFailures, ...result.transientFailures];
+    if (failed.length > 0) {
+      console.error(
+        `Failed to send admin notification for invoice #${invoiceNumber}:`,
+        failed,
+      );
+    }
   } catch (error: any) {
-    // Log error but don't throw - we don't want notification failures to break the worker
     console.error(
       `Failed to send admin notification for invoice #${invoiceNumber}:`,
       error,

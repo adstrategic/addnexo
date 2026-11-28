@@ -49,7 +49,10 @@ export function buildInvoiceHtml(payload: InvoicePdfPayload): string {
         font-size: 14px;
         color: #111;
       }
-      body::before {
+      ${
+        payload.company.showWatermark === false
+          ? ""
+          : `body::before {
         content: "";
         position: fixed;
         inset: 0;
@@ -61,6 +64,7 @@ export function buildInvoiceHtml(payload: InvoicePdfPayload): string {
         opacity: 0.12;
         z-index: 0;
         pointer-events: none;
+      }`
       }
       .invoice-content {
         position: relative;

@@ -1,7 +1,7 @@
 import type { DispatchOrderPdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
-import { getLogoDataUrl } from "../../../pdf/logo.js";
+import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestDispatchOrderPdf } from "../../../pdf/pdf-service.client.js";
 import { getDispatchOrderBySecuencia } from "../dispatch-order.service.js";
 
@@ -39,7 +39,7 @@ export async function buildDispatchOrderPdfPayload(
   return {
     cityInfo,
     company: {
-      logoDataUrl: getLogoDataUrl(),
+      logoDataUrl: (await getOrgBranding(organizationId)).logoOrInitialsDataUrl,
     },
     dispatchOrderNumber: String(dispatchOrder.DOGNro),
     issueDate,

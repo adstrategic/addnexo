@@ -1311,6 +1311,34 @@ model DispatchOrderU {
 }
 
 // ============================================
+// MÓDULO: CONFIGURACIÓN DE ORGANIZACIÓN
+// ============================================
+
+/// Per-organization branding and email settings (1:1 with Organization, created lazily).
+model OrganizationSettings {
+  OSId             Int    @id @default(autoincrement())
+  OSOrganizationId String
+
+  /// S3 key of the uploaded logo (PNG/JPEG). Null = use the business initials.
+  OSLogoFileKey   String?   @db.VarChar(500)
+  OSLogoMimeType  String?   @db.VarChar(50)
+  /// Bumped on every logo change; used as the branding cache key.
+  OSLogoUpdatedAt DateTime?
+
+  /// Up to 5 addresses that get a hidden copy (BCC) of document emails.
+  OSInternalCopyEmails String[] @default([])
+
+  creadoOModificado DateTime @default(now()) @updatedAt
+  usuario           String   @db.VarChar(50)
+
+  organization Organization @relation(fields: [OSOrganizationId], references: [id], onDelete: Cascade)
+
+  @@unique([OSOrganizationId])
+  @@map("organization_settings")
+  @@schema("business")
+}
+
+// ============================================
 // MÓDULO: RESERVAS DE INVENTARIO
 // ============================================
 

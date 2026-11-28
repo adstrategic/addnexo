@@ -93,6 +93,7 @@ export const ModelName = {
   OutboxEvent: 'OutboxEvent',
   DispatchOrderG: 'DispatchOrderG',
   DispatchOrderU: 'DispatchOrderU',
+  OrganizationSettings: 'OrganizationSettings',
   ReservationConfig: 'ReservationConfig',
   InventoryReservation: 'InventoryReservation',
   Facturag: 'Facturag',
@@ -935,6 +936,20 @@ export const DispatchOrderUScalarFieldEnum = {
 } as const
 
 export type DispatchOrderUScalarFieldEnum = (typeof DispatchOrderUScalarFieldEnum)[keyof typeof DispatchOrderUScalarFieldEnum]
+
+
+export const OrganizationSettingsScalarFieldEnum = {
+  OSId: 'OSId',
+  OSOrganizationId: 'OSOrganizationId',
+  OSLogoFileKey: 'OSLogoFileKey',
+  OSLogoMimeType: 'OSLogoMimeType',
+  OSLogoUpdatedAt: 'OSLogoUpdatedAt',
+  OSInternalCopyEmails: 'OSInternalCopyEmails',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type OrganizationSettingsScalarFieldEnum = (typeof OrganizationSettingsScalarFieldEnum)[keyof typeof OrganizationSettingsScalarFieldEnum]
 
 
 export const ReservationConfigScalarFieldEnum = {

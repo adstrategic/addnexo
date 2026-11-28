@@ -246,6 +246,7 @@ export type OrganizationWhereInput = {
   documents?: Prisma.DocumentListRelationFilter
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
   reservationConfig?: Prisma.XOR<Prisma.ReservationConfigNullableScalarRelationFilter, Prisma.ReservationConfigWhereInput> | null
+  organizationSettings?: Prisma.XOR<Prisma.OrganizationSettingsNullableScalarRelationFilter, Prisma.OrganizationSettingsWhereInput> | null
   movCXC?: Prisma.MovCXCListRelationFilter
   outboxEvents?: Prisma.OutboxEventListRelationFilter
   walletPayments?: Prisma.WalletPaymentListRelationFilter
@@ -322,6 +323,7 @@ export type OrganizationOrderByWithRelationInput = {
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   inventoryReservations?: Prisma.InventoryReservationOrderByRelationAggregateInput
   reservationConfig?: Prisma.ReservationConfigOrderByWithRelationInput
+  organizationSettings?: Prisma.OrganizationSettingsOrderByWithRelationInput
   movCXC?: Prisma.MovCXCOrderByRelationAggregateInput
   outboxEvents?: Prisma.OutboxEventOrderByRelationAggregateInput
   walletPayments?: Prisma.WalletPaymentOrderByRelationAggregateInput
@@ -401,6 +403,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   documents?: Prisma.DocumentListRelationFilter
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
   reservationConfig?: Prisma.XOR<Prisma.ReservationConfigNullableScalarRelationFilter, Prisma.ReservationConfigWhereInput> | null
+  organizationSettings?: Prisma.XOR<Prisma.OrganizationSettingsNullableScalarRelationFilter, Prisma.OrganizationSettingsWhereInput> | null
   movCXC?: Prisma.MovCXCListRelationFilter
   outboxEvents?: Prisma.OutboxEventListRelationFilter
   walletPayments?: Prisma.WalletPaymentListRelationFilter
@@ -505,6 +508,7 @@ export type OrganizationCreateInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -581,6 +585,7 @@ export type OrganizationUncheckedCreateInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -657,6 +662,7 @@ export type OrganizationUpdateInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -733,6 +739,7 @@ export type OrganizationUncheckedUpdateInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1364,6 +1371,20 @@ export type OrganizationUpdateOneRequiredWithoutDispatchOrderUsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutDispatchOrderUsInput, Prisma.OrganizationUpdateWithoutDispatchOrderUsInput>, Prisma.OrganizationUncheckedUpdateWithoutDispatchOrderUsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutOrganizationSettingsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedCreateWithoutOrganizationSettingsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutOrganizationSettingsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutOrganizationSettingsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedCreateWithoutOrganizationSettingsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutOrganizationSettingsInput
+  upsert?: Prisma.OrganizationUpsertWithoutOrganizationSettingsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutOrganizationSettingsInput, Prisma.OrganizationUpdateWithoutOrganizationSettingsInput>, Prisma.OrganizationUncheckedUpdateWithoutOrganizationSettingsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutReservationConfigInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutReservationConfigInput, Prisma.OrganizationUncheckedCreateWithoutReservationConfigInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutReservationConfigInput
@@ -1804,6 +1825,7 @@ export type OrganizationCreateWithoutMembersInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -1879,6 +1901,7 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1970,6 +1993,7 @@ export type OrganizationUpdateWithoutMembersInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -2045,6 +2069,7 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2120,6 +2145,7 @@ export type OrganizationCreateWithoutInvitationsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -2195,6 +2221,7 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2286,6 +2313,7 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -2361,6 +2389,7 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2436,6 +2465,7 @@ export type OrganizationCreateWithoutPaisInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -2511,6 +2541,7 @@ export type OrganizationUncheckedCreateWithoutPaisInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2602,6 +2633,7 @@ export type OrganizationUpdateWithoutPaisInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -2677,6 +2709,7 @@ export type OrganizationUncheckedUpdateWithoutPaisInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2752,6 +2785,7 @@ export type OrganizationCreateWithoutEstadoInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -2827,6 +2861,7 @@ export type OrganizationUncheckedCreateWithoutEstadoInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2918,6 +2953,7 @@ export type OrganizationUpdateWithoutEstadoInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -2993,6 +3029,7 @@ export type OrganizationUncheckedUpdateWithoutEstadoInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3068,6 +3105,7 @@ export type OrganizationCreateWithoutCiudadInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -3143,6 +3181,7 @@ export type OrganizationUncheckedCreateWithoutCiudadInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3234,6 +3273,7 @@ export type OrganizationUpdateWithoutCiudadInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -3309,6 +3349,7 @@ export type OrganizationUncheckedUpdateWithoutCiudadInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3384,6 +3425,7 @@ export type OrganizationCreateWithoutOrganizationCiudadInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -3459,6 +3501,7 @@ export type OrganizationUncheckedCreateWithoutOrganizationCiudadInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3550,6 +3593,7 @@ export type OrganizationUpdateWithoutOrganizationCiudadInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -3625,6 +3669,7 @@ export type OrganizationUncheckedUpdateWithoutOrganizationCiudadInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3700,6 +3745,7 @@ export type OrganizationCreateWithoutAcumuladoPaisInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -3775,6 +3821,7 @@ export type OrganizationUncheckedCreateWithoutAcumuladoPaisInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3866,6 +3913,7 @@ export type OrganizationUpdateWithoutAcumuladoPaisInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -3941,6 +3989,7 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoPaisInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4016,6 +4065,7 @@ export type OrganizationCreateWithoutAcumuladoEstadoInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -4091,6 +4141,7 @@ export type OrganizationUncheckedCreateWithoutAcumuladoEstadoInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4182,6 +4233,7 @@ export type OrganizationUpdateWithoutAcumuladoEstadoInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -4257,6 +4309,7 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoEstadoInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4332,6 +4385,7 @@ export type OrganizationCreateWithoutAcumuladoCiudadInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -4407,6 +4461,7 @@ export type OrganizationUncheckedCreateWithoutAcumuladoCiudadInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4498,6 +4553,7 @@ export type OrganizationUpdateWithoutAcumuladoCiudadInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -4573,6 +4629,7 @@ export type OrganizationUncheckedUpdateWithoutAcumuladoCiudadInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4648,6 +4705,7 @@ export type OrganizationCreateWithoutUnidadMedidaInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -4723,6 +4781,7 @@ export type OrganizationUncheckedCreateWithoutUnidadMedidaInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4814,6 +4873,7 @@ export type OrganizationUpdateWithoutUnidadMedidaInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -4889,6 +4949,7 @@ export type OrganizationUncheckedUpdateWithoutUnidadMedidaInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4964,6 +5025,7 @@ export type OrganizationCreateWithoutClaseAlmacenInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -5039,6 +5101,7 @@ export type OrganizationUncheckedCreateWithoutClaseAlmacenInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5130,6 +5193,7 @@ export type OrganizationUpdateWithoutClaseAlmacenInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -5205,6 +5269,7 @@ export type OrganizationUncheckedUpdateWithoutClaseAlmacenInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5280,6 +5345,7 @@ export type OrganizationCreateWithoutAlmacenInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -5355,6 +5421,7 @@ export type OrganizationUncheckedCreateWithoutAlmacenInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5446,6 +5513,7 @@ export type OrganizationUpdateWithoutAlmacenInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -5521,6 +5589,7 @@ export type OrganizationUncheckedUpdateWithoutAlmacenInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5596,6 +5665,7 @@ export type OrganizationCreateWithoutPdsucuInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -5671,6 +5741,7 @@ export type OrganizationUncheckedCreateWithoutPdsucuInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5762,6 +5833,7 @@ export type OrganizationUpdateWithoutPdsucuInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -5837,6 +5909,7 @@ export type OrganizationUncheckedUpdateWithoutPdsucuInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5912,6 +5985,7 @@ export type OrganizationCreateWithoutInvcaruniInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -5987,6 +6061,7 @@ export type OrganizationUncheckedCreateWithoutInvcaruniInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6078,6 +6153,7 @@ export type OrganizationUpdateWithoutInvcaruniInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -6153,6 +6229,7 @@ export type OrganizationUncheckedUpdateWithoutInvcaruniInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6228,6 +6305,7 @@ export type OrganizationCreateWithoutInvgruposInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -6303,6 +6381,7 @@ export type OrganizationUncheckedCreateWithoutInvgruposInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6394,6 +6473,7 @@ export type OrganizationUpdateWithoutInvgruposInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -6469,6 +6549,7 @@ export type OrganizationUncheckedUpdateWithoutInvgruposInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6544,6 +6625,7 @@ export type OrganizationCreateWithoutKardexInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -6619,6 +6701,7 @@ export type OrganizationUncheckedCreateWithoutKardexInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -6710,6 +6793,7 @@ export type OrganizationUpdateWithoutKardexInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -6785,6 +6869,7 @@ export type OrganizationUncheckedUpdateWithoutKardexInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6860,6 +6945,7 @@ export type OrganizationCreateWithoutKardexLoteInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -6935,6 +7021,7 @@ export type OrganizationUncheckedCreateWithoutKardexLoteInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7026,6 +7113,7 @@ export type OrganizationUpdateWithoutKardexLoteInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -7101,6 +7189,7 @@ export type OrganizationUncheckedUpdateWithoutKardexLoteInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7176,6 +7265,7 @@ export type OrganizationCreateWithoutKardexDetInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -7251,6 +7341,7 @@ export type OrganizationUncheckedCreateWithoutKardexDetInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7342,6 +7433,7 @@ export type OrganizationUpdateWithoutKardexDetInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -7417,6 +7509,7 @@ export type OrganizationUncheckedUpdateWithoutKardexDetInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7492,6 +7585,7 @@ export type OrganizationCreateWithoutMovkarInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -7567,6 +7661,7 @@ export type OrganizationUncheckedCreateWithoutMovkarInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7658,6 +7753,7 @@ export type OrganizationUpdateWithoutMovkarInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -7733,6 +7829,7 @@ export type OrganizationUncheckedUpdateWithoutMovkarInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -7808,6 +7905,7 @@ export type OrganizationCreateWithoutTmovkarInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -7883,6 +7981,7 @@ export type OrganizationUncheckedCreateWithoutTmovkarInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -7974,6 +8073,7 @@ export type OrganizationUpdateWithoutTmovkarInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -8049,6 +8149,7 @@ export type OrganizationUncheckedUpdateWithoutTmovkarInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -8124,6 +8225,7 @@ export type OrganizationCreateWithoutRotadoInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -8199,6 +8301,7 @@ export type OrganizationUncheckedCreateWithoutRotadoInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -8290,6 +8393,7 @@ export type OrganizationUpdateWithoutRotadoInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -8365,6 +8469,7 @@ export type OrganizationUncheckedUpdateWithoutRotadoInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -8440,6 +8545,7 @@ export type OrganizationCreateWithoutKarrevInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -8515,6 +8621,7 @@ export type OrganizationUncheckedCreateWithoutKarrevInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -8606,6 +8713,7 @@ export type OrganizationUpdateWithoutKarrevInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -8681,6 +8789,7 @@ export type OrganizationUncheckedUpdateWithoutKarrevInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -8756,6 +8865,7 @@ export type OrganizationCreateWithoutMprovedAcumInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -8831,6 +8941,7 @@ export type OrganizationUncheckedCreateWithoutMprovedAcumInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -8922,6 +9033,7 @@ export type OrganizationUpdateWithoutMprovedAcumInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -8997,6 +9109,7 @@ export type OrganizationUncheckedUpdateWithoutMprovedAcumInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -9072,6 +9185,7 @@ export type OrganizationCreateWithoutMprovedInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -9147,6 +9261,7 @@ export type OrganizationUncheckedCreateWithoutMprovedInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -9238,6 +9353,7 @@ export type OrganizationUpdateWithoutMprovedInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -9313,6 +9429,7 @@ export type OrganizationUncheckedUpdateWithoutMprovedInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -9388,6 +9505,7 @@ export type OrganizationCreateWithoutProvedInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -9463,6 +9581,7 @@ export type OrganizationUncheckedCreateWithoutProvedInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -9554,6 +9673,7 @@ export type OrganizationUpdateWithoutProvedInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -9629,6 +9749,7 @@ export type OrganizationUncheckedUpdateWithoutProvedInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -9704,6 +9825,7 @@ export type OrganizationCreateWithoutPaproveeInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -9779,6 +9901,7 @@ export type OrganizationUncheckedCreateWithoutPaproveeInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -9870,6 +9993,7 @@ export type OrganizationUpdateWithoutPaproveeInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -9945,6 +10069,7 @@ export type OrganizationUncheckedUpdateWithoutPaproveeInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -10020,6 +10145,7 @@ export type OrganizationCreateWithoutPclteuInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -10095,6 +10221,7 @@ export type OrganizationUncheckedCreateWithoutPclteuInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -10186,6 +10313,7 @@ export type OrganizationUpdateWithoutPclteuInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -10261,6 +10389,7 @@ export type OrganizationUncheckedUpdateWithoutPclteuInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -10336,6 +10465,7 @@ export type OrganizationCreateWithoutPcltegInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -10411,6 +10541,7 @@ export type OrganizationUncheckedCreateWithoutPcltegInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -10502,6 +10633,7 @@ export type OrganizationUpdateWithoutPcltegInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -10577,6 +10709,7 @@ export type OrganizationUncheckedUpdateWithoutPcltegInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -10652,6 +10785,7 @@ export type OrganizationCreateWithoutVendedorInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -10727,6 +10861,7 @@ export type OrganizationUncheckedCreateWithoutVendedorInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -10818,6 +10953,7 @@ export type OrganizationUpdateWithoutVendedorInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -10893,6 +11029,7 @@ export type OrganizationUncheckedUpdateWithoutVendedorInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -10968,6 +11105,7 @@ export type OrganizationCreateWithoutCltemaeInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -11043,6 +11181,7 @@ export type OrganizationUncheckedCreateWithoutCltemaeInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -11134,6 +11273,7 @@ export type OrganizationUpdateWithoutCltemaeInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -11209,6 +11349,7 @@ export type OrganizationUncheckedUpdateWithoutCltemaeInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -11285,6 +11426,7 @@ export type OrganizationCreateWithoutRegistroInvitacionesInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -11360,6 +11502,7 @@ export type OrganizationUncheckedCreateWithoutRegistroInvitacionesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -11451,6 +11594,7 @@ export type OrganizationUpdateWithoutRegistroInvitacionesInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -11526,6 +11670,7 @@ export type OrganizationUncheckedUpdateWithoutRegistroInvitacionesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -11601,6 +11746,7 @@ export type OrganizationCreateWithoutBusinessEmailSendLogsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -11676,6 +11822,7 @@ export type OrganizationUncheckedCreateWithoutBusinessEmailSendLogsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -11767,6 +11914,7 @@ export type OrganizationUpdateWithoutBusinessEmailSendLogsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -11842,6 +11990,7 @@ export type OrganizationUncheckedUpdateWithoutBusinessEmailSendLogsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -11916,6 +12065,7 @@ export type OrganizationCreateWithoutKardexFacturacionInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -11991,6 +12141,7 @@ export type OrganizationUncheckedCreateWithoutKardexFacturacionInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -12082,6 +12233,7 @@ export type OrganizationUpdateWithoutKardexFacturacionInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -12157,6 +12309,7 @@ export type OrganizationUncheckedUpdateWithoutKardexFacturacionInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -12232,6 +12385,7 @@ export type OrganizationCreateWithoutDocumentsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -12307,6 +12461,7 @@ export type OrganizationUncheckedCreateWithoutDocumentsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -12398,6 +12553,7 @@ export type OrganizationUpdateWithoutDocumentsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -12473,6 +12629,7 @@ export type OrganizationUncheckedUpdateWithoutDocumentsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -12549,6 +12706,7 @@ export type OrganizationCreateWithoutOutboxEventsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
@@ -12624,6 +12782,7 @@ export type OrganizationUncheckedCreateWithoutOutboxEventsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -12715,6 +12874,7 @@ export type OrganizationUpdateWithoutOutboxEventsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
@@ -12790,6 +12950,7 @@ export type OrganizationUncheckedUpdateWithoutOutboxEventsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -12864,6 +13025,7 @@ export type OrganizationCreateWithoutDispatchOrderGsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -12939,6 +13101,7 @@ export type OrganizationUncheckedCreateWithoutDispatchOrderGsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -13030,6 +13193,7 @@ export type OrganizationUpdateWithoutDispatchOrderGsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -13105,6 +13269,7 @@ export type OrganizationUncheckedUpdateWithoutDispatchOrderGsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -13180,6 +13345,7 @@ export type OrganizationCreateWithoutDispatchOrderUsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -13255,6 +13421,7 @@ export type OrganizationUncheckedCreateWithoutDispatchOrderUsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -13346,6 +13513,7 @@ export type OrganizationUpdateWithoutDispatchOrderUsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -13418,6 +13586,327 @@ export type OrganizationUncheckedUpdateWithoutDispatchOrderUsInput = {
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
   dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUncheckedUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUncheckedUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutOrganizationSettingsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutOrganizationSettingsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  createdAt: Date | string
+  metadata?: string | null
+  statementScheduledRemindersEnabled?: boolean
+  statementClientScope?: $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  invcaruni?: Prisma.InvcaruniUncheckedCreateNestedManyWithoutOrganizationInput
+  invgrupos?: Prisma.InvgruposUncheckedCreateNestedManyWithoutOrganizationInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutOrganizationInput
+  mproved?: Prisma.MprovedUncheckedCreateNestedManyWithoutOrganizationInput
+  cltemae?: Prisma.CltemaeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteg?: Prisma.PcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  facturag?: Prisma.FacturagUncheckedCreateNestedManyWithoutOrganizationInput
+  karrev?: Prisma.KarrevUncheckedCreateNestedManyWithoutOrganizationInput
+  tmovkar?: Prisma.TmovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  vendedor?: Prisma.VendedorUncheckedCreateNestedManyWithoutOrganizationInput
+  estado?: Prisma.EstadoUncheckedCreateNestedManyWithoutOrganizationInput
+  ciudad?: Prisma.CiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  pais?: Prisma.PaisUncheckedCreateNestedManyWithoutOrganizationInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedCreateNestedManyWithoutOrganizationInput
+  rotado?: Prisma.RotadoUncheckedCreateNestedManyWithoutOrganizationInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedCreateNestedManyWithoutOrganizationInput
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutOrganizationInput
+  paprovee?: Prisma.PaproveeUncheckedCreateNestedManyWithoutOrganizationInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedCreateNestedManyWithoutOrganizationInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteg?: Prisma.RcltegUncheckedCreateNestedManyWithoutOrganizationInput
+  rclteu?: Prisma.RclteuUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedCreateNestedManyWithoutOrganizationInput
+  almacen?: Prisma.AlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutOrganizationInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedCreateNestedManyWithoutOrganizationInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutOrganizationInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
+  outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPayments?: Prisma.TransferPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPayments?: Prisma.CheckPaymentUncheckedCreateNestedManyWithoutOrganizationInput
+  banks?: Prisma.BankUncheckedCreateNestedManyWithoutOrganizationInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUncheckedCreateNestedManyWithoutOrganizationInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUncheckedCreateNestedManyWithoutOrganizationInput
+  catalogoGastos?: Prisma.CatalogoGastosUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUncheckedCreateNestedManyWithoutOrganizationInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListGs?: Prisma.PackageListGUncheckedCreateNestedManyWithoutOrganizationInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutOrganizationInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUncheckedCreateNestedManyWithoutOrganizationInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutOrganizationInput
+  movCXP?: Prisma.MovCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosCierres?: Prisma.PeriodoCierreUncheckedCreateNestedManyWithoutOrganizationInput
+  periodosActivos?: Prisma.PeriodoActivoUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutOrganizationSettingsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedCreateWithoutOrganizationSettingsInput>
+}
+
+export type OrganizationUpsertWithoutOrganizationSettingsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedUpdateWithoutOrganizationSettingsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedCreateWithoutOrganizationSettingsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutOrganizationSettingsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutOrganizationSettingsInput, Prisma.OrganizationUncheckedUpdateWithoutOrganizationSettingsInput>
+}
+
+export type OrganizationUpdateWithoutOrganizationSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
+  outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
+  walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
+  creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
+  transferPayments?: Prisma.TransferPaymentUpdateManyWithoutOrganizationNestedInput
+  checkPayments?: Prisma.CheckPaymentUpdateManyWithoutOrganizationNestedInput
+  banks?: Prisma.BankUpdateManyWithoutOrganizationNestedInput
+  registroInvitaciones?: Prisma.RegistroInvitacionUpdateManyWithoutOrganizationNestedInput
+  businessEmailSendLogs?: Prisma.BusinessEmailSendLogUpdateManyWithoutOrganizationNestedInput
+  catalogoGastos?: Prisma.CatalogoGastosUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderGs?: Prisma.PurchaseOrderGUpdateManyWithoutOrganizationNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutOrganizationNestedInput
+  packageListGs?: Prisma.PackageListGUpdateManyWithoutOrganizationNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceGs?: Prisma.PayableInvoiceGUpdateManyWithoutOrganizationNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutOrganizationNestedInput
+  payableInvoicePurchaseOrders?: Prisma.PayableInvoicePurchaseOrderUpdateManyWithoutOrganizationNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutOrganizationNestedInput
+  movCXP?: Prisma.MovCXPUpdateManyWithoutOrganizationNestedInput
+  walletPaymentsCXP?: Prisma.WalletPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  creditCardPaymentsCXP?: Prisma.CreditCardPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  transferPaymentsCXP?: Prisma.TransferPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  checkPaymentsCXP?: Prisma.CheckPaymentCXPUpdateManyWithoutOrganizationNestedInput
+  periodosCierres?: Prisma.PeriodoCierreUpdateManyWithoutOrganizationNestedInput
+  periodosActivos?: Prisma.PeriodoActivoUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutOrganizationSettingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statementScheduledRemindersEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  statementClientScope?: Prisma.EnumStatementClientScopeFieldUpdateOperationsInput | $Enums.StatementClientScope
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  invcaruni?: Prisma.InvcaruniUncheckedUpdateManyWithoutOrganizationNestedInput
+  invgrupos?: Prisma.InvgruposUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutOrganizationNestedInput
+  mproved?: Prisma.MprovedUncheckedUpdateManyWithoutOrganizationNestedInput
+  cltemae?: Prisma.CltemaeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteg?: Prisma.PcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturag?: Prisma.FacturagUncheckedUpdateManyWithoutOrganizationNestedInput
+  karrev?: Prisma.KarrevUncheckedUpdateManyWithoutOrganizationNestedInput
+  tmovkar?: Prisma.TmovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoPais?: Prisma.AcumuladoPaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoEstado?: Prisma.AcumuladoEstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  acumuladoCiudad?: Prisma.AcumuladoCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  vendedor?: Prisma.VendedorUncheckedUpdateManyWithoutOrganizationNestedInput
+  estado?: Prisma.EstadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  ciudad?: Prisma.CiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  pais?: Prisma.PaisUncheckedUpdateManyWithoutOrganizationNestedInput
+  unidadMedida?: Prisma.UnidadMedidaUncheckedUpdateManyWithoutOrganizationNestedInput
+  rotado?: Prisma.RotadoUncheckedUpdateManyWithoutOrganizationNestedInput
+  mprovedAcum?: Prisma.MprovedAcumUncheckedUpdateManyWithoutOrganizationNestedInput
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutOrganizationNestedInput
+  paprovee?: Prisma.PaproveeUncheckedUpdateManyWithoutOrganizationNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  kardexFacturacion?: Prisma.KardexFacturacionUncheckedUpdateManyWithoutOrganizationNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteg?: Prisma.RcltegUncheckedUpdateManyWithoutOrganizationNestedInput
+  rclteu?: Prisma.RclteuUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationCiudad?: Prisma.OrganizationCiudadUncheckedUpdateManyWithoutOrganizationNestedInput
+  almacen?: Prisma.AlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutOrganizationNestedInput
+  claseAlmacen?: Prisma.ClaseAlmacenUncheckedUpdateManyWithoutOrganizationNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutOrganizationNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderGs?: Prisma.DispatchOrderGUncheckedUpdateManyWithoutOrganizationNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
@@ -13496,6 +13985,7 @@ export type OrganizationCreateWithoutReservationConfigInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -13571,6 +14061,7 @@ export type OrganizationUncheckedCreateWithoutReservationConfigInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -13662,6 +14153,7 @@ export type OrganizationUpdateWithoutReservationConfigInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -13737,6 +14229,7 @@ export type OrganizationUncheckedUpdateWithoutReservationConfigInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -13812,6 +14305,7 @@ export type OrganizationCreateWithoutInventoryReservationsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutOrganizationInput
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -13887,6 +14381,7 @@ export type OrganizationUncheckedCreateWithoutInventoryReservationsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOrganizationInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -13978,6 +14473,7 @@ export type OrganizationUpdateWithoutInventoryReservationsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutOrganizationNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -14053,6 +14549,7 @@ export type OrganizationUncheckedUpdateWithoutInventoryReservationsInput = {
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOrganizationNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -14128,6 +14625,7 @@ export type OrganizationCreateWithoutFacturagInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -14203,6 +14701,7 @@ export type OrganizationUncheckedCreateWithoutFacturagInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -14294,6 +14793,7 @@ export type OrganizationUpdateWithoutFacturagInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -14369,6 +14869,7 @@ export type OrganizationUncheckedUpdateWithoutFacturagInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -14445,6 +14946,7 @@ export type OrganizationCreateWithoutMovCXCInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
@@ -14520,6 +15022,7 @@ export type OrganizationUncheckedCreateWithoutMovCXCInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -14611,6 +15114,7 @@ export type OrganizationUpdateWithoutMovCXCInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
@@ -14686,6 +15190,7 @@ export type OrganizationUncheckedUpdateWithoutMovCXCInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -14761,6 +15266,7 @@ export type OrganizationCreateWithoutBanksInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -14836,6 +15342,7 @@ export type OrganizationUncheckedCreateWithoutBanksInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -14927,6 +15434,7 @@ export type OrganizationUpdateWithoutBanksInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -15002,6 +15510,7 @@ export type OrganizationUncheckedUpdateWithoutBanksInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -15077,6 +15586,7 @@ export type OrganizationCreateWithoutWalletPaymentsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentCreateNestedManyWithoutOrganizationInput
@@ -15152,6 +15662,7 @@ export type OrganizationUncheckedCreateWithoutWalletPaymentsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -15243,6 +15754,7 @@ export type OrganizationUpdateWithoutWalletPaymentsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUpdateManyWithoutOrganizationNestedInput
@@ -15318,6 +15830,7 @@ export type OrganizationUncheckedUpdateWithoutWalletPaymentsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   creditCardPayments?: Prisma.CreditCardPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -15393,6 +15906,7 @@ export type OrganizationCreateWithoutCreditCardPaymentsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -15468,6 +15982,7 @@ export type OrganizationUncheckedCreateWithoutCreditCardPaymentsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -15559,6 +16074,7 @@ export type OrganizationUpdateWithoutCreditCardPaymentsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -15634,6 +16150,7 @@ export type OrganizationUncheckedUpdateWithoutCreditCardPaymentsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -15709,6 +16226,7 @@ export type OrganizationCreateWithoutTransferPaymentsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -15784,6 +16302,7 @@ export type OrganizationUncheckedCreateWithoutTransferPaymentsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -15875,6 +16394,7 @@ export type OrganizationUpdateWithoutTransferPaymentsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -15950,6 +16470,7 @@ export type OrganizationUncheckedUpdateWithoutTransferPaymentsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -16025,6 +16546,7 @@ export type OrganizationCreateWithoutCheckPaymentsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -16100,6 +16622,7 @@ export type OrganizationUncheckedCreateWithoutCheckPaymentsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -16191,6 +16714,7 @@ export type OrganizationUpdateWithoutCheckPaymentsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -16266,6 +16790,7 @@ export type OrganizationUncheckedUpdateWithoutCheckPaymentsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -16340,6 +16865,7 @@ export type OrganizationCreateWithoutFacturauInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -16415,6 +16941,7 @@ export type OrganizationUncheckedCreateWithoutFacturauInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -16506,6 +17033,7 @@ export type OrganizationUpdateWithoutFacturauInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -16581,6 +17109,7 @@ export type OrganizationUncheckedUpdateWithoutFacturauInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -16656,6 +17185,7 @@ export type OrganizationCreateWithoutRcltegInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -16731,6 +17261,7 @@ export type OrganizationUncheckedCreateWithoutRcltegInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -16822,6 +17353,7 @@ export type OrganizationUpdateWithoutRcltegInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -16897,6 +17429,7 @@ export type OrganizationUncheckedUpdateWithoutRcltegInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -16972,6 +17505,7 @@ export type OrganizationCreateWithoutRclteuInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -17047,6 +17581,7 @@ export type OrganizationUncheckedCreateWithoutRclteuInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -17138,6 +17673,7 @@ export type OrganizationUpdateWithoutRclteuInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -17213,6 +17749,7 @@ export type OrganizationUncheckedUpdateWithoutRclteuInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -17289,6 +17826,7 @@ export type OrganizationCreateWithoutPeriodosCierresInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -17364,6 +17902,7 @@ export type OrganizationUncheckedCreateWithoutPeriodosCierresInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -17455,6 +17994,7 @@ export type OrganizationUpdateWithoutPeriodosCierresInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -17530,6 +18070,7 @@ export type OrganizationUncheckedUpdateWithoutPeriodosCierresInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -17605,6 +18146,7 @@ export type OrganizationCreateWithoutPeriodosActivosInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -17680,6 +18222,7 @@ export type OrganizationUncheckedCreateWithoutPeriodosActivosInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -17771,6 +18314,7 @@ export type OrganizationUpdateWithoutPeriodosActivosInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -17846,6 +18390,7 @@ export type OrganizationUncheckedUpdateWithoutPeriodosActivosInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -17921,6 +18466,7 @@ export type OrganizationCreateWithoutCatalogoGastosInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -17996,6 +18542,7 @@ export type OrganizationUncheckedCreateWithoutCatalogoGastosInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -18087,6 +18634,7 @@ export type OrganizationUpdateWithoutCatalogoGastosInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -18162,6 +18710,7 @@ export type OrganizationUncheckedUpdateWithoutCatalogoGastosInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -18237,6 +18786,7 @@ export type OrganizationCreateWithoutPurchaseOrderGsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -18312,6 +18862,7 @@ export type OrganizationUncheckedCreateWithoutPurchaseOrderGsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -18403,6 +18954,7 @@ export type OrganizationUpdateWithoutPurchaseOrderGsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -18478,6 +19030,7 @@ export type OrganizationUncheckedUpdateWithoutPurchaseOrderGsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -18553,6 +19106,7 @@ export type OrganizationCreateWithoutPurchaseOrderUsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -18628,6 +19182,7 @@ export type OrganizationUncheckedCreateWithoutPurchaseOrderUsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -18719,6 +19274,7 @@ export type OrganizationUpdateWithoutPurchaseOrderUsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -18794,6 +19350,7 @@ export type OrganizationUncheckedUpdateWithoutPurchaseOrderUsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -18869,6 +19426,7 @@ export type OrganizationCreateWithoutPackageListGsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -18944,6 +19502,7 @@ export type OrganizationUncheckedCreateWithoutPackageListGsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -19035,6 +19594,7 @@ export type OrganizationUpdateWithoutPackageListGsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -19110,6 +19670,7 @@ export type OrganizationUncheckedUpdateWithoutPackageListGsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -19185,6 +19746,7 @@ export type OrganizationCreateWithoutPackageListUsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -19260,6 +19822,7 @@ export type OrganizationUncheckedCreateWithoutPackageListUsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -19351,6 +19914,7 @@ export type OrganizationUpdateWithoutPackageListUsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -19426,6 +19990,7 @@ export type OrganizationUncheckedUpdateWithoutPackageListUsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -19501,6 +20066,7 @@ export type OrganizationCreateWithoutPayableInvoiceGsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -19576,6 +20142,7 @@ export type OrganizationUncheckedCreateWithoutPayableInvoiceGsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -19667,6 +20234,7 @@ export type OrganizationUpdateWithoutPayableInvoiceGsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -19742,6 +20310,7 @@ export type OrganizationUncheckedUpdateWithoutPayableInvoiceGsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -19817,6 +20386,7 @@ export type OrganizationCreateWithoutPayableInvoiceUsInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -19892,6 +20462,7 @@ export type OrganizationUncheckedCreateWithoutPayableInvoiceUsInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -19983,6 +20554,7 @@ export type OrganizationUpdateWithoutPayableInvoiceUsInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -20058,6 +20630,7 @@ export type OrganizationUncheckedUpdateWithoutPayableInvoiceUsInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -20133,6 +20706,7 @@ export type OrganizationCreateWithoutCostVariancesInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -20208,6 +20782,7 @@ export type OrganizationUncheckedCreateWithoutCostVariancesInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -20299,6 +20874,7 @@ export type OrganizationUpdateWithoutCostVariancesInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -20374,6 +20950,7 @@ export type OrganizationUncheckedUpdateWithoutCostVariancesInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -20449,6 +21026,7 @@ export type OrganizationCreateWithoutPayableInvoicePurchaseOrdersInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -20524,6 +21102,7 @@ export type OrganizationUncheckedCreateWithoutPayableInvoicePurchaseOrdersInput 
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -20615,6 +21194,7 @@ export type OrganizationUpdateWithoutPayableInvoicePurchaseOrdersInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -20690,6 +21270,7 @@ export type OrganizationUncheckedUpdateWithoutPayableInvoicePurchaseOrdersInput 
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -20765,6 +21346,7 @@ export type OrganizationCreateWithoutMovCXPInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -20840,6 +21422,7 @@ export type OrganizationUncheckedCreateWithoutMovCXPInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -20931,6 +21514,7 @@ export type OrganizationUpdateWithoutMovCXPInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -21006,6 +21590,7 @@ export type OrganizationUncheckedUpdateWithoutMovCXPInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -21081,6 +21666,7 @@ export type OrganizationCreateWithoutWalletPaymentsCXPInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -21156,6 +21742,7 @@ export type OrganizationUncheckedCreateWithoutWalletPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -21247,6 +21834,7 @@ export type OrganizationUpdateWithoutWalletPaymentsCXPInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -21322,6 +21910,7 @@ export type OrganizationUncheckedUpdateWithoutWalletPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -21397,6 +21986,7 @@ export type OrganizationCreateWithoutCreditCardPaymentsCXPInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -21472,6 +22062,7 @@ export type OrganizationUncheckedCreateWithoutCreditCardPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -21563,6 +22154,7 @@ export type OrganizationUpdateWithoutCreditCardPaymentsCXPInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -21638,6 +22230,7 @@ export type OrganizationUncheckedUpdateWithoutCreditCardPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -21713,6 +22306,7 @@ export type OrganizationCreateWithoutTransferPaymentsCXPInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -21788,6 +22382,7 @@ export type OrganizationUncheckedCreateWithoutTransferPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -21879,6 +22474,7 @@ export type OrganizationUpdateWithoutTransferPaymentsCXPInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -21954,6 +22550,7 @@ export type OrganizationUncheckedUpdateWithoutTransferPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -22029,6 +22626,7 @@ export type OrganizationCreateWithoutCheckPaymentsCXPInput = {
   documents?: Prisma.DocumentCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentCreateNestedManyWithoutOrganizationInput
@@ -22104,6 +22702,7 @@ export type OrganizationUncheckedCreateWithoutCheckPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutOrganizationInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutOrganizationInput
   reservationConfig?: Prisma.ReservationConfigUncheckedCreateNestedOneWithoutOrganizationInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedCreateNestedOneWithoutOrganizationInput
   movCXC?: Prisma.MovCXCUncheckedCreateNestedManyWithoutOrganizationInput
   outboxEvents?: Prisma.OutboxEventUncheckedCreateNestedManyWithoutOrganizationInput
   walletPayments?: Prisma.WalletPaymentUncheckedCreateNestedManyWithoutOrganizationInput
@@ -22195,6 +22794,7 @@ export type OrganizationUpdateWithoutCheckPaymentsCXPInput = {
   documents?: Prisma.DocumentUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUpdateManyWithoutOrganizationNestedInput
@@ -22270,6 +22870,7 @@ export type OrganizationUncheckedUpdateWithoutCheckPaymentsCXPInput = {
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutOrganizationNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutOrganizationNestedInput
   reservationConfig?: Prisma.ReservationConfigUncheckedUpdateOneWithoutOrganizationNestedInput
+  organizationSettings?: Prisma.OrganizationSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   movCXC?: Prisma.MovCXCUncheckedUpdateManyWithoutOrganizationNestedInput
   outboxEvents?: Prisma.OutboxEventUncheckedUpdateManyWithoutOrganizationNestedInput
   walletPayments?: Prisma.WalletPaymentUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -22943,6 +23544,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   documents?: boolean | Prisma.Organization$documentsArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.Organization$inventoryReservationsArgs<ExtArgs>
   reservationConfig?: boolean | Prisma.Organization$reservationConfigArgs<ExtArgs>
+  organizationSettings?: boolean | Prisma.Organization$organizationSettingsArgs<ExtArgs>
   movCXC?: boolean | Prisma.Organization$movCXCArgs<ExtArgs>
   outboxEvents?: boolean | Prisma.Organization$outboxEventsArgs<ExtArgs>
   walletPayments?: boolean | Prisma.Organization$walletPaymentsArgs<ExtArgs>
@@ -23046,6 +23648,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   documents?: boolean | Prisma.Organization$documentsArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.Organization$inventoryReservationsArgs<ExtArgs>
   reservationConfig?: boolean | Prisma.Organization$reservationConfigArgs<ExtArgs>
+  organizationSettings?: boolean | Prisma.Organization$organizationSettingsArgs<ExtArgs>
   movCXC?: boolean | Prisma.Organization$movCXCArgs<ExtArgs>
   outboxEvents?: boolean | Prisma.Organization$outboxEventsArgs<ExtArgs>
   walletPayments?: boolean | Prisma.Organization$walletPaymentsArgs<ExtArgs>
@@ -23119,6 +23722,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     documents: Prisma.$DocumentPayload<ExtArgs>[]
     inventoryReservations: Prisma.$InventoryReservationPayload<ExtArgs>[]
     reservationConfig: Prisma.$ReservationConfigPayload<ExtArgs> | null
+    organizationSettings: Prisma.$OrganizationSettingsPayload<ExtArgs> | null
     movCXC: Prisma.$MovCXCPayload<ExtArgs>[]
     outboxEvents: Prisma.$OutboxEventPayload<ExtArgs>[]
     walletPayments: Prisma.$WalletPaymentPayload<ExtArgs>[]
@@ -23588,6 +24192,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   documents<T extends Prisma.Organization$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryReservations<T extends Prisma.Organization$inventoryReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$inventoryReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reservationConfig<T extends Prisma.Organization$reservationConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$reservationConfigArgs<ExtArgs>>): Prisma.Prisma__ReservationConfigClient<runtime.Types.Result.GetResult<Prisma.$ReservationConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  organizationSettings<T extends Prisma.Organization$organizationSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$organizationSettingsArgs<ExtArgs>>): Prisma.Prisma__OrganizationSettingsClient<runtime.Types.Result.GetResult<Prisma.$OrganizationSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   movCXC<T extends Prisma.Organization$movCXCArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$movCXCArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovCXCPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   outboxEvents<T extends Prisma.Organization$outboxEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$outboxEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OutboxEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   walletPayments<T extends Prisma.Organization$walletPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$walletPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WalletPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -24990,6 +25595,25 @@ export type Organization$reservationConfigArgs<ExtArgs extends runtime.Types.Ext
    */
   include?: Prisma.ReservationConfigInclude<ExtArgs> | null
   where?: Prisma.ReservationConfigWhereInput
+}
+
+/**
+ * Organization.organizationSettings
+ */
+export type Organization$organizationSettingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrganizationSettings
+   */
+  select?: Prisma.OrganizationSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrganizationSettings
+   */
+  omit?: Prisma.OrganizationSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationSettingsInclude<ExtArgs> | null
+  where?: Prisma.OrganizationSettingsWhereInput
 }
 
 /**

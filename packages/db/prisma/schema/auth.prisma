@@ -129,6 +129,7 @@ model Organization {
   documents             Document[]
   inventoryReservations InventoryReservation[]
   reservationConfig     ReservationConfig?
+  organizationSettings  OrganizationSettings?
   movCXC                MovCXC[]
   outboxEvents          OutboxEvent[]
   walletPayments        WalletPayment[]

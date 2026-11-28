@@ -1,7 +1,7 @@
 import type { LiquidationPdfPayload } from "../../../pdf/pdf-contracts.js";
 
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
-import { getLogoDataUrl } from "../../../pdf/logo.js";
+import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestLiquidationPdf } from "../../../pdf/pdf-service.client.js";
 import { getLiquidationBySecuencia } from "../liquidation.service.js";
 
@@ -24,7 +24,10 @@ export async function buildLiquidationPdfPayload(
   secuencia: number,
   organizationId: string,
 ): Promise<LiquidationPdfPayload> {
-  const liquidation = await getLiquidationBySecuencia(secuencia, organizationId);
+  const liquidation = await getLiquidationBySecuencia(
+    secuencia,
+    organizationId,
+  );
 
   return {
     // arrivalDate is already a civil `YYYY-MM-DD` from the liquidation service;
@@ -36,7 +39,7 @@ export async function buildLiquidationPdfPayload(
     boxesLeftToArrive: liquidation.boxesLeftToArrive,
     company: {
       ...LIQUIDATION_COMPANY,
-      logoDataUrl: getLogoDataUrl(),
+      logoDataUrl: (await getOrgBranding(organizationId)).logoOrInitialsDataUrl,
     },
     expenses: liquidation.expenses,
     expensesSubtotal: liquidation.expensesSubtotal,

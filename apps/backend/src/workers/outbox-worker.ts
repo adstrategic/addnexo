@@ -12,6 +12,10 @@ import {
   sendPurchaseOrderEmailBatch,
 } from "../lib/email.service.js";
 import {
+  getOrganizationMemberEmails,
+  getOrgBranding,
+} from "../lib/org-branding.js";
+import {
   filterPendingEmails,
   normalizeDispatchRecipientEmails,
 } from "./outbox-worker.helpers.js";
@@ -40,11 +44,16 @@ async function notifyAdminIfNeeded(
   }
 
   try {
+    const [adminEmails, branding] = await Promise.all([
+      getOrganizationMemberEmails(organizationId, "admin"),
+      getOrgBranding(organizationId),
+    ]);
     await sendAdminInvoiceFailureNotification(
+      adminEmails,
       invoiceNumber,
       clienteNombre,
       permanentFailures,
-      organizationId,
+      branding,
     );
     return true; // Notification sent successfully
   } catch (error) {
@@ -211,6 +220,10 @@ async function processInvoiceCreated(event: OutboxEvent) {
         nro,
         clienteNombre || "Valued Customer",
         pdfBuffer,
+        await getOrgBranding(event.organizationId),
+        // A retry only re-sends pending addresses: the internal copy already
+        // went out with the first successful batch.
+        { skipInternalCopy: (existingResults.sent?.length ?? 0) > 0 },
       );
 
       // Merge new results with existing results
@@ -342,11 +355,6 @@ async function processDispatchOrderEmitted(event: OutboxEvent) {
       warehouseManagers.map((member) => member.user.email),
     );
 
-    const organization = await prisma.organization.findUnique({
-      where: { id: event.organizationId },
-      select: { name: true },
-    });
-
     const existingResults: EmailResults =
       (event.emailResults as EmailResults) ?? {};
     console.log("existingResults", existingResults);
@@ -356,8 +364,9 @@ async function processDispatchOrderEmitted(event: OutboxEvent) {
       const result: BatchEmailResult = await sendDispatchOrderEmailBatch(
         emails,
         nro,
-        organization?.name,
         pdfBuffer,
+        await getOrgBranding(event.organizationId),
+        { skipInternalCopy: (existingResults.sent?.length ?? 0) > 0 },
       );
 
       // Merge new results with existing results
@@ -478,11 +487,6 @@ async function processPurchaseOrderIssued(event: OutboxEvent) {
       ),
     );
 
-    const organization = await prisma.organization.findUnique({
-      where: { id: event.organizationId },
-      select: { name: true },
-    });
-
     // emailResults is a nullable Json column, so the cast has to admit null —
     // otherwise the ?? below looks dead to the type checker.
     const existingResults: EmailResults =
@@ -493,8 +497,9 @@ async function processPurchaseOrderIssued(event: OutboxEvent) {
       const result: BatchEmailResult = await sendPurchaseOrderEmailBatch(
         emails,
         nro,
-        organization?.name,
         pdfBuffer,
+        await getOrgBranding(event.organizationId),
+        { skipInternalCopy: (existingResults.sent?.length ?? 0) > 0 },
       );
 
       const mergedSent = [...(existingResults.sent ?? []), ...result.success];

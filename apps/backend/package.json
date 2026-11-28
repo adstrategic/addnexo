@@ -8,7 +8,6 @@
     "dev:worker": "tsx watch src/worker.ts",
     "dev:analyst": "tsx src/analyst-agent.ts dev",
     "build": "tsc",
-    "assets:logo": "node scripts/generate-logo-module.mjs",
     "start": "node dist/server.js",
     "start:worker": "node dist/worker.js",
     "start:analyst": "node dist/analyst-agent.js start",

@@ -21,6 +21,7 @@ import { processSingleOutboxEvent } from "../workers/outbox-worker.js";
 import { createAuthEmailJobProcessor } from "./auth-email.processor.js";
 import { getWorkerConnectionOptions } from "./connection.js";
 import { type AuthEmailJobData } from "./queues.js";
+import { getOrgBranding } from "../lib/org-branding.js";
 
 const connection = getWorkerConnectionOptions();
 
@@ -72,7 +73,13 @@ export function startStatementEmailWorker(): Worker<EmailStatementJobData> {
         `[queue] email-statement job ${String(job.id)} PDF generated (${pdfBuffer.length} bytes), sending to ${email}`,
       );
 
-      await sendStatementEmail(email, clientName, total, pdfBuffer);
+      await sendStatementEmail(
+        email,
+        clientName,
+        total,
+        pdfBuffer,
+        await getOrgBranding(organizationId),
+      );
     },
     { connection },
   );

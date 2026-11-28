@@ -426,6 +426,7 @@ export const ModelName = {
   OutboxEvent: 'OutboxEvent',
   DispatchOrderG: 'DispatchOrderG',
   DispatchOrderU: 'DispatchOrderU',
+  OrganizationSettings: 'OrganizationSettings',
   ReservationConfig: 'ReservationConfig',
   InventoryReservation: 'InventoryReservation',
   Facturag: 'Facturag',
@@ -482,7 +483,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "session" | "account" | "verification" | "organization" | "member" | "invitation" | "pais" | "estado" | "ciudad" | "organizationCiudad" | "acumuladoPais" | "acumuladoEstado" | "acumuladoCiudad" | "unidadMedida" | "claseAlmacen" | "almacen" | "pdsucu" | "invcaruni" | "invgrupos" | "kardex" | "kardexLote" | "kardexDet" | "movkar" | "tmovkar" | "rotado" | "karrev" | "mprovedAcum" | "mproved" | "proved" | "paprovee" | "pclteu" | "pclteg" | "vendedor" | "cltemae" | "registroInvitacion" | "businessEmailSendLog" | "kardexFacturacion" | "document" | "outboxEvent" | "dispatchOrderG" | "dispatchOrderU" | "reservationConfig" | "inventoryReservation" | "facturag" | "movCXC" | "bank" | "walletPayment" | "creditCardPayment" | "transferPayment" | "checkPayment" | "facturau" | "rclteg" | "rclteu" | "accountsReceivable" | "dSO" | "inventoryFisCaruni" | "inventoryFisKardex" | "inventoryFisKardexLote" | "inventoryFisMovkar" | "inventoryRotacion" | "liquidacionesEncabezado" | "liquidacionesGastos" | "liquidacionesCostos" | "liquidacionesVentas" | "liquidacionesResumen" | "salesAc" | "periodoCierre" | "periodoActivo" | "catalogoGastos" | "purchaseOrderG" | "purchaseOrderU" | "packageListG" | "packageListU" | "payableInvoiceG" | "payableInvoiceU" | "costVariance" | "payableInvoicePurchaseOrder" | "movCXP" | "walletPaymentCXP" | "creditCardPaymentCXP" | "transferPaymentCXP" | "checkPaymentCXP"
+    modelProps: "user" | "session" | "account" | "verification" | "organization" | "member" | "invitation" | "pais" | "estado" | "ciudad" | "organizationCiudad" | "acumuladoPais" | "acumuladoEstado" | "acumuladoCiudad" | "unidadMedida" | "claseAlmacen" | "almacen" | "pdsucu" | "invcaruni" | "invgrupos" | "kardex" | "kardexLote" | "kardexDet" | "movkar" | "tmovkar" | "rotado" | "karrev" | "mprovedAcum" | "mproved" | "proved" | "paprovee" | "pclteu" | "pclteg" | "vendedor" | "cltemae" | "registroInvitacion" | "businessEmailSendLog" | "kardexFacturacion" | "document" | "outboxEvent" | "dispatchOrderG" | "dispatchOrderU" | "organizationSettings" | "reservationConfig" | "inventoryReservation" | "facturag" | "movCXC" | "bank" | "walletPayment" | "creditCardPayment" | "transferPayment" | "checkPayment" | "facturau" | "rclteg" | "rclteu" | "accountsReceivable" | "dSO" | "inventoryFisCaruni" | "inventoryFisKardex" | "inventoryFisKardexLote" | "inventoryFisMovkar" | "inventoryRotacion" | "liquidacionesEncabezado" | "liquidacionesGastos" | "liquidacionesCostos" | "liquidacionesVentas" | "liquidacionesResumen" | "salesAc" | "periodoCierre" | "periodoActivo" | "catalogoGastos" | "purchaseOrderG" | "purchaseOrderU" | "packageListG" | "packageListU" | "payableInvoiceG" | "payableInvoiceU" | "costVariance" | "payableInvoicePurchaseOrder" | "movCXP" | "walletPaymentCXP" | "creditCardPaymentCXP" | "transferPaymentCXP" | "checkPaymentCXP"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3591,6 +3592,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.DispatchOrderUCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.DispatchOrderUCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrganizationSettings: {
+      payload: Prisma.$OrganizationSettingsPayload<ExtArgs>
+      fields: Prisma.OrganizationSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrganizationSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrganizationSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.OrganizationSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrganizationSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.OrganizationSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.OrganizationSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.OrganizationSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrganizationSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.OrganizationSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        update: {
+          args: Prisma.OrganizationSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrganizationSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrganizationSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrganizationSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrganizationSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrganizationSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.OrganizationSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrganizationSettings>
+        }
+        groupBy: {
+          args: Prisma.OrganizationSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrganizationSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrganizationSettingsCountAggregateOutputType> | number
         }
       }
     }
@@ -7452,6 +7527,20 @@ export const DispatchOrderUScalarFieldEnum = {
 export type DispatchOrderUScalarFieldEnum = (typeof DispatchOrderUScalarFieldEnum)[keyof typeof DispatchOrderUScalarFieldEnum]
 
 
+export const OrganizationSettingsScalarFieldEnum = {
+  OSId: 'OSId',
+  OSOrganizationId: 'OSOrganizationId',
+  OSLogoFileKey: 'OSLogoFileKey',
+  OSLogoMimeType: 'OSLogoMimeType',
+  OSLogoUpdatedAt: 'OSLogoUpdatedAt',
+  OSInternalCopyEmails: 'OSInternalCopyEmails',
+  creadoOModificado: 'creadoOModificado',
+  usuario: 'usuario'
+} as const
+
+export type OrganizationSettingsScalarFieldEnum = (typeof OrganizationSettingsScalarFieldEnum)[keyof typeof OrganizationSettingsScalarFieldEnum]
+
+
 export const ReservationConfigScalarFieldEnum = {
   RCId: 'RCId',
   RCOrganizationId: 'RCOrganizationId',
@@ -8736,6 +8825,7 @@ export type GlobalOmitConfig = {
   outboxEvent?: Prisma.OutboxEventOmit
   dispatchOrderG?: Prisma.DispatchOrderGOmit
   dispatchOrderU?: Prisma.DispatchOrderUOmit
+  organizationSettings?: Prisma.OrganizationSettingsOmit
   reservationConfig?: Prisma.ReservationConfigOmit
   inventoryReservation?: Prisma.InventoryReservationOmit
   facturag?: Prisma.FacturagOmit

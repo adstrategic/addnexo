@@ -7,7 +7,7 @@ import {
   formatDateDdMmYyyyInTimezone,
 } from "../../../lib/business-dates.js";
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
-import { getLogoDataUrl } from "../../../pdf/logo.js";
+import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestStatementPdf } from "../../../pdf/pdf-service.client.js";
 import { getStatementData } from "../invoices.service.js";
 
@@ -41,7 +41,7 @@ export async function buildStatementPdfPayload(
     clientName,
     company: {
       ...STATEMENT_COMPANY,
-      logoDataUrl: getLogoDataUrl(),
+      logoDataUrl: (await getOrgBranding(organizationId)).logoOrInitialsDataUrl,
     },
     rows: rows.map((row) => ({
       amount: row.amount,

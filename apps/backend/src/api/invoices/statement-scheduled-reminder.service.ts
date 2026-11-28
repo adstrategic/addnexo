@@ -15,6 +15,7 @@ import {
   getStatementData,
 } from "./invoices.service.js";
 import { generateStatementPDF } from "./pdf/statement-pdf.service.js";
+import { getOrgBranding } from "../../lib/org-branding.js";
 
 export function statementCycleScopeKey(
   clienteId: number,
@@ -142,14 +143,19 @@ export async function runStatementScheduledReminders(): Promise<StatementSchedul
         const clientName = clienteDisplayName(cltemae);
         const { total } = await getStatementData(clienteId, organizationId);
 
+        const branding = await getOrgBranding(organizationId);
         let anySuccess = false;
         for (const toEmail of emails) {
           try {
+            // One email per address: the internal copy rides on the first
+            // successful one only.
             await sendStatementScheduledReminderEmail(
               toEmail,
               clientName,
               total,
               pdfBuffer,
+              branding,
+              { skipInternalCopy: anySuccess },
             );
             anySuccess = true;
           } catch (err) {
@@ -249,7 +255,8 @@ export async function runStatementScheduledRemindersForTestEmail(
           clientName,
           total,
           pdfBuffer,
-          { skipBcc: true },
+          await getOrgBranding(organizationId),
+          { skipInternalCopy: true },
         );
         stats.sent += 1;
         console.log(

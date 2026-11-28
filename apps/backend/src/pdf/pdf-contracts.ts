@@ -12,6 +12,8 @@ export interface InvoicePdfPayload {
     logoDataUrl: string;
     name: string;
     phone: string;
+    /** Draw the faded logo watermark (false when the logo is the initials fallback). */
+    showWatermark?: boolean;
   };
   invoice: {
     dueDate: string;

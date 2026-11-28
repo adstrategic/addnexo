@@ -11,6 +11,7 @@ import {
   hasEmailSendLog,
 } from "./business-email-send-log.service.js";
 import { generateInvoicePDF } from "./pdf/invoice-pdf.service.js";
+import { getOrgBranding } from "../../lib/org-branding.js";
 
 export function invoiceDueTodayScopeKey(
   facturaId: number,
@@ -114,6 +115,7 @@ export async function runInvoiceDueTodayReminders(): Promise<InvoiceDueTodayRunS
         r.FGNro,
         name,
         pdfBuffer,
+        await getOrgBranding(r.FGOrganizationId),
       );
       if (batch.success.length > 0) {
         await createEmailSendLog(r.FGOrganizationId, scopeKey);

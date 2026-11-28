@@ -1,5 +1,16 @@
 import { z } from "zod";
 
+/**
+ * The logo is interpolated into an <img src> / CSS url() unescaped, and it is now
+ * uploaded by each organization, so only accept a base64 PNG/JPEG/SVG data URL.
+ */
+const logoDataUrlSchema = z
+  .string()
+  .regex(
+    /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+/]+={0,2}$/,
+    "logoDataUrl must be a base64 image data URL",
+  );
+
 export const invoicePdfPayloadSchema = z.object({
   client: z.object({
     address: z.string(),
@@ -11,9 +22,10 @@ export const invoicePdfPayloadSchema = z.object({
   company: z.object({
     address: z.string(),
     email: z.string(),
-    logoDataUrl: z.string(),
+    logoDataUrl: logoDataUrlSchema,
     name: z.string(),
     phone: z.string(),
+    showWatermark: z.boolean().optional(),
   }),
   invoice: z.object({
     dueDate: z.string(),
@@ -45,7 +57,7 @@ export type InvoicePdfPayload = z.infer<typeof invoicePdfPayloadSchema>;
 export const dispatchOrderPdfPayloadSchema = z.object({
   cityInfo: z.string(),
   company: z.object({
-    logoDataUrl: z.string(),
+    logoDataUrl: logoDataUrlSchema,
   }),
   dispatchOrderNumber: z.string(),
   issueDate: z.string(),
@@ -75,7 +87,7 @@ export const statementPdfPayloadSchema = z.object({
     address: z.string(),
     dumsNo: z.string(),
     email: z.string(),
-    logoDataUrl: z.string(),
+    logoDataUrl: logoDataUrlSchema,
     name: z.string(),
     pacaNo: z.string(),
     phone: z.string(),
@@ -101,7 +113,7 @@ export const purchaseOrderPdfPayloadSchema = z.object({
     contact: z.string(),
     dumsNo: z.string(),
     email: z.string(),
-    logoDataUrl: z.string(),
+    logoDataUrl: logoDataUrlSchema,
     name: z.string(),
     pacaNo: z.string(),
     phone: z.string(),
@@ -147,7 +159,7 @@ export const liquidationPdfPayloadSchema = z.object({
     address: z.string(),
     dumsNo: z.string(),
     email: z.string(),
-    logoDataUrl: z.string(),
+    logoDataUrl: logoDataUrlSchema,
     name: z.string(),
     pacaNo: z.string(),
     phone: z.string(),

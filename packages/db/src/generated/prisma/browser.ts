@@ -228,6 +228,11 @@ export type DispatchOrderG = Prisma.DispatchOrderGModel
  */
 export type DispatchOrderU = Prisma.DispatchOrderUModel
 /**
+ * Model OrganizationSettings
+ * Per-organization branding and email settings (1:1 with Organization, created lazily).
+ */
+export type OrganizationSettings = Prisma.OrganizationSettingsModel
+/**
  * Model ReservationConfig
  * 
  */

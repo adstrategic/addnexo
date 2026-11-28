@@ -3,11 +3,16 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { authClient } from "@/lib/auth-client";
+import { useRole } from "@/hooks/useRole";
+import { OrganizationSettingsTab } from "@/features/organization-settings/components/OrganizationSettingsTab";
 import { MembersTab } from "./members-tab";
 import { InvitesTab } from "./invites-tab";
 
 export function OrganizationTabs() {
   const { data: activeOrganization } = authClient.useActiveOrganization();
+  // Branding and email settings are admin-only (the API enforces it too).
+  const { role } = useRole();
+  const isAdmin = role === "admin";
 
   return (
     <Card>
@@ -17,6 +22,7 @@ export function OrganizationTabs() {
             <TabsList className="mb-4">
               <TabsTrigger value="members">Members</TabsTrigger>
               <TabsTrigger value="invitations">Invitations</TabsTrigger>
+              {isAdmin && <TabsTrigger value="settings">Settings</TabsTrigger>}
             </TabsList>
             <TabsContent value="members">
               <MembersTab />
@@ -24,6 +30,11 @@ export function OrganizationTabs() {
             <TabsContent value="invitations">
               <InvitesTab />
             </TabsContent>
+            {isAdmin && (
+              <TabsContent value="settings">
+                <OrganizationSettingsTab />
+              </TabsContent>
+            )}
           </CardContent>
         </Tabs>
       ) : (

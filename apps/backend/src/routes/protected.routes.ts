@@ -17,6 +17,7 @@ import kardexRoutes from "../api/kardex/kardex.routes.js";
 import liquidationRoutes from "../api/liquidation/liquidation.routes.js";
 import movCxcRoutes from "../api/mov-cxc/mov-cxc.routes.js";
 import movkarRoutes from "../api/movkar/movkar.routes.js";
+import organizationSettingsRoutes from "../api/organization-settings/organization-settings.routes.js";
 import packageListRoutes from "../api/package-list/package-list.routes.js";
 import payableInvoiceRoutes from "../api/payable-invoice/payable-invoice.routes.js";
 import periodRoutes from "../api/period/period.routes.js";
@@ -72,6 +73,11 @@ apiRouter.use(
   dispatchOrderRoutes,
 );
 apiRouter.use("/reminder-config", requireRole(["admin"]), reminderConfigRoutes);
+apiRouter.use(
+  "/organization-settings",
+  requireRole(["admin"]),
+  organizationSettingsRoutes,
+);
 apiRouter.use("/invoices", requireRole(["admin"]), invoicesRoutes);
 apiRouter.use(
   "/balance-invoices",
@@ -98,7 +104,11 @@ apiRouter.use(
   requireRole(["admin", "warehouse_manager"]),
   packageListRoutes,
 );
-apiRouter.use("/payable-invoices", requireRole(["admin"]), payableInvoiceRoutes);
+apiRouter.use(
+  "/payable-invoices",
+  requireRole(["admin"]),
+  payableInvoiceRoutes,
+);
 
 // A liquidation is a derived P&L view over a MAIN purchase order. It exposes
 // supplier cost and margin, so it is admin-only even though its per-verb gate

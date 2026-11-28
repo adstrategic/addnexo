@@ -26,8 +26,9 @@ import {
   InternalError,
 } from "../../errors/EntityErrors.js";
 import {
-  sendDispatchOrderIssuedClientEmailBatch,
+  assertEmailDelivered,
   sendDispatchOrderEmailBatch,
+  sendDispatchOrderIssuedClientEmailBatch,
 } from "../../lib/email.service.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
@@ -36,6 +37,7 @@ import { normalizeDispatchRecipientEmails } from "../../workers/outbox-worker.he
 import {
   deleteS3ObjectsBestEffort,
   dispatchOrderEmittedAutoPdfWhere,
+  findDispatchOrderIdsWithSignedDocument,
   putDispatchOrderEmittedAutoPdfBufferToS3,
   uploadDocument,
 } from "../documents/documents.service.js";
@@ -60,7 +62,10 @@ import {
   computeItemsSignature,
   sumReturnsByOriginalItemId,
 } from "./dispatch-order.utils.js";
-import { generateDispatchOrderDocument } from "./pdf/dispatch-order-pdf.service.js";
+import {
+  generateDispatchOrderDocument,
+  generateDispatchOrderPDF,
+} from "./pdf/dispatch-order-pdf.service.js";
 import {
   getOrganizationMemberEmails,
   getOrgBranding,
@@ -179,8 +184,16 @@ export const listDispatchOrders = async (
     prisma.dispatchOrderG.count({ where }),
   ]);
 
+  const withSignedDocument = await findDispatchOrderIdsWithSignedDocument(
+    dispatchOrders.map((order) => order.DOGId),
+    organizationId,
+  );
+
   return {
-    dispatchOrders: dispatchOrders.map(mapDispatchOrderGToApi),
+    dispatchOrders: dispatchOrders.map((order) => ({
+      ...mapDispatchOrderGToApi(order),
+      hasSignedDocument: withSignedDocument.has(order.DOGId),
+    })),
     total,
   };
 };
@@ -305,11 +318,19 @@ export const getDispatchOrderBySecuencia = async (
 
   // 6. Retornar dispatch order con items ajustados (solo items originales con cantidades netas)
   // y items de devolución para mostrar en el frontend
-  return mapDispatchOrderGToApi({
-    ...dispatchOrder,
-    dispatchOrderU: itemsAjustados,
-    dispatchOrderReturns: itemsDevolucion,
-  });
+  const withSignedDocument = await findDispatchOrderIdsWithSignedDocument(
+    [dispatchOrder.DOGId],
+    organizationId,
+  );
+
+  return {
+    ...mapDispatchOrderGToApi({
+      ...dispatchOrder,
+      dispatchOrderU: itemsAjustados,
+      dispatchOrderReturns: itemsDevolucion,
+    }),
+    hasSignedDocument: withSignedDocument.has(dispatchOrder.DOGId),
+  };
 };
 
 // ===== FUNCIONES AUXILIARES PARA MOVKAR =====
@@ -1242,7 +1263,7 @@ export const updateDispatchOrder = async (
 export const emitInvoice = async (
   sequence: number,
   organizationId: string,
-  data: EmitirDispatchOrderDto,
+  data: Omit<EmitirDispatchOrderDto, "emails">,
   period: Period,
   emails?: string[],
 ) => {
@@ -1799,6 +1820,103 @@ export const regenerateEmittedDispatchOrderPdf = async (
   });
 
   return getDispatchOrderBySecuencia(sequence, organizationId);
+};
+
+/**
+ * Uploads the signed document of an order dispatched without it. The state does
+ * not change.
+ */
+export const uploadSignedDocument = async (
+  sequence: number,
+  files: Express.Multer.File[],
+  organizationId: string,
+  usuario: string,
+) => {
+  const dispatchOrder = await prisma.dispatchOrderG.findUnique({
+    select: { DOGEstado: true, DOGId: true },
+    where: {
+      DOGOrganizationId_DOGOrgSecuencia: {
+        DOGOrganizationId: organizationId,
+        DOGOrgSecuencia: sequence,
+      },
+    },
+  });
+  if (!dispatchOrder) {
+    throw new EntityNotFoundError("Dispatch order not found");
+  }
+  if (
+    dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED &&
+    dispatchOrder.DOGEstado !== EstadoDispatchOrder.INVOICED
+  ) {
+    throw new EntityValidationError(
+      `Cannot upload the signed document for an order in ${dispatchOrder.DOGEstado} state. Order must be DISPATCHED or INVOICED.`,
+    );
+  }
+  if (files.length === 0) {
+    throw new EntityValidationError("At least one document is required");
+  }
+  return uploadDocument(
+    files,
+    DocumentType.DISPATCH_ORDER,
+    dispatchOrder.DOGId,
+    organizationId,
+    usuario,
+  );
+};
+
+/**
+ * Sends the current client copy of the dispatch order to the chosen recipients,
+ * synchronously (no internal copies). Fails listing every address that did not
+ * get it.
+ */
+export const resendDispatchOrder = async (
+  sequence: number,
+  organizationId: string,
+  emails: string[],
+) => {
+  const dispatchOrder = await prisma.dispatchOrderG.findUnique({
+    include: {
+      cltemae: { select: { CNombreCliente: true, CRazonSocial: true } },
+    },
+    where: {
+      DOGOrganizationId_DOGOrgSecuencia: {
+        DOGOrganizationId: organizationId,
+        DOGOrgSecuencia: sequence,
+      },
+    },
+  });
+  if (!dispatchOrder) {
+    throw new EntityNotFoundError("Dispatch order not found");
+  }
+  if (
+    dispatchOrder.DOGEstado === EstadoDispatchOrder.DRAFT ||
+    dispatchOrder.DOGEstado === EstadoDispatchOrder.ANULATED
+  ) {
+    throw new EntityValidationError(
+      "Only emitted dispatch orders can be sent by email.",
+    );
+  }
+
+  const pdfBuffer = await generateDispatchOrderPDF(
+    sequence,
+    organizationId,
+    "client",
+  );
+  const clientName =
+    dispatchOrder.cltemae.CRazonSocial?.trim() ||
+    dispatchOrder.cltemae.CNombreCliente;
+  const result = await sendDispatchOrderIssuedClientEmailBatch(
+    emails,
+    dispatchOrder.DOGNro,
+    clientName,
+    pdfBuffer,
+    await getOrgBranding(organizationId),
+    { skipInternalCopy: true },
+  );
+  assertEmailDelivered(result, emails);
+  return {
+    message: `Dispatch order sent to ${emails.join(", ")}.`,
+  };
 };
 
 // ===== NUEVAS FUNCIONES PARA PERSISTENCIA EN TIEMPO REAL =====

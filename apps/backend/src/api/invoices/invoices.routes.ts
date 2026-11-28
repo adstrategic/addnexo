@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { validateRequest } from "../../core/validateRequest.js";
+import { resendDocumentBodySchema } from "../../lib/resend-document.validator.js";
 import { getDocumentByIdSchema } from "../documents/documents.validator.js";
 import * as controller from "./invoices.controller.js";
 import {
@@ -101,6 +102,13 @@ router.get(
   "/:secuencia",
 
   controller.getFacturaBySecuenciaHandler,
+);
+
+// POST /api/v1/invoices/:secuencia/resend - Send the invoice to chosen recipients
+router.post(
+  "/:secuencia/resend",
+  validateRequest(resendDocumentBodySchema),
+  controller.resendInvoiceHandler,
 );
 
 // POST /api/inventario/facturas - Crear una factura

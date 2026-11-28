@@ -2,6 +2,11 @@ import type { Request, Response } from "express";
 
 import { DocumentType, EstadoDispatchOrder } from "@repo/db";
 
+import type {
+  OptionalRecipientsBody,
+  ResendDocumentBody,
+} from "../../lib/resend-document.validator.js";
+
 import { getContext } from "../../middleware/context.middleware.js";
 import * as documentService from "../documents/documents.service.js";
 import * as service from "./dispatch-order.service.js";
@@ -114,13 +119,15 @@ export const emitDispatchOrderHandler = async (
 ) => {
   const { ano, mes, organizationId } = getContext(req);
   const { id } = req.params;
-  const data = req.body;
+  // `emails` picks the client recipients; it is not a header field.
+  const { emails, ...data } = req.body;
 
   const dispatchOrder = await service.emitInvoice(
     Number(id),
     organizationId,
     data,
     { ano, mes },
+    emails,
   );
 
   res.status(200).json(dispatchOrder);
@@ -136,11 +143,15 @@ export const dispatchOrderHandler = async (
 ) => {
   const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
-  const files = req.files as Express.Multer.File[];
+  const files = (req.files as Express.Multer.File[] | undefined) ?? [];
+  // multipart/form-data sends booleans as strings.
+  const body = req.body as undefined | { skipSignedDocument?: unknown };
+  const skipSignedDocument =
+    body?.skipSignedDocument === "true" || body?.skipSignedDocument === true;
 
-  if (files.length === 0) {
+  if (files.length === 0 && !skipSignedDocument) {
     return res.status(400).json({
-      message: "At least one document is required to dispatch",
+      message: "Upload the signed document, or choose to continue without it",
     });
   }
 
@@ -164,15 +175,54 @@ export const regenerateEmittedDispatchOrderPdfHandler = async (
 ) => {
   const { ano, mes, organizationId, userEmail } = getContext(req);
   const { secuencia } = req.params;
+  const body = req.body as OptionalRecipientsBody;
 
   const dispatchOrder = await service.regenerateEmittedDispatchOrderPdf(
     Number(secuencia),
     organizationId,
     userEmail,
     { ano, mes },
+    body?.emails,
   );
 
   res.status(200).json(dispatchOrder);
+};
+
+/**
+ * Uploads the signed document of an order dispatched without it (DISPATCHED or
+ * INVOICED). The state does not change.
+ */
+export const uploadSignedDocumentHandler = async (
+  req: Request<{ secuencia: string }>,
+  res: Response,
+) => {
+  const { organizationId, userEmail } = getContext(req);
+  const files = (req.files as Express.Multer.File[] | undefined) ?? [];
+
+  const documents = await service.uploadSignedDocument(
+    Number(req.params.secuencia),
+    files,
+    organizationId,
+    userEmail,
+  );
+
+  res.status(200).json({ documents });
+};
+
+/** Sends the dispatch order to the chosen recipients (no internal copies). */
+export const resendDispatchOrderHandler = async (
+  req: Request<{ secuencia: string }, unknown, ResendDocumentBody>,
+  res: Response,
+) => {
+  const { organizationId } = getContext(req);
+
+  const result = await service.resendDispatchOrder(
+    Number(req.params.secuencia),
+    organizationId,
+    req.body.emails,
+  );
+
+  res.status(200).json(result);
 };
 
 /**

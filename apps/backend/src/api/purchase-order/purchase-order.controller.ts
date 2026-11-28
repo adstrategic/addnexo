@@ -1,7 +1,13 @@
 import type { Request, Response } from "express";
 
+import type {
+  OptionalRecipientsBody,
+  ResendDocumentBody,
+} from "../../lib/resend-document.validator.js";
+
 import { getContext } from "../../middleware/context.middleware.js";
 import { generatePurchaseOrderPDF } from "./pdf/purchase-order-pdf.service.js";
+import { resendPurchaseOrder } from "./purchase-order-resend.service.js";
 import * as service from "./purchase-order.service.js";
 import {
   type AddPurchaseOrderItemDto,
@@ -192,7 +198,7 @@ export const issuePurchaseOrderHandler = async (
 };
 
 export const reissuePurchaseOrderHandler = async (
-  req: Request<{ secuencia: string }>,
+  req: Request<{ secuencia: string }, unknown, OptionalRecipientsBody>,
   res: Response,
 ) => {
   const { organizationId } = getContext(req);
@@ -200,9 +206,27 @@ export const reissuePurchaseOrderHandler = async (
   const purchaseOrder = await service.reissuePurchaseOrder(
     Number(req.params.secuencia),
     organizationId,
+    req.body?.emails,
   );
 
   res.status(200).json({ data: purchaseOrder });
+};
+
+/** Sends the purchase order to the chosen recipients (no internal copies). */
+export const resendPurchaseOrderHandler = async (
+  req: Request<{ secuencia: string }, unknown, ResendDocumentBody>,
+  res: Response,
+) => {
+  const { organizationId } = getContext(req);
+  res
+    .status(200)
+    .json(
+      await resendPurchaseOrder(
+        Number(req.params.secuencia),
+        organizationId,
+        req.body.emails,
+      ),
+    );
 };
 
 export const generatePDFHandler = async (

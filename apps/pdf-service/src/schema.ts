@@ -55,7 +55,9 @@ export const invoicePdfPayloadSchema = z.object({
 export type InvoicePdfPayload = z.infer<typeof invoicePdfPayloadSchema>;
 
 export const dispatchOrderPdfPayloadSchema = z.object({
+  businessName: z.string(),
   cityInfo: z.string(),
+  clientName: z.string(),
   company: z.object({
     logoDataUrl: logoDataUrlSchema,
   }),
@@ -73,6 +75,7 @@ export const dispatchOrderPdfPayloadSchema = z.object({
       totalWeightKg: z.number(),
     }),
   ),
+  dropOffAddress: z.string(),
   pacaTerms: z.string(),
   pickUpAddress: z.string(),
   purchaseOrderRef: z.string().optional(),

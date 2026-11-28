@@ -74,6 +74,13 @@ mock.module("./pdf/dispatch-order-pdf.service.js", {
   },
 });
 
+mock.module("../invoices/pdf/invoice-pdf.service.js", {
+  namedExports: {
+    buildInvoicePdfPayload: () => Promise.resolve({}),
+    generateInvoicePDF: () => Promise.resolve(Buffer.from("%PDF-fake")),
+  },
+});
+
 const fakeQueue = {
   add: (...args: unknown[]) => {
     queued.push(args);

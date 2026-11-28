@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 
+import { UpstreamServiceError } from "../errors/EntityErrors.js";
 import { BUSINESS_TZ } from "./business-dates.js";
 import { internalCopyBcc } from "./internal-email-copies.js";
 
@@ -32,6 +33,30 @@ export interface BatchEmailResult {
   permanentFailures: { email: string; error: string }[];
   success: string[];
   transientFailures: { email: string; error: string }[];
+}
+
+/**
+ * For synchronous sends (resend by email): throws unless every recipient got the
+ * email, listing each failed address with its error. Also throws when nothing was
+ * sent at all (e.g. the email service is not configured).
+ */
+export function assertEmailDelivered(
+  result: BatchEmailResult,
+  emails: readonly string[],
+): void {
+  const failures = [...result.permanentFailures, ...result.transientFailures];
+  if (failures.length > 0) {
+    throw new UpstreamServiceError(
+      `Could not send the email to ${failures
+        .map((f) => `${f.email} (${f.error})`)
+        .join(", ")}`,
+    );
+  }
+  if (result.success.length === 0 && emails.length > 0) {
+    throw new UpstreamServiceError(
+      `Could not send the email to ${emails.join(", ")}`,
+    );
+  }
 }
 
 // Error classification helper

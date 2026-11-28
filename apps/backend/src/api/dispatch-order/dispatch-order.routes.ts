@@ -1,6 +1,10 @@
 import { Router } from "express";
 
 import { validateRequest } from "../../core/validateRequest.js";
+import {
+  optionalRecipientsBodySchema,
+  resendDocumentBodySchema,
+} from "../../lib/resend-document.validator.js";
 import { requirePermission } from "../../middleware/auth.middleware.js";
 import { uploadMultiple } from "../../middleware/upload.middleware.js";
 import { requireInventoryWritablePeriod } from "../period/inventory-period.guard.js";
@@ -62,12 +66,30 @@ router.post(
   controller.dispatchOrderHandler,
 );
 
+// Re-emit: optional { emails } chooses the client recipients.
 router.post(
   "/:secuencia/regenerate-emitted-pdf",
   requirePermission({ dispatchOrder: ["create"] }),
   // Re-emit re-syncs reservations on the active period's lot rows.
   requireInventoryWritablePeriod,
+  validateRequest(optionalRecipientsBodySchema),
   controller.regenerateEmittedDispatchOrderPdfHandler,
+);
+
+// Signed document of an order dispatched without it (no state change, no stock).
+router.post(
+  "/:secuencia/signed-document",
+  requirePermission({ dispatchOrder: ["dispatch"] }),
+  uploadMultiple,
+  controller.uploadSignedDocumentHandler,
+);
+
+// Send the dispatch order by email to chosen recipients.
+router.post(
+  "/:secuencia/resend",
+  requirePermission({ dispatchOrder: ["read"] }),
+  validateRequest(resendDocumentBodySchema),
+  controller.resendDispatchOrderHandler,
 );
 
 router.get(

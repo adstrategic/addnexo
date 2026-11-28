@@ -4,6 +4,7 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
@@ -156,6 +157,8 @@ export const emitirDispatchOrderSchema = baseDispatchOrderSchema
       .min(1, "At least one item is required")
       .max(999, "Cannot exceed 999 items")
       .optional(),
+    // Client recipients of the emitted document; default: DOGCorreo1/2.
+    emails: emailRecipientsSchema.optional(),
   });
 
 // ===== NUEVOS ESQUEMAS PARA PERSISTENCIA EN TIEMPO REAL =====

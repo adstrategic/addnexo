@@ -1,6 +1,10 @@
 import { Router } from "express";
 
 import { validateRequest } from "../../core/validateRequest.js";
+import {
+  optionalRecipientsBodySchema,
+  resendDocumentBodySchema,
+} from "../../lib/resend-document.validator.js";
 import { requirePermission } from "../../middleware/auth.middleware.js";
 import * as controller from "./purchase-order.controller.js";
 import {
@@ -88,7 +92,16 @@ router.patch(
 router.patch(
   "/:secuencia/reissue",
   requirePermission({ purchaseOrder: ["issue"] }),
+  validateRequest(optionalRecipientsBodySchema),
   controller.reissuePurchaseOrderHandler,
+);
+
+// POST /api/v1/purchase-orders/:secuencia/resend - Send the PDF to chosen recipients
+router.post(
+  "/:secuencia/resend",
+  requirePermission({ purchaseOrder: ["read"] }),
+  validateRequest(resendDocumentBodySchema),
+  controller.resendPurchaseOrderHandler,
 );
 
 // POST /api/v1/purchase-orders/:secuencia/items - Add item

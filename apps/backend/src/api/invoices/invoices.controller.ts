@@ -1,8 +1,11 @@
 import type { Request, Response } from "express";
 
+import type { ResendDocumentBody } from "../../lib/resend-document.validator.js";
+
 import { getContext } from "../../middleware/context.middleware.js";
 import { emailStatementQueue } from "../../queue/queues.js";
 import * as documentService from "../documents/documents.service.js";
+import { resendInvoice } from "./invoice-resend.service.js";
 import { mapMovCXCToApi } from "./invoices.mapper.js";
 import * as service from "./invoices.service.js";
 import {
@@ -74,12 +77,29 @@ export const createFacturaHandler = async (
   req: Request<{}, {}, CrearFacturaDto>,
   res: Response,
 ) => {
-  const { userEmail } = getContext(req);
+  const { organizationId, userEmail } = getContext(req);
   const data = req.body;
 
-  const factura = await service.createFactura(data, userEmail);
+  const factura = await service.createFactura(data, organizationId, userEmail);
 
   res.status(200).json(factura);
+};
+
+/** Sends the invoice to the chosen recipients (no internal copies). */
+export const resendInvoiceHandler = async (
+  req: Request<{ secuencia: string }, unknown, ResendDocumentBody>,
+  res: Response,
+) => {
+  const { organizationId } = getContext(req);
+  res
+    .status(200)
+    .json(
+      await resendInvoice(
+        Number(req.params.secuencia),
+        organizationId,
+        req.body.emails,
+      ),
+    );
 };
 
 /**

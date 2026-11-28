@@ -512,6 +512,7 @@ void describe("edge cases", () => {
         dispatchOrderId: order.DOGId,
         pago: "CREDITO",
       } as never,
+      ctx.org,
       USER,
     );
 
@@ -654,3 +655,139 @@ async function manualExitAsDispatch(
     ),
   );
 }
+
+void describe("documents and recipients", () => {
+  const emittedOrder = async () => {
+    const p = await makeProduct([{ qty: 10 }]);
+    const seq = await newOrder();
+    await addItem(seq, p.id, p.lots[0]!, 4);
+    await service.emitInvoice(seq, ctx.org, {} as never, PERIOD, [
+      "buyer@example.test",
+    ]);
+    return seq;
+  };
+
+  void it("D1 recipients chosen on emit go in the outbox payload", async () => {
+    const seq = await emittedOrder();
+    const order = await getOrder(seq);
+    const event = await prisma.outboxEvent.findFirstOrThrow({
+      where: { aggregateId: order.DOGId, eventType: "DISPATCH_ORDER_EMITTED" },
+    });
+    assert.deepEqual((event.payload as { emails?: string[] }).emails, [
+      "buyer@example.test",
+    ]);
+  });
+
+  void it("D2 resend: rejected on a draft, sent to the chosen recipients otherwise", async () => {
+    const draft = await newOrder();
+    await assert.rejects(
+      service.resendDispatchOrder(draft, ctx.org, ["x@example.test"]),
+      /Only emitted dispatch orders/,
+    );
+
+    const seq = await emittedOrder();
+    const before = sentEmails.length;
+    const result = await service.resendDispatchOrder(seq, ctx.org, [
+      "x@example.test",
+      "y@example.test",
+    ]);
+    assert.match(result.message, /x@example\.test, y@example\.test/);
+    const sent = sentEmails.slice(before);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0]?.fn, "sendDispatchOrderIssuedClientEmailBatch");
+    assert.deepEqual(sent.at(0)?.to, ["x@example.test", "y@example.test"]);
+  });
+
+  void it("D3 signed document: only after dispatch; auto PDFs don't count as signed", async () => {
+    const seq = await emittedOrder();
+    await assert.rejects(
+      service.uploadSignedDocument(seq, [{} as never], ctx.org, USER),
+      /must be DISPATCHED or INVOICED/,
+    );
+
+    await dispatch(seq); // continues without the signed document
+    const order = await getOrder(seq);
+    const doc = (name: string) =>
+      prisma.document.create({
+        data: {
+          DOCDocumentId: order.DOGId,
+          DOCDocumentType: "DISPATCH_ORDER",
+          DOCFileKey: `fake/${name}`,
+          DOCFileName: name,
+          DOCFileSize: 1,
+          DOCMimeType: "application/pdf",
+          DOCOrganizationId: ctx.org,
+          DOCOriginalFileName: name,
+          DOCUploadedBy: USER,
+        },
+      });
+
+    await doc(`dispatch-order-${String(order.DOGNro)}.pdf`);
+    let detail = await service.getDispatchOrderBySecuencia(seq, ctx.org);
+    assert.equal(detail.hasSignedDocument, false);
+
+    await doc("signed-proof.jpg");
+    detail = await service.getDispatchOrderBySecuencia(seq, ctx.org);
+    assert.equal(detail.hasSignedDocument, true);
+    const list = await service.listDispatchOrders({
+      limit: 100,
+      organizationId: ctx.org,
+      page: 1,
+    });
+    assert.equal(
+      list.dispatchOrders.find((o) => o.DOGOrgSecuencia === seq)
+        ?.hasSignedDocument,
+      true,
+    );
+  });
+
+  void it("D4 an invoice can't be created from another organization's order", async () => {
+    const { createFactura } = await import("../invoices/invoices.service.js");
+    const seq = await emittedOrder();
+    await dispatch(seq);
+    const order = await getOrder(seq);
+    await assert.rejects(
+      createFactura(
+        {
+          diasParaVencimiento: 30,
+          dispatchOrderId: order.DOGId,
+          pago: "CREDITO",
+        } as never,
+        "another-organization",
+        USER,
+      ),
+      /not found|not dispatched/i,
+    );
+  });
+
+  void it("D5 invoice resend goes to the chosen recipients only", async () => {
+    const { createFactura } = await import("../invoices/invoices.service.js");
+    const { resendInvoice } =
+      await import("../invoices/invoice-resend.service.js");
+    const seq = await emittedOrder();
+    await dispatch(seq);
+    const order = await getOrder(seq);
+    const factura = await createFactura(
+      {
+        diasParaVencimiento: 30,
+        dispatchOrderId: order.DOGId,
+        emails: ["ap@example.test"],
+        pago: "CREDITO",
+      } as never,
+      ctx.org,
+      USER,
+    );
+    const event = await prisma.outboxEvent.findFirstOrThrow({
+      where: { aggregateId: factura.FGId, eventType: "INVOICE_CREATED" },
+    });
+    assert.deepEqual((event.payload as { emails?: string[] }).emails, [
+      "ap@example.test",
+    ]);
+
+    const before = sentEmails.length;
+    await resendInvoice(factura.FGOrgSecuencia, ctx.org, ["ap2@example.test"]);
+    const sent = sentEmails.slice(before);
+    assert.equal(sent[0]?.fn, "sendInvoiceEmailBatch");
+    assert.deepEqual(sent.at(0)?.to, ["ap2@example.test"]);
+  });
+});

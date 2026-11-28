@@ -731,6 +731,7 @@ const buildIssuedOutboxEvent = (
   },
   organizationId: string,
   reissue: boolean,
+  emails?: string[],
 ): Prisma.OutboxEventUncheckedCreateInput => ({
   organizationId,
   eventType: OutboxEventType.PURCHASE_ORDER_ISSUED,
@@ -742,6 +743,7 @@ const buildIssuedOutboxEvent = (
     usuario: purchaseOrder.usuario,
     organizationId,
     ...(reissue ? { reissue: true } : {}),
+    ...(emails?.length ? { emails } : {}),
   },
   status: OutboxStatus.PENDING,
   maxAttempts: 3,
@@ -756,7 +758,7 @@ const buildIssuedOutboxEvent = (
  */
 export const issuePurchaseOrder = async (
   secuencia: number,
-  data: IssuePurchaseOrderDto,
+  { emails, ...data }: IssuePurchaseOrderDto,
   organizationId: string,
 ) => {
   const { outboxEventId, purchaseOrderIssued } = await prisma.$transaction(
@@ -810,6 +812,7 @@ export const issuePurchaseOrder = async (
           purchaseOrderIssued,
           organizationId,
           false,
+          emails,
         ),
       });
 
@@ -836,6 +839,7 @@ export const issuePurchaseOrder = async (
 export const reissuePurchaseOrder = async (
   secuencia: number,
   organizationId: string,
+  emails?: string[],
 ) => {
   const outboxEventId = await prisma.$transaction(async (tx) => {
     const purchaseOrder = await tx.purchaseOrderG.findUnique({
@@ -868,7 +872,7 @@ export const reissuePurchaseOrder = async (
     }
 
     const outboxEvent = await tx.outboxEvent.create({
-      data: buildIssuedOutboxEvent(purchaseOrder, organizationId, true),
+      data: buildIssuedOutboxEvent(purchaseOrder, organizationId, true, emails),
     });
 
     return outboxEvent.id;

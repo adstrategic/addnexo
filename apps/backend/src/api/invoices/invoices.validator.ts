@@ -5,6 +5,7 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
@@ -60,6 +61,8 @@ export const crearFacturaSchema = z.object({
   pago: z.enum(TipoPago, {
     error: "Payment type is required",
   }),
+  // Recipients of the invoice email; default: the dispatch order's emails.
+  emails: emailRecipientsSchema.optional(),
 });
 
 // Esquema para crear devoluciones

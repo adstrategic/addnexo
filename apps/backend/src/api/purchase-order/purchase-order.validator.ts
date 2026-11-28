@@ -5,6 +5,7 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 import { nullableOptional, patchNullable } from "../../lib/utils.js";
 
 // ===== LISTADO =====
@@ -170,7 +171,11 @@ export const actualizarPurchaseOrderItemSchema = z
 // while issuing it would silently rewrite the document being sent.
 export const issuePurchaseOrderSchema = purchaseOrderHeaderBaseSchema
   .omit({ POGTipo: true, POGParentPurchaseOrderId: true })
-  .partial();
+  .partial()
+  .extend({
+    // Supplier recipients of the PDF; default: POGCorreo1/2.
+    emails: emailRecipientsSchema.optional(),
+  });
 
 // ===== TIPOS =====
 

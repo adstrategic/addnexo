@@ -133,3 +133,27 @@ void test("emailHeaderHtml falls back to an escaped initials badge", () => {
   assert.ok(html.includes("&lt;script&gt;Acme&lt;/script&gt;"));
   assert.ok(!html.includes("<script>"));
 });
+
+void test("assertEmailDelivered lists every failed recipient", async () => {
+  const { assertEmailDelivered } = await import("./email.service.js");
+  assert.throws(() => {
+    assertEmailDelivered(
+      {
+        permanentFailures: [{ email: "a@x.com", error: "bounced" }],
+        success: ["c@x.com"],
+        transientFailures: [{ email: "b@x.com", error: "rate limit" }],
+      },
+      ["a@x.com", "b@x.com", "c@x.com"],
+    );
+  }, /a@x\.com \(bounced\), b@x\.com \(rate limit\)/);
+  assert.throws(() => {
+    assertEmailDelivered(
+      { permanentFailures: [], success: [], transientFailures: [] },
+      ["a@x.com"],
+    );
+  }, /Could not send/);
+  assertEmailDelivered(
+    { permanentFailures: [], success: ["a@x.com"], transientFailures: [] },
+    ["a@x.com"],
+  );
+});

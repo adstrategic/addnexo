@@ -74,3 +74,19 @@ export function sumFacturaReturnsByOriginalItemId<
 
   return totalsByOriginalId;
 }
+
+/**
+ * The same invoice number can exist as a regular invoice and as an imported balance
+ * invoice (FGFacturaDeSaldo). The statement keeps the regular one and only uses the
+ * balance invoice when no regular invoice has that number. Order is preserved.
+ */
+export function dedupeStatementInvoices<
+  T extends { FGFacturaDeSaldo: boolean; FGNro: number },
+>(facturas: readonly T[]): T[] {
+  const regularNumbers = new Set(
+    facturas.filter((f) => !f.FGFacturaDeSaldo).map((f) => f.FGNro),
+  );
+  return facturas.filter(
+    (f) => !f.FGFacturaDeSaldo || !regularNumbers.has(f.FGNro),
+  );
+}

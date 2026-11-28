@@ -180,6 +180,7 @@ async function processInvoiceCreated(event: OutboxEvent) {
     secuencia,
     clienteEmail,
     clienteEmail2,
+    emails: chosenEmails,
     nro,
     clienteNombre,
     usuario,
@@ -187,6 +188,8 @@ async function processInvoiceCreated(event: OutboxEvent) {
     clienteEmail: string;
     clienteEmail2: string;
     clienteNombre: string;
+    /** Recipients chosen when creating the invoice; default: the two above. */
+    emails?: string[];
     nro: number;
     secuencia: number;
     usuario: string;
@@ -217,9 +220,9 @@ async function processInvoiceCreated(event: OutboxEvent) {
   // Step 3: Send emails in batch (if not done and not skipped)
   if (!event.emailSent && !event.emailSkipped) {
     // Collect all valid emails
-    let emails = [clienteEmail, clienteEmail2].filter(
-      (email) => email && email !== "N/A",
-    );
+    let emails = (
+      chosenEmails?.length ? chosenEmails : [clienteEmail, clienteEmail2]
+    ).filter((email) => email && email !== "N/A");
 
     // Filter out emails that already permanently failed or were successfully sent
     const existingResults: EmailResults =
@@ -586,7 +589,14 @@ async function sendClientCopy(
  * the PDF is archived as a new version and the email always goes out again.
  */
 async function processPurchaseOrderIssued(event: OutboxEvent) {
-  const { nro, secuencia, usuario } = event.payload as {
+  const {
+    emails: chosenEmails,
+    nro,
+    secuencia,
+    usuario,
+  } = event.payload as {
+    /** Recipients chosen when issuing; default: POGCorreo1/2. */
+    emails?: string[];
     nro: number;
     organizationId: string;
     secuencia: number;
@@ -623,9 +633,9 @@ async function processPurchaseOrderIssued(event: OutboxEvent) {
     });
 
     const supplierEmails = normalizeDispatchRecipientEmails(
-      [purchaseOrder?.POGCorreo1, purchaseOrder?.POGCorreo2].filter(
-        (email): email is string => Boolean(email),
-      ),
+      chosenEmails?.length
+        ? chosenEmails
+        : [purchaseOrder?.POGCorreo1, purchaseOrder?.POGCorreo2],
     );
 
     // emailResults is a nullable Json column, so the cast has to admit null —

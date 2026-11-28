@@ -7,6 +7,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { DocumentType, prisma, type Prisma } from "@repo/db";
 
 import { S3_BUCKET_NAME, s3Client } from "../../config/aws.config.js";
+import { isDispatchOrderAutoPdfName } from "./dispatch-order-auto-pdf-name.js";
 
 /**
  * Sanitize a string for use in filenames
@@ -260,6 +261,30 @@ export function dispatchOrderEmittedAutoPdfWhere(
     DOCMimeType: "application/pdf",
     DOCOriginalFileName: `dispatch-order-${dispatchOrderNro}.pdf`,
   };
+}
+
+/**
+ * Which of these dispatch orders have a signed document, i.e. any DISPATCH_ORDER
+ * document that is not a system-generated PDF. One query for a whole page.
+ */
+export async function findDispatchOrderIdsWithSignedDocument(
+  dispatchOrderGIds: number[],
+  organizationId: string,
+): Promise<Set<number>> {
+  if (dispatchOrderGIds.length === 0) return new Set();
+  const docs = await prisma.document.findMany({
+    select: { DOCDocumentId: true, DOCOriginalFileName: true },
+    where: {
+      DOCDocumentId: { in: dispatchOrderGIds },
+      DOCDocumentType: DocumentType.DISPATCH_ORDER,
+      DOCOrganizationId: organizationId,
+    },
+  });
+  return new Set(
+    docs
+      .filter((d) => !isDispatchOrderAutoPdfName(d.DOCOriginalFileName))
+      .map((d) => d.DOCDocumentId),
+  );
 }
 
 /** Read an object from S3 into a Buffer (attach existing PDFs without regenerating). */

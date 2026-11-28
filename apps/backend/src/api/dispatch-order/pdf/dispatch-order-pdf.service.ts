@@ -52,8 +52,14 @@ export async function buildDispatchOrderPdfPayload(
   );
   const totalWeightKg = Number(dispatchOrder.DOGPesoTotalKg);
 
+  const clientName = dispatchOrder.cltemae.CNombreCliente.trim();
+  const businessName =
+    dispatchOrder.cltemae.CRazonSocial.trim() || clientName || "N/A";
+
   return {
+    businessName,
     cityInfo,
+    clientName,
     company: {
       logoDataUrl: (await getOrgBranding(organizationId)).logoOrInitialsDataUrl,
     },
@@ -64,13 +70,14 @@ export async function buildDispatchOrderPdfPayload(
       variant === "warehouse"
         ? buildWarehouseLines(dispatchOrder.dispatchOrderU)
         : buildClientLines(dispatchOrder.dispatchOrderU),
+    dropOffAddress: dispatchOrder.DOGDireccionEntrega,
     pacaTerms: PACA_TERMS,
     // Older orders have no pick-up address: fall back to the delivery address.
     pickUpAddress: dispatchOrder.DOGPickup?.trim()
       ? dispatchOrder.DOGPickup
       : dispatchOrder.DOGDireccionEntrega,
-    ...(dispatchOrder.DOGPurchaseOrder
-      ? { purchaseOrderRef: dispatchOrder.DOGPurchaseOrder }
+    ...(dispatchOrder.DOGPurchaseOrder?.trim()
+      ? { purchaseOrderRef: dispatchOrder.DOGPurchaseOrder.trim() }
       : {}),
     totalQuantity,
     totalWeightKg,

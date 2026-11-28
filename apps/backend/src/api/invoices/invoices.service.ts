@@ -36,7 +36,10 @@ import {
 } from "../movkar/movkar.service.js";
 import { assertInventoryPeriodWritable } from "../period/inventory-period.guard.js";
 import { mapFacturaGToApi } from "./invoices.mapper.js";
-import { sumFacturaReturnsByOriginalItemId } from "./invoices.utils.js";
+import {
+  dedupeStatementInvoices,
+  sumFacturaReturnsByOriginalItemId,
+} from "./invoices.utils.js";
 
 // ===== SERVICIOS DE LISTADO Y CONSULTA =====
 
@@ -258,7 +261,7 @@ export const getStatementData = async (
   clienteId: number,
   organizationId: string,
 ) => {
-  const facturas = await prisma.facturag.findMany({
+  const allFacturas = await prisma.facturag.findMany({
     where: {
       FGOrganizationId: organizationId,
       FGClienteId: clienteId,
@@ -268,6 +271,7 @@ export const getStatementData = async (
     orderBy: { FGFechaCreado: "asc" },
     include: { cltemae: true },
   });
+  const facturas = dedupeStatementInvoices(allFacturas);
 
   const clientName =
     facturas[0]?.cltemae.CRazonSocial ??
@@ -446,9 +450,14 @@ const obtenerAlmacenParaFactura = (
 
 // ===== CREACIÓN Y ACTUALIZACIÓN =====
 
-export const createFactura = async (data: CrearFacturaDto, usuario: string) => {
+export const createFactura = async (
+  data: CrearFacturaDto,
+  organizationId: string,
+  usuario: string,
+) => {
   const { factura, outboxEventId } = await prisma.$transaction(async (tx) => {
-    // 1. Validar que el dispatch order existe
+    // 1. Validar que el dispatch order existe y es de esta organización
+    // (dispatchOrderId is a global id: never trust it across tenants).
     const dispatchOrder = await tx.dispatchOrderG.findUnique({
       where: { DOGId: data.dispatchOrderId },
       include: {
@@ -456,7 +465,7 @@ export const createFactura = async (data: CrearFacturaDto, usuario: string) => {
       },
     });
     if (
-      !dispatchOrder ||
+      dispatchOrder?.DOGOrganizationId !== organizationId ||
       dispatchOrder.DOGEstado !== EstadoDispatchOrder.DISPATCHED
     ) {
       throw new EntityNotFoundError(
@@ -736,6 +745,8 @@ export const createFactura = async (data: CrearFacturaDto, usuario: string) => {
             dispatchOrder.cltemae.CRazonSocial ||
             dispatchOrder.cltemae.CNombreCliente,
           usuario,
+          // Recipients chosen when converting; the worker falls back to the emails above.
+          ...(data.emails?.length ? { emails: data.emails } : {}),
         },
         status: "PENDING",
         maxAttempts: 3,

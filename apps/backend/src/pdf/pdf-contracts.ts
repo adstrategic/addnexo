@@ -39,13 +39,19 @@ export interface InvoicePdfPayload {
 }
 
 export interface DispatchOrderPdfPayload {
+  /** Client's business name (CRazonSocial, falling back to the client name). */
+  businessName: string;
   cityInfo: string;
+  /** Client's contact name (CNombreCliente). */
+  clientName: string;
   company: {
     logoDataUrl: string;
   };
   /** e.g. "WAREHOUSE COPY"; absent on the client copy. */
   copyLabel?: string;
   dispatchOrderNumber: string;
+  /** Delivery address (DOGDireccionEntrega). */
+  dropOffAddress: string;
   issueDate: string;
   items: {
     /** Warehouse copy only: description the line is dispatched under. */
@@ -57,6 +63,7 @@ export interface DispatchOrderPdfPayload {
   }[];
   pacaTerms: string;
   pickUpAddress: string;
+  /** The client's own P.O. number (DOGPurchaseOrder). */
   purchaseOrderRef?: string;
   totalQuantity: number;
   totalWeightKg: number;

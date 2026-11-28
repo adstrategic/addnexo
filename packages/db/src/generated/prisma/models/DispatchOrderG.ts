@@ -90,6 +90,7 @@ export type DispatchOrderGMinAggregateOutputType = {
   DOGCorreo1: string | null
   DOGCorreo2: string | null
   DOGDireccionEntrega: string | null
+  DOGPickup: string | null
   DOGCondicion1: string | null
   DOGCondicion2: string | null
   DOGCondicion3: string | null
@@ -127,6 +128,7 @@ export type DispatchOrderGMaxAggregateOutputType = {
   DOGCorreo1: string | null
   DOGCorreo2: string | null
   DOGDireccionEntrega: string | null
+  DOGPickup: string | null
   DOGCondicion1: string | null
   DOGCondicion2: string | null
   DOGCondicion3: string | null
@@ -164,6 +166,7 @@ export type DispatchOrderGCountAggregateOutputType = {
   DOGCorreo1: number
   DOGCorreo2: number
   DOGDireccionEntrega: number
+  DOGPickup: number
   DOGCondicion1: number
   DOGCondicion2: number
   DOGCondicion3: number
@@ -237,6 +240,7 @@ export type DispatchOrderGMinAggregateInputType = {
   DOGCorreo1?: true
   DOGCorreo2?: true
   DOGDireccionEntrega?: true
+  DOGPickup?: true
   DOGCondicion1?: true
   DOGCondicion2?: true
   DOGCondicion3?: true
@@ -274,6 +278,7 @@ export type DispatchOrderGMaxAggregateInputType = {
   DOGCorreo1?: true
   DOGCorreo2?: true
   DOGDireccionEntrega?: true
+  DOGPickup?: true
   DOGCondicion1?: true
   DOGCondicion2?: true
   DOGCondicion3?: true
@@ -311,6 +316,7 @@ export type DispatchOrderGCountAggregateInputType = {
   DOGCorreo1?: true
   DOGCorreo2?: true
   DOGDireccionEntrega?: true
+  DOGPickup?: true
   DOGCondicion1?: true
   DOGCondicion2?: true
   DOGCondicion3?: true
@@ -435,6 +441,7 @@ export type DispatchOrderGGroupByOutputType = {
   DOGCorreo1: string
   DOGCorreo2: string | null
   DOGDireccionEntrega: string
+  DOGPickup: string | null
   DOGCondicion1: string | null
   DOGCondicion2: string | null
   DOGCondicion3: string | null
@@ -495,6 +502,7 @@ export type DispatchOrderGWhereInput = {
   DOGCorreo1?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGCorreo2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGDireccionEntrega?: Prisma.StringFilter<"DispatchOrderG"> | string
+  DOGPickup?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion1?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion3?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
@@ -538,6 +546,7 @@ export type DispatchOrderGOrderByWithRelationInput = {
   DOGCorreo1?: Prisma.SortOrder
   DOGCorreo2?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGDireccionEntrega?: Prisma.SortOrder
+  DOGPickup?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion1?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion2?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion3?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -586,6 +595,7 @@ export type DispatchOrderGWhereUniqueInput = Prisma.AtLeast<{
   DOGCorreo1?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGCorreo2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGDireccionEntrega?: Prisma.StringFilter<"DispatchOrderG"> | string
+  DOGPickup?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion1?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion3?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
@@ -629,6 +639,7 @@ export type DispatchOrderGOrderByWithAggregationInput = {
   DOGCorreo1?: Prisma.SortOrder
   DOGCorreo2?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGDireccionEntrega?: Prisma.SortOrder
+  DOGPickup?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion1?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion2?: Prisma.SortOrderInput | Prisma.SortOrder
   DOGCondicion3?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -674,6 +685,7 @@ export type DispatchOrderGScalarWhereWithAggregatesInput = {
   DOGCorreo1?: Prisma.StringWithAggregatesFilter<"DispatchOrderG"> | string
   DOGCorreo2?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
   DOGDireccionEntrega?: Prisma.StringWithAggregatesFilter<"DispatchOrderG"> | string
+  DOGPickup?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
   DOGCondicion1?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
   DOGCondicion2?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
   DOGCondicion3?: Prisma.StringNullableWithAggregatesFilter<"DispatchOrderG"> | string | null
@@ -706,6 +718,7 @@ export type DispatchOrderGCreateInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -749,6 +762,7 @@ export type DispatchOrderGUncheckedCreateInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -783,6 +797,7 @@ export type DispatchOrderGUpdateInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -826,6 +841,7 @@ export type DispatchOrderGUncheckedUpdateInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -865,6 +881,7 @@ export type DispatchOrderGCreateManyInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -897,6 +914,7 @@ export type DispatchOrderGUpdateManyMutationInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -934,6 +952,7 @@ export type DispatchOrderGUncheckedUpdateManyInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -991,6 +1010,7 @@ export type DispatchOrderGCountOrderByAggregateInput = {
   DOGCorreo1?: Prisma.SortOrder
   DOGCorreo2?: Prisma.SortOrder
   DOGDireccionEntrega?: Prisma.SortOrder
+  DOGPickup?: Prisma.SortOrder
   DOGCondicion1?: Prisma.SortOrder
   DOGCondicion2?: Prisma.SortOrder
   DOGCondicion3?: Prisma.SortOrder
@@ -1045,6 +1065,7 @@ export type DispatchOrderGMaxOrderByAggregateInput = {
   DOGCorreo1?: Prisma.SortOrder
   DOGCorreo2?: Prisma.SortOrder
   DOGDireccionEntrega?: Prisma.SortOrder
+  DOGPickup?: Prisma.SortOrder
   DOGCondicion1?: Prisma.SortOrder
   DOGCondicion2?: Prisma.SortOrder
   DOGCondicion3?: Prisma.SortOrder
@@ -1082,6 +1103,7 @@ export type DispatchOrderGMinOrderByAggregateInput = {
   DOGCorreo1?: Prisma.SortOrder
   DOGCorreo2?: Prisma.SortOrder
   DOGDireccionEntrega?: Prisma.SortOrder
+  DOGPickup?: Prisma.SortOrder
   DOGCondicion1?: Prisma.SortOrder
   DOGCondicion2?: Prisma.SortOrder
   DOGCondicion3?: Prisma.SortOrder
@@ -1343,6 +1365,7 @@ export type DispatchOrderGCreateWithoutOrganizationInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1384,6 +1407,7 @@ export type DispatchOrderGUncheckedCreateWithoutOrganizationInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1452,6 +1476,7 @@ export type DispatchOrderGScalarWhereInput = {
   DOGCorreo1?: Prisma.StringFilter<"DispatchOrderG"> | string
   DOGCorreo2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGDireccionEntrega?: Prisma.StringFilter<"DispatchOrderG"> | string
+  DOGPickup?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion1?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion2?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
   DOGCondicion3?: Prisma.StringNullableFilter<"DispatchOrderG"> | string | null
@@ -1484,6 +1509,7 @@ export type DispatchOrderGCreateWithoutCiudadInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1525,6 +1551,7 @@ export type DispatchOrderGUncheckedCreateWithoutCiudadInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1585,6 +1612,7 @@ export type DispatchOrderGCreateWithoutVendedorInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1626,6 +1654,7 @@ export type DispatchOrderGUncheckedCreateWithoutVendedorInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1686,6 +1715,7 @@ export type DispatchOrderGCreateWithoutCltemaeInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1727,6 +1757,7 @@ export type DispatchOrderGUncheckedCreateWithoutCltemaeInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1787,6 +1818,7 @@ export type DispatchOrderGCreateWithoutDispatchOrderUInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1829,6 +1861,7 @@ export type DispatchOrderGUncheckedCreateWithoutDispatchOrderUInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1878,6 +1911,7 @@ export type DispatchOrderGUpdateWithoutDispatchOrderUInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1920,6 +1954,7 @@ export type DispatchOrderGUncheckedUpdateWithoutDispatchOrderUInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1953,6 +1988,7 @@ export type DispatchOrderGCreateWithoutFacturagInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -1995,6 +2031,7 @@ export type DispatchOrderGUncheckedCreateWithoutFacturagInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -2044,6 +2081,7 @@ export type DispatchOrderGUpdateWithoutFacturagInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2086,6 +2124,7 @@ export type DispatchOrderGUncheckedUpdateWithoutFacturagInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2123,6 +2162,7 @@ export type DispatchOrderGCreateManyOrganizationInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -2155,6 +2195,7 @@ export type DispatchOrderGUpdateWithoutOrganizationInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2196,6 +2237,7 @@ export type DispatchOrderGUncheckedUpdateWithoutOrganizationInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2234,6 +2276,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutOrganizationInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2270,6 +2313,7 @@ export type DispatchOrderGCreateManyCiudadInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -2302,6 +2346,7 @@ export type DispatchOrderGUpdateWithoutCiudadInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2343,6 +2388,7 @@ export type DispatchOrderGUncheckedUpdateWithoutCiudadInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2381,6 +2427,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutCiudadInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2417,6 +2464,7 @@ export type DispatchOrderGCreateManyVendedorInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -2449,6 +2497,7 @@ export type DispatchOrderGUpdateWithoutVendedorInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2490,6 +2539,7 @@ export type DispatchOrderGUncheckedUpdateWithoutVendedorInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2528,6 +2578,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutVendedorInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2564,6 +2615,7 @@ export type DispatchOrderGCreateManyCltemaeInput = {
   DOGCorreo1: string
   DOGCorreo2?: string | null
   DOGDireccionEntrega: string
+  DOGPickup?: string | null
   DOGCondicion1?: string | null
   DOGCondicion2?: string | null
   DOGCondicion3?: string | null
@@ -2596,6 +2648,7 @@ export type DispatchOrderGUpdateWithoutCltemaeInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2637,6 +2690,7 @@ export type DispatchOrderGUncheckedUpdateWithoutCltemaeInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2675,6 +2729,7 @@ export type DispatchOrderGUncheckedUpdateManyWithoutCltemaeInput = {
   DOGCorreo1?: Prisma.StringFieldUpdateOperationsInput | string
   DOGCorreo2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGDireccionEntrega?: Prisma.StringFieldUpdateOperationsInput | string
+  DOGPickup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   DOGCondicion3?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2743,6 +2798,7 @@ export type DispatchOrderGSelect<ExtArgs extends runtime.Types.Extensions.Intern
   DOGCorreo1?: boolean
   DOGCorreo2?: boolean
   DOGDireccionEntrega?: boolean
+  DOGPickup?: boolean
   DOGCondicion1?: boolean
   DOGCondicion2?: boolean
   DOGCondicion3?: boolean
@@ -2787,6 +2843,7 @@ export type DispatchOrderGSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   DOGCorreo1?: boolean
   DOGCorreo2?: boolean
   DOGDireccionEntrega?: boolean
+  DOGPickup?: boolean
   DOGCondicion1?: boolean
   DOGCondicion2?: boolean
   DOGCondicion3?: boolean
@@ -2828,6 +2885,7 @@ export type DispatchOrderGSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   DOGCorreo1?: boolean
   DOGCorreo2?: boolean
   DOGDireccionEntrega?: boolean
+  DOGPickup?: boolean
   DOGCondicion1?: boolean
   DOGCondicion2?: boolean
   DOGCondicion3?: boolean
@@ -2869,6 +2927,7 @@ export type DispatchOrderGSelectScalar = {
   DOGCorreo1?: boolean
   DOGCorreo2?: boolean
   DOGDireccionEntrega?: boolean
+  DOGPickup?: boolean
   DOGCondicion1?: boolean
   DOGCondicion2?: boolean
   DOGCondicion3?: boolean
@@ -2876,7 +2935,7 @@ export type DispatchOrderGSelectScalar = {
   usuario?: boolean
 }
 
-export type DispatchOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOGId" | "DOGOrganizationId" | "DOGPurchaseOrderId" | "DOGVendedorId" | "DOGClienteId" | "DOGCiudadId" | "DOGNro" | "DOGOrgSecuencia" | "DOGPurchaseOrder" | "DOGTipo" | "DOGZona" | "DOGValorTotalNeto" | "DOGValorTotalBruto" | "DOGTotalDescuento" | "DOGTotalIVA" | "DOGPesoTotalKg" | "DOGEstado" | "DOGAprobado" | "DOGDespachado" | "DOGEmittedPdfNeedsWarehouseRefresh" | "DOGFechaCreado" | "DOGFechaEmision" | "DOGFechaDespacho" | "DOGFechaFacturacion" | "DOGTelefono1" | "DOGTelefono2" | "DOGCorreo1" | "DOGCorreo2" | "DOGDireccionEntrega" | "DOGCondicion1" | "DOGCondicion2" | "DOGCondicion3" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderG"]>
+export type DispatchOrderGOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOGId" | "DOGOrganizationId" | "DOGPurchaseOrderId" | "DOGVendedorId" | "DOGClienteId" | "DOGCiudadId" | "DOGNro" | "DOGOrgSecuencia" | "DOGPurchaseOrder" | "DOGTipo" | "DOGZona" | "DOGValorTotalNeto" | "DOGValorTotalBruto" | "DOGTotalDescuento" | "DOGTotalIVA" | "DOGPesoTotalKg" | "DOGEstado" | "DOGAprobado" | "DOGDespachado" | "DOGEmittedPdfNeedsWarehouseRefresh" | "DOGFechaCreado" | "DOGFechaEmision" | "DOGFechaDespacho" | "DOGFechaFacturacion" | "DOGTelefono1" | "DOGTelefono2" | "DOGCorreo1" | "DOGCorreo2" | "DOGDireccionEntrega" | "DOGPickup" | "DOGCondicion1" | "DOGCondicion2" | "DOGCondicion3" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderG"]>
 export type DispatchOrderGInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   cltemae?: boolean | Prisma.CltemaeDefaultArgs<ExtArgs>
@@ -2942,6 +3001,10 @@ export type $DispatchOrderGPayload<ExtArgs extends runtime.Types.Extensions.Inte
     DOGCorreo1: string
     DOGCorreo2: string | null
     DOGDireccionEntrega: string
+    /**
+     * Warehouse address the goods are picked up from (defaults to the first warehouse).
+     */
+    DOGPickup: string | null
     DOGCondicion1: string | null
     DOGCondicion2: string | null
     DOGCondicion3: string | null
@@ -3405,6 +3468,7 @@ export interface DispatchOrderGFieldRefs {
   readonly DOGCorreo1: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGCorreo2: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGDireccionEntrega: Prisma.FieldRef<"DispatchOrderG", 'String'>
+  readonly DOGPickup: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGCondicion1: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGCondicion2: Prisma.FieldRef<"DispatchOrderG", 'String'>
   readonly DOGCondicion3: Prisma.FieldRef<"DispatchOrderG", 'String'>

@@ -43,9 +43,13 @@ export interface DispatchOrderPdfPayload {
   company: {
     logoDataUrl: string;
   };
+  /** e.g. "WAREHOUSE COPY"; absent on the client copy. */
+  copyLabel?: string;
   dispatchOrderNumber: string;
   issueDate: string;
   items: {
+    /** Warehouse copy only: description the line is dispatched under. */
+    dispatchAsDescription?: string;
     lot: string;
     product: string;
     quantity: number;

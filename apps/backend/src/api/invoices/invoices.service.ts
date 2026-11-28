@@ -180,6 +180,7 @@ export const listFacturas = async (options: ListFacturasOptions) => {
         facturau: {
           include: {
             invcaruni: true,
+            dispatchAsInvcaruni: true,
           },
           orderBy: [{ invcaruni: { CKDescripcion: "asc" } }, { FULote: "asc" }],
         },
@@ -224,6 +225,7 @@ export const getFacturaBySecuencia = async (
               unidadDeMedida: true,
             },
           },
+          dispatchAsInvcaruni: true,
         },
         orderBy: [{ invcaruni: { CKDescripcion: "asc" } }, { FULote: "asc" }],
       },
@@ -680,6 +682,8 @@ export const createFactura = async (data: CrearFacturaDto, usuario: string) => {
         FUOrganizationId: dispatchOrder.DOGOrganizationId,
         FUFacturaId: factura.FGId,
         FUInvcaruniId: item.DOUInvcaruniId,
+        // Keep the "dispatch as" substitution: the invoice shows what the client was promised.
+        FUDispatchAsInvcaruniId: item.DOUDispatchAsInvcaruniId ?? null,
         FUNro: item.DOUNro,
         FUCantidad: cantidadNeta,
         FUVrUnitario: item.DOUVrUnitario,
@@ -1596,6 +1600,7 @@ export const registrarNotaCreditoConDevolucion = async (
       FUCostoPromedio: (typeof factura.facturau)[0]["FUCostoPromedio"];
       FUDescuento: number;
       FUDetalle: string;
+      FUDispatchAsInvcaruniId: null | number;
       FUFacturaId: number;
       FUInvcaruniId: number;
       FULote: string;
@@ -1666,6 +1671,7 @@ export const registrarNotaCreditoConDevolucion = async (
         FUOrganizationId: organizationId,
         FUFacturaId: factura.FGId,
         FUInvcaruniId: itemOriginal.FUInvcaruniId,
+        FUDispatchAsInvcaruniId: itemOriginal.FUDispatchAsInvcaruniId,
         FUNro: factura.FGNro,
         FUCantidad: -itemDevolucion.cantidad, // NEGATIVO
         FUVrUnitario: precioUnitario,

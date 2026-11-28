@@ -262,22 +262,6 @@ export function dispatchOrderEmittedAutoPdfWhere(
   };
 }
 
-/** Latest programmatic dispatch PDF row for this order (emit / regenerate). */
-export async function findLatestDispatchOrderEmittedAutoPdf(
-  dispatchOrderGId: number,
-  dispatchOrderNro: number,
-  organizationId: string,
-) {
-  return prisma.document.findFirst({
-    where: dispatchOrderEmittedAutoPdfWhere(
-      dispatchOrderGId,
-      dispatchOrderNro,
-      organizationId,
-    ),
-    orderBy: { DOCUploadedAt: "desc" },
-  });
-}
-
 /** Read an object from S3 into a Buffer (attach existing PDFs without regenerating). */
 export async function getObjectBuffer(s3Key: string): Promise<Buffer> {
   const response = await s3Client.send(

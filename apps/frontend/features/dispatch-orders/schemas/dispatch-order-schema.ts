@@ -82,6 +82,10 @@ export const dispatchOrderBaseSchema = z.object({
     .string()
     .max(100, "Delivery address must be 100 characters or less")
     .default(""),
+  // Warehouse the goods are picked up from. Empty = the first warehouse's address.
+  DOGPickup: nullableOptional(
+    z.string().max(200, "Pick-up address must be 200 characters or less"),
+  ),
   DOGCiudadId: z
     .number({
       error: "Delivery city is required",

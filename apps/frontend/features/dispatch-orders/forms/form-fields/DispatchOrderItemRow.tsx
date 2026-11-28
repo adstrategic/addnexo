@@ -23,6 +23,7 @@ import { useFirstAlmacen } from "../../hooks/useFirstAlmacen";
 import { useCostoPromedio } from "@/features/movements/hooks/useCostoPromedio";
 import { useLotesDisponibles } from "@/features/movements/hooks/useLotesDisponibles";
 import { useDebouncedFieldUpdate } from "../hooks/useDebouncedFieldUpdate";
+import { DispatchAsProductCell } from "./DispatchAsProductCell";
 import {
   useAddDispatchOrderItem,
   useUpdateDispatchOrderItem,
@@ -71,11 +72,7 @@ function applyItemServerError(
 
 interface DispatchOrderItemRowProps {
   orderId: number;
-  field: FieldArrayWithId<
-    DispatchOrderItemsFormValues,
-    "dispatchOrderU",
-    "id"
-  >;
+  field: FieldArrayWithId<DispatchOrderItemsFormValues, "dispatchOrderU", "id">;
   index: number;
   onRemove: (index: number) => void;
   DOGPago: "CONTADO" | "CANJE" | "CREDITO";
@@ -176,7 +173,8 @@ export function DispatchOrderItemRow({
     });
 
   const loteDisponibleQty = (() => {
-    if (!existingItem?.DOULote || loadingLotes || !lotesDelProducto) return null;
+    if (!existingItem?.DOULote || loadingLotes || !lotesDelProducto)
+      return null;
     const match = lotesDelProducto.find(
       (l) =>
         String(l.KLLote) === String(existingItem.DOULote) &&
@@ -226,9 +224,13 @@ export function DispatchOrderItemRow({
       existingItem.DOUCantidad !== undefined &&
       Number(cantidad) !== Number(existingItem.DOUCantidad)
     ) {
-      setValue(`dispatchOrderU.${index}.DOUCantidad`, existingItem.DOUCantidad, {
-        shouldDirty: false,
-      });
+      setValue(
+        `dispatchOrderU.${index}.DOUCantidad`,
+        existingItem.DOUCantidad,
+        {
+          shouldDirty: false,
+        },
+      );
     }
 
     if (
@@ -673,6 +675,42 @@ export function DispatchOrderItemRow({
   ]);
 
   const isFieldUpdating = (fieldName: string) => updatingFields.has(fieldName);
+
+  // "Dispatch as" substitution: saved straight away from its dialog (no debounce).
+  const handleDispatchAsSave = useCallback(
+    async (productId: null | number) => {
+      if (!existingItem?.DOUId) return;
+      setUpdatingFields((prev) =>
+        new Set(prev).add("DOUDispatchAsInvcaruniId"),
+      );
+      try {
+        await updateItemMutation.mutateAsync({
+          orderId,
+          secuencia,
+          itemId: existingItem.DOUId,
+          updateData: { DOUDispatchAsInvcaruniId: productId },
+        });
+        toast.success(
+          productId === null
+            ? "Substitution removed"
+            : "Dispatch-as product saved",
+        );
+      } catch (error: unknown) {
+        toast.error("Error updating dispatch-as product", {
+          description:
+            error instanceof Error ? error.message : "Please try again.",
+        });
+        throw error;
+      } finally {
+        setUpdatingFields((prev) => {
+          const next = new Set(prev);
+          next.delete("DOUDispatchAsInvcaruniId");
+          return next;
+        });
+      }
+    },
+    [existingItem?.DOUId, updateItemMutation, orderId, secuencia],
+  );
   const avgWeightKg = Number(
     existingItem?.invcaruni?.CKPesoPromedioKg ??
       selectedProductRef.current?.pesoPromedioKg ??
@@ -712,6 +750,33 @@ export function DispatchOrderItemRow({
               />
             )}
           />
+        )}
+      </TableCell>
+
+      {/* Dispatch as (substitution) */}
+      <TableCell>
+        {itemExistsInDb && existingItem ? (
+          <DispatchAsProductCell
+            currentProduct={
+              existingItem.DOUDispatchAsInvcaruniId != null
+                ? {
+                    CKDescripcion:
+                      existingItem.dispatchAsInvcaruni?.CKDescripcion ??
+                      "Selected product",
+                    CKId: existingItem.DOUDispatchAsInvcaruniId,
+                  }
+                : null
+            }
+            ownProductId={existingItem.DOUInvcaruniId}
+            ownProductName={
+              existingItem.invcaruni?.CKDescripcion ?? "this product"
+            }
+            disabled={isFieldUpdating("DOUDispatchAsInvcaruniId")}
+            isUpdating={isFieldUpdating("DOUDispatchAsInvcaruniId")}
+            onSave={handleDispatchAsSave}
+          />
+        ) : (
+          <div className="text-sm text-muted-foreground">-</div>
         )}
       </TableCell>
 
@@ -806,9 +871,7 @@ export function DispatchOrderItemRow({
                       );
                       if (state.error?.type === "server") {
                         reconcileFieldFromCache("DOUCantidad");
-                        form.clearErrors(
-                          `dispatchOrderU.${index}.DOUCantidad`,
-                        );
+                        form.clearErrors(`dispatchOrderU.${index}.DOUCantidad`);
                       }
                     }}
                     placeholder="0,00"

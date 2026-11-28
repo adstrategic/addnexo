@@ -149,6 +149,8 @@ async function updateItem(
     DOULote?: number | null;
     DOUNroDocumento?: string | null;
     DOUDetalle?: string;
+    /** "Dispatch as" product; null removes the substitution. */
+    DOUDispatchAsInvcaruniId?: null | number;
     DOUReservar?: boolean;
   },
 ): Promise<UpdateDispatchOrderItemResponse> {

@@ -4,6 +4,7 @@ import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestInvoicePdf } from "../../../pdf/pdf-service.client.js";
 import { getFacturaBySecuencia } from "../invoices.service.js";
+import { mergeInvoiceLines } from "./merge-invoice-lines.js";
 
 function formatDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-");
@@ -81,13 +82,7 @@ export async function buildInvoicePdfPayload(
       number: factura.FGNro.toString().padStart(4, "0"),
       ...(purchaseOrder ? { purchaseOrder } : {}),
     },
-    items: factura.facturau.map((item, index) => ({
-      amount: Number(item.FUVrNeto),
-      description: item.invcaruni.CKDescripcion,
-      index: index + 1,
-      quantity: Number(item.FUCantidad),
-      unitPrice: Number(item.FUVrUnitario),
-    })),
+    items: mergeInvoiceLines(factura.facturau),
     pacaTerms: PACA_TERMS,
     totals: {
       discount,

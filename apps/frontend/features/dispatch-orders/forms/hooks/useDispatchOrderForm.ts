@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -9,6 +10,7 @@ import { useDirtyFields } from "@/hooks/useDirtyValues";
 import type { DispatchOrderResponse } from "../../schemas/dispatch-order-response.schema";
 import { toHeaderFormValues } from "../../lib/dispatch-order-mappers";
 import { toDateParam } from "@/lib/date";
+import { useFirstAlmacen } from "../../hooks/useFirstAlmacen";
 
 interface UseDispatchOrderFormProps {
   initialData?: DispatchOrderResponse;
@@ -32,6 +34,7 @@ export function useDispatchOrderForm({
     DOGCorreo1: "",
     DOGCorreo2: null,
     DOGDireccionEntrega: "",
+    DOGPickup: "",
     DOGCiudadId: 0,
     DOGFechaCreado: toDateParam(new Date()),
     DOGCondicion1: "",
@@ -51,6 +54,16 @@ export function useDispatchOrderForm({
   });
 
   const { getDirtyValues } = useDirtyFields(form);
+
+  // New orders are picked up at the first warehouse unless the user changes it.
+  const { almacen } = useFirstAlmacen();
+  const warehouseAddress = almacen?.ALDireccion.trim().slice(0, 200) ?? "";
+  useEffect(() => {
+    if (mode !== "create" || !warehouseAddress) return;
+    if (form.getFieldState("DOGPickup").isDirty || form.getValues("DOGPickup"))
+      return;
+    form.setValue("DOGPickup", warehouseAddress);
+  }, [mode, warehouseAddress, form]);
 
   const processFormData = (
     data: CreateDispatchOrderHeaderData,

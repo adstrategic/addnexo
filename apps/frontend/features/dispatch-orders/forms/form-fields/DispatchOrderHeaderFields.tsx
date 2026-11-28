@@ -107,6 +107,26 @@ export function DispatchOrderHeaderFields({
           )}
         />
 
+        {/* Pick-up Address */}
+        <Controller
+          control={control}
+          name="DOGPickup"
+          render={({ field, fieldState }) => (
+            <Field>
+              <FieldLabel>Pick-up Address</FieldLabel>
+
+              <Input
+                {...field}
+                value={field.value ?? ""}
+                maxLength={200}
+                placeholder="Warehouse address..."
+              />
+
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
         {/* Delivery City */}
         <Controller
           control={control}

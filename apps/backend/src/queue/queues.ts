@@ -28,12 +28,6 @@ export const emailStatementQueue = new Queue("email-statement", {
   defaultJobOptions,
 });
 
-// Notifies the client when a dispatch order is marked DISPATCHED
-export const emailDispatchDispatchedQueue = new Queue(
-  "email-dispatch-dispatched",
-  { connection, defaultJobOptions },
-);
-
 export const authEmailQueue = new Queue<AuthEmailJobData>("auth-email", {
   connection,
   defaultJobOptions,
@@ -46,14 +40,5 @@ export interface OutboxProcessJobData {
 export interface EmailStatementJobData {
   clienteId: number;
   email: string;
-  organizationId: string;
-}
-
-export interface EmailDispatchDispatchedJobData {
-  clientDisplayName: string;
-  clienteEmail1: string;
-  clienteEmail2: null | string;
-  dispatchOrderGId: number;
-  DOGNro: number;
   organizationId: string;
 }

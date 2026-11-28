@@ -26,24 +26,16 @@ import {
   InternalError,
 } from "../../errors/EntityErrors.js";
 import {
-  sendDispatchOrderDispatchedClientEmailBatch,
+  sendDispatchOrderIssuedClientEmailBatch,
   sendDispatchOrderEmailBatch,
 } from "../../lib/email.service.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
-import {
-  emailDispatchDispatchedQueue,
-  outboxProcessQueue,
-} from "../../queue/queues.js";
-import {
-  filterPendingEmails,
-  normalizeDispatchRecipientEmails,
-} from "../../workers/outbox-worker.helpers.js";
+import { outboxProcessQueue } from "../../queue/queues.js";
+import { normalizeDispatchRecipientEmails } from "../../workers/outbox-worker.helpers.js";
 import {
   deleteS3ObjectsBestEffort,
   dispatchOrderEmittedAutoPdfWhere,
-  findLatestDispatchOrderEmittedAutoPdf,
-  getObjectBuffer,
   putDispatchOrderEmittedAutoPdfBufferToS3,
   uploadDocument,
 } from "../documents/documents.service.js";
@@ -67,8 +59,11 @@ import {
   calculateRequestedTotalForLot,
   sumReturnsByOriginalItemId,
 } from "./dispatch-order.utils.js";
-import { generateDispatchOrderPDF } from "./pdf/dispatch-order-pdf.service.js";
-import { getOrgBranding } from "../../lib/org-branding.js";
+import { generateDispatchOrderDocument } from "./pdf/dispatch-order-pdf.service.js";
+import {
+  getOrganizationMemberEmails,
+  getOrgBranding,
+} from "../../lib/org-branding.js";
 
 // ===== INTERFACES =====
 
@@ -170,6 +165,7 @@ export const listDispatchOrders = async (
         dispatchOrderU: {
           include: {
             invcaruni: true,
+            dispatchAsInvcaruni: true,
           },
           orderBy: [
             { invcaruni: { CKDescripcion: "asc" } },
@@ -453,6 +449,7 @@ async function recalculateDispatchOrderTotals(
     },
     include: {
       invcaruni: true,
+      dispatchAsInvcaruni: true,
       tipoMovimiento: {
         select: {
           TProposito: true,
@@ -902,6 +899,7 @@ export const updateDispatchOrder = async (
         dispatchOrderU: {
           include: {
             invcaruni: true,
+            dispatchAsInvcaruni: true,
           },
           orderBy: [
             { invcaruni: { CKDescripcion: "asc" } },
@@ -1175,70 +1173,6 @@ export const emitInvoice = async (
   return getDispatchOrderBySecuencia(sequence, organizationId);
 };
 
-export async function notifyClientDispatchedWithEmitPdfFromS3(params: {
-  clientDisplayName: string;
-  DOGCorreo1: string;
-  DOGCorreo2: null | string;
-  DOGId: number;
-  DOGNro: number;
-  organizationId: string;
-}): Promise<void> {
-  const {
-    DOGId,
-    DOGNro,
-    DOGCorreo1,
-    DOGCorreo2,
-    clientDisplayName,
-    organizationId,
-  } = params;
-
-  const pdfDoc = await findLatestDispatchOrderEmittedAutoPdf(
-    DOGId,
-    DOGNro,
-    organizationId,
-  );
-  if (!pdfDoc) {
-    console.warn(
-      `[dispatchOrder] No emitted auto PDF in DB for dispatch order DOGId=${DOGId} DOGNro=${DOGNro}; client dispatch email skipped.`,
-    );
-    return;
-  }
-
-  const clientEmails = normalizeDispatchRecipientEmails([
-    DOGCorreo1,
-    DOGCorreo2,
-  ]);
-  if (clientEmails.length === 0) {
-    console.log(
-      `[dispatchOrder] No valid client emails for DOGId=${DOGId}; client dispatch email skipped.`,
-    );
-    return;
-  }
-
-  const pdfBuffer = await getObjectBuffer(pdfDoc.DOCFileKey);
-
-  const emailResult = await sendDispatchOrderDispatchedClientEmailBatch(
-    clientEmails,
-    DOGNro,
-    clientDisplayName,
-    pdfBuffer,
-    await getOrgBranding(organizationId),
-  );
-
-  if (
-    emailResult.permanentFailures.length > 0 ||
-    emailResult.transientFailures.length > 0
-  ) {
-    console.warn(
-      `[dispatchOrder] Client dispatch email partial failure DOGId=${DOGId} DOGNro=${DOGNro}:`,
-      {
-        permanentFailures: emailResult.permanentFailures,
-        transientFailures: emailResult.transientFailures,
-      },
-    );
-  }
-}
-
 /**
  * Despacha una dispatch order (EMITTED -> DISPATCHED)
  * Sube documentos firmados y cambia el estado
@@ -1314,6 +1248,7 @@ export const dispatchOrder = async (
         dispatchOrderU: {
           include: {
             invcaruni: true,
+            dispatchAsInvcaruni: true,
           },
           orderBy: [
             { invcaruni: { CKDescripcion: "asc" } },
@@ -1330,28 +1265,9 @@ export const dispatchOrder = async (
     };
   });
 
-  const { dispatchOrder: d } = result;
-  const clientDisplayName = d.cltemae.CRazonSocial ?? d.cltemae.CNombreCliente;
-
-  emailDispatchDispatchedQueue
-    .add("notify-client-dispatched", {
-      dispatchOrderGId: d.DOGId,
-      DOGNro: d.DOGNro,
-      organizationId,
-      clienteEmail1: d.DOGCorreo1,
-      clienteEmail2: d.DOGCorreo2,
-      clientDisplayName,
-    })
-    .catch((err) => {
-      console.error(
-        `[queue] Failed to enqueue dispatch client notification for DOGId=${d.DOGId}:`,
-        err,
-      );
-    });
-
-  // Map decimals to numbers for the API response so the client can parse the
-  // order with the same schema as every other resource endpoint. The internal
-  // email path above intentionally reads the raw entity.
+  // The client already received the document when the order was emitted, so
+  // dispatching sends no email. Map decimals to numbers for the API response so the
+  // client can parse the order with the same schema as every other endpoint.
   return {
     dispatchOrder: mapDispatchOrderGToApi(result.dispatchOrder),
     documents: result.documents,
@@ -1402,7 +1318,11 @@ export const regenerateEmittedDispatchOrderPdf = async (
     });
   });
 
-  const pdfBuffer = await generateDispatchOrderPDF(sequence, organizationId);
+  // The single document (client variant) + the warehouse pick list for the email body.
+  const { pdfBuffer, pickList } = await generateDispatchOrderDocument(
+    sequence,
+    organizationId,
+  );
 
   const autoPdfWhere = dispatchOrderEmittedAutoPdfWhere(
     dispatchOrder.DOGId,
@@ -1452,39 +1372,60 @@ export const regenerateEmittedDispatchOrderPdf = async (
 
   await deleteS3ObjectsBestEffort(previousAutoPdfKeys);
 
-  const warehouseManagers = await prisma.member.findMany({
-    where: {
-      organizationId,
-      role: "warehouse_manager",
-    },
-    select: {
-      user: {
-        select: {
-          email: true,
-        },
-      },
-    },
-  });
-
-  const warehouseManagerEmails = normalizeDispatchRecipientEmails(
-    warehouseManagers.map((m) => m.user?.email),
+  const [warehouseManagerEmails, branding, cliente] = await Promise.all([
+    getOrganizationMemberEmails(organizationId, "warehouse_manager"),
+    getOrgBranding(organizationId),
+    prisma.cltemae.findUnique({
+      select: { CNombreCliente: true, CRazonSocial: true },
+      where: { CId: dispatchOrder.DOGClienteId },
+    }),
+  ]);
+  const clientName =
+    cliente?.CRazonSocial?.trim() || cliente?.CNombreCliente || "Client";
+  const warehouseEmails = normalizeDispatchRecipientEmails(
+    warehouseManagerEmails,
   );
-  const emails = filterPendingEmails(warehouseManagerEmails, {});
+  const clientEmails = normalizeDispatchRecipientEmails([
+    dispatchOrder.DOGCorreo1,
+    dispatchOrder.DOGCorreo2,
+  ]);
 
-  if (emails.length > 0) {
-    const result = await sendDispatchOrderEmailBatch(
-      emails,
-      dispatchOrder.DOGNro,
-      pdfBuffer,
-      await getOrgBranding(organizationId),
+  // Same document to both; the warehouse also gets the pick list in the body. Send to
+  // both before failing, so a problem on one side doesn't leave the other uninformed.
+  const [warehouseResult, clientResult] = await Promise.all([
+    warehouseEmails.length > 0
+      ? sendDispatchOrderEmailBatch(
+          warehouseEmails,
+          dispatchOrder.DOGNro,
+          pdfBuffer,
+          { ...pickList, clientName },
+          branding,
+          // Internal copies ride on the client copy: one copy per order.
+          { revised: true, skipInternalCopy: true },
+        )
+      : null,
+    clientEmails.length > 0
+      ? sendDispatchOrderIssuedClientEmailBatch(
+          clientEmails,
+          dispatchOrder.DOGNro,
+          clientName,
+          pdfBuffer,
+          branding,
+          { revised: true },
+        )
+      : null,
+  ]);
+
+  const transientFailures = [
+    ...(warehouseResult?.transientFailures ?? []),
+    ...(clientResult?.transientFailures ?? []),
+  ];
+  if (transientFailures.length > 0) {
+    throw new InternalError(
+      `Email delivery had transient failures: ${transientFailures
+        .map((f) => `${f.email} (${f.error})`)
+        .join(", ")}`,
     );
-    if (result.transientFailures.length > 0) {
-      throw new InternalError(
-        `Email delivery had transient failures: ${result.transientFailures
-          .map((f) => `${f.email} (${f.error})`)
-          .join(", ")}`,
-      );
-    }
   }
 
   await prisma.dispatchOrderG.update({
@@ -1529,6 +1470,18 @@ const createDispatchOrderHeaderInTx = async (
     }
   }
 
+  // 3. Pick-up address: the one given, or the first warehouse's address. A missing
+  // warehouse must not block creating the order, so this is not getDefaultWarehouse.
+  let pickup = data.DOGPickup?.trim() ? data.DOGPickup.trim() : null;
+  if (!pickup) {
+    const firstWarehouse = await tx.almacen.findFirst({
+      orderBy: { ALOrgSecuencia: "asc" },
+      select: { ALDireccion: true },
+      where: { ALOrganizationId: organizationId },
+    });
+    pickup = firstWarehouse?.ALDireccion.trim().slice(0, 200) ?? null;
+  }
+
   // 4. Calcular siguiente secuencia
   const ultimoSecuencial = await tx.dispatchOrderG.findFirst({
     where: { DOGOrganizationId: organizationId },
@@ -1559,6 +1512,7 @@ const createDispatchOrderHeaderInTx = async (
       DOGCorreo1: data.DOGCorreo1,
       DOGCorreo2: data.DOGCorreo2 ?? null,
       DOGDireccionEntrega: data.DOGDireccionEntrega,
+      DOGPickup: pickup || null,
       DOGCiudadId: data.DOGCiudadId,
       DOGCondicion1: data.DOGCondicion1 ?? null,
       DOGCondicion2: data.DOGCondicion2 ?? null,
@@ -2050,10 +2004,7 @@ export const pickLotDocumentForQuantity = async (
       requestedQuantity: cantidad,
     });
     if (requested <= available) return row.KLNroDocumento;
-    bestAvailable = Math.max(
-      bestAvailable,
-      available - (requested - cantidad),
-    );
+    bestAvailable = Math.max(bestAvailable, available - (requested - cantidad));
   }
 
   throw new InsufficientStockError(
@@ -2201,6 +2152,7 @@ export const updateDispatchOrderItem = async (
     DOUCantidad?: number;
     DOUDescuento?: number;
     DOUDetalle?: string;
+    DOUDispatchAsInvcaruniId?: null | number;
     DOUReservar?: boolean;
     DOUTieneImpuesto?: boolean;
     DOUVrUnitario?: number;
@@ -2278,6 +2230,44 @@ export const updateDispatchOrderItem = async (
     const nuevoTieneImpuesto =
       updateData.DOUTieneImpuesto ?? itemActual.DOUTieneImpuesto;
     const nuevoDetalle = updateData.DOUDetalle ?? itemActual.DOUDetalle;
+    // null is a real value here (it removes the substitution), so `??` can't be used.
+    const nuevoDispatchAsInvcaruniId =
+      updateData.DOUDispatchAsInvcaruniId !== undefined
+        ? updateData.DOUDispatchAsInvcaruniId
+        : itemActual.DOUDispatchAsInvcaruniId;
+
+    // "Dispatch as" must be another product of this organization.
+    if (
+      updateData.DOUDispatchAsInvcaruniId !== undefined &&
+      updateData.DOUDispatchAsInvcaruniId !== null
+    ) {
+      if (updateData.DOUDispatchAsInvcaruniId === itemActual.DOUInvcaruniId) {
+        throw new FieldValidationError({
+          fields: {
+            DOUDispatchAsInvcaruniId: [
+              "Choose a different product than the one being shipped",
+            ],
+          },
+          message:
+            "Dispatch-as product must be different from the product being shipped",
+          statusCode: 400,
+        });
+      }
+      const dispatchAsProducto = await tx.invcaruni.findFirst({
+        select: { CKId: true },
+        where: {
+          CKId: updateData.DOUDispatchAsInvcaruniId,
+          CKOrganizationId: organizationId,
+        },
+      });
+      if (!dispatchAsProducto) {
+        throw new FieldValidationError({
+          fields: { DOUDispatchAsInvcaruniId: ["Product not found"] },
+          message: "Dispatch-as product not found",
+          statusCode: 400,
+        });
+      }
+    }
 
     // 4. Validar descuento contra tope permitido del producto
     if (updateData.DOUDescuento !== undefined) {
@@ -2394,6 +2384,7 @@ export const updateDispatchOrderItem = async (
             DOUDescuento: nuevoDescuento,
             DOUTieneImpuesto: nuevoTieneImpuesto,
             DOUDetalle: nuevoDetalle,
+            DOUDispatchAsInvcaruniId: nuevoDispatchAsInvcaruniId,
             DOUVrBruto: valorBrutoOriginal,
             DOUVrNeto: valorNetoOriginal,
             // Mantiene DOULote, DOUModoSalida, DOUReservado
@@ -2444,6 +2435,7 @@ export const updateDispatchOrderItem = async (
                 DOUDescuento: nuevoDescuento,
                 DOUTieneImpuesto: nuevoTieneImpuesto,
                 DOUDetalle: nuevoDetalle,
+                DOUDispatchAsInvcaruniId: nuevoDispatchAsInvcaruniId,
                 DOUReservado: false,
                 DOULote: lote,
                 DOUNroDocumento: nroDocumento || "",
@@ -2555,6 +2547,7 @@ export const updateDispatchOrderItem = async (
             DOUDescuento: nuevoDescuento,
             DOUTieneImpuesto: nuevoTieneImpuesto,
             DOUDetalle: nuevoDetalle,
+            DOUDispatchAsInvcaruniId: nuevoDispatchAsInvcaruniId,
             DOUVrBruto: valorBruto,
             DOUVrNeto: valorNeto,
           },
@@ -2704,12 +2697,13 @@ export const updateDispatchOrderItem = async (
       const valorNeto = subtotalConDescuento + valorIva;
 
       // Preparar datos de actualización
-      const updateDataFinal: Prisma.DispatchOrderUUpdateInput = {
+      const updateDataFinal: Prisma.DispatchOrderUUncheckedUpdateInput = {
         DOUCantidad: nuevaCantidad,
         DOUVrUnitario: nuevoPrecioUnitario,
         DOUDescuento: nuevoDescuento,
         DOUTieneImpuesto: nuevoTieneImpuesto,
         DOUDetalle: nuevoDetalle,
+        DOUDispatchAsInvcaruniId: nuevoDispatchAsInvcaruniId,
         DOUVrBruto: valorBruto,
         DOUVrNeto: valorNeto,
       };

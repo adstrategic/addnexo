@@ -225,6 +225,11 @@ export function DispatchOrderDetails({
           icon: <MapPin className="h-5 w-5" />,
           fields: [
             {
+              label: "Pick-up Address",
+              value: dispatchOrder.DOGPickup || "N/A",
+              icon: <MapPin className="h-4 w-4 text-muted-foreground" />,
+            },
+            {
               label: "Delivery Address",
               value: dispatchOrder.DOGDireccionEntrega || "N/A",
               icon: <MapPin className="h-4 w-4 text-muted-foreground" />,
@@ -297,6 +302,12 @@ export function DispatchOrderDetails({
                       <TableRow key={index}>
                         <TableCell>
                           {item.invcaruni?.CKDescripcion || "N/A"}
+                          {item.dispatchAsInvcaruni?.CKDescripcion && (
+                            <div className="text-xs font-medium text-amber-700 dark:text-amber-500">
+                              Dispatched as:{" "}
+                              {item.dispatchAsInvcaruni.CKDescripcion}
+                            </div>
+                          )}
                           {item.invcaruni?.origenPais?.nombre && (
                             <div className="text-xs text-muted-foreground">
                               Origin: {item.invcaruni.origenPais.nombre}
@@ -559,128 +570,130 @@ export function DispatchOrderDetails({
     ...(isAnulated || !canWrite
       ? [] // No write actions for anulated orders or in a read-only period
       : [
-        ...(isDraft
-          ? [
-              {
-                label: "Edit Dispatch Order",
-                icon: <Edit className="h-6 w-6" />,
-                onClick: () => {
-                  router.push(`/dispatch-orders/${dispatchOrderSequence}/edit`);
+          ...(isDraft
+            ? [
+                {
+                  label: "Edit Dispatch Order",
+                  icon: <Edit className="h-6 w-6" />,
+                  onClick: () => {
+                    router.push(
+                      `/dispatch-orders/${dispatchOrderSequence}/edit`,
+                    );
+                  },
                 },
-              },
-              ...(canEmit
-                ? [
-                    {
-                      label: "Emit Dispatch Order",
-                      icon: <Send className="h-6 w-6" />,
-                      onClick: () => {
-                        router.push(
-                          `/dispatch-orders/${dispatchOrderSequence}/emit`,
-                        );
-                      },
-                    },
-                  ]
-                : []),
-              ...(canDelete
-                ? [
-                    {
-                      label: "Delete Dispatch Order",
-                      icon: <Trash2 className="h-6 w-6" />,
-                      onClick: () => {
-                        dispatchOrder &&
-                          dispatchOrderDelete.openDeleteModal(
-                            dispatchOrder.DOGOrgSecuencia,
-                            dispatchOrder.DOGNro,
+                ...(canEmit
+                  ? [
+                      {
+                        label: "Emit Dispatch Order",
+                        icon: <Send className="h-6 w-6" />,
+                        onClick: () => {
+                          router.push(
+                            `/dispatch-orders/${dispatchOrderSequence}/emit`,
                           );
+                        },
                       },
-                    },
-                  ]
-                : []),
-            ]
-          : []),
-        ...(isEmitted && dispatchOrder
-          ? [
-              {
-                label: "Dispatch",
-                icon: <Truck className="h-6 w-6" />,
-                onClick: () => {
-                  if (needsPdfRefresh) {
-                    toast.error("PDF refresh required", {
-                      description:
-                        "Regenerate the dispatch PDF and notify the warehouse before dispatching.",
-                    });
-                    return;
-                  }
-                  setIsDispatchDialogOpen(true);
+                    ]
+                  : []),
+                ...(canDelete
+                  ? [
+                      {
+                        label: "Delete Dispatch Order",
+                        icon: <Trash2 className="h-6 w-6" />,
+                        onClick: () => {
+                          dispatchOrder &&
+                            dispatchOrderDelete.openDeleteModal(
+                              dispatchOrder.DOGOrgSecuencia,
+                              dispatchOrder.DOGNro,
+                            );
+                        },
+                      },
+                    ]
+                  : []),
+              ]
+            : []),
+          ...(isEmitted && dispatchOrder
+            ? [
+                {
+                  label: "Dispatch",
+                  icon: <Truck className="h-6 w-6" />,
+                  onClick: () => {
+                    if (needsPdfRefresh) {
+                      toast.error("PDF refresh required", {
+                        description:
+                          "Regenerate the dispatch PDF and notify the warehouse before dispatching.",
+                      });
+                      return;
+                    }
+                    setIsDispatchDialogOpen(true);
+                  },
                 },
-              },
-              ...(needsPdfRefresh
-                ? [
-                    {
-                      label: "Regenerate PDF & notify warehouse",
-                      icon: <RefreshCw className="h-6 w-6" />,
-                      onClick: () => {
-                        regenerateEmittedPdf.mutate(
-                          dispatchOrder.DOGOrgSecuencia,
-                          {
-                            onSuccess: () => {
-                              toast.success("PDF updated", {
-                                description:
-                                  "The warehouse has been sent the updated dispatch PDF.",
-                              });
+                ...(needsPdfRefresh
+                  ? [
+                      {
+                        label: "Regenerate PDF & notify warehouse",
+                        icon: <RefreshCw className="h-6 w-6" />,
+                        onClick: () => {
+                          regenerateEmittedPdf.mutate(
+                            dispatchOrder.DOGOrgSecuencia,
+                            {
+                              onSuccess: () => {
+                                toast.success("PDF updated", {
+                                  description:
+                                    "The warehouse has been sent the updated dispatch PDF.",
+                                });
+                              },
+                              onError: (err: unknown) => {
+                                toast.error("Regeneration failed", {
+                                  description:
+                                    err instanceof Error
+                                      ? err.message
+                                      : "Could not regenerate the dispatch PDF.",
+                                });
+                              },
                             },
-                            onError: (err: unknown) => {
-                              toast.error("Regeneration failed", {
-                                description:
-                                  err instanceof Error
-                                    ? err.message
-                                    : "Could not regenerate the dispatch PDF.",
-                              });
-                            },
-                          },
-                        );
+                          );
+                        },
                       },
-                    },
-                  ]
-                : []),
-            ]
-          : []),
-        ...((isDispatched || isEmitted) && dispatchOrder
-          ? [
-              ...(INVOICE_CONVERSION_ENABLED && isDispatched
-                ? [
-                    {
-                      label: "Convert to Invoice",
-                      icon: <FileText className="h-6 w-6" />,
-                      onClick: () => {
-                        dispatchOrder &&
-                          invoiceConversion.openModal(dispatchOrder);
+                    ]
+                  : []),
+              ]
+            : []),
+          ...((isDispatched || isEmitted) && dispatchOrder
+            ? [
+                ...(INVOICE_CONVERSION_ENABLED && isDispatched
+                  ? [
+                      {
+                        label: "Convert to Invoice",
+                        icon: <FileText className="h-6 w-6" />,
+                        onClick: () => {
+                          dispatchOrder &&
+                            invoiceConversion.openModal(dispatchOrder);
+                        },
                       },
-                    },
-                  ]
-                : []),
-              {
-                label: "Return Inventory",
-                icon: <RotateCcw className="h-6 w-6" />,
-                onClick: () => {
-                  setIsReturnDialogOpen(true);
+                    ]
+                  : []),
+                {
+                  label: "Return Inventory",
+                  icon: <RotateCcw className="h-6 w-6" />,
+                  onClick: () => {
+                    setIsReturnDialogOpen(true);
+                  },
                 },
-              },
-              ...(canVoid
-                ? [
-                    {
-                      label: "Annul",
-                      icon: <XCircle className="h-6 w-6" />,
-                      onClick: () => {
-                        dispatchOrder && annulment.openModal(dispatchOrder);
+                ...(canVoid
+                  ? [
+                      {
+                        label: "Annul",
+                        icon: <XCircle className="h-6 w-6" />,
+                        onClick: () => {
+                          dispatchOrder && annulment.openModal(dispatchOrder);
+                        },
+                        variant: "destructive" as const,
                       },
-                      variant: "destructive" as const,
-                    },
-                  ]
-                : []),
-            ]
-          : []),
-      ]),
+                    ]
+                  : []),
+              ]
+            : []),
+        ]),
   ];
 
   return (

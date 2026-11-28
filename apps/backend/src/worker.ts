@@ -16,12 +16,7 @@ if (!hasRedis) {
   process.exit(1);
 }
 
-const {
-  authEmailWorker,
-  outboxWorker,
-  statementEmailWorker,
-  dispatchDispatchedEmailWorker,
-} = startWorkers();
+const { authEmailWorker, outboxWorker, statementEmailWorker } = startWorkers();
 
 const OUTBOX_POLL_INTERVAL_MS = 60_000;
 const outboxPoller = setInterval(() => {
@@ -38,7 +33,6 @@ async function shutdown(): Promise<void> {
     authEmailWorker.close(),
     outboxWorker.close(),
     statementEmailWorker.close(),
-    dispatchDispatchedEmailWorker.close(),
   ]);
   console.log("[worker] Workers closed.");
   process.exit(0);

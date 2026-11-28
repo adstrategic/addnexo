@@ -59,10 +59,14 @@ export const dispatchOrderPdfPayloadSchema = z.object({
   company: z.object({
     logoDataUrl: logoDataUrlSchema,
   }),
+  /** e.g. "WAREHOUSE COPY"; absent on the client copy. */
+  copyLabel: z.string().optional(),
   dispatchOrderNumber: z.string(),
   issueDate: z.string(),
   items: z.array(
     z.object({
+      /** Warehouse copy only: description the line is dispatched under. */
+      dispatchAsDescription: z.string().optional(),
       lot: z.string(),
       product: z.string(),
       quantity: z.number(),

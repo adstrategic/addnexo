@@ -41,6 +41,7 @@ export function mapInvcaruniToApi<T extends Record<string, unknown>>(
 }
 
 type DispatchOrderULike = Record<string, unknown> & {
+  dispatchAsInvcaruni?: null | Record<string, unknown>;
   invcaruni?: null | Record<string, unknown>;
 };
 
@@ -49,13 +50,15 @@ export function mapDispatchOrderUToApi<T extends DispatchOrderULike>(
   item: T,
 ): T {
   const mapped = mapDecimalFields(item, DISPATCH_ORDER_U_DECIMAL_FIELDS);
-  if (mapped.invcaruni != null) {
-    return {
-      ...mapped,
-      invcaruni: mapInvcaruniToApi(mapped.invcaruni),
-    };
-  }
-  return mapped;
+  return {
+    ...mapped,
+    ...(mapped.invcaruni != null
+      ? { invcaruni: mapInvcaruniToApi(mapped.invcaruni) }
+      : {}),
+    ...(mapped.dispatchAsInvcaruni != null
+      ? { dispatchAsInvcaruni: mapInvcaruniToApi(mapped.dispatchAsInvcaruni) }
+      : {}),
+  };
 }
 
 /** Map an array of dispatch order line items for API/JSON responses. */

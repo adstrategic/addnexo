@@ -49,10 +49,10 @@ export function InternalCopiesCard({
         <CardTitle>Internal copies</CardTitle>
         <CardDescription>
           Up to {MAX_INTERNAL_COPY_EMAILS} addresses that receive a hidden copy
-          (BCC) of every document email sent to clients, suppliers and the
-          warehouse: invoices, statements, purchase orders and dispatch orders.
-          One copy per document, even when it goes to several recipients.
-          Resends are not copied.
+          (BCC) of every document email sent to clients and suppliers: invoices,
+          statements, purchase orders and dispatch orders. One copy per
+          document, even when it goes to several recipients. Resends are not
+          copied.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

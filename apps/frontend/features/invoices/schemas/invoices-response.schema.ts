@@ -53,6 +53,9 @@ export const serverInvoiceItemSchema = z
     FUMovCXCId: z.number().int().nullish(),
     // Product relation (key matches the Prisma model: `invcaruni`).
     invcaruni: serverInvoiceItemProductSchema.nullish(),
+    // "Dispatch as": the product description the client was invoiced under.
+    FUDispatchAsInvcaruniId: z.number().int().nullish(),
+    dispatchAsInvcaruni: serverInvoiceItemProductSchema.nullish(),
   })
   .loose();
 

@@ -50,6 +50,9 @@ export const dispatchOrderItemResponseSchema = z
     // Audit instant (Prisma `DateTime`, not `@db.Date`) — keep the timestamp.
     creadoOModificado: prismaDateTimeNullableSchema,
     invcaruni: invcaruniRelationSchema,
+    // "Dispatch as": product whose description the client documents show instead.
+    DOUDispatchAsInvcaruniId: z.number().int().positive().nullable().optional(),
+    dispatchAsInvcaruni: invcaruniRelationSchema.nullable(),
     tipoMovimiento: z.record(z.string(), z.unknown()).optional(),
   })
   .loose();

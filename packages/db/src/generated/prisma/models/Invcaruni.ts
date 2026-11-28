@@ -387,12 +387,14 @@ export type InvcaruniWhereInput = {
   proved?: Prisma.ProvedListRelationFilter
   pclteu?: Prisma.PclteuListRelationFilter
   facturau?: Prisma.FacturauListRelationFilter
+  dispatchAsFacturau?: Prisma.FacturauListRelationFilter
   kardex?: Prisma.KardexListRelationFilter
   pdsucu?: Prisma.PdsucuListRelationFilter
   Movkar?: Prisma.MovkarListRelationFilter
   KardexLote?: Prisma.KardexLoteListRelationFilter
   KardexDet?: Prisma.KardexDetListRelationFilter
   dispatchOrderUs?: Prisma.DispatchOrderUListRelationFilter
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUListRelationFilter
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
   purchaseOrderUs?: Prisma.PurchaseOrderUListRelationFilter
   payableInvoiceUs?: Prisma.PayableInvoiceUListRelationFilter
@@ -427,12 +429,14 @@ export type InvcaruniOrderByWithRelationInput = {
   proved?: Prisma.ProvedOrderByRelationAggregateInput
   pclteu?: Prisma.PclteuOrderByRelationAggregateInput
   facturau?: Prisma.FacturauOrderByRelationAggregateInput
+  dispatchAsFacturau?: Prisma.FacturauOrderByRelationAggregateInput
   kardex?: Prisma.KardexOrderByRelationAggregateInput
   pdsucu?: Prisma.PdsucuOrderByRelationAggregateInput
   Movkar?: Prisma.MovkarOrderByRelationAggregateInput
   KardexLote?: Prisma.KardexLoteOrderByRelationAggregateInput
   KardexDet?: Prisma.KardexDetOrderByRelationAggregateInput
   dispatchOrderUs?: Prisma.DispatchOrderUOrderByRelationAggregateInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUOrderByRelationAggregateInput
   inventoryReservations?: Prisma.InventoryReservationOrderByRelationAggregateInput
   purchaseOrderUs?: Prisma.PurchaseOrderUOrderByRelationAggregateInput
   payableInvoiceUs?: Prisma.PayableInvoiceUOrderByRelationAggregateInput
@@ -472,12 +476,14 @@ export type InvcaruniWhereUniqueInput = Prisma.AtLeast<{
   proved?: Prisma.ProvedListRelationFilter
   pclteu?: Prisma.PclteuListRelationFilter
   facturau?: Prisma.FacturauListRelationFilter
+  dispatchAsFacturau?: Prisma.FacturauListRelationFilter
   kardex?: Prisma.KardexListRelationFilter
   pdsucu?: Prisma.PdsucuListRelationFilter
   Movkar?: Prisma.MovkarListRelationFilter
   KardexLote?: Prisma.KardexLoteListRelationFilter
   KardexDet?: Prisma.KardexDetListRelationFilter
   dispatchOrderUs?: Prisma.DispatchOrderUListRelationFilter
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUListRelationFilter
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
   purchaseOrderUs?: Prisma.PurchaseOrderUListRelationFilter
   payableInvoiceUs?: Prisma.PayableInvoiceUListRelationFilter
@@ -559,12 +565,14 @@ export type InvcaruniCreateInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -595,12 +603,14 @@ export type InvcaruniUncheckedCreateInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -630,12 +640,14 @@ export type InvcaruniUpdateInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -666,12 +678,14 @@ export type InvcaruniUncheckedUpdateInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -1143,12 +1157,28 @@ export type InvcaruniCreateNestedOneWithoutDispatchOrderUsInput = {
   connect?: Prisma.InvcaruniWhereUniqueInput
 }
 
+export type InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput = {
+  create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsDispatchOrderUsInput>
+  connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutDispatchAsDispatchOrderUsInput
+  connect?: Prisma.InvcaruniWhereUniqueInput
+}
+
 export type InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput = {
   create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchOrderUsInput>
   connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutDispatchOrderUsInput
   upsert?: Prisma.InvcaruniUpsertWithoutDispatchOrderUsInput
   connect?: Prisma.InvcaruniWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvcaruniUpdateToOneWithWhereWithoutDispatchOrderUsInput, Prisma.InvcaruniUpdateWithoutDispatchOrderUsInput>, Prisma.InvcaruniUncheckedUpdateWithoutDispatchOrderUsInput>
+}
+
+export type InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput = {
+  create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsDispatchOrderUsInput>
+  connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutDispatchAsDispatchOrderUsInput
+  upsert?: Prisma.InvcaruniUpsertWithoutDispatchAsDispatchOrderUsInput
+  disconnect?: Prisma.InvcaruniWhereInput | boolean
+  delete?: Prisma.InvcaruniWhereInput | boolean
+  connect?: Prisma.InvcaruniWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvcaruniUpdateToOneWithWhereWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUpdateWithoutDispatchAsDispatchOrderUsInput>, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsDispatchOrderUsInput>
 }
 
 export type InvcaruniCreateNestedOneWithoutInventoryReservationsInput = {
@@ -1171,12 +1201,28 @@ export type InvcaruniCreateNestedOneWithoutFacturauInput = {
   connect?: Prisma.InvcaruniWhereUniqueInput
 }
 
+export type InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput = {
+  create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsFacturauInput>
+  connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutDispatchAsFacturauInput
+  connect?: Prisma.InvcaruniWhereUniqueInput
+}
+
 export type InvcaruniUpdateOneRequiredWithoutFacturauNestedInput = {
   create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutFacturauInput>
   connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutFacturauInput
   upsert?: Prisma.InvcaruniUpsertWithoutFacturauInput
   connect?: Prisma.InvcaruniWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvcaruniUpdateToOneWithWhereWithoutFacturauInput, Prisma.InvcaruniUpdateWithoutFacturauInput>, Prisma.InvcaruniUncheckedUpdateWithoutFacturauInput>
+}
+
+export type InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput = {
+  create?: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsFacturauInput>
+  connectOrCreate?: Prisma.InvcaruniCreateOrConnectWithoutDispatchAsFacturauInput
+  upsert?: Prisma.InvcaruniUpsertWithoutDispatchAsFacturauInput
+  disconnect?: Prisma.InvcaruniWhereInput | boolean
+  delete?: Prisma.InvcaruniWhereInput | boolean
+  connect?: Prisma.InvcaruniWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InvcaruniUpdateToOneWithWhereWithoutDispatchAsFacturauInput, Prisma.InvcaruniUpdateWithoutDispatchAsFacturauInput>, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsFacturauInput>
 }
 
 export type InvcaruniCreateNestedOneWithoutPurchaseOrderUsInput = {
@@ -1260,12 +1306,14 @@ export type InvcaruniCreateWithoutOrganizationInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1295,12 +1343,14 @@ export type InvcaruniUncheckedCreateWithoutOrganizationInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1380,12 +1430,14 @@ export type InvcaruniCreateWithoutOrigenPaisInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1415,12 +1467,14 @@ export type InvcaruniUncheckedCreateWithoutOrigenPaisInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1475,12 +1529,14 @@ export type InvcaruniCreateWithoutUnidadDeMedidaInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1510,12 +1566,14 @@ export type InvcaruniUncheckedCreateWithoutUnidadDeMedidaInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1571,11 +1629,13 @@ export type InvcaruniCreateWithoutPdsucuInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1606,11 +1666,13 @@ export type InvcaruniUncheckedCreateWithoutPdsucuInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1656,11 +1718,13 @@ export type InvcaruniUpdateWithoutPdsucuInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -1691,11 +1755,13 @@ export type InvcaruniUncheckedUpdateWithoutPdsucuInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -1724,12 +1790,14 @@ export type InvcaruniCreateWithoutGrupoInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1759,12 +1827,14 @@ export type InvcaruniUncheckedCreateWithoutGrupoInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1820,11 +1890,13 @@ export type InvcaruniCreateWithoutKardexInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -1855,11 +1927,13 @@ export type InvcaruniUncheckedCreateWithoutKardexInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -1905,11 +1979,13 @@ export type InvcaruniUpdateWithoutKardexInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -1940,11 +2016,13 @@ export type InvcaruniUncheckedUpdateWithoutKardexInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -1974,11 +2052,13 @@ export type InvcaruniCreateWithoutKardexLoteInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2009,11 +2089,13 @@ export type InvcaruniUncheckedCreateWithoutKardexLoteInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2059,11 +2141,13 @@ export type InvcaruniUpdateWithoutKardexLoteInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2094,11 +2178,13 @@ export type InvcaruniUncheckedUpdateWithoutKardexLoteInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2128,11 +2214,13 @@ export type InvcaruniCreateWithoutKardexDetInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2163,11 +2251,13 @@ export type InvcaruniUncheckedCreateWithoutKardexDetInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2213,11 +2303,13 @@ export type InvcaruniUpdateWithoutKardexDetInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2248,11 +2340,13 @@ export type InvcaruniUncheckedUpdateWithoutKardexDetInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2282,11 +2376,13 @@ export type InvcaruniCreateWithoutMovkarInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2317,11 +2413,13 @@ export type InvcaruniUncheckedCreateWithoutMovkarInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2367,11 +2465,13 @@ export type InvcaruniUpdateWithoutMovkarInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2402,11 +2502,13 @@ export type InvcaruniUncheckedUpdateWithoutMovkarInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2435,12 +2537,14 @@ export type InvcaruniCreateWithoutProvedInput = {
   origenPais: Prisma.PaisCreateNestedOneWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2470,12 +2574,14 @@ export type InvcaruniUncheckedCreateWithoutProvedInput = {
   usuario: string
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2520,12 +2626,14 @@ export type InvcaruniUpdateWithoutProvedInput = {
   origenPais?: Prisma.PaisUpdateOneRequiredWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2555,12 +2663,14 @@ export type InvcaruniUncheckedUpdateWithoutProvedInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2589,12 +2699,14 @@ export type InvcaruniCreateWithoutPclteuInput = {
   origenPais: Prisma.PaisCreateNestedOneWithoutInvcaruniInput
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2624,12 +2736,14 @@ export type InvcaruniUncheckedCreateWithoutPclteuInput = {
   usuario: string
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2674,12 +2788,14 @@ export type InvcaruniUpdateWithoutPclteuInput = {
   origenPais?: Prisma.PaisUpdateOneRequiredWithoutInvcaruniNestedInput
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2709,12 +2825,14 @@ export type InvcaruniUncheckedUpdateWithoutPclteuInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2744,11 +2862,13 @@ export type InvcaruniCreateWithoutDispatchOrderUsInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -2779,11 +2899,13 @@ export type InvcaruniUncheckedCreateWithoutDispatchOrderUsInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2794,6 +2916,84 @@ export type InvcaruniUncheckedCreateWithoutDispatchOrderUsInput = {
 export type InvcaruniCreateOrConnectWithoutDispatchOrderUsInput = {
   where: Prisma.InvcaruniWhereUniqueInput
   create: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchOrderUsInput>
+}
+
+export type InvcaruniCreateWithoutDispatchAsDispatchOrderUsInput = {
+  CKCodigo: number
+  CKDescripcion: string
+  CKPrecioPublico: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: boolean
+  CKOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutInvcaruniInput
+  grupo: Prisma.InvgruposCreateNestedOneWithoutInvcaruniInput
+  unidadDeMedida: Prisma.UnidadMedidaCreateNestedOneWithoutInvcaruniInput
+  origenPais: Prisma.PaisCreateNestedOneWithoutInvcaruniInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutInvcaruniInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutInvcaruniInput
+}
+
+export type InvcaruniUncheckedCreateWithoutDispatchAsDispatchOrderUsInput = {
+  CKId?: number
+  CKGrupoId: number
+  CKOrganizationId: string
+  CKUnidadMedidaId: number
+  CKCodigo: number
+  CKDescripcion: string
+  CKOrigenId: number
+  CKPrecioPublico: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: boolean
+  CKOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutInvcaruniInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutInvcaruniInput
+}
+
+export type InvcaruniCreateOrConnectWithoutDispatchAsDispatchOrderUsInput = {
+  where: Prisma.InvcaruniWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsDispatchOrderUsInput>
 }
 
 export type InvcaruniUpsertWithoutDispatchOrderUsInput = {
@@ -2829,11 +3029,13 @@ export type InvcaruniUpdateWithoutDispatchOrderUsInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -2864,11 +3066,97 @@ export type InvcaruniUncheckedUpdateWithoutDispatchOrderUsInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutInvcaruniNestedInput
+}
+
+export type InvcaruniUpsertWithoutDispatchAsDispatchOrderUsInput = {
+  update: Prisma.XOR<Prisma.InvcaruniUpdateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsDispatchOrderUsInput>
+  create: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsDispatchOrderUsInput>
+  where?: Prisma.InvcaruniWhereInput
+}
+
+export type InvcaruniUpdateToOneWithWhereWithoutDispatchAsDispatchOrderUsInput = {
+  where?: Prisma.InvcaruniWhereInput
+  data: Prisma.XOR<Prisma.InvcaruniUpdateWithoutDispatchAsDispatchOrderUsInput, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsDispatchOrderUsInput>
+}
+
+export type InvcaruniUpdateWithoutDispatchAsDispatchOrderUsInput = {
+  CKCodigo?: Prisma.IntFieldUpdateOperationsInput | number
+  CKDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  CKPrecioPublico?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  CKOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvcaruniNestedInput
+  grupo?: Prisma.InvgruposUpdateOneRequiredWithoutInvcaruniNestedInput
+  unidadDeMedida?: Prisma.UnidadMedidaUpdateOneRequiredWithoutInvcaruniNestedInput
+  origenPais?: Prisma.PaisUpdateOneRequiredWithoutInvcaruniNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutInvcaruniNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutInvcaruniNestedInput
+}
+
+export type InvcaruniUncheckedUpdateWithoutDispatchAsDispatchOrderUsInput = {
+  CKId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKGrupoId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  CKUnidadMedidaId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKCodigo?: Prisma.IntFieldUpdateOperationsInput | number
+  CKDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  CKOrigenId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKPrecioPublico?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  CKOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -2898,12 +3186,14 @@ export type InvcaruniCreateWithoutInventoryReservationsInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUCreateNestedManyWithoutInvcaruniInput
@@ -2933,12 +3223,14 @@ export type InvcaruniUncheckedCreateWithoutInventoryReservationsInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -2983,12 +3275,14 @@ export type InvcaruniUpdateWithoutInventoryReservationsInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUpdateManyWithoutInvcaruniNestedInput
@@ -3018,12 +3312,14 @@ export type InvcaruniUncheckedUpdateWithoutInventoryReservationsInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3051,12 +3347,14 @@ export type InvcaruniCreateWithoutFacturauInput = {
   origenPais: Prisma.PaisCreateNestedOneWithoutInvcaruniInput
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -3086,12 +3384,14 @@ export type InvcaruniUncheckedCreateWithoutFacturauInput = {
   usuario: string
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -3102,6 +3402,84 @@ export type InvcaruniUncheckedCreateWithoutFacturauInput = {
 export type InvcaruniCreateOrConnectWithoutFacturauInput = {
   where: Prisma.InvcaruniWhereUniqueInput
   create: Prisma.XOR<Prisma.InvcaruniCreateWithoutFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutFacturauInput>
+}
+
+export type InvcaruniCreateWithoutDispatchAsFacturauInput = {
+  CKCodigo: number
+  CKDescripcion: string
+  CKPrecioPublico: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: boolean
+  CKOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutInvcaruniInput
+  grupo: Prisma.InvgruposCreateNestedOneWithoutInvcaruniInput
+  unidadDeMedida: Prisma.UnidadMedidaCreateNestedOneWithoutInvcaruniInput
+  origenPais: Prisma.PaisCreateNestedOneWithoutInvcaruniInput
+  proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
+  pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
+  facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
+  pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
+  Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
+  KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
+  KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
+  dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
+  packageListUs?: Prisma.PackageListUCreateNestedManyWithoutInvcaruniInput
+  costVariances?: Prisma.CostVarianceCreateNestedManyWithoutInvcaruniInput
+}
+
+export type InvcaruniUncheckedCreateWithoutDispatchAsFacturauInput = {
+  CKId?: number
+  CKGrupoId: number
+  CKOrganizationId: string
+  CKUnidadMedidaId: number
+  CKCodigo: number
+  CKDescripcion: string
+  CKOrigenId: number
+  CKPrecioPublico: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: boolean
+  CKOrgSecuencia: number
+  creadoOModificado?: Date | string
+  usuario: string
+  proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
+  pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
+  facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
+  pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
+  Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
+  KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
+  KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
+  packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutInvcaruniInput
+  costVariances?: Prisma.CostVarianceUncheckedCreateNestedManyWithoutInvcaruniInput
+}
+
+export type InvcaruniCreateOrConnectWithoutDispatchAsFacturauInput = {
+  where: Prisma.InvcaruniWhereUniqueInput
+  create: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsFacturauInput>
 }
 
 export type InvcaruniUpsertWithoutFacturauInput = {
@@ -3136,12 +3514,14 @@ export type InvcaruniUpdateWithoutFacturauInput = {
   origenPais?: Prisma.PaisUpdateOneRequiredWithoutInvcaruniNestedInput
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -3171,12 +3551,98 @@ export type InvcaruniUncheckedUpdateWithoutFacturauInput = {
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  costVariances?: Prisma.CostVarianceUncheckedUpdateManyWithoutInvcaruniNestedInput
+}
+
+export type InvcaruniUpsertWithoutDispatchAsFacturauInput = {
+  update: Prisma.XOR<Prisma.InvcaruniUpdateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsFacturauInput>
+  create: Prisma.XOR<Prisma.InvcaruniCreateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedCreateWithoutDispatchAsFacturauInput>
+  where?: Prisma.InvcaruniWhereInput
+}
+
+export type InvcaruniUpdateToOneWithWhereWithoutDispatchAsFacturauInput = {
+  where?: Prisma.InvcaruniWhereInput
+  data: Prisma.XOR<Prisma.InvcaruniUpdateWithoutDispatchAsFacturauInput, Prisma.InvcaruniUncheckedUpdateWithoutDispatchAsFacturauInput>
+}
+
+export type InvcaruniUpdateWithoutDispatchAsFacturauInput = {
+  CKCodigo?: Prisma.IntFieldUpdateOperationsInput | number
+  CKDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  CKPrecioPublico?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  CKOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvcaruniNestedInput
+  grupo?: Prisma.InvgruposUpdateOneRequiredWithoutInvcaruniNestedInput
+  unidadDeMedida?: Prisma.UnidadMedidaUpdateOneRequiredWithoutInvcaruniNestedInput
+  origenPais?: Prisma.PaisUpdateOneRequiredWithoutInvcaruniNestedInput
+  proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
+  pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
+  facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
+  pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
+  Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
+  KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
+  KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
+  purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
+  payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
+  packageListUs?: Prisma.PackageListUUpdateManyWithoutInvcaruniNestedInput
+  costVariances?: Prisma.CostVarianceUpdateManyWithoutInvcaruniNestedInput
+}
+
+export type InvcaruniUncheckedUpdateWithoutDispatchAsFacturauInput = {
+  CKId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKGrupoId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  CKUnidadMedidaId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKCodigo?: Prisma.IntFieldUpdateOperationsInput | number
+  CKDescripcion?: Prisma.StringFieldUpdateOperationsInput | string
+  CKOrigenId?: Prisma.IntFieldUpdateOperationsInput | number
+  CKPrecioPublico?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta1?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPrecioVenta2?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargen?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPorcenMargenTopeDesc?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKTopeDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKIva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKPesoPromedioKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  CKExento?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  CKOrgSecuencia?: Prisma.IntFieldUpdateOperationsInput | number
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
+  pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
+  facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
+  pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
+  Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
+  KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
+  KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3206,12 +3672,14 @@ export type InvcaruniCreateWithoutPurchaseOrderUsInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUCreateNestedManyWithoutInvcaruniInput
@@ -3241,12 +3709,14 @@ export type InvcaruniUncheckedCreateWithoutPurchaseOrderUsInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -3291,12 +3761,14 @@ export type InvcaruniUpdateWithoutPurchaseOrderUsInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUpdateManyWithoutInvcaruniNestedInput
@@ -3326,12 +3798,14 @@ export type InvcaruniUncheckedUpdateWithoutPurchaseOrderUsInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3360,12 +3834,14 @@ export type InvcaruniCreateWithoutPackageListUsInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -3395,12 +3871,14 @@ export type InvcaruniUncheckedCreateWithoutPackageListUsInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -3445,12 +3923,14 @@ export type InvcaruniUpdateWithoutPackageListUsInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -3480,12 +3960,14 @@ export type InvcaruniUncheckedUpdateWithoutPackageListUsInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3514,12 +3996,14 @@ export type InvcaruniCreateWithoutPayableInvoiceUsInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUCreateNestedManyWithoutInvcaruniInput
@@ -3549,12 +4033,14 @@ export type InvcaruniUncheckedCreateWithoutPayableInvoiceUsInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   packageListUs?: Prisma.PackageListUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -3599,12 +4085,14 @@ export type InvcaruniUpdateWithoutPayableInvoiceUsInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUpdateManyWithoutInvcaruniNestedInput
@@ -3634,12 +4122,14 @@ export type InvcaruniUncheckedUpdateWithoutPayableInvoiceUsInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   packageListUs?: Prisma.PackageListUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3668,12 +4158,14 @@ export type InvcaruniCreateWithoutCostVariancesInput = {
   proved?: Prisma.ProvedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUCreateNestedManyWithoutInvcaruniInput
@@ -3703,12 +4195,14 @@ export type InvcaruniUncheckedCreateWithoutCostVariancesInput = {
   proved?: Prisma.ProvedUncheckedCreateNestedManyWithoutInvcaruniInput
   pclteu?: Prisma.PclteuUncheckedCreateNestedManyWithoutInvcaruniInput
   facturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   kardex?: Prisma.KardexUncheckedCreateNestedManyWithoutInvcaruniInput
   pdsucu?: Prisma.PdsucuUncheckedCreateNestedManyWithoutInvcaruniInput
   Movkar?: Prisma.MovkarUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexLote?: Prisma.KardexLoteUncheckedCreateNestedManyWithoutInvcaruniInput
   KardexDet?: Prisma.KardexDetUncheckedCreateNestedManyWithoutInvcaruniInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutInvcaruniInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedCreateNestedManyWithoutInvcaruniInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedCreateNestedManyWithoutInvcaruniInput
@@ -3753,12 +4247,14 @@ export type InvcaruniUpdateWithoutCostVariancesInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -3788,12 +4284,14 @@ export type InvcaruniUncheckedUpdateWithoutCostVariancesInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3842,12 +4340,14 @@ export type InvcaruniUpdateWithoutOrganizationInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -3877,12 +4377,14 @@ export type InvcaruniUncheckedUpdateWithoutOrganizationInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -3953,12 +4455,14 @@ export type InvcaruniUpdateWithoutOrigenPaisInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -3988,12 +4492,14 @@ export type InvcaruniUncheckedUpdateWithoutOrigenPaisInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -4064,12 +4570,14 @@ export type InvcaruniUpdateWithoutUnidadDeMedidaInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -4099,12 +4607,14 @@ export type InvcaruniUncheckedUpdateWithoutUnidadDeMedidaInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -4175,12 +4685,14 @@ export type InvcaruniUpdateWithoutGrupoInput = {
   proved?: Prisma.ProvedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUpdateManyWithoutInvcaruniNestedInput
@@ -4210,12 +4722,14 @@ export type InvcaruniUncheckedUpdateWithoutGrupoInput = {
   proved?: Prisma.ProvedUncheckedUpdateManyWithoutInvcaruniNestedInput
   pclteu?: Prisma.PclteuUncheckedUpdateManyWithoutInvcaruniNestedInput
   facturau?: Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsFacturau?: Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   kardex?: Prisma.KardexUncheckedUpdateManyWithoutInvcaruniNestedInput
   pdsucu?: Prisma.PdsucuUncheckedUpdateManyWithoutInvcaruniNestedInput
   Movkar?: Prisma.MovkarUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexLote?: Prisma.KardexLoteUncheckedUpdateManyWithoutInvcaruniNestedInput
   KardexDet?: Prisma.KardexDetUncheckedUpdateManyWithoutInvcaruniNestedInput
   dispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
+  dispatchAsDispatchOrderUs?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput
   inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutInvcaruniNestedInput
   purchaseOrderUs?: Prisma.PurchaseOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput
   payableInvoiceUs?: Prisma.PayableInvoiceUUncheckedUpdateManyWithoutInvcaruniNestedInput
@@ -4253,12 +4767,14 @@ export type InvcaruniCountOutputType = {
   proved: number
   pclteu: number
   facturau: number
+  dispatchAsFacturau: number
   kardex: number
   pdsucu: number
   Movkar: number
   KardexLote: number
   KardexDet: number
   dispatchOrderUs: number
+  dispatchAsDispatchOrderUs: number
   inventoryReservations: number
   purchaseOrderUs: number
   payableInvoiceUs: number
@@ -4270,12 +4786,14 @@ export type InvcaruniCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensi
   proved?: boolean | InvcaruniCountOutputTypeCountProvedArgs
   pclteu?: boolean | InvcaruniCountOutputTypeCountPclteuArgs
   facturau?: boolean | InvcaruniCountOutputTypeCountFacturauArgs
+  dispatchAsFacturau?: boolean | InvcaruniCountOutputTypeCountDispatchAsFacturauArgs
   kardex?: boolean | InvcaruniCountOutputTypeCountKardexArgs
   pdsucu?: boolean | InvcaruniCountOutputTypeCountPdsucuArgs
   Movkar?: boolean | InvcaruniCountOutputTypeCountMovkarArgs
   KardexLote?: boolean | InvcaruniCountOutputTypeCountKardexLoteArgs
   KardexDet?: boolean | InvcaruniCountOutputTypeCountKardexDetArgs
   dispatchOrderUs?: boolean | InvcaruniCountOutputTypeCountDispatchOrderUsArgs
+  dispatchAsDispatchOrderUs?: boolean | InvcaruniCountOutputTypeCountDispatchAsDispatchOrderUsArgs
   inventoryReservations?: boolean | InvcaruniCountOutputTypeCountInventoryReservationsArgs
   purchaseOrderUs?: boolean | InvcaruniCountOutputTypeCountPurchaseOrderUsArgs
   payableInvoiceUs?: boolean | InvcaruniCountOutputTypeCountPayableInvoiceUsArgs
@@ -4311,6 +4829,13 @@ export type InvcaruniCountOutputTypeCountPclteuArgs<ExtArgs extends runtime.Type
  * InvcaruniCountOutputType without action
  */
 export type InvcaruniCountOutputTypeCountFacturauArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FacturauWhereInput
+}
+
+/**
+ * InvcaruniCountOutputType without action
+ */
+export type InvcaruniCountOutputTypeCountDispatchAsFacturauArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.FacturauWhereInput
 }
 
@@ -4353,6 +4878,13 @@ export type InvcaruniCountOutputTypeCountKardexDetArgs<ExtArgs extends runtime.T
  * InvcaruniCountOutputType without action
  */
 export type InvcaruniCountOutputTypeCountDispatchOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DispatchOrderUWhereInput
+}
+
+/**
+ * InvcaruniCountOutputType without action
+ */
+export type InvcaruniCountOutputTypeCountDispatchAsDispatchOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.DispatchOrderUWhereInput
 }
 
@@ -4419,12 +4951,14 @@ export type InvcaruniSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   proved?: boolean | Prisma.Invcaruni$provedArgs<ExtArgs>
   pclteu?: boolean | Prisma.Invcaruni$pclteuArgs<ExtArgs>
   facturau?: boolean | Prisma.Invcaruni$facturauArgs<ExtArgs>
+  dispatchAsFacturau?: boolean | Prisma.Invcaruni$dispatchAsFacturauArgs<ExtArgs>
   kardex?: boolean | Prisma.Invcaruni$kardexArgs<ExtArgs>
   pdsucu?: boolean | Prisma.Invcaruni$pdsucuArgs<ExtArgs>
   Movkar?: boolean | Prisma.Invcaruni$MovkarArgs<ExtArgs>
   KardexLote?: boolean | Prisma.Invcaruni$KardexLoteArgs<ExtArgs>
   KardexDet?: boolean | Prisma.Invcaruni$KardexDetArgs<ExtArgs>
   dispatchOrderUs?: boolean | Prisma.Invcaruni$dispatchOrderUsArgs<ExtArgs>
+  dispatchAsDispatchOrderUs?: boolean | Prisma.Invcaruni$dispatchAsDispatchOrderUsArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.Invcaruni$inventoryReservationsArgs<ExtArgs>
   purchaseOrderUs?: boolean | Prisma.Invcaruni$purchaseOrderUsArgs<ExtArgs>
   payableInvoiceUs?: boolean | Prisma.Invcaruni$payableInvoiceUsArgs<ExtArgs>
@@ -4516,12 +5050,14 @@ export type InvcaruniInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   proved?: boolean | Prisma.Invcaruni$provedArgs<ExtArgs>
   pclteu?: boolean | Prisma.Invcaruni$pclteuArgs<ExtArgs>
   facturau?: boolean | Prisma.Invcaruni$facturauArgs<ExtArgs>
+  dispatchAsFacturau?: boolean | Prisma.Invcaruni$dispatchAsFacturauArgs<ExtArgs>
   kardex?: boolean | Prisma.Invcaruni$kardexArgs<ExtArgs>
   pdsucu?: boolean | Prisma.Invcaruni$pdsucuArgs<ExtArgs>
   Movkar?: boolean | Prisma.Invcaruni$MovkarArgs<ExtArgs>
   KardexLote?: boolean | Prisma.Invcaruni$KardexLoteArgs<ExtArgs>
   KardexDet?: boolean | Prisma.Invcaruni$KardexDetArgs<ExtArgs>
   dispatchOrderUs?: boolean | Prisma.Invcaruni$dispatchOrderUsArgs<ExtArgs>
+  dispatchAsDispatchOrderUs?: boolean | Prisma.Invcaruni$dispatchAsDispatchOrderUsArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.Invcaruni$inventoryReservationsArgs<ExtArgs>
   purchaseOrderUs?: boolean | Prisma.Invcaruni$purchaseOrderUsArgs<ExtArgs>
   payableInvoiceUs?: boolean | Prisma.Invcaruni$payableInvoiceUsArgs<ExtArgs>
@@ -4552,12 +5088,14 @@ export type $InvcaruniPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     proved: Prisma.$ProvedPayload<ExtArgs>[]
     pclteu: Prisma.$PclteuPayload<ExtArgs>[]
     facturau: Prisma.$FacturauPayload<ExtArgs>[]
+    dispatchAsFacturau: Prisma.$FacturauPayload<ExtArgs>[]
     kardex: Prisma.$KardexPayload<ExtArgs>[]
     pdsucu: Prisma.$PdsucuPayload<ExtArgs>[]
     Movkar: Prisma.$MovkarPayload<ExtArgs>[]
     KardexLote: Prisma.$KardexLotePayload<ExtArgs>[]
     KardexDet: Prisma.$KardexDetPayload<ExtArgs>[]
     dispatchOrderUs: Prisma.$DispatchOrderUPayload<ExtArgs>[]
+    dispatchAsDispatchOrderUs: Prisma.$DispatchOrderUPayload<ExtArgs>[]
     inventoryReservations: Prisma.$InventoryReservationPayload<ExtArgs>[]
     purchaseOrderUs: Prisma.$PurchaseOrderUPayload<ExtArgs>[]
     payableInvoiceUs: Prisma.$PayableInvoiceUPayload<ExtArgs>[]
@@ -4985,12 +5523,14 @@ export interface Prisma__InvcaruniClient<T, Null = never, ExtArgs extends runtim
   proved<T extends Prisma.Invcaruni$provedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$provedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProvedPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pclteu<T extends Prisma.Invcaruni$pclteuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$pclteuArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PclteuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   facturau<T extends Prisma.Invcaruni$facturauArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$facturauArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturauPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dispatchAsFacturau<T extends Prisma.Invcaruni$dispatchAsFacturauArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$dispatchAsFacturauArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturauPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   kardex<T extends Prisma.Invcaruni$kardexArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$kardexArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pdsucu<T extends Prisma.Invcaruni$pdsucuArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$pdsucuArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PdsucuPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   Movkar<T extends Prisma.Invcaruni$MovkarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$MovkarArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MovkarPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   KardexLote<T extends Prisma.Invcaruni$KardexLoteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$KardexLoteArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexLotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   KardexDet<T extends Prisma.Invcaruni$KardexDetArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$KardexDetArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KardexDetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   dispatchOrderUs<T extends Prisma.Invcaruni$dispatchOrderUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$dispatchOrderUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  dispatchAsDispatchOrderUs<T extends Prisma.Invcaruni$dispatchAsDispatchOrderUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$dispatchAsDispatchOrderUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryReservations<T extends Prisma.Invcaruni$inventoryReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$inventoryReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   purchaseOrderUs<T extends Prisma.Invcaruni$purchaseOrderUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$purchaseOrderUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PurchaseOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payableInvoiceUs<T extends Prisma.Invcaruni$payableInvoiceUsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Invcaruni$payableInvoiceUsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayableInvoiceUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5512,6 +6052,30 @@ export type Invcaruni$facturauArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Invcaruni.dispatchAsFacturau
+ */
+export type Invcaruni$dispatchAsFacturauArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Facturau
+   */
+  select?: Prisma.FacturauSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Facturau
+   */
+  omit?: Prisma.FacturauOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FacturauInclude<ExtArgs> | null
+  where?: Prisma.FacturauWhereInput
+  orderBy?: Prisma.FacturauOrderByWithRelationInput | Prisma.FacturauOrderByWithRelationInput[]
+  cursor?: Prisma.FacturauWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FacturauScalarFieldEnum | Prisma.FacturauScalarFieldEnum[]
+}
+
+/**
  * Invcaruni.kardex
  */
 export type Invcaruni$kardexArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -5635,6 +6199,30 @@ export type Invcaruni$KardexDetArgs<ExtArgs extends runtime.Types.Extensions.Int
  * Invcaruni.dispatchOrderUs
  */
 export type Invcaruni$dispatchOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DispatchOrderU
+   */
+  select?: Prisma.DispatchOrderUSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DispatchOrderU
+   */
+  omit?: Prisma.DispatchOrderUOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DispatchOrderUInclude<ExtArgs> | null
+  where?: Prisma.DispatchOrderUWhereInput
+  orderBy?: Prisma.DispatchOrderUOrderByWithRelationInput | Prisma.DispatchOrderUOrderByWithRelationInput[]
+  cursor?: Prisma.DispatchOrderUWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DispatchOrderUScalarFieldEnum | Prisma.DispatchOrderUScalarFieldEnum[]
+}
+
+/**
+ * Invcaruni.dispatchAsDispatchOrderUs
+ */
+export type Invcaruni$dispatchAsDispatchOrderUsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the DispatchOrderU
    */

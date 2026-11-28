@@ -561,63 +561,227 @@ export async function sendInvoiceDueTodayEmailBatch(
 // DISPATCH ORDERS
 // ===============================================
 
-/** Emitted dispatch order PDF to the organization's warehouse managers. */
+/**
+ * What the warehouse email body needs to list the order: a subset of the warehouse
+ * variant of `DispatchOrderPdfPayload` plus the client's display name, so the email and
+ * the PDF always show the same lines.
+ */
+export interface DispatchOrderEmailSummary {
+  cityInfo: string;
+  clientName: string;
+  issueDate: string;
+  items: {
+    dispatchAsDescription?: string;
+    lot: string;
+    product: string;
+    quantity: number;
+    totalWeightKg: number;
+  }[];
+  pickUpAddress: string;
+  purchaseOrderRef?: string;
+  totalQuantity: number;
+  totalWeightKg: number;
+  vendorName: string;
+}
+
+export interface DispatchOrderEmailOptions extends SendDocumentEmailOptions {
+  /** The order was re-emitted after its items changed. */
+  revised?: boolean;
+}
+
+function formatKg(value: number): string {
+  return `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })} kg`;
+}
+
+/**
+ * Warehouse email body: the pick list (real products to pick, with the description a
+ * substituted line ships under) plus what to do with the attached document.
+ */
+export function buildDispatchOrderEmailHtml(
+  dispatchOrderNumber: number,
+  summary: DispatchOrderEmailSummary,
+  branding: EmailBranding,
+  revised = false,
+): string {
+  const cell = "padding: 8px 10px; border-bottom: 1px solid #e5e7eb;";
+  const head =
+    "padding: 8px 10px; background: #f3f4f6; text-align: left; font-size: 12px; text-transform: uppercase; color: #4b5563;";
+
+  const rows = summary.items
+    .map((item) => {
+      const substituted = item.dispatchAsDescription
+        ? `<div style="font-size: 12px; color: #b45309;">Dispatch as: ${escapeHtml(item.dispatchAsDescription)}</div>`
+        : "";
+      return `<tr>
+        <td style="${cell}">${escapeHtml(item.product)}${substituted}</td>
+        <td style="${cell}">${escapeHtml(item.lot)}</td>
+        <td style="${cell} text-align: right;">${String(item.quantity)}</td>
+        <td style="${cell} text-align: right;">${formatKg(item.totalWeightKg)}</td>
+      </tr>`;
+    })
+    .join("");
+
+  const detail = (label: string, value: string) =>
+    `<tr><td style="padding: 2px 12px 2px 0; color: #6b7280;">${label}</td><td style="padding: 2px 0;"><strong>${escapeHtml(value)}</strong></td></tr>`;
+
+  return brandedLayout(
+    branding,
+    `<h2 style="margin-bottom: 4px;">Dispatch Order #${String(dispatchOrderNumber)} — ${revised ? "Updated, ready to pick" : "Ready to pick"}</h2>
+      <p style="margin-top: 0; color: #6b7280;">${revised ? "The items changed since the previous version. Prepare this version." : "A new dispatch order was issued."}</p>
+
+      <table style="font-size: 14px; margin: 16px 0;">
+        ${detail("Client", summary.clientName)}
+        ${detail("Issue date", summary.issueDate)}
+        ${detail("Pick-up address", summary.pickUpAddress || "N/A")}
+        ${detail("City", summary.cityInfo)}
+        ${detail("Salesperson", summary.vendorName)}
+        ${summary.purchaseOrderRef ? detail("PO reference", summary.purchaseOrderRef) : ""}
+      </table>
+
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        <thead>
+          <tr>
+            <th style="${head}">Product</th>
+            <th style="${head}">Lot</th>
+            <th style="${head} text-align: right;">Qty</th>
+            <th style="${head} text-align: right;">Weight</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr>
+            <td style="${cell} font-weight: bold;" colspan="2">Total</td>
+            <td style="${cell} text-align: right; font-weight: bold;">${String(summary.totalQuantity)}</td>
+            <td style="${cell} text-align: right; font-weight: bold;">${formatKg(summary.totalWeightKg)}</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div style="margin: 24px 0; padding: 12px 16px; background: #fffbeb; border-left: 4px solid #f59e0b; font-size: 14px;">
+        <strong>What to do:</strong>
+        <ol style="margin: 8px 0 0 18px; padding: 0;">
+          <li>Prepare the order exactly as listed above.</li>
+          <li>Print the attached document and have it signed on delivery.</li>
+          <li>Upload the signed document to the system. It is the proof of delivery.</li>
+        </ol>
+      </div>`,
+  );
+}
+
+export function buildDispatchOrderEmailText(
+  dispatchOrderNumber: number,
+  summary: DispatchOrderEmailSummary,
+  branding: EmailBranding,
+  revised = false,
+): string {
+  const lines = summary.items
+    .map((item, index) => {
+      const substituted = item.dispatchAsDescription
+        ? ` [dispatch as: ${item.dispatchAsDescription}]`
+        : "";
+      return `${String(index + 1)}. ${item.product}${substituted} | Lot: ${item.lot} | Qty: ${String(item.quantity)} | ${formatKg(item.totalWeightKg)}`;
+    })
+    .join("\n");
+
+  return [
+    `DISPATCH ORDER #${String(dispatchOrderNumber)} — ${revised ? "UPDATED, READY TO PICK" : "READY TO PICK"}`,
+    "",
+    `Client: ${summary.clientName}`,
+    `Issue date: ${summary.issueDate}`,
+    `Pick-up address: ${summary.pickUpAddress || "N/A"}`,
+    `City: ${summary.cityInfo}`,
+    `Salesperson: ${summary.vendorName}`,
+    ...(summary.purchaseOrderRef
+      ? [`PO reference: ${summary.purchaseOrderRef}`]
+      : []),
+    "",
+    "ITEMS",
+    lines,
+    "",
+    `Total: ${String(summary.totalQuantity)} units | ${formatKg(summary.totalWeightKg)}`,
+    "",
+    "WHAT TO DO",
+    "1. Prepare the order exactly as listed above.",
+    "2. Print the attached document and have it signed on delivery.",
+    "3. Upload the signed document to the system. It is the proof of delivery.",
+    "",
+    signOffText(branding),
+  ].join("\n");
+}
+
+/**
+ * Warehouse email: the pick list in the body and the client document attached (to be
+ * signed on delivery). Internal copies go with the client copy instead, so staff get
+ * one copy per order: pass `skipInternalCopy` here.
+ */
 export async function sendDispatchOrderEmailBatch(
   emails: string[],
   dispatchOrderNumber: number,
   pdfBuffer: Buffer,
+  summary: DispatchOrderEmailSummary,
   branding: EmailBranding,
-  options?: SendDocumentEmailOptions,
+  options?: DispatchOrderEmailOptions,
 ): Promise<BatchEmailResult> {
+  const revised = options?.revised ?? false;
   return sendBrandedBatch({
     attachments: [
-      pdfAttachment(pdfBuffer, `dispatch-order-${dispatchOrderNumber}.pdf`),
+      pdfAttachment(
+        pdfBuffer,
+        `dispatch-order-${String(dispatchOrderNumber)}.pdf`,
+      ),
     ],
     branding,
     emails,
-    html: brandedLayout(
+    html: buildDispatchOrderEmailHtml(
+      dispatchOrderNumber,
+      summary,
       branding,
-      `<h2 style="color: #333;">New Dispatch Order Issued</h2>
-      <p>Hello,</p>
-      <p>A new dispatch order has been issued that requires your review.</p>
-      <p><strong>Dispatch Order Number:</strong> #${dispatchOrderNumber}</p>
-      <p>Please review the dispatch order document attached.</p>`,
+      revised,
     ),
-    label: "Dispatch order",
+    label: "Dispatch order warehouse",
     options,
-    subject: `New Dispatch Order Issued - #${dispatchOrderNumber}`,
-    text: `A new dispatch order has been issued that requires your review.\n\nDispatch Order Number: #${dispatchOrderNumber}\n\nPlease review the dispatch order document attached.\n\n${signOffText(branding)}`,
+    subject: revised
+      ? `Dispatch Order #${String(dispatchOrderNumber)} — Updated, ready to pick`
+      : `New Dispatch Order Issued - #${String(dispatchOrderNumber)}`,
+    text: buildDispatchOrderEmailText(
+      dispatchOrderNumber,
+      summary,
+      branding,
+      revised,
+    ),
   });
 }
 
-/** Dispatched dispatch order PDF to the client. */
-export async function sendDispatchOrderDispatchedClientEmailBatch(
+/** Client copy of the issued (or re-issued) dispatch order, sent at emit / re-emit. */
+export async function sendDispatchOrderIssuedClientEmailBatch(
   emails: string[],
   dispatchOrderNumber: number,
   clientName: string,
   pdfBuffer: Buffer,
   branding: EmailBranding,
-  options?: SendDocumentEmailOptions,
+  options?: DispatchOrderEmailOptions,
 ): Promise<BatchEmailResult> {
-  const name = escapeHtml(clientName);
+  const revised = options?.revised ?? false;
+  const nro = String(dispatchOrderNumber);
+  const status = revised
+    ? "has been updated and is being prepared"
+    : "has been issued and is being prepared";
   return sendBrandedBatch({
-    attachments: [
-      pdfAttachment(pdfBuffer, `dispatch-order-${dispatchOrderNumber}.pdf`),
-    ],
+    attachments: [pdfAttachment(pdfBuffer, `dispatch-order-${nro}.pdf`)],
     branding,
     emails,
     html: brandedLayout(
       branding,
-      `<h2 style="color: #333;">Dispatch Order #${dispatchOrderNumber}</h2>
-      <p>Dear ${name},</p>
-      <p>Your dispatch order #${dispatchOrderNumber} has been dispatched.</p>
-      <p>Please find the dispatch order document attached.</p>
+      `<h2 style="color: #333;">Dispatch Order #${nro}</h2>
+      <p>Dear ${escapeHtml(clientName)},</p>
+      <p>Your dispatch order #${nro} ${status}.</p>
+      <p>Please find ${revised ? "the updated" : "a"} copy of the dispatch order document attached.</p>
       <p>If you have any questions, please don't hesitate to contact us.</p>`,
     ),
     label: "Dispatch order client",
     options,
-    subject: `Dispatch Order #${dispatchOrderNumber} — Dispatched`,
-    text: `Dear ${clientName},\n\nYour dispatch order #${dispatchOrderNumber} has been dispatched.\n\nPlease find the dispatch order document attached.\n\nIf you have any questions, please don't hesitate to contact us.\n\n${signOffText(branding)}`,
+    subject: `Dispatch Order #${nro} — ${revised ? "Updated" : "Issued"}`,
+    text: `Dear ${clientName},\n\nYour dispatch order #${nro} ${status}.\n\nPlease find ${revised ? "the updated" : "a"} copy of the dispatch order document attached.\n\nIf you have any questions, please don't hesitate to contact us.\n\n${signOffText(branding)}`,
   });
 }
 

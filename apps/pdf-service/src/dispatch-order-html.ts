@@ -18,7 +18,14 @@ export function buildDispatchOrderHtml(
     .map(
       (item) => `
       <tr>
-        <td>${escapeHtml(item.product)}</td>
+        <td>${escapeHtml(item.product)}${
+          // Warehouse copy only: the description this line is dispatched under. Kept in
+          // the product cell so it can't be mistaken for a separate item. Plain ASCII
+          // (Helvetica has no glyph for symbols like U+26A0).
+          item.dispatchAsDescription
+            ? `<div class="substitution-note">&gt;&gt; DISPATCH AS: ${escapeHtml(item.dispatchAsDescription)}</div>`
+            : ""
+        }</td>
         <td class="right">${escapeHtml(item.lot)}</td>
         <td class="right">${escapeHtml(String(item.quantity))}</td>
         <td class="right">${escapeHtml((item.quantity / pallet).toFixed(2))}</td>
@@ -27,6 +34,10 @@ export function buildDispatchOrderHtml(
     `,
     )
     .join("");
+
+  const copyLabelLine = payload.copyLabel
+    ? `<p class="copy-label">${escapeHtml(payload.copyLabel)}</p>`
+    : "";
 
   const purchaseOrderLine = payload.purchaseOrderRef
     ? `<p class="meta"><strong>Ref: PO ${escapeHtml(payload.purchaseOrderRef)}</strong></p>`
@@ -100,6 +111,21 @@ export function buildDispatchOrderHtml(
         margin: 50px 0 5px;
         font-weight: 700;
       }
+      .substitution-note {
+        background: #fff3cd;
+        border-left: 4px solid #d97706;
+        font-weight: 700;
+        font-size: 12px;
+        margin-top: 6px;
+        padding: 4px 6px;
+      }
+      .copy-label {
+        margin: 0 0 5px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #b45309;
+      }
       .paca {
         margin: 50px 0 0;
         color: #666;
@@ -112,6 +138,7 @@ export function buildDispatchOrderHtml(
       <img class="logo" src="${payload.company.logoDataUrl}" alt="Company logo" />
       <div>
         <p class="title">DISPATCH ORDER No ${escapeHtml(payload.dispatchOrderNumber)}</p>
+        ${copyLabelLine}
         ${purchaseOrderLine}
         <p class="meta">Issue Date: ${escapeHtml(payload.issueDate)}</p>
       </div>

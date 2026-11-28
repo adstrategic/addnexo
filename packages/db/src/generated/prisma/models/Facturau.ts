@@ -31,6 +31,7 @@ export type FacturauAvgAggregateOutputType = {
   FUFacturaId: number | null
   FUOriginalItemId: number | null
   FUInvcaruniId: number | null
+  FUDispatchAsInvcaruniId: number | null
   FUNro: number | null
   FUCantidad: runtime.Decimal | null
   FUDescuento: runtime.Decimal | null
@@ -46,6 +47,7 @@ export type FacturauSumAggregateOutputType = {
   FUFacturaId: number | null
   FUOriginalItemId: number | null
   FUInvcaruniId: number | null
+  FUDispatchAsInvcaruniId: number | null
   FUNro: number | null
   FUCantidad: runtime.Decimal | null
   FUDescuento: runtime.Decimal | null
@@ -62,6 +64,7 @@ export type FacturauMinAggregateOutputType = {
   FUFacturaId: number | null
   FUOriginalItemId: number | null
   FUInvcaruniId: number | null
+  FUDispatchAsInvcaruniId: number | null
   FUNro: number | null
   FUCantidad: runtime.Decimal | null
   FUDescuento: runtime.Decimal | null
@@ -84,6 +87,7 @@ export type FacturauMaxAggregateOutputType = {
   FUFacturaId: number | null
   FUOriginalItemId: number | null
   FUInvcaruniId: number | null
+  FUDispatchAsInvcaruniId: number | null
   FUNro: number | null
   FUCantidad: runtime.Decimal | null
   FUDescuento: runtime.Decimal | null
@@ -106,6 +110,7 @@ export type FacturauCountAggregateOutputType = {
   FUFacturaId: number
   FUOriginalItemId: number
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId: number
   FUNro: number
   FUCantidad: number
   FUDescuento: number
@@ -129,6 +134,7 @@ export type FacturauAvgAggregateInputType = {
   FUFacturaId?: true
   FUOriginalItemId?: true
   FUInvcaruniId?: true
+  FUDispatchAsInvcaruniId?: true
   FUNro?: true
   FUCantidad?: true
   FUDescuento?: true
@@ -144,6 +150,7 @@ export type FacturauSumAggregateInputType = {
   FUFacturaId?: true
   FUOriginalItemId?: true
   FUInvcaruniId?: true
+  FUDispatchAsInvcaruniId?: true
   FUNro?: true
   FUCantidad?: true
   FUDescuento?: true
@@ -160,6 +167,7 @@ export type FacturauMinAggregateInputType = {
   FUFacturaId?: true
   FUOriginalItemId?: true
   FUInvcaruniId?: true
+  FUDispatchAsInvcaruniId?: true
   FUNro?: true
   FUCantidad?: true
   FUDescuento?: true
@@ -182,6 +190,7 @@ export type FacturauMaxAggregateInputType = {
   FUFacturaId?: true
   FUOriginalItemId?: true
   FUInvcaruniId?: true
+  FUDispatchAsInvcaruniId?: true
   FUNro?: true
   FUCantidad?: true
   FUDescuento?: true
@@ -204,6 +213,7 @@ export type FacturauCountAggregateInputType = {
   FUFacturaId?: true
   FUOriginalItemId?: true
   FUInvcaruniId?: true
+  FUDispatchAsInvcaruniId?: true
   FUNro?: true
   FUCantidad?: true
   FUDescuento?: true
@@ -313,6 +323,7 @@ export type FacturauGroupByOutputType = {
   FUFacturaId: number
   FUOriginalItemId: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId: number | null
   FUNro: number
   FUCantidad: runtime.Decimal
   FUDescuento: runtime.Decimal
@@ -358,6 +369,7 @@ export type FacturauWhereInput = {
   FUFacturaId?: Prisma.IntFilter<"Facturau"> | number
   FUOriginalItemId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUInvcaruniId?: Prisma.IntFilter<"Facturau"> | number
+  FUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUNro?: Prisma.IntFilter<"Facturau"> | number
   FUCantidad?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -377,6 +389,7 @@ export type FacturauWhereInput = {
   originalFacturaItem?: Prisma.XOR<Prisma.FacturauNullableScalarRelationFilter, Prisma.FacturauWhereInput> | null
   returnFacturaItems?: Prisma.FacturauListRelationFilter
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
+  dispatchAsInvcaruni?: Prisma.XOR<Prisma.InvcaruniNullableScalarRelationFilter, Prisma.InvcaruniWhereInput> | null
   movCXCReturn?: Prisma.XOR<Prisma.MovCXCNullableScalarRelationFilter, Prisma.MovCXCWhereInput> | null
 }
 
@@ -386,6 +399,7 @@ export type FacturauOrderByWithRelationInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrderInput | Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -405,6 +419,7 @@ export type FacturauOrderByWithRelationInput = {
   originalFacturaItem?: Prisma.FacturauOrderByWithRelationInput
   returnFacturaItems?: Prisma.FacturauOrderByRelationAggregateInput
   invcaruni?: Prisma.InvcaruniOrderByWithRelationInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniOrderByWithRelationInput
   movCXCReturn?: Prisma.MovCXCOrderByWithRelationInput
 }
 
@@ -417,6 +432,7 @@ export type FacturauWhereUniqueInput = Prisma.AtLeast<{
   FUFacturaId?: Prisma.IntFilter<"Facturau"> | number
   FUOriginalItemId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUInvcaruniId?: Prisma.IntFilter<"Facturau"> | number
+  FUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUNro?: Prisma.IntFilter<"Facturau"> | number
   FUCantidad?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -436,6 +452,7 @@ export type FacturauWhereUniqueInput = Prisma.AtLeast<{
   originalFacturaItem?: Prisma.XOR<Prisma.FacturauNullableScalarRelationFilter, Prisma.FacturauWhereInput> | null
   returnFacturaItems?: Prisma.FacturauListRelationFilter
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
+  dispatchAsInvcaruni?: Prisma.XOR<Prisma.InvcaruniNullableScalarRelationFilter, Prisma.InvcaruniWhereInput> | null
   movCXCReturn?: Prisma.XOR<Prisma.MovCXCNullableScalarRelationFilter, Prisma.MovCXCWhereInput> | null
 }, "FUId">
 
@@ -445,6 +462,7 @@ export type FacturauOrderByWithAggregationInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrderInput | Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -475,6 +493,7 @@ export type FacturauScalarWhereWithAggregatesInput = {
   FUFacturaId?: Prisma.IntWithAggregatesFilter<"Facturau"> | number
   FUOriginalItemId?: Prisma.IntNullableWithAggregatesFilter<"Facturau"> | number | null
   FUInvcaruniId?: Prisma.IntWithAggregatesFilter<"Facturau"> | number
+  FUDispatchAsInvcaruniId?: Prisma.IntNullableWithAggregatesFilter<"Facturau"> | number | null
   FUNro?: Prisma.IntWithAggregatesFilter<"Facturau"> | number
   FUCantidad?: Prisma.DecimalWithAggregatesFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalWithAggregatesFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -510,6 +529,7 @@ export type FacturauCreateInput = {
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -519,6 +539,7 @@ export type FacturauUncheckedCreateInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -555,6 +576,7 @@ export type FacturauUpdateInput = {
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -564,6 +586,7 @@ export type FacturauUncheckedUpdateInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -587,6 +610,7 @@ export type FacturauCreateManyInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -625,6 +649,7 @@ export type FacturauUncheckedUpdateManyInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -662,6 +687,7 @@ export type FacturauCountOrderByAggregateInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -683,6 +709,7 @@ export type FacturauAvgOrderByAggregateInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -699,6 +726,7 @@ export type FacturauMaxOrderByAggregateInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -721,6 +749,7 @@ export type FacturauMinOrderByAggregateInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -742,6 +771,7 @@ export type FacturauSumOrderByAggregateInput = {
   FUFacturaId?: Prisma.SortOrder
   FUOriginalItemId?: Prisma.SortOrder
   FUInvcaruniId?: Prisma.SortOrder
+  FUDispatchAsInvcaruniId?: Prisma.SortOrder
   FUNro?: Prisma.SortOrder
   FUCantidad?: Prisma.SortOrder
   FUDescuento?: Prisma.SortOrder
@@ -801,10 +831,24 @@ export type FacturauCreateNestedManyWithoutInvcaruniInput = {
   connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
 }
 
+export type FacturauCreateNestedManyWithoutDispatchAsInvcaruniInput = {
+  create?: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.FacturauCreateManyDispatchAsInvcaruniInputEnvelope
+  connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+}
+
 export type FacturauUncheckedCreateNestedManyWithoutInvcaruniInput = {
   create?: Prisma.XOR<Prisma.FacturauCreateWithoutInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutInvcaruniInput> | Prisma.FacturauCreateWithoutInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutInvcaruniInput[]
   connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutInvcaruniInput[]
   createMany?: Prisma.FacturauCreateManyInvcaruniInputEnvelope
+  connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+}
+
+export type FacturauUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput = {
+  create?: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.FacturauCreateManyDispatchAsInvcaruniInputEnvelope
   connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
 }
 
@@ -822,6 +866,20 @@ export type FacturauUpdateManyWithoutInvcaruniNestedInput = {
   deleteMany?: Prisma.FacturauScalarWhereInput | Prisma.FacturauScalarWhereInput[]
 }
 
+export type FacturauUpdateManyWithoutDispatchAsInvcaruniNestedInput = {
+  create?: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  upsert?: Prisma.FacturauUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.FacturauCreateManyDispatchAsInvcaruniInputEnvelope
+  set?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  disconnect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  delete?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  update?: Prisma.FacturauUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  updateMany?: Prisma.FacturauUpdateManyWithWhereWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpdateManyWithWhereWithoutDispatchAsInvcaruniInput[]
+  deleteMany?: Prisma.FacturauScalarWhereInput | Prisma.FacturauScalarWhereInput[]
+}
+
 export type FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput = {
   create?: Prisma.XOR<Prisma.FacturauCreateWithoutInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutInvcaruniInput> | Prisma.FacturauCreateWithoutInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutInvcaruniInput[]
   connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutInvcaruniInput[]
@@ -833,6 +891,20 @@ export type FacturauUncheckedUpdateManyWithoutInvcaruniNestedInput = {
   connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
   update?: Prisma.FacturauUpdateWithWhereUniqueWithoutInvcaruniInput | Prisma.FacturauUpdateWithWhereUniqueWithoutInvcaruniInput[]
   updateMany?: Prisma.FacturauUpdateManyWithWhereWithoutInvcaruniInput | Prisma.FacturauUpdateManyWithWhereWithoutInvcaruniInput[]
+  deleteMany?: Prisma.FacturauScalarWhereInput | Prisma.FacturauScalarWhereInput[]
+}
+
+export type FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput = {
+  create?: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput[] | Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  upsert?: Prisma.FacturauUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.FacturauCreateManyDispatchAsInvcaruniInputEnvelope
+  set?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  disconnect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  delete?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  connect?: Prisma.FacturauWhereUniqueInput | Prisma.FacturauWhereUniqueInput[]
+  update?: Prisma.FacturauUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  updateMany?: Prisma.FacturauUpdateManyWithWhereWithoutDispatchAsInvcaruniInput | Prisma.FacturauUpdateManyWithWhereWithoutDispatchAsInvcaruniInput[]
   deleteMany?: Prisma.FacturauScalarWhereInput | Prisma.FacturauScalarWhereInput[]
 }
 
@@ -996,6 +1068,7 @@ export type FacturauCreateWithoutOrganizationInput = {
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -1004,6 +1077,7 @@ export type FacturauUncheckedCreateWithoutOrganizationInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1056,6 +1130,7 @@ export type FacturauScalarWhereInput = {
   FUFacturaId?: Prisma.IntFilter<"Facturau"> | number
   FUOriginalItemId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUInvcaruniId?: Prisma.IntFilter<"Facturau"> | number
+  FUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"Facturau"> | number | null
   FUNro?: Prisma.IntFilter<"Facturau"> | number
   FUCantidad?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFilter<"Facturau"> | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1090,6 +1165,7 @@ export type FacturauCreateWithoutInvcaruniInput = {
   facturag: Prisma.FacturagCreateNestedOneWithoutFacturauInput
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -1098,6 +1174,7 @@ export type FacturauUncheckedCreateWithoutInvcaruniInput = {
   FUOrganizationId: string
   FUFacturaId: number
   FUOriginalItemId?: number | null
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1125,6 +1202,61 @@ export type FacturauCreateManyInvcaruniInputEnvelope = {
   skipDuplicates?: boolean
 }
 
+export type FacturauCreateWithoutDispatchAsInvcaruniInput = {
+  FUNro: number
+  FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle: string
+  FUTieneImpuesto?: boolean
+  FULote: string
+  FULoteNroDocumento: string
+  FUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutFacturauInput
+  facturag: Prisma.FacturagCreateNestedOneWithoutFacturauInput
+  originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
+  returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
+  invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
+}
+
+export type FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput = {
+  FUId?: number
+  FUOrganizationId: string
+  FUFacturaId: number
+  FUOriginalItemId?: number | null
+  FUInvcaruniId: number
+  FUNro: number
+  FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle: string
+  FUTieneImpuesto?: boolean
+  FULote: string
+  FULoteNroDocumento: string
+  FUMovCXCId?: number | null
+  FUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Date | string
+  usuario: string
+  returnFacturaItems?: Prisma.FacturauUncheckedCreateNestedManyWithoutOriginalFacturaItemInput
+}
+
+export type FacturauCreateOrConnectWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.FacturauWhereUniqueInput
+  create: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput>
+}
+
+export type FacturauCreateManyDispatchAsInvcaruniInputEnvelope = {
+  data: Prisma.FacturauCreateManyDispatchAsInvcaruniInput | Prisma.FacturauCreateManyDispatchAsInvcaruniInput[]
+  skipDuplicates?: boolean
+}
+
 export type FacturauUpsertWithWhereUniqueWithoutInvcaruniInput = {
   where: Prisma.FacturauWhereUniqueInput
   update: Prisma.XOR<Prisma.FacturauUpdateWithoutInvcaruniInput, Prisma.FacturauUncheckedUpdateWithoutInvcaruniInput>
@@ -1139,6 +1271,22 @@ export type FacturauUpdateWithWhereUniqueWithoutInvcaruniInput = {
 export type FacturauUpdateManyWithWhereWithoutInvcaruniInput = {
   where: Prisma.FacturauScalarWhereInput
   data: Prisma.XOR<Prisma.FacturauUpdateManyMutationInput, Prisma.FacturauUncheckedUpdateManyWithoutInvcaruniInput>
+}
+
+export type FacturauUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.FacturauWhereUniqueInput
+  update: Prisma.XOR<Prisma.FacturauUpdateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedUpdateWithoutDispatchAsInvcaruniInput>
+  create: Prisma.XOR<Prisma.FacturauCreateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedCreateWithoutDispatchAsInvcaruniInput>
+}
+
+export type FacturauUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.FacturauWhereUniqueInput
+  data: Prisma.XOR<Prisma.FacturauUpdateWithoutDispatchAsInvcaruniInput, Prisma.FacturauUncheckedUpdateWithoutDispatchAsInvcaruniInput>
+}
+
+export type FacturauUpdateManyWithWhereWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.FacturauScalarWhereInput
+  data: Prisma.XOR<Prisma.FacturauUpdateManyMutationInput, Prisma.FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniInput>
 }
 
 export type FacturauCreateWithoutFacturagInput = {
@@ -1159,6 +1307,7 @@ export type FacturauCreateWithoutFacturagInput = {
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -1167,6 +1316,7 @@ export type FacturauUncheckedCreateWithoutFacturagInput = {
   FUOrganizationId: string
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1229,6 +1379,7 @@ export type FacturauCreateWithoutMovCXCReturnInput = {
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
 }
 
 export type FacturauUncheckedCreateWithoutMovCXCReturnInput = {
@@ -1237,6 +1388,7 @@ export type FacturauUncheckedCreateWithoutMovCXCReturnInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1297,6 +1449,7 @@ export type FacturauCreateWithoutReturnFacturaItemsInput = {
   facturag: Prisma.FacturagCreateNestedOneWithoutFacturauInput
   originalFacturaItem?: Prisma.FacturauCreateNestedOneWithoutReturnFacturaItemsInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -1306,6 +1459,7 @@ export type FacturauUncheckedCreateWithoutReturnFacturaItemsInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1345,6 +1499,7 @@ export type FacturauCreateWithoutOriginalFacturaItemInput = {
   facturag: Prisma.FacturagCreateNestedOneWithoutFacturauInput
   returnFacturaItems?: Prisma.FacturauCreateNestedManyWithoutOriginalFacturaItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutFacturauInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsFacturauInput
   movCXCReturn?: Prisma.MovCXCCreateNestedOneWithoutFacturaReturnItemsInput
 }
 
@@ -1353,6 +1508,7 @@ export type FacturauUncheckedCreateWithoutOriginalFacturaItemInput = {
   FUOrganizationId: string
   FUFacturaId: number
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1409,6 +1565,7 @@ export type FacturauUpdateWithoutReturnFacturaItemsInput = {
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutFacturauNestedInput
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -1418,6 +1575,7 @@ export type FacturauUncheckedUpdateWithoutReturnFacturaItemsInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1455,6 +1613,7 @@ export type FacturauCreateManyOrganizationInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1489,6 +1648,7 @@ export type FacturauUpdateWithoutOrganizationInput = {
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -1497,6 +1657,7 @@ export type FacturauUncheckedUpdateWithoutOrganizationInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1519,6 +1680,7 @@ export type FacturauUncheckedUpdateManyWithoutOrganizationInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1540,6 +1702,29 @@ export type FacturauCreateManyInvcaruniInput = {
   FUOrganizationId: string
   FUFacturaId: number
   FUOriginalItemId?: number | null
+  FUDispatchAsInvcaruniId?: number | null
+  FUNro: number
+  FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle: string
+  FUTieneImpuesto?: boolean
+  FULote: string
+  FULoteNroDocumento: string
+  FUMovCXCId?: number | null
+  FUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Date | string
+  usuario: string
+}
+
+export type FacturauCreateManyDispatchAsInvcaruniInput = {
+  FUId?: number
+  FUOrganizationId: string
+  FUFacturaId: number
+  FUOriginalItemId?: number | null
+  FUInvcaruniId: number
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1574,6 +1759,7 @@ export type FacturauUpdateWithoutInvcaruniInput = {
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutFacturauNestedInput
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -1582,6 +1768,7 @@ export type FacturauUncheckedUpdateWithoutInvcaruniInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1604,6 +1791,74 @@ export type FacturauUncheckedUpdateManyWithoutInvcaruniInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  FUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  FULote?: Prisma.StringFieldUpdateOperationsInput | string
+  FULoteNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  FUMovCXCId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type FacturauUpdateWithoutDispatchAsInvcaruniInput = {
+  FUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  FUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  FULote?: Prisma.StringFieldUpdateOperationsInput | string
+  FULoteNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  FUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutFacturauNestedInput
+  facturag?: Prisma.FacturagUpdateOneRequiredWithoutFacturauNestedInput
+  originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
+  returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
+}
+
+export type FacturauUncheckedUpdateWithoutDispatchAsInvcaruniInput = {
+  FUId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  FUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  FUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  FULote?: Prisma.StringFieldUpdateOperationsInput | string
+  FULoteNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  FUMovCXCId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  returnFacturaItems?: Prisma.FacturauUncheckedUpdateManyWithoutOriginalFacturaItemNestedInput
+}
+
+export type FacturauUncheckedUpdateManyWithoutDispatchAsInvcaruniInput = {
+  FUId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1625,6 +1880,7 @@ export type FacturauCreateManyFacturagInput = {
   FUOrganizationId: string
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1659,6 +1915,7 @@ export type FacturauUpdateWithoutFacturagInput = {
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -1667,6 +1924,7 @@ export type FacturauUncheckedUpdateWithoutFacturagInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1689,6 +1947,7 @@ export type FacturauUncheckedUpdateManyWithoutFacturagInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1711,6 +1970,7 @@ export type FacturauCreateManyMovCXCReturnInput = {
   FUFacturaId: number
   FUOriginalItemId?: number | null
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1745,6 +2005,7 @@ export type FacturauUpdateWithoutMovCXCReturnInput = {
   originalFacturaItem?: Prisma.FacturauUpdateOneWithoutReturnFacturaItemsNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
 }
 
 export type FacturauUncheckedUpdateWithoutMovCXCReturnInput = {
@@ -1753,6 +2014,7 @@ export type FacturauUncheckedUpdateWithoutMovCXCReturnInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1775,6 +2037,7 @@ export type FacturauUncheckedUpdateManyWithoutMovCXCReturnInput = {
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1795,6 +2058,7 @@ export type FacturauCreateManyOriginalFacturaItemInput = {
   FUOrganizationId: string
   FUFacturaId: number
   FUInvcaruniId: number
+  FUDispatchAsInvcaruniId?: number | null
   FUNro: number
   FUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1829,6 +2093,7 @@ export type FacturauUpdateWithoutOriginalFacturaItemInput = {
   facturag?: Prisma.FacturagUpdateOneRequiredWithoutFacturauNestedInput
   returnFacturaItems?: Prisma.FacturauUpdateManyWithoutOriginalFacturaItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutFacturauNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsFacturauNestedInput
   movCXCReturn?: Prisma.MovCXCUpdateOneWithoutFacturaReturnItemsNestedInput
 }
 
@@ -1837,6 +2102,7 @@ export type FacturauUncheckedUpdateWithoutOriginalFacturaItemInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1859,6 +2125,7 @@ export type FacturauUncheckedUpdateManyWithoutOriginalFacturaItemInput = {
   FUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   FUFacturaId?: Prisma.IntFieldUpdateOperationsInput | number
   FUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  FUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   FUNro?: Prisma.IntFieldUpdateOperationsInput | number
   FUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   FUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1912,6 +2179,7 @@ export type FacturauSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   FUFacturaId?: boolean
   FUOriginalItemId?: boolean
   FUInvcaruniId?: boolean
+  FUDispatchAsInvcaruniId?: boolean
   FUNro?: boolean
   FUCantidad?: boolean
   FUDescuento?: boolean
@@ -1931,6 +2199,7 @@ export type FacturauSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   returnFacturaItems?: boolean | Prisma.Facturau$returnFacturaItemsArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
   _count?: boolean | Prisma.FacturauCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["facturau"]>
@@ -1941,6 +2210,7 @@ export type FacturauSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   FUFacturaId?: boolean
   FUOriginalItemId?: boolean
   FUInvcaruniId?: boolean
+  FUDispatchAsInvcaruniId?: boolean
   FUNro?: boolean
   FUCantidad?: boolean
   FUDescuento?: boolean
@@ -1959,6 +2229,7 @@ export type FacturauSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
 }, ExtArgs["result"]["facturau"]>
 
@@ -1968,6 +2239,7 @@ export type FacturauSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   FUFacturaId?: boolean
   FUOriginalItemId?: boolean
   FUInvcaruniId?: boolean
+  FUDispatchAsInvcaruniId?: boolean
   FUNro?: boolean
   FUCantidad?: boolean
   FUDescuento?: boolean
@@ -1986,6 +2258,7 @@ export type FacturauSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
 }, ExtArgs["result"]["facturau"]>
 
@@ -1995,6 +2268,7 @@ export type FacturauSelectScalar = {
   FUFacturaId?: boolean
   FUOriginalItemId?: boolean
   FUInvcaruniId?: boolean
+  FUDispatchAsInvcaruniId?: boolean
   FUNro?: boolean
   FUCantidad?: boolean
   FUDescuento?: boolean
@@ -2011,13 +2285,14 @@ export type FacturauSelectScalar = {
   usuario?: boolean
 }
 
-export type FacturauOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"FUId" | "FUOrganizationId" | "FUFacturaId" | "FUOriginalItemId" | "FUInvcaruniId" | "FUNro" | "FUCantidad" | "FUDescuento" | "FUVrNeto" | "FUVrBruto" | "FUVrUnitario" | "FUDetalle" | "FUTieneImpuesto" | "FULote" | "FULoteNroDocumento" | "FUMovCXCId" | "FUCostoPromedio" | "creadoOModificado" | "usuario", ExtArgs["result"]["facturau"]>
+export type FacturauOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"FUId" | "FUOrganizationId" | "FUFacturaId" | "FUOriginalItemId" | "FUInvcaruniId" | "FUDispatchAsInvcaruniId" | "FUNro" | "FUCantidad" | "FUDescuento" | "FUVrNeto" | "FUVrBruto" | "FUVrUnitario" | "FUDetalle" | "FUTieneImpuesto" | "FULote" | "FULoteNroDocumento" | "FUMovCXCId" | "FUCostoPromedio" | "creadoOModificado" | "usuario", ExtArgs["result"]["facturau"]>
 export type FacturauInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   returnFacturaItems?: boolean | Prisma.Facturau$returnFacturaItemsArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
   _count?: boolean | Prisma.FacturauCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2026,6 +2301,7 @@ export type FacturauIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
 }
 export type FacturauIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2033,6 +2309,7 @@ export type FacturauIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   facturag?: boolean | Prisma.FacturagDefaultArgs<ExtArgs>
   originalFacturaItem?: boolean | Prisma.Facturau$originalFacturaItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>
   movCXCReturn?: boolean | Prisma.Facturau$movCXCReturnArgs<ExtArgs>
 }
 
@@ -2044,6 +2321,7 @@ export type $FacturauPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     originalFacturaItem: Prisma.$FacturauPayload<ExtArgs> | null
     returnFacturaItems: Prisma.$FacturauPayload<ExtArgs>[]
     invcaruni: Prisma.$InvcaruniPayload<ExtArgs>
+    dispatchAsInvcaruni: Prisma.$InvcaruniPayload<ExtArgs> | null
     movCXCReturn: Prisma.$MovCXCPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2052,6 +2330,10 @@ export type $FacturauPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     FUFacturaId: number
     FUOriginalItemId: number | null
     FUInvcaruniId: number
+    /**
+     * Copied from DispatchOrderU.DOUDispatchAsInvcaruniId when invoicing. Null = no substitution.
+     */
+    FUDispatchAsInvcaruniId: number | null
     FUNro: number
     FUCantidad: runtime.Decimal
     FUDescuento: runtime.Decimal
@@ -2465,6 +2747,7 @@ export interface Prisma__FacturauClient<T, Null = never, ExtArgs extends runtime
   originalFacturaItem<T extends Prisma.Facturau$originalFacturaItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facturau$originalFacturaItemArgs<ExtArgs>>): Prisma.Prisma__FacturauClient<runtime.Types.Result.GetResult<Prisma.$FacturauPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   returnFacturaItems<T extends Prisma.Facturau$returnFacturaItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facturau$returnFacturaItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FacturauPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invcaruni<T extends Prisma.InvcaruniDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvcaruniDefaultArgs<ExtArgs>>): Prisma.Prisma__InvcaruniClient<runtime.Types.Result.GetResult<Prisma.$InvcaruniPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  dispatchAsInvcaruni<T extends Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facturau$dispatchAsInvcaruniArgs<ExtArgs>>): Prisma.Prisma__InvcaruniClient<runtime.Types.Result.GetResult<Prisma.$InvcaruniPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   movCXCReturn<T extends Prisma.Facturau$movCXCReturnArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Facturau$movCXCReturnArgs<ExtArgs>>): Prisma.Prisma__MovCXCClient<runtime.Types.Result.GetResult<Prisma.$MovCXCPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2500,6 +2783,7 @@ export interface FacturauFieldRefs {
   readonly FUFacturaId: Prisma.FieldRef<"Facturau", 'Int'>
   readonly FUOriginalItemId: Prisma.FieldRef<"Facturau", 'Int'>
   readonly FUInvcaruniId: Prisma.FieldRef<"Facturau", 'Int'>
+  readonly FUDispatchAsInvcaruniId: Prisma.FieldRef<"Facturau", 'Int'>
   readonly FUNro: Prisma.FieldRef<"Facturau", 'Int'>
   readonly FUCantidad: Prisma.FieldRef<"Facturau", 'Decimal'>
   readonly FUDescuento: Prisma.FieldRef<"Facturau", 'Decimal'>
@@ -2950,6 +3234,25 @@ export type Facturau$returnFacturaItemsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.FacturauScalarFieldEnum | Prisma.FacturauScalarFieldEnum[]
+}
+
+/**
+ * Facturau.dispatchAsInvcaruni
+ */
+export type Facturau$dispatchAsInvcaruniArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invcaruni
+   */
+  select?: Prisma.InvcaruniSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invcaruni
+   */
+  omit?: Prisma.InvcaruniOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvcaruniInclude<ExtArgs> | null
+  where?: Prisma.InvcaruniWhereInput
 }
 
 /**

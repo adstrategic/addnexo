@@ -295,22 +295,24 @@ model Invcaruni {
   unidadDeMedida UnidadMedida @relation(fields: [CKUnidadMedidaId], references: [UMId])
   origenPais     Pais         @relation(fields: [CKOrigenId], references: [id])
 
-  proved   Proved[]
-  pclteu   Pclteu[]
-  facturau Facturau[]
-  kardex   Kardex[]
-  pdsucu   Pdsucu[]
+  proved             Proved[]
+  pclteu             Pclteu[]
+  facturau           Facturau[] @relation("FacturauProduct")
+  dispatchAsFacturau Facturau[] @relation("FacturauDispatchAs")
+  kardex             Kardex[]
+  pdsucu             Pdsucu[]
 
   // cambiosPrecios   CTPRECAR[]
-  Movkar                Movkar[]
-  KardexLote            KardexLote[]
-  KardexDet             KardexDet[]
-  dispatchOrderUs       DispatchOrderU[]
-  inventoryReservations InventoryReservation[]
-  purchaseOrderUs       PurchaseOrderU[]
-  payableInvoiceUs      PayableInvoiceU[]
-  packageListUs         PackageListU[]
-  costVariances         CostVariance[]
+  Movkar                    Movkar[]
+  KardexLote                KardexLote[]
+  KardexDet                 KardexDet[]
+  dispatchOrderUs           DispatchOrderU[]       @relation("DispatchOrderUProduct")
+  dispatchAsDispatchOrderUs DispatchOrderU[]       @relation("DispatchOrderUDispatchAs")
+  inventoryReservations     InventoryReservation[]
+  purchaseOrderUs           PurchaseOrderU[]
+  payableInvoiceUs          PayableInvoiceU[]
+  packageListUs             PackageListU[]
+  costVariances             CostVariance[]
 
   // @@unique([CKGrupo, CKCodigo])
   @@unique([CKOrganizationId, CKGrupoId, CKCodigo])
@@ -1239,6 +1241,8 @@ model DispatchOrderG {
   DOGCorreo1          String
   DOGCorreo2          String?
   DOGDireccionEntrega String  @db.VarChar(50)
+  /// Warehouse address the goods are picked up from (defaults to the first warehouse).
+  DOGPickup           String? @db.VarChar(200)
 
   // Condiciones comerciales
   DOGCondicion1 String? @db.VarChar(40)
@@ -1270,13 +1274,16 @@ model DispatchOrderG {
 
 // 24. FACTURAU - Facturas Detalle
 model DispatchOrderU {
-  DOUId               Int        @id @default(autoincrement())
-  DOUOrganizationId   String
-  DOUDispatchOrderGId Int
-  DOUOriginalItemId   Int?
-  DOUInvcaruniId      Int
-  DOUTipoMovimientoId Int
-  DOUModoSalida       ModoSalida @default(AUTOMATICO)
+  DOUId                    Int        @id @default(autoincrement())
+  DOUOrganizationId        String
+  DOUDispatchOrderGId      Int
+  DOUOriginalItemId        Int?
+  DOUInvcaruniId           Int
+  /// "Dispatch as": client documents show this product\'s description instead of
+  /// DOUInvcaruniId (which is what physically ships). Null = no substitution.
+  DOUDispatchAsInvcaruniId Int?
+  DOUTipoMovimientoId      Int
+  DOUModoSalida            ModoSalida @default(AUTOMATICO)
 
   DOUNro           Int
   DOUCantidad      Decimal @db.Decimal(9, 2)
@@ -1301,7 +1308,8 @@ model DispatchOrderU {
   dispatchOrderG        DispatchOrderG         @relation(fields: [DOUDispatchOrderGId], references: [DOGId])
   originalDispatchItem  DispatchOrderU?        @relation("DispatchOrderUReturns", fields: [DOUOriginalItemId], references: [DOUId])
   returnDispatchItems   DispatchOrderU[]       @relation("DispatchOrderUReturns")
-  invcaruni             Invcaruni              @relation(fields: [DOUInvcaruniId], references: [CKId])
+  invcaruni             Invcaruni              @relation("DispatchOrderUProduct", fields: [DOUInvcaruniId], references: [CKId])
+  dispatchAsInvcaruni   Invcaruni?             @relation("DispatchOrderUDispatchAs", fields: [DOUDispatchAsInvcaruniId], references: [CKId], onDelete: SetNull)
   tipoMovimiento        Tmovkar                @relation(fields: [DOUTipoMovimientoId], references: [TId])
   inventoryReservations InventoryReservation[]
 
@@ -1658,11 +1666,13 @@ model CheckPayment {
 
 // 24. FACTURAU - Facturas Detalle
 model Facturau {
-  FUId             Int    @id @default(autoincrement())
-  FUOrganizationId String
-  FUFacturaId      Int
-  FUOriginalItemId Int?
-  FUInvcaruniId    Int
+  FUId                    Int    @id @default(autoincrement())
+  FUOrganizationId        String
+  FUFacturaId             Int
+  FUOriginalItemId        Int?
+  FUInvcaruniId           Int
+  /// Copied from DispatchOrderU.DOUDispatchAsInvcaruniId when invoicing. Null = no substitution.
+  FUDispatchAsInvcaruniId Int?
 
   FUNro              Int
   FUCantidad         Decimal @db.Decimal(9, 2)
@@ -1686,7 +1696,8 @@ model Facturau {
   facturag            Facturag     @relation(fields: [FUFacturaId], references: [FGId])
   originalFacturaItem Facturau?    @relation("FacturauReturns", fields: [FUOriginalItemId], references: [FUId])
   returnFacturaItems  Facturau[]   @relation("FacturauReturns")
-  invcaruni           Invcaruni    @relation(fields: [FUInvcaruniId], references: [CKId])
+  invcaruni           Invcaruni    @relation("FacturauProduct", fields: [FUInvcaruniId], references: [CKId])
+  dispatchAsInvcaruni Invcaruni?   @relation("FacturauDispatchAs", fields: [FUDispatchAsInvcaruniId], references: [CKId], onDelete: SetNull)
   movCXCReturn        MovCXC?      @relation(fields: [FUMovCXCId], references: [MCId])
 
   @@index([FUOrganizationId, FUOriginalItemId])
@@ -2389,8 +2400,8 @@ model PayableInvoiceG {
   PIGSaldo           Decimal @db.Decimal(13, 2)
 
   PIGEstado           EstadoPayableInvoice @default(ACTIVE)
-  PIGFechaCreado      DateTime  @db.Date
-  PIGFechaVencimiento DateTime? @db.Date
+  PIGFechaCreado      DateTime             @db.Date
+  PIGFechaVencimiento DateTime?            @db.Date
   PIGFechaPago        DateTime? // Set when the balance reaches zero
 
   // Auditoria

@@ -118,6 +118,13 @@ const baseDispatchOrderSchema = z.object({
     .string()
     .max(100, "Delivery address must be 100 characters or less")
     .default(""),
+  // Warehouse address the goods are picked up from. Empty = first warehouse's address.
+  DOGPickup: nullableOptional(
+    z
+      .string()
+      .trim()
+      .max(200, "Pick-up address must be 200 characters or less"),
+  ),
   DOGCiudadId: z
     .number({
       error: "Delivery city is required",
@@ -210,6 +217,14 @@ export const actualizarDispatchOrderItemSchema = z
       .optional(),
     DOUTieneImpuesto: z.boolean().optional(),
     DOUDetalle: z.string().optional(),
+    // "Dispatch as": product whose description is printed for the client instead of
+    // the real one. null = remove the substitution.
+    DOUDispatchAsInvcaruniId: z
+      .number()
+      .int("Dispatch-as product must be a valid product")
+      .positive("Dispatch-as product must be a valid product")
+      .nullable()
+      .optional(),
     DOUReservar: z.boolean().optional(),
   })
   .refine(
@@ -221,6 +236,7 @@ export const actualizarDispatchOrderItemSchema = z
         data.DOUDescuento !== undefined ||
         data.DOUTieneImpuesto !== undefined ||
         data.DOUDetalle !== undefined ||
+        data.DOUDispatchAsInvcaruniId !== undefined ||
         data.DOUReservar !== undefined
       );
     },

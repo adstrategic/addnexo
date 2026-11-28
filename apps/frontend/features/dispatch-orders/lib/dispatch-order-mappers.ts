@@ -1,6 +1,4 @@
-import type {
-  CreateDispatchOrderHeaderData,
-} from "../schemas/dispatch-order-schema";
+import type { CreateDispatchOrderHeaderData } from "../schemas/dispatch-order-schema";
 import type {
   DispatchOrderItemResponse,
   DispatchOrderResponse,
@@ -24,6 +22,7 @@ export function toHeaderFormValues(
     DOGCorreo1: order.DOGCorreo1,
     DOGCorreo2: order.DOGCorreo2 ?? null,
     DOGDireccionEntrega: order.DOGDireccionEntrega,
+    DOGPickup: order.DOGPickup ?? "",
     DOGCiudadId: order.DOGCiudadId,
     DOGFechaCreado: order.DOGFechaCreado,
     DOGCondicion1: order.DOGCondicion1 ?? "",

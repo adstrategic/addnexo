@@ -301,7 +301,15 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                       return (
                         <TableRow key={index}>
                           <TableCell>
-                            {item.invcaruni?.CKDescripcion || "N/A"}
+                            {item.dispatchAsInvcaruni?.CKDescripcion ||
+                              item.invcaruni?.CKDescripcion ||
+                              "N/A"}
+                            {item.dispatchAsInvcaruni?.CKDescripcion && (
+                              <div className="text-xs text-muted-foreground">
+                                Real product:{" "}
+                                {item.invcaruni?.CKDescripcion ?? "N/A"}
+                              </div>
+                            )}
                             {item.invcaruni?.origenPais?.nombre && (
                               <div className="text-xs text-muted-foreground">
                                 Origin: {item.invcaruni.origenPais.nombre}
@@ -402,7 +410,15 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                               <TableRow key={index}>
                                 <TableCell>{movCXC?.MCNroDocumento}</TableCell>
                                 <TableCell>
-                                  {item.invcaruni?.CKDescripcion || "N/A"}
+                                  {item.dispatchAsInvcaruni?.CKDescripcion ||
+                                    item.invcaruni?.CKDescripcion ||
+                                    "N/A"}
+                                  {item.dispatchAsInvcaruni?.CKDescripcion && (
+                                    <div className="text-xs text-muted-foreground">
+                                      Real product:{" "}
+                                      {item.invcaruni?.CKDescripcion ?? "N/A"}
+                                    </div>
+                                  )}
                                   {item.invcaruni?.origenPais?.nombre && (
                                     <div className="text-xs text-muted-foreground">
                                       Origin: {item.invcaruni.origenPais.nombre}
@@ -449,8 +465,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                   const creditNotes = invoice.movCXC.filter(
                     (mov) =>
                       mov.MCMovementType === MovCXCType.CREDIT_NOTE ||
-                      mov.MCMovementType ===
-                        MovCXCType.CREDIT_NOTE_WITH_RETURN,
+                      mov.MCMovementType === MovCXCType.CREDIT_NOTE_WITH_RETURN,
                   );
 
                   const totalPayments = payments.reduce(
@@ -780,9 +795,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                 fields: [],
                 customContent: (
                   <div className="mt-4">
-                    <DocumentList
-                      documents={documentsData?.documents ?? []}
-                    />
+                    <DocumentList documents={documentsData?.documents ?? []} />
                   </div>
                 ),
               },

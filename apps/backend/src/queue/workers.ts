@@ -1,12 +1,7 @@
 import { Worker } from "bullmq";
 
-import type {
-  EmailDispatchDispatchedJobData,
-  EmailStatementJobData,
-  OutboxProcessJobData,
-} from "./queues.js";
+import type { EmailStatementJobData, OutboxProcessJobData } from "./queues.js";
 
-import { notifyClientDispatchedWithEmitPdfFromS3 } from "../api/dispatch-order/dispatch-order.service.js";
 import {
   clientHasOutstandingBalanceInvoices,
   getStatementData,
@@ -100,41 +95,6 @@ export function startStatementEmailWorker(): Worker<EmailStatementJobData> {
   return worker;
 }
 
-export function startDispatchDispatchedEmailWorker(): Worker<EmailDispatchDispatchedJobData> {
-  const worker = new Worker<EmailDispatchDispatchedJobData>(
-    "email-dispatch-dispatched",
-    async (job) => {
-      const {
-        dispatchOrderGId,
-        DOGNro,
-        organizationId,
-        clienteEmail1,
-        clienteEmail2,
-        clientDisplayName,
-      } = job.data;
-
-      await notifyClientDispatchedWithEmitPdfFromS3({
-        DOGId: dispatchOrderGId,
-        DOGNro,
-        DOGCorreo1: clienteEmail1,
-        DOGCorreo2: clienteEmail2,
-        clientDisplayName,
-        organizationId,
-      });
-    },
-    { connection },
-  );
-
-  worker.on("failed", (job, err) => {
-    console.error(
-      `[queue] email-dispatch-dispatched job ${String(job?.id)} (DOGId=${String(job?.data.dispatchOrderGId)}) failed:`,
-      err instanceof Error ? err.message : err,
-    );
-  });
-
-  return worker;
-}
-
 const processAuthEmailJob = createAuthEmailJobProcessor({
   sendInvitation: sendAuthOrganizationInvitationEmail,
   sendResetPassword: sendAuthResetPasswordEmail,
@@ -169,22 +129,21 @@ export function startAuthEmailWorker(): Worker<AuthEmailJobData> {
 
 export function startWorkers(): {
   authEmailWorker: Worker<AuthEmailJobData>;
-  dispatchDispatchedEmailWorker: Worker<EmailDispatchDispatchedJobData>;
   outboxWorker: Worker<OutboxProcessJobData>;
   statementEmailWorker: Worker<EmailStatementJobData>;
 } {
   const authEmailWorker = startAuthEmailWorker();
   const outboxWorker = startOutboxWorker();
   const statementEmailWorker = startStatementEmailWorker();
-  const dispatchDispatchedEmailWorker = startDispatchDispatchedEmailWorker();
 
+  // The client now gets the dispatch order when it is emitted (outbox), so there is no
+  // "email-dispatch-dispatched" worker any more.
   console.log(
-    "[queue] Workers started: auth-email, outbox-process, email-statement, email-dispatch-dispatched",
+    "[queue] Workers started: auth-email, outbox-process, email-statement",
   );
   return {
     authEmailWorker,
     outboxWorker,
     statementEmailWorker,
-    dispatchDispatchedEmailWorker,
   };
 }

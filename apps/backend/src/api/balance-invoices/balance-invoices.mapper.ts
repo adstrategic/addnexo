@@ -21,19 +21,22 @@ const FACTURAU_DECIMAL_FIELDS = [
 ] as const;
 
 type FacturauLike = Record<string, unknown> & {
+  dispatchAsInvcaruni?: null | Record<string, unknown>;
   invcaruni?: null | Record<string, unknown>;
 };
 
 /** Map a balance invoice line item (facturau) for API/JSON responses. */
 export function mapFacturauToApi<T extends FacturauLike>(item: T): T {
   const mapped = mapDecimalFields(item, FACTURAU_DECIMAL_FIELDS);
-  if (mapped.invcaruni != null) {
-    return {
-      ...mapped,
-      invcaruni: mapInvcaruniToApi(mapped.invcaruni),
-    };
-  }
-  return mapped;
+  return {
+    ...mapped,
+    ...(mapped.invcaruni != null
+      ? { invcaruni: mapInvcaruniToApi(mapped.invcaruni) }
+      : {}),
+    ...(mapped.dispatchAsInvcaruni != null
+      ? { dispatchAsInvcaruni: mapInvcaruniToApi(mapped.dispatchAsInvcaruni) }
+      : {}),
+  };
 }
 
 /** Map an array of balance invoice line items for API/JSON responses. */

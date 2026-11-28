@@ -31,6 +31,7 @@ export type DispatchOrderUAvgAggregateOutputType = {
   DOUDispatchOrderGId: number | null
   DOUOriginalItemId: number | null
   DOUInvcaruniId: number | null
+  DOUDispatchAsInvcaruniId: number | null
   DOUTipoMovimientoId: number | null
   DOUNro: number | null
   DOUCantidad: runtime.Decimal | null
@@ -47,6 +48,7 @@ export type DispatchOrderUSumAggregateOutputType = {
   DOUDispatchOrderGId: number | null
   DOUOriginalItemId: number | null
   DOUInvcaruniId: number | null
+  DOUDispatchAsInvcaruniId: number | null
   DOUTipoMovimientoId: number | null
   DOUNro: number | null
   DOUCantidad: runtime.Decimal | null
@@ -64,6 +66,7 @@ export type DispatchOrderUMinAggregateOutputType = {
   DOUDispatchOrderGId: number | null
   DOUOriginalItemId: number | null
   DOUInvcaruniId: number | null
+  DOUDispatchAsInvcaruniId: number | null
   DOUTipoMovimientoId: number | null
   DOUModoSalida: $Enums.ModoSalida | null
   DOUNro: number | null
@@ -89,6 +92,7 @@ export type DispatchOrderUMaxAggregateOutputType = {
   DOUDispatchOrderGId: number | null
   DOUOriginalItemId: number | null
   DOUInvcaruniId: number | null
+  DOUDispatchAsInvcaruniId: number | null
   DOUTipoMovimientoId: number | null
   DOUModoSalida: $Enums.ModoSalida | null
   DOUNro: number | null
@@ -114,6 +118,7 @@ export type DispatchOrderUCountAggregateOutputType = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId: number
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId: number
   DOUTipoMovimientoId: number
   DOUModoSalida: number
   DOUNro: number
@@ -140,6 +145,7 @@ export type DispatchOrderUAvgAggregateInputType = {
   DOUDispatchOrderGId?: true
   DOUOriginalItemId?: true
   DOUInvcaruniId?: true
+  DOUDispatchAsInvcaruniId?: true
   DOUTipoMovimientoId?: true
   DOUNro?: true
   DOUCantidad?: true
@@ -156,6 +162,7 @@ export type DispatchOrderUSumAggregateInputType = {
   DOUDispatchOrderGId?: true
   DOUOriginalItemId?: true
   DOUInvcaruniId?: true
+  DOUDispatchAsInvcaruniId?: true
   DOUTipoMovimientoId?: true
   DOUNro?: true
   DOUCantidad?: true
@@ -173,6 +180,7 @@ export type DispatchOrderUMinAggregateInputType = {
   DOUDispatchOrderGId?: true
   DOUOriginalItemId?: true
   DOUInvcaruniId?: true
+  DOUDispatchAsInvcaruniId?: true
   DOUTipoMovimientoId?: true
   DOUModoSalida?: true
   DOUNro?: true
@@ -198,6 +206,7 @@ export type DispatchOrderUMaxAggregateInputType = {
   DOUDispatchOrderGId?: true
   DOUOriginalItemId?: true
   DOUInvcaruniId?: true
+  DOUDispatchAsInvcaruniId?: true
   DOUTipoMovimientoId?: true
   DOUModoSalida?: true
   DOUNro?: true
@@ -223,6 +232,7 @@ export type DispatchOrderUCountAggregateInputType = {
   DOUDispatchOrderGId?: true
   DOUOriginalItemId?: true
   DOUInvcaruniId?: true
+  DOUDispatchAsInvcaruniId?: true
   DOUTipoMovimientoId?: true
   DOUModoSalida?: true
   DOUNro?: true
@@ -335,6 +345,7 @@ export type DispatchOrderUGroupByOutputType = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida: $Enums.ModoSalida
   DOUNro: number
@@ -383,6 +394,7 @@ export type DispatchOrderUWhereInput = {
   DOUDispatchOrderGId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUOriginalItemId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUInvcaruniId?: Prisma.IntFilter<"DispatchOrderU"> | number
+  DOUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUTipoMovimientoId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUModoSalida?: Prisma.EnumModoSalidaFilter<"DispatchOrderU"> | $Enums.ModoSalida
   DOUNro?: Prisma.IntFilter<"DispatchOrderU"> | number
@@ -405,6 +417,7 @@ export type DispatchOrderUWhereInput = {
   originalDispatchItem?: Prisma.XOR<Prisma.DispatchOrderUNullableScalarRelationFilter, Prisma.DispatchOrderUWhereInput> | null
   returnDispatchItems?: Prisma.DispatchOrderUListRelationFilter
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
+  dispatchAsInvcaruni?: Prisma.XOR<Prisma.InvcaruniNullableScalarRelationFilter, Prisma.InvcaruniWhereInput> | null
   tipoMovimiento?: Prisma.XOR<Prisma.TmovkarScalarRelationFilter, Prisma.TmovkarWhereInput>
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
 }
@@ -415,6 +428,7 @@ export type DispatchOrderUOrderByWithRelationInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrderInput | Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUModoSalida?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
@@ -437,6 +451,7 @@ export type DispatchOrderUOrderByWithRelationInput = {
   originalDispatchItem?: Prisma.DispatchOrderUOrderByWithRelationInput
   returnDispatchItems?: Prisma.DispatchOrderUOrderByRelationAggregateInput
   invcaruni?: Prisma.InvcaruniOrderByWithRelationInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniOrderByWithRelationInput
   tipoMovimiento?: Prisma.TmovkarOrderByWithRelationInput
   inventoryReservations?: Prisma.InventoryReservationOrderByRelationAggregateInput
 }
@@ -450,6 +465,7 @@ export type DispatchOrderUWhereUniqueInput = Prisma.AtLeast<{
   DOUDispatchOrderGId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUOriginalItemId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUInvcaruniId?: Prisma.IntFilter<"DispatchOrderU"> | number
+  DOUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUTipoMovimientoId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUModoSalida?: Prisma.EnumModoSalidaFilter<"DispatchOrderU"> | $Enums.ModoSalida
   DOUNro?: Prisma.IntFilter<"DispatchOrderU"> | number
@@ -472,6 +488,7 @@ export type DispatchOrderUWhereUniqueInput = Prisma.AtLeast<{
   originalDispatchItem?: Prisma.XOR<Prisma.DispatchOrderUNullableScalarRelationFilter, Prisma.DispatchOrderUWhereInput> | null
   returnDispatchItems?: Prisma.DispatchOrderUListRelationFilter
   invcaruni?: Prisma.XOR<Prisma.InvcaruniScalarRelationFilter, Prisma.InvcaruniWhereInput>
+  dispatchAsInvcaruni?: Prisma.XOR<Prisma.InvcaruniNullableScalarRelationFilter, Prisma.InvcaruniWhereInput> | null
   tipoMovimiento?: Prisma.XOR<Prisma.TmovkarScalarRelationFilter, Prisma.TmovkarWhereInput>
   inventoryReservations?: Prisma.InventoryReservationListRelationFilter
 }, "DOUId">
@@ -482,6 +499,7 @@ export type DispatchOrderUOrderByWithAggregationInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrderInput | Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrderInput | Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUModoSalida?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
@@ -515,6 +533,7 @@ export type DispatchOrderUScalarWhereWithAggregatesInput = {
   DOUDispatchOrderGId?: Prisma.IntWithAggregatesFilter<"DispatchOrderU"> | number
   DOUOriginalItemId?: Prisma.IntNullableWithAggregatesFilter<"DispatchOrderU"> | number | null
   DOUInvcaruniId?: Prisma.IntWithAggregatesFilter<"DispatchOrderU"> | number
+  DOUDispatchAsInvcaruniId?: Prisma.IntNullableWithAggregatesFilter<"DispatchOrderU"> | number | null
   DOUTipoMovimientoId?: Prisma.IntWithAggregatesFilter<"DispatchOrderU"> | number
   DOUModoSalida?: Prisma.EnumModoSalidaWithAggregatesFilter<"DispatchOrderU"> | $Enums.ModoSalida
   DOUNro?: Prisma.IntWithAggregatesFilter<"DispatchOrderU"> | number
@@ -556,6 +575,7 @@ export type DispatchOrderUCreateInput = {
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -566,6 +586,7 @@ export type DispatchOrderUUncheckedCreateInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -609,6 +630,7 @@ export type DispatchOrderUUpdateInput = {
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -619,6 +641,7 @@ export type DispatchOrderUUncheckedUpdateInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -646,6 +669,7 @@ export type DispatchOrderUCreateManyInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -690,6 +714,7 @@ export type DispatchOrderUUncheckedUpdateManyInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -730,6 +755,7 @@ export type DispatchOrderUCountOrderByAggregateInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUModoSalida?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
@@ -754,6 +780,7 @@ export type DispatchOrderUAvgOrderByAggregateInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
   DOUCantidad?: Prisma.SortOrder
@@ -771,6 +798,7 @@ export type DispatchOrderUMaxOrderByAggregateInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUModoSalida?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
@@ -796,6 +824,7 @@ export type DispatchOrderUMinOrderByAggregateInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUModoSalida?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
@@ -820,6 +849,7 @@ export type DispatchOrderUSumOrderByAggregateInput = {
   DOUDispatchOrderGId?: Prisma.SortOrder
   DOUOriginalItemId?: Prisma.SortOrder
   DOUInvcaruniId?: Prisma.SortOrder
+  DOUDispatchAsInvcaruniId?: Prisma.SortOrder
   DOUTipoMovimientoId?: Prisma.SortOrder
   DOUNro?: Prisma.SortOrder
   DOUCantidad?: Prisma.SortOrder
@@ -885,10 +915,24 @@ export type DispatchOrderUCreateNestedManyWithoutInvcaruniInput = {
   connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
 }
 
+export type DispatchOrderUCreateNestedManyWithoutDispatchAsInvcaruniInput = {
+  create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInputEnvelope
+  connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+}
+
 export type DispatchOrderUUncheckedCreateNestedManyWithoutInvcaruniInput = {
   create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutInvcaruniInput[]
   connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutInvcaruniInput[]
   createMany?: Prisma.DispatchOrderUCreateManyInvcaruniInputEnvelope
+  connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+}
+
+export type DispatchOrderUUncheckedCreateNestedManyWithoutDispatchAsInvcaruniInput = {
+  create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInputEnvelope
   connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
 }
 
@@ -906,6 +950,20 @@ export type DispatchOrderUUpdateManyWithoutInvcaruniNestedInput = {
   deleteMany?: Prisma.DispatchOrderUScalarWhereInput | Prisma.DispatchOrderUScalarWhereInput[]
 }
 
+export type DispatchOrderUUpdateManyWithoutDispatchAsInvcaruniNestedInput = {
+  create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  upsert?: Prisma.DispatchOrderUUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInputEnvelope
+  set?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  disconnect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  delete?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  update?: Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  updateMany?: Prisma.DispatchOrderUUpdateManyWithWhereWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpdateManyWithWhereWithoutDispatchAsInvcaruniInput[]
+  deleteMany?: Prisma.DispatchOrderUScalarWhereInput | Prisma.DispatchOrderUScalarWhereInput[]
+}
+
 export type DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput = {
   create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutInvcaruniInput[]
   connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutInvcaruniInput[]
@@ -917,6 +975,20 @@ export type DispatchOrderUUncheckedUpdateManyWithoutInvcaruniNestedInput = {
   connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
   update?: Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutInvcaruniInput | Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutInvcaruniInput[]
   updateMany?: Prisma.DispatchOrderUUpdateManyWithWhereWithoutInvcaruniInput | Prisma.DispatchOrderUUpdateManyWithWhereWithoutInvcaruniInput[]
+  deleteMany?: Prisma.DispatchOrderUScalarWhereInput | Prisma.DispatchOrderUScalarWhereInput[]
+}
+
+export type DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniNestedInput = {
+  create?: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput> | Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput[] | Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput[]
+  connectOrCreate?: Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput[]
+  upsert?: Prisma.DispatchOrderUUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  createMany?: Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInputEnvelope
+  set?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  disconnect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  delete?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  connect?: Prisma.DispatchOrderUWhereUniqueInput | Prisma.DispatchOrderUWhereUniqueInput[]
+  update?: Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput[]
+  updateMany?: Prisma.DispatchOrderUUpdateManyWithWhereWithoutDispatchAsInvcaruniInput | Prisma.DispatchOrderUUpdateManyWithWhereWithoutDispatchAsInvcaruniInput[]
   deleteMany?: Prisma.DispatchOrderUScalarWhereInput | Prisma.DispatchOrderUScalarWhereInput[]
 }
 
@@ -1101,6 +1173,7 @@ export type DispatchOrderUCreateWithoutOrganizationInput = {
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -1110,6 +1183,7 @@ export type DispatchOrderUUncheckedCreateWithoutOrganizationInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1166,6 +1240,7 @@ export type DispatchOrderUScalarWhereInput = {
   DOUDispatchOrderGId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUOriginalItemId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUInvcaruniId?: Prisma.IntFilter<"DispatchOrderU"> | number
+  DOUDispatchAsInvcaruniId?: Prisma.IntNullableFilter<"DispatchOrderU"> | number | null
   DOUTipoMovimientoId?: Prisma.IntFilter<"DispatchOrderU"> | number
   DOUModoSalida?: Prisma.EnumModoSalidaFilter<"DispatchOrderU"> | $Enums.ModoSalida
   DOUNro?: Prisma.IntFilter<"DispatchOrderU"> | number
@@ -1206,6 +1281,7 @@ export type DispatchOrderUCreateWithoutInvcaruniInput = {
   dispatchOrderG: Prisma.DispatchOrderGCreateNestedOneWithoutDispatchOrderUInput
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -1215,6 +1291,7 @@ export type DispatchOrderUUncheckedCreateWithoutInvcaruniInput = {
   DOUOrganizationId: string
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1246,6 +1323,69 @@ export type DispatchOrderUCreateManyInvcaruniInputEnvelope = {
   skipDuplicates?: boolean
 }
 
+export type DispatchOrderUCreateWithoutDispatchAsInvcaruniInput = {
+  DOUModoSalida?: $Enums.ModoSalida
+  DOUNro: number
+  DOUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle: string
+  DOUTieneImpuesto?: boolean
+  DOUReservado?: boolean
+  DOUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote: string
+  DOUNroDocumento: string
+  creadoOModificado?: Date | string
+  usuario: string
+  organization: Prisma.OrganizationCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchOrderG: Prisma.DispatchOrderGCreateNestedOneWithoutDispatchOrderUInput
+  originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
+  returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
+  invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
+  inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
+}
+
+export type DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput = {
+  DOUId?: number
+  DOUOrganizationId: string
+  DOUDispatchOrderGId: number
+  DOUOriginalItemId?: number | null
+  DOUInvcaruniId: number
+  DOUTipoMovimientoId: number
+  DOUModoSalida?: $Enums.ModoSalida
+  DOUNro: number
+  DOUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle: string
+  DOUTieneImpuesto?: boolean
+  DOUReservado?: boolean
+  DOUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote: string
+  DOUNroDocumento: string
+  creadoOModificado?: Date | string
+  usuario: string
+  returnDispatchItems?: Prisma.DispatchOrderUUncheckedCreateNestedManyWithoutOriginalDispatchItemInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedCreateNestedManyWithoutDispatchOrderUInput
+}
+
+export type DispatchOrderUCreateOrConnectWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.DispatchOrderUWhereUniqueInput
+  create: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput>
+}
+
+export type DispatchOrderUCreateManyDispatchAsInvcaruniInputEnvelope = {
+  data: Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInput | Prisma.DispatchOrderUCreateManyDispatchAsInvcaruniInput[]
+  skipDuplicates?: boolean
+}
+
 export type DispatchOrderUUpsertWithWhereUniqueWithoutInvcaruniInput = {
   where: Prisma.DispatchOrderUWhereUniqueInput
   update: Prisma.XOR<Prisma.DispatchOrderUUpdateWithoutInvcaruniInput, Prisma.DispatchOrderUUncheckedUpdateWithoutInvcaruniInput>
@@ -1260,6 +1400,22 @@ export type DispatchOrderUUpdateWithWhereUniqueWithoutInvcaruniInput = {
 export type DispatchOrderUUpdateManyWithWhereWithoutInvcaruniInput = {
   where: Prisma.DispatchOrderUScalarWhereInput
   data: Prisma.XOR<Prisma.DispatchOrderUUpdateManyMutationInput, Prisma.DispatchOrderUUncheckedUpdateManyWithoutInvcaruniInput>
+}
+
+export type DispatchOrderUUpsertWithWhereUniqueWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.DispatchOrderUWhereUniqueInput
+  update: Prisma.XOR<Prisma.DispatchOrderUUpdateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedUpdateWithoutDispatchAsInvcaruniInput>
+  create: Prisma.XOR<Prisma.DispatchOrderUCreateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedCreateWithoutDispatchAsInvcaruniInput>
+}
+
+export type DispatchOrderUUpdateWithWhereUniqueWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.DispatchOrderUWhereUniqueInput
+  data: Prisma.XOR<Prisma.DispatchOrderUUpdateWithoutDispatchAsInvcaruniInput, Prisma.DispatchOrderUUncheckedUpdateWithoutDispatchAsInvcaruniInput>
+}
+
+export type DispatchOrderUUpdateManyWithWhereWithoutDispatchAsInvcaruniInput = {
+  where: Prisma.DispatchOrderUScalarWhereInput
+  data: Prisma.XOR<Prisma.DispatchOrderUUpdateManyMutationInput, Prisma.DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniInput>
 }
 
 export type DispatchOrderUCreateWithoutTipoMovimientoInput = {
@@ -1284,6 +1440,7 @@ export type DispatchOrderUCreateWithoutTipoMovimientoInput = {
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
 
@@ -1293,6 +1450,7 @@ export type DispatchOrderUUncheckedCreateWithoutTipoMovimientoInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
   DOUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1360,6 +1518,7 @@ export type DispatchOrderUCreateWithoutDispatchOrderGInput = {
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -1369,6 +1528,7 @@ export type DispatchOrderUUncheckedCreateWithoutDispatchOrderGInput = {
   DOUOrganizationId: string
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1437,6 +1597,7 @@ export type DispatchOrderUCreateWithoutReturnDispatchItemsInput = {
   dispatchOrderG: Prisma.DispatchOrderGCreateNestedOneWithoutDispatchOrderUInput
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -1447,6 +1608,7 @@ export type DispatchOrderUUncheckedCreateWithoutReturnDispatchItemsInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1493,6 +1655,7 @@ export type DispatchOrderUCreateWithoutOriginalDispatchItemInput = {
   dispatchOrderG: Prisma.DispatchOrderGCreateNestedOneWithoutDispatchOrderUInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
   inventoryReservations?: Prisma.InventoryReservationCreateNestedManyWithoutDispatchOrderUInput
 }
@@ -1502,6 +1665,7 @@ export type DispatchOrderUUncheckedCreateWithoutOriginalDispatchItemInput = {
   DOUOrganizationId: string
   DOUDispatchOrderGId: number
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1565,6 +1729,7 @@ export type DispatchOrderUUpdateWithoutReturnDispatchItemsInput = {
   dispatchOrderG?: Prisma.DispatchOrderGUpdateOneRequiredWithoutDispatchOrderUNestedInput
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -1575,6 +1740,7 @@ export type DispatchOrderUUncheckedUpdateWithoutReturnDispatchItemsInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1633,6 +1799,7 @@ export type DispatchOrderUCreateWithoutInventoryReservationsInput = {
   originalDispatchItem?: Prisma.DispatchOrderUCreateNestedOneWithoutReturnDispatchItemsInput
   returnDispatchItems?: Prisma.DispatchOrderUCreateNestedManyWithoutOriginalDispatchItemInput
   invcaruni: Prisma.InvcaruniCreateNestedOneWithoutDispatchOrderUsInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniCreateNestedOneWithoutDispatchAsDispatchOrderUsInput
   tipoMovimiento: Prisma.TmovkarCreateNestedOneWithoutDispatchOrderUInput
 }
 
@@ -1642,6 +1809,7 @@ export type DispatchOrderUUncheckedCreateWithoutInventoryReservationsInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1700,6 +1868,7 @@ export type DispatchOrderUUpdateWithoutInventoryReservationsInput = {
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
 }
 
@@ -1709,6 +1878,7 @@ export type DispatchOrderUUncheckedUpdateWithoutInventoryReservationsInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1734,6 +1904,7 @@ export type DispatchOrderUCreateManyOrganizationInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1774,6 +1945,7 @@ export type DispatchOrderUUpdateWithoutOrganizationInput = {
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -1783,6 +1955,7 @@ export type DispatchOrderUUncheckedUpdateWithoutOrganizationInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1809,6 +1982,7 @@ export type DispatchOrderUUncheckedUpdateManyWithoutOrganizationInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1833,6 +2007,32 @@ export type DispatchOrderUCreateManyInvcaruniInput = {
   DOUOrganizationId: string
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
+  DOUDispatchAsInvcaruniId?: number | null
+  DOUTipoMovimientoId: number
+  DOUModoSalida?: $Enums.ModoSalida
+  DOUNro: number
+  DOUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle: string
+  DOUTieneImpuesto?: boolean
+  DOUReservado?: boolean
+  DOUCostoPromedio: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote: string
+  DOUNroDocumento: string
+  creadoOModificado?: Date | string
+  usuario: string
+}
+
+export type DispatchOrderUCreateManyDispatchAsInvcaruniInput = {
+  DOUId?: number
+  DOUOrganizationId: string
+  DOUDispatchOrderGId: number
+  DOUOriginalItemId?: number | null
+  DOUInvcaruniId: number
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -1873,6 +2073,7 @@ export type DispatchOrderUUpdateWithoutInvcaruniInput = {
   dispatchOrderG?: Prisma.DispatchOrderGUpdateOneRequiredWithoutDispatchOrderUNestedInput
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -1882,6 +2083,7 @@ export type DispatchOrderUUncheckedUpdateWithoutInvcaruniInput = {
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1908,6 +2110,85 @@ export type DispatchOrderUUncheckedUpdateManyWithoutInvcaruniInput = {
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
+  DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUReservado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type DispatchOrderUUpdateWithoutDispatchAsInvcaruniInput = {
+  DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
+  DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUReservado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchOrderG?: Prisma.DispatchOrderGUpdateOneRequiredWithoutDispatchOrderUNestedInput
+  originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
+  returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
+  invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
+}
+
+export type DispatchOrderUUncheckedUpdateWithoutDispatchAsInvcaruniInput = {
+  DOUId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
+  DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDescuento?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrNeto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrBruto?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUVrUnitario?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUDetalle?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUTieneImpuesto?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUReservado?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  DOUCostoPromedio?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOUPesoTotalKg?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  DOULote?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUNroDocumento?: Prisma.StringFieldUpdateOperationsInput | string
+  creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  usuario?: Prisma.StringFieldUpdateOperationsInput | string
+  returnDispatchItems?: Prisma.DispatchOrderUUncheckedUpdateManyWithoutOriginalDispatchItemNestedInput
+  inventoryReservations?: Prisma.InventoryReservationUncheckedUpdateManyWithoutDispatchOrderUNestedInput
+}
+
+export type DispatchOrderUUncheckedUpdateManyWithoutDispatchAsInvcaruniInput = {
+  DOUId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1933,6 +2214,7 @@ export type DispatchOrderUCreateManyTipoMovimientoInput = {
   DOUDispatchOrderGId: number
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
   DOUCantidad: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -1973,6 +2255,7 @@ export type DispatchOrderUUpdateWithoutTipoMovimientoInput = {
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
 
@@ -1982,6 +2265,7 @@ export type DispatchOrderUUncheckedUpdateWithoutTipoMovimientoInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
   DOUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2008,6 +2292,7 @@ export type DispatchOrderUUncheckedUpdateManyWithoutTipoMovimientoInput = {
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
   DOUCantidad?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -2031,6 +2316,7 @@ export type DispatchOrderUCreateManyDispatchOrderGInput = {
   DOUOrganizationId: string
   DOUOriginalItemId?: number | null
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -2071,6 +2357,7 @@ export type DispatchOrderUUpdateWithoutDispatchOrderGInput = {
   originalDispatchItem?: Prisma.DispatchOrderUUpdateOneWithoutReturnDispatchItemsNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -2080,6 +2367,7 @@ export type DispatchOrderUUncheckedUpdateWithoutDispatchOrderGInput = {
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2106,6 +2394,7 @@ export type DispatchOrderUUncheckedUpdateManyWithoutDispatchOrderGInput = {
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUOriginalItemId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2130,6 +2419,7 @@ export type DispatchOrderUCreateManyOriginalDispatchItemInput = {
   DOUOrganizationId: string
   DOUDispatchOrderGId: number
   DOUInvcaruniId: number
+  DOUDispatchAsInvcaruniId?: number | null
   DOUTipoMovimientoId: number
   DOUModoSalida?: $Enums.ModoSalida
   DOUNro: number
@@ -2170,6 +2460,7 @@ export type DispatchOrderUUpdateWithoutOriginalDispatchItemInput = {
   dispatchOrderG?: Prisma.DispatchOrderGUpdateOneRequiredWithoutDispatchOrderUNestedInput
   returnDispatchItems?: Prisma.DispatchOrderUUpdateManyWithoutOriginalDispatchItemNestedInput
   invcaruni?: Prisma.InvcaruniUpdateOneRequiredWithoutDispatchOrderUsNestedInput
+  dispatchAsInvcaruni?: Prisma.InvcaruniUpdateOneWithoutDispatchAsDispatchOrderUsNestedInput
   tipoMovimiento?: Prisma.TmovkarUpdateOneRequiredWithoutDispatchOrderUNestedInput
   inventoryReservations?: Prisma.InventoryReservationUpdateManyWithoutDispatchOrderUNestedInput
 }
@@ -2179,6 +2470,7 @@ export type DispatchOrderUUncheckedUpdateWithoutOriginalDispatchItemInput = {
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2205,6 +2497,7 @@ export type DispatchOrderUUncheckedUpdateManyWithoutOriginalDispatchItemInput = 
   DOUOrganizationId?: Prisma.StringFieldUpdateOperationsInput | string
   DOUDispatchOrderGId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUInvcaruniId?: Prisma.IntFieldUpdateOperationsInput | number
+  DOUDispatchAsInvcaruniId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   DOUTipoMovimientoId?: Prisma.IntFieldUpdateOperationsInput | number
   DOUModoSalida?: Prisma.EnumModoSalidaFieldUpdateOperationsInput | $Enums.ModoSalida
   DOUNro?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2270,6 +2563,7 @@ export type DispatchOrderUSelect<ExtArgs extends runtime.Types.Extensions.Intern
   DOUDispatchOrderGId?: boolean
   DOUOriginalItemId?: boolean
   DOUInvcaruniId?: boolean
+  DOUDispatchAsInvcaruniId?: boolean
   DOUTipoMovimientoId?: boolean
   DOUModoSalida?: boolean
   DOUNro?: boolean
@@ -2292,6 +2586,7 @@ export type DispatchOrderUSelect<ExtArgs extends runtime.Types.Extensions.Intern
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   returnDispatchItems?: boolean | Prisma.DispatchOrderU$returnDispatchItemsArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.DispatchOrderU$inventoryReservationsArgs<ExtArgs>
   _count?: boolean | Prisma.DispatchOrderUCountOutputTypeDefaultArgs<ExtArgs>
@@ -2303,6 +2598,7 @@ export type DispatchOrderUSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   DOUDispatchOrderGId?: boolean
   DOUOriginalItemId?: boolean
   DOUInvcaruniId?: boolean
+  DOUDispatchAsInvcaruniId?: boolean
   DOUTipoMovimientoId?: boolean
   DOUModoSalida?: boolean
   DOUNro?: boolean
@@ -2324,6 +2620,7 @@ export type DispatchOrderUSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   dispatchOrderG?: boolean | Prisma.DispatchOrderGDefaultArgs<ExtArgs>
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dispatchOrderU"]>
 
@@ -2333,6 +2630,7 @@ export type DispatchOrderUSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   DOUDispatchOrderGId?: boolean
   DOUOriginalItemId?: boolean
   DOUInvcaruniId?: boolean
+  DOUDispatchAsInvcaruniId?: boolean
   DOUTipoMovimientoId?: boolean
   DOUModoSalida?: boolean
   DOUNro?: boolean
@@ -2354,6 +2652,7 @@ export type DispatchOrderUSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   dispatchOrderG?: boolean | Prisma.DispatchOrderGDefaultArgs<ExtArgs>
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["dispatchOrderU"]>
 
@@ -2363,6 +2662,7 @@ export type DispatchOrderUSelectScalar = {
   DOUDispatchOrderGId?: boolean
   DOUOriginalItemId?: boolean
   DOUInvcaruniId?: boolean
+  DOUDispatchAsInvcaruniId?: boolean
   DOUTipoMovimientoId?: boolean
   DOUModoSalida?: boolean
   DOUNro?: boolean
@@ -2382,13 +2682,14 @@ export type DispatchOrderUSelectScalar = {
   usuario?: boolean
 }
 
-export type DispatchOrderUOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOUId" | "DOUOrganizationId" | "DOUDispatchOrderGId" | "DOUOriginalItemId" | "DOUInvcaruniId" | "DOUTipoMovimientoId" | "DOUModoSalida" | "DOUNro" | "DOUCantidad" | "DOUDescuento" | "DOUVrNeto" | "DOUVrBruto" | "DOUVrUnitario" | "DOUDetalle" | "DOUTieneImpuesto" | "DOUReservado" | "DOUCostoPromedio" | "DOUPesoTotalKg" | "DOULote" | "DOUNroDocumento" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderU"]>
+export type DispatchOrderUOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"DOUId" | "DOUOrganizationId" | "DOUDispatchOrderGId" | "DOUOriginalItemId" | "DOUInvcaruniId" | "DOUDispatchAsInvcaruniId" | "DOUTipoMovimientoId" | "DOUModoSalida" | "DOUNro" | "DOUCantidad" | "DOUDescuento" | "DOUVrNeto" | "DOUVrBruto" | "DOUVrUnitario" | "DOUDetalle" | "DOUTieneImpuesto" | "DOUReservado" | "DOUCostoPromedio" | "DOUPesoTotalKg" | "DOULote" | "DOUNroDocumento" | "creadoOModificado" | "usuario", ExtArgs["result"]["dispatchOrderU"]>
 export type DispatchOrderUInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   dispatchOrderG?: boolean | Prisma.DispatchOrderGDefaultArgs<ExtArgs>
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   returnDispatchItems?: boolean | Prisma.DispatchOrderU$returnDispatchItemsArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
   inventoryReservations?: boolean | Prisma.DispatchOrderU$inventoryReservationsArgs<ExtArgs>
   _count?: boolean | Prisma.DispatchOrderUCountOutputTypeDefaultArgs<ExtArgs>
@@ -2398,6 +2699,7 @@ export type DispatchOrderUIncludeCreateManyAndReturn<ExtArgs extends runtime.Typ
   dispatchOrderG?: boolean | Prisma.DispatchOrderGDefaultArgs<ExtArgs>
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }
 export type DispatchOrderUIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2405,6 +2707,7 @@ export type DispatchOrderUIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
   dispatchOrderG?: boolean | Prisma.DispatchOrderGDefaultArgs<ExtArgs>
   originalDispatchItem?: boolean | Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>
   invcaruni?: boolean | Prisma.InvcaruniDefaultArgs<ExtArgs>
+  dispatchAsInvcaruni?: boolean | Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>
   tipoMovimiento?: boolean | Prisma.TmovkarDefaultArgs<ExtArgs>
 }
 
@@ -2416,6 +2719,7 @@ export type $DispatchOrderUPayload<ExtArgs extends runtime.Types.Extensions.Inte
     originalDispatchItem: Prisma.$DispatchOrderUPayload<ExtArgs> | null
     returnDispatchItems: Prisma.$DispatchOrderUPayload<ExtArgs>[]
     invcaruni: Prisma.$InvcaruniPayload<ExtArgs>
+    dispatchAsInvcaruni: Prisma.$InvcaruniPayload<ExtArgs> | null
     tipoMovimiento: Prisma.$TmovkarPayload<ExtArgs>
     inventoryReservations: Prisma.$InventoryReservationPayload<ExtArgs>[]
   }
@@ -2425,6 +2729,11 @@ export type $DispatchOrderUPayload<ExtArgs extends runtime.Types.Extensions.Inte
     DOUDispatchOrderGId: number
     DOUOriginalItemId: number | null
     DOUInvcaruniId: number
+    /**
+     * "Dispatch as": client documents show this product\'s description instead of
+     * DOUInvcaruniId (which is what physically ships). Null = no substitution.
+     */
+    DOUDispatchAsInvcaruniId: number | null
     DOUTipoMovimientoId: number
     DOUModoSalida: $Enums.ModoSalida
     DOUNro: number
@@ -2841,6 +3150,7 @@ export interface Prisma__DispatchOrderUClient<T, Null = never, ExtArgs extends r
   originalDispatchItem<T extends Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DispatchOrderU$originalDispatchItemArgs<ExtArgs>>): Prisma.Prisma__DispatchOrderUClient<runtime.Types.Result.GetResult<Prisma.$DispatchOrderUPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   returnDispatchItems<T extends Prisma.DispatchOrderU$returnDispatchItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DispatchOrderU$returnDispatchItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DispatchOrderUPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invcaruni<T extends Prisma.InvcaruniDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InvcaruniDefaultArgs<ExtArgs>>): Prisma.Prisma__InvcaruniClient<runtime.Types.Result.GetResult<Prisma.$InvcaruniPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  dispatchAsInvcaruni<T extends Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs>>): Prisma.Prisma__InvcaruniClient<runtime.Types.Result.GetResult<Prisma.$InvcaruniPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tipoMovimiento<T extends Prisma.TmovkarDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TmovkarDefaultArgs<ExtArgs>>): Prisma.Prisma__TmovkarClient<runtime.Types.Result.GetResult<Prisma.$TmovkarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   inventoryReservations<T extends Prisma.DispatchOrderU$inventoryReservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DispatchOrderU$inventoryReservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2877,6 +3187,7 @@ export interface DispatchOrderUFieldRefs {
   readonly DOUDispatchOrderGId: Prisma.FieldRef<"DispatchOrderU", 'Int'>
   readonly DOUOriginalItemId: Prisma.FieldRef<"DispatchOrderU", 'Int'>
   readonly DOUInvcaruniId: Prisma.FieldRef<"DispatchOrderU", 'Int'>
+  readonly DOUDispatchAsInvcaruniId: Prisma.FieldRef<"DispatchOrderU", 'Int'>
   readonly DOUTipoMovimientoId: Prisma.FieldRef<"DispatchOrderU", 'Int'>
   readonly DOUModoSalida: Prisma.FieldRef<"DispatchOrderU", 'ModoSalida'>
   readonly DOUNro: Prisma.FieldRef<"DispatchOrderU", 'Int'>
@@ -3330,6 +3641,25 @@ export type DispatchOrderU$returnDispatchItemsArgs<ExtArgs extends runtime.Types
   take?: number
   skip?: number
   distinct?: Prisma.DispatchOrderUScalarFieldEnum | Prisma.DispatchOrderUScalarFieldEnum[]
+}
+
+/**
+ * DispatchOrderU.dispatchAsInvcaruni
+ */
+export type DispatchOrderU$dispatchAsInvcaruniArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Invcaruni
+   */
+  select?: Prisma.InvcaruniSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Invcaruni
+   */
+  omit?: Prisma.InvcaruniOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InvcaruniInclude<ExtArgs> | null
+  where?: Prisma.InvcaruniWhereInput
 }
 
 /**

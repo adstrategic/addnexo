@@ -416,11 +416,14 @@ export const generatePDFHandler = async (
 ) => {
   const { organizationId } = getContext(req);
   const { secuencia } = req.params;
+  // ?variant=warehouse downloads the internal pick list; default is the client copy.
+  const variant = req.query.variant === "warehouse" ? "warehouse" : "client";
 
   // Generate PDF
   const pdfBuffer = await generateDispatchOrderPDF(
     Number(secuencia),
     organizationId,
+    variant,
   );
 
   // Get dispatch order for filename
@@ -433,7 +436,7 @@ export const generatePDFHandler = async (
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader(
     "Content-Disposition",
-    `attachment; filename="dispatch-order-${String(dispatchOrder.DOGNro)}.pdf"`,
+    `attachment; filename="dispatch-order-${String(dispatchOrder.DOGNro)}${variant === "warehouse" ? "-warehouse" : ""}.pdf"`,
   );
   res.setHeader("Content-Length", pdfBuffer.length.toString());
 

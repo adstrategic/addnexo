@@ -45,6 +45,7 @@ export function DispatchOrderItemsTable({
         <TableHeader>
           <TableRow>
             <TableHead className="w-[250px]">Product</TableHead>
+            <TableHead className="w-[180px]">Dispatch as</TableHead>
             <TableHead className="w-[200px]">Lot</TableHead>
             <TableHead className="w-[100px]">Quantity</TableHead>
             <TableHead className="w-[120px]">Unit Price</TableHead>
@@ -59,7 +60,7 @@ export function DispatchOrderItemsTable({
           {fields.length === 0 ? (
             <TableRow>
               <TableCell
-                colSpan={10}
+                colSpan={11}
                 className="text-center text-muted-foreground"
               >
                 No items added yet

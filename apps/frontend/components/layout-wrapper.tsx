@@ -6,6 +6,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { PeriodDropdown } from "@/components/shared/PeriodDropdown";
 import { useSidebar } from "@/components/ui/sidebar";
+import { AnalystButton } from "@/features/analyst";
 import { VoiceCreateButton } from "@/features/voice";
 
 interface LayoutWrapperProps {
@@ -31,6 +32,7 @@ function LayoutContent({ children }: LayoutWrapperProps) {
         <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/40 bg-white/50 px-4 backdrop-blur-sm">
           <SidebarTrigger />
           <div className="flex items-center gap-2">
+            <AnalystButton />
             <VoiceCreateButton />
             <PeriodDropdown />
           </div>

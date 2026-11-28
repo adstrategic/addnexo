@@ -123,6 +123,38 @@ services:
       redis: { condition: service_healthy }
       pdf-service: { condition: service_started }
 
+  # Same image as backend-dev; runs the LiveKit ERP analyst agent (analyst-agent.ts).
+  # Registers as agentName "erp-analyst" on LiveKit Cloud; needs LIVEKIT_* from .env + DB.
+  analyst:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: backend-dev
+    command: pnpm --filter @repo/backend run dev:analyst
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          initial_sync: true
+          ignore:
+            - node_modules/
+            - .git/
+            - "**/dist/"
+            - "**/.next/"
+            - .turbo/
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: pnpm-lock.yaml
+    env_file:
+      - apps/backend/.env
+    environment:
+      DATABASE_URL: postgresql://nicoiscoding:Nicopro0205@postgres:5432/erp_demo
+      FRONTEND_URL: http://localhost:3000
+    depends_on:
+      postgres: { condition: service_healthy }
+
   frontend:
     build:
       context: .

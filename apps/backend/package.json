@@ -6,10 +6,12 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:worker": "tsx watch src/worker.ts",
+    "dev:analyst": "tsx src/analyst-agent.ts dev",
     "build": "tsc",
     "assets:logo": "node scripts/generate-logo-module.mjs",
     "start": "node dist/server.js",
     "start:worker": "node dist/worker.js",
+    "start:analyst": "node dist/analyst-agent.js start",
     "check-types": "tsc --noEmit",
     "lint": "eslint .",
     "test": "node --import tsx --test \"src/**/*.test.ts\""
@@ -31,7 +33,10 @@
     "multer": "^2.1.1",
     "openai": "^7.32.0",
     "resend": "^6.12.3",
-    "zod": "^4.3.6"
+    "zod": "^4.3.6",
+    "@livekit/agents": "^1.9.3",
+    "livekit-server-sdk": "^2.19.1",
+    "@livekit/protocol": "^1.52.1"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

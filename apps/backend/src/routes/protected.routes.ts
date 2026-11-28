@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import almacenesRoutes from "../api/almacenes/almacenes.routes.js";
+import analystRoutes from "../api/analyst/analyst.routes.js";
 import balanceInvoicesRoutes from "../api/balance-invoices/balance-invoices.routes.js";
 import banksRoutes from "../api/banks/banks.routes.js";
 import catalogoGastosRoutes from "../api/catalogo-gastos/catalogo-gastos.routes.js";
@@ -59,6 +60,7 @@ apiRouter.use("/geography", requireRole(["admin"]), geographyRoutes);
 apiRouter.use("/movement-types", requireRole(["admin"]), movementTypesRoutes);
 apiRouter.use("/movements", requireRole(["admin"]), movkarRoutes);
 apiRouter.use("/dashboard", requireRole(["admin"]), dashboardRoutes);
+apiRouter.use("/analyst", requireRole(["admin"]), analystRoutes);
 apiRouter.use(
   "/period",
   requireRole(["admin", "warehouse_manager"]),

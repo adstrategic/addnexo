@@ -33,7 +33,11 @@ export function useDispatchOrderToInvoice() {
     setTimeout(() => setSelectedDispatchOrder(null), 200);
   };
 
-  const handleConfirm = async (diasParaVencimiento: number, pago: TipoPago) => {
+  const handleConfirm = async (
+    diasParaVencimiento: number,
+    pago: TipoPago,
+    emails: string[],
+  ) => {
     if (!selectedDispatchOrder) return;
 
     try {
@@ -43,6 +47,7 @@ export function useDispatchOrderToInvoice() {
           dispatchOrderId: selectedDispatchOrder.DOGId,
           diasParaVencimiento,
           pago,
+          emails,
         },
       });
 

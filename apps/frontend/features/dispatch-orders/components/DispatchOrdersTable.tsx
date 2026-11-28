@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/pagination";
 import Link from "next/link";
 import { useState } from "react";
-import { toast } from "sonner";
 import { formatearFecha, formatearMoneda, getPageNumbers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useRole } from "@/hooks/useRole";
@@ -35,6 +34,12 @@ import { DispatchOrderEmptyState } from "./DispatchOrderEmptyState";
 import { DispatchOrderMobileCard } from "./DispatchOrderMobileCard";
 import { DispatchOrderRowActions } from "./DispatchOrderRowActions";
 import { DispatchOrderStatusBadge } from "./DispatchOrderStatusBadge";
+import { EmailRecipientsDialog } from "@/components/shared/email-recipients-dialog";
+import { DispatchOrderSignedDocumentDialog } from "./DispatchOrderSignedDocumentDialog";
+import {
+  isSignedDocumentMissing,
+  SignedDocumentMissingBadge,
+} from "./SignedDocumentReminder";
 import { DispatchOrderTableSkeleton } from "./DispatchOrderTableSkeleton";
 import { dispatchOrderListPadding } from "./layout/dispatch-order-list-layout";
 
@@ -139,9 +144,12 @@ export function DispatchOrdersTable({
   const [returnDialogOpen, setReturnDialogOpen] = useState(false);
   const [selectedDispatchOrderForReturn, setSelectedDispatchOrderForReturn] =
     useState<DispatchOrderResponse | null>(null);
-  const [regeneratingPdfSecuencia, setRegeneratingPdfSecuencia] = useState<
-    number | null
-  >(null);
+  // Order being re-emitted (recipients dialog) / getting its signed document.
+  const [reemitOrder, setReemitOrder] = useState<DispatchOrderResponse | null>(
+    null,
+  );
+  const [signedDocumentOrder, setSignedDocumentOrder] =
+    useState<DispatchOrderResponse | null>(null);
 
   const invoiceConversion = useDispatchOrderToInvoice();
   const annulment = useDispatchOrderAnnulment();
@@ -160,27 +168,14 @@ export function DispatchOrdersTable({
   };
 
   const handleRegeneratePdf = (sequence: number) => {
-    setRegeneratingPdfSecuencia(sequence);
-    regenerateEmittedPdf.mutate(sequence, {
-      onSuccess: () => {
-        toast.success("PDF updated", {
-          description:
-            "The warehouse has been sent the updated dispatch PDF.",
-        });
-      },
-      onError: (err: unknown) => {
-        toast.error("Regeneration failed", {
-          description:
-            err instanceof Error
-              ? err.message
-              : "Could not regenerate the dispatch PDF.",
-        });
-      },
-      onSettled: () => {
-        setRegeneratingPdfSecuencia(null);
-      },
-    });
+    setReemitOrder(
+      dispatchOrders.find((o) => o.DOGOrgSecuencia === sequence) ?? null,
+    );
   };
+
+  const isReemitting = (order: DispatchOrderResponse) =>
+    regenerateEmittedPdf.isPending &&
+    reemitOrder?.DOGOrgSecuencia === order.DOGOrgSecuencia;
 
   if (isLoading) {
     return <DispatchOrderTableSkeleton />;
@@ -199,7 +194,9 @@ export function DispatchOrdersTable({
     <div
       className={cn("relative", isFetching && "opacity-70 transition-opacity")}
     >
-      <div className={cn("space-y-3 py-4 md:hidden", dispatchOrderListPadding.x)}>
+      <div
+        className={cn("space-y-3 py-4 md:hidden", dispatchOrderListPadding.x)}
+      >
         {dispatchOrders.map((dispatchOrder) => (
           <DispatchOrderMobileCard
             key={dispatchOrder.DOGId}
@@ -211,10 +208,8 @@ export function DispatchOrdersTable({
             onConvertToInvoice={invoiceConversion.openModal}
             onAnnul={annulment.openModal}
             onRegeneratePdf={handleRegeneratePdf}
-            isRegeneratingPdf={
-              regenerateEmittedPdf.isPending &&
-              regeneratingPdfSecuencia === dispatchOrder.DOGOrgSecuencia
-            }
+            onUploadSignedDocument={setSignedDocumentOrder}
+            isRegeneratingPdf={isReemitting(dispatchOrder)}
           />
         ))}
       </div>
@@ -275,7 +270,14 @@ export function DispatchOrdersTable({
                     </TableCell>
                   ) : null}
                   <TableCell>
-                    <DispatchOrderStatusBadge status={dispatchOrder.DOGEstado} />
+                    <div className="flex flex-col items-start gap-1">
+                      <DispatchOrderStatusBadge
+                        status={dispatchOrder.DOGEstado}
+                      />
+                      {isSignedDocumentMissing(dispatchOrder) ? (
+                        <SignedDocumentMissingBadge />
+                      ) : null}
+                    </div>
                   </TableCell>
                   <TableCell className="pr-0">
                     <DispatchOrderRowActions
@@ -286,11 +288,8 @@ export function DispatchOrdersTable({
                       onConvertToInvoice={invoiceConversion.openModal}
                       onAnnul={annulment.openModal}
                       onRegeneratePdf={handleRegeneratePdf}
-                      isRegeneratingPdf={
-                        regenerateEmittedPdf.isPending &&
-                        regeneratingPdfSecuencia ===
-                          dispatchOrder.DOGOrgSecuencia
-                      }
+                      onUploadSignedDocument={setSignedDocumentOrder}
+                      isRegeneratingPdf={isReemitting(dispatchOrder)}
                     />
                   </TableCell>
                 </TableRow>
@@ -337,6 +336,37 @@ export function DispatchOrdersTable({
           onConfirm={invoiceConversion.handleConfirm}
           dispatchOrder={invoiceConversion.selectedDispatchOrder}
           isCreating={invoiceConversion.isCreating}
+        />
+      ) : null}
+
+      {reemitOrder ? (
+        <EmailRecipientsDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setReemitOrder(null);
+          }}
+          title={`Re-emit dispatch order #${String(reemitOrder.DOGNro)}`}
+          description="The warehouse gets the updated pick list and the client the updated document."
+          confirmLabel="Re-emit & send"
+          documentLabel="dispatch order"
+          defaultRecipients={[reemitOrder.DOGCorreo1, reemitOrder.DOGCorreo2]}
+          onConfirm={(emails) =>
+            regenerateEmittedPdf.mutateAsync({
+              emails,
+              secuencia: reemitOrder.DOGOrgSecuencia,
+            })
+          }
+        />
+      ) : null}
+
+      {signedDocumentOrder ? (
+        <DispatchOrderSignedDocumentDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setSignedDocumentOrder(null);
+          }}
+          dispatchOrderSequence={signedDocumentOrder.DOGOrgSecuencia}
+          dispatchOrderNumber={signedDocumentOrder.DOGNro}
         />
       ) : null}
 

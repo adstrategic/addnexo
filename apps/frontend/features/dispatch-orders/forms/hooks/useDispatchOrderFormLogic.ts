@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { useDispatchOrderForm } from "./useDispatchOrderForm";
 import { useDispatchOrderItemsForm } from "./useDispatchOrderItemsForm";
 import { useFormScroll } from "@/hooks/useFormScroll";
@@ -37,6 +39,31 @@ export function useDispatchOrderFormLogic({
 
   const { scrollToField } = useFormScroll();
 
+  // Emit asks for the client recipients first: the validated header data waits here.
+  const [pendingEmitData, setPendingEmitData] =
+    useState<UpdateDispatchOrderData | null>(null);
+
+  const confirmEmit = async (emails: string[]) => {
+    if (!initialData || !pendingEmitData) return;
+    try {
+      await actions.handleEmit(
+        initialData.DOGOrgSecuencia,
+        pendingEmitData,
+        emails,
+        {
+          onSuccess: (order) => {
+            router.push(`/dispatch-orders/${order.DOGOrgSecuencia}`);
+          },
+        },
+      );
+      setPendingEmitData(null);
+    } catch {
+      // The mutation already reported the error (and set field errors): close the
+      // dialog so they are visible on the form.
+      setPendingEmitData(null);
+    }
+  };
+
   const handleSubmit = form.handleSubmit(
     (data) => {
       const apiData = processFormData(data);
@@ -58,6 +85,12 @@ export function useDispatchOrderFormLogic({
       const secuencia = initialData.DOGOrgSecuencia;
 
       if (mode === "edit") {
+        // Items save as you edit; only header changes need this button.
+        if (Object.keys(apiData).length === 0) {
+          toast.info("No changes to save");
+          router.push(`/dispatch-orders/${String(secuencia)}`);
+          return;
+        }
         actions.handleUpdate(secuencia, apiData as UpdateDispatchOrderData, {
           onSuccess: (order) => {
             router.push(`/dispatch-orders/${order.DOGOrgSecuencia}`);
@@ -67,11 +100,7 @@ export function useDispatchOrderFormLogic({
       }
 
       if (mode === "emit") {
-        actions.handleEmit(secuencia, apiData as UpdateDispatchOrderData, {
-          onSuccess: (order) => {
-            router.push(`/dispatch-orders/${order.DOGOrgSecuencia}`);
-          },
-        });
+        setPendingEmitData(apiData as UpdateDispatchOrderData);
       }
     },
     (errors) => {
@@ -92,5 +121,10 @@ export function useDispatchOrderFormLogic({
     isDirty,
     rootError: form.formState.errors.root,
     isSubmitting: actions.isMutating,
+    emitDialog: {
+      close: () => setPendingEmitData(null),
+      confirm: confirmEmit,
+      open: pendingEmitData !== null,
+    },
   };
 }

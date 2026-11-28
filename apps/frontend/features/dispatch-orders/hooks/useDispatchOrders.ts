@@ -87,10 +87,13 @@ export function useEmitDispatchOrder(
     mutationFn: ({
       secuencia,
       data,
+      emails,
     }: {
       secuencia: number;
       data: UpdateDispatchOrderData;
-    }) => dispatchOrdersService.emit(secuencia, data),
+      /** Client recipients of the emitted document. */
+      emails?: string[];
+    }) => dispatchOrdersService.emit(secuencia, data, emails),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: dispatchOrderKeys.lists() });
       queryClient.invalidateQueries({
@@ -242,20 +245,43 @@ export function useDeleteDispatchOrderItem() {
   });
 }
 
+/**
+ * Re-emit an EMITTED order whose items changed: new document to the warehouse and
+ * the client. Errors are shown by the recipients dialog that calls it.
+ */
 export function useRegenerateEmittedDispatchPdf() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (secuencia: number) =>
-      dispatchOrdersService.regenerarPdfEmitido(secuencia),
-    onSuccess: (_, secuencia) => {
+    mutationFn: ({
+      secuencia,
+      emails,
+    }: {
+      secuencia: number;
+      emails?: string[];
+    }) => dispatchOrdersService.regenerarPdfEmitido(secuencia, emails),
+    onSuccess: (_, { secuencia }) => {
       queryClient.invalidateQueries({ queryKey: dispatchOrderKeys.lists() });
       queryClient.invalidateQueries({
         queryKey: dispatchOrderKeys.detail(secuencia),
       });
-      toast.success("PDF regenerated");
+      toast.success("Dispatch order re-emitted", {
+        description: "The warehouse and the client have the updated document.",
+      });
     },
-    onError: (err) => handleMutationError(err),
+  });
+}
+
+/** Resend the client copy to chosen recipients. Errors: shown by the dialog. */
+export function useResendDispatchOrder() {
+  return useMutation({
+    mutationFn: ({
+      secuencia,
+      emails,
+    }: {
+      secuencia: number;
+      emails: string[];
+    }) => dispatchOrdersService.resend(secuencia, emails),
   });
 }
 

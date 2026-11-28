@@ -2,7 +2,9 @@
 
 import { useInvoice } from "../hooks/useInvoices";
 import { useDocumentsForDocument } from "@/features/documents/hooks/useDocuments";
-import { invoiceUtils } from "../services/invoices.api";
+import { invoiceApi, invoiceUtils } from "../services/invoices.api";
+import { useState } from "react";
+import { ResendDocumentDialog } from "@/components/shared/email-recipients-dialog";
 import { DocumentList } from "@/features/documents/components/DocumentList";
 import {
   EntityDetails,
@@ -60,6 +62,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
 
   // Hook for page actions
   const router = useRouter();
+  const [isResendOpen, setIsResendOpen] = useState(false);
   const isActive = invoice?.FGEstado === EstadoInvoice.ACTIVE;
   const isPaid = invoice?.FGEstado === EstadoInvoice.PAID;
 
@@ -390,7 +393,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                           <TableHead>Document #</TableHead>
                           <TableHead>Product</TableHead>
                           <TableHead>Lot #</TableHead>
-                          <TableHead>Lot Document #</TableHead>
+                          <TableHead>Package list #</TableHead>
                           <TableHead>Quantity</TableHead>
                           <TableHead>Unit Price</TableHead>
                           <TableHead>Total</TableHead>
@@ -805,7 +808,19 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
     : [];
 
   // Prepare quick actions
-  const baseActions: EntityAction[] = invoice ? [] : [];
+  const baseActions: EntityAction[] =
+    invoice && invoice.FGEstado !== EstadoInvoice.ANULATED
+      ? [
+          {
+            label: "Resend by email",
+            icon: <Mail className="h-6 w-6" />,
+            onClick: () => {
+              setIsResendOpen(true);
+            },
+            variant: "outline" as const,
+          },
+        ]
+      : [];
 
   const transactionActions: EntityAction[] =
     invoice && !isPaid
@@ -874,6 +889,18 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
         notFoundIcon={<FileText className="h-12 w-12 text-muted-foreground" />}
         onBack={() => router.push("/invoices")}
       />
+
+      {invoice && (
+        <ResendDocumentDialog
+          open={isResendOpen}
+          onOpenChange={setIsResendOpen}
+          documentLabel="invoice"
+          defaultRecipients={[invoice.FGCorreo1, invoice.FGCorreo2]}
+          send={(emails) =>
+            invoiceApi.resendInvoice(invoice.FGOrgSecuencia, emails)
+          }
+        />
+      )}
 
       {/* Emit Confirmation Modal */}
       {/* <DispatchOrderEmitModal

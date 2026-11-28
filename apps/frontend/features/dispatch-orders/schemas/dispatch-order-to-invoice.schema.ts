@@ -37,6 +37,8 @@ export const convertDispatchOrderToInvoiceSchema = z.object({
   dispatchOrderId: z.number().int().positive(),
   diasParaVencimiento: z.number().int().min(1).max(365),
   pago: tipoPagoSchema,
+  /** Recipients of the invoice email; default: the dispatch order's emails. */
+  emails: z.array(z.string()).optional(),
 });
 
 export type ConvertDispatchOrderToInvoiceData = z.infer<

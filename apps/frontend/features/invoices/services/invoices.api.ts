@@ -134,6 +134,21 @@ export const invoiceApi = {
     }
   },
 
+  // Send the invoice PDF to chosen recipients (no internal copies)
+  async resendInvoice(
+    secuencia: number,
+    emails: string[],
+  ): Promise<{ message: string }> {
+    try {
+      const { data } = await apiClient.post(`${BASE_URL}/${secuencia}/resend`, {
+        emails,
+      });
+      return z.object({ message: z.string() }).parse(data);
+    } catch (error) {
+      handleApiError(error);
+    }
+  },
+
   // Get the organization's statement reminder configuration
   async getReminderConfig(): Promise<ReminderConfig> {
     try {

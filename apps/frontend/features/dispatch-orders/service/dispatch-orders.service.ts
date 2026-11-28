@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { apiClient } from "@/lib/api/client";
 import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 import type {
@@ -96,9 +97,14 @@ async function update(
 async function emit(
   id: number,
   dto: UpdateDispatchOrderData,
+  emails?: string[],
 ): Promise<DispatchOrderResponse> {
   try {
-    const { data } = await apiClient.patch(`${BASE_URL}/${id}/emit`, dto);
+    // `emails`: client recipients of the emitted document (default: DOGCorreo1/2).
+    const { data } = await apiClient.patch(`${BASE_URL}/${id}/emit`, {
+      ...dto,
+      ...(emails?.length ? { emails } : {}),
+    });
     return parseDispatchOrder(data);
   } catch (error) {
     handleApiError(error);
@@ -247,12 +253,15 @@ async function crearDevoluciones(
   }
 }
 
+/** Re-emit: new document to the warehouse and the client (chosen recipients). */
 async function regenerarPdfEmitido(
   secuencia: number,
+  emails?: string[],
 ): Promise<DispatchOrderResponse> {
   try {
     const { data } = await apiClient.post(
       `${BASE_URL}/${secuencia}/regenerate-emitted-pdf`,
+      emails?.length ? { emails } : {},
     );
     return parseDispatchOrder(data);
   } catch (error) {
@@ -285,8 +294,24 @@ async function convertToInvoice(
   }
 }
 
+/** Sends the current client copy to the chosen recipients (no internal copies). */
+async function resend(
+  secuencia: number,
+  emails: string[],
+): Promise<{ message: string }> {
+  try {
+    const { data } = await apiClient.post(`${BASE_URL}/${secuencia}/resend`, {
+      emails,
+    });
+    return z.object({ message: z.string() }).parse(data);
+  } catch (error) {
+    handleApiError(error);
+  }
+}
+
 export const dispatchOrdersService = {
   list,
+  resend,
   convertToInvoice,
   getBySequence,
   createHeader,

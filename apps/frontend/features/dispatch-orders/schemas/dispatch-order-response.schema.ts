@@ -98,7 +98,13 @@ export const dispatchOrderResponseSchema = dispatchOrderHeaderSchema
     DOGFechaDespacho: prismaDateTimeNullableSchema,
     DOGFechaVencimiento: prismaDateTimeNullableSchema,
     DOGFechaFacturacion: prismaDateTimeNullableSchema,
+    // The items differ from the last emission: re-emit before dispatching.
     DOGEmittedPdfNeedsWarehouseRefresh: z.boolean().optional(),
+    // Set when the order was emitted; null on orders emitted before inventory moved
+    // to dispatch time (legacy: their items can't be edited).
+    DOGEmittedItemsSignature: z.string().nullable().optional(),
+    // A signed document (any non-generated file) is attached.
+    hasSignedDocument: z.boolean().optional(),
     // Calendar day — API returns `YYYY-MM-DD`, keep as civil string to match form type.
     DOGFechaCreado: z.iso.date(),
     cltemae: clientResponseSchema,

@@ -5,7 +5,17 @@ import {
   useDispatchOrder,
   useRegenerateEmittedDispatchPdf,
   useDownloadDispatchPdf,
+  useResendDispatchOrder,
 } from "../hooks/useDispatchOrders";
+import {
+  EmailRecipientsDialog,
+  ResendDocumentDialog,
+} from "@/components/shared/email-recipients-dialog";
+import { DispatchOrderSignedDocumentDialog } from "./DispatchOrderSignedDocumentDialog";
+import {
+  isSignedDocumentMissing,
+  SignedDocumentReminder,
+} from "./SignedDocumentReminder";
 import { useDispatchOrderDelete } from "../hooks/useDispatchOrderDelete";
 import { DocumentList } from "@/features/documents/components/DocumentList";
 import type { GetDocumentUrl } from "@/features/documents/components/document-list-types";
@@ -42,6 +52,8 @@ import {
   XCircle,
   RefreshCw,
   Download,
+  ListChecks,
+  Upload,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { dispatchOrderUtils } from "../lib/utils";
@@ -58,7 +70,6 @@ import {
 } from "@/components/ui/table";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { TipoPropositoMovkar } from "@/features/movement-types";
-import { toast } from "sonner";
 import { useRole } from "@/hooks/useRole";
 import { usePeriod } from "@/lib/context/period-context";
 import { InventoryReadOnlyBanner } from "@/components/period/InventoryReadOnlyBanner";
@@ -90,16 +101,33 @@ export function DispatchOrderDetails({
   const canVoid = canWrite && can({ dispatchOrder: ["void"] });
   const canDelete = canWrite && can({ dispatchOrder: ["delete"] });
   const canViewPrices = can({ dispatchOrder: ["read"] });
+  const canEditItems = canWrite && can({ dispatchOrder: ["update"] });
+  const canReemit = canWrite && can({ dispatchOrder: ["create"] });
+  const canUploadSigned = can({ dispatchOrder: ["dispatch"] });
   const isDraft = dispatchOrder?.DOGEstado === "DRAFT";
   const isEmitted = dispatchOrder?.DOGEstado === "EMITTED";
   const isDispatched = dispatchOrder?.DOGEstado === "DISPATCHED";
+  const isInvoiced = dispatchOrder?.DOGEstado === "INVOICED";
   const isAnulated = dispatchOrder?.DOGEstado === "ANULATED";
-  const needsPdfRefresh =
+  // Emitted before inventory moved to dispatch time: its stock already left, so
+  // its items can't be edited or re-emitted.
+  const isLegacyEmitted =
+    Boolean(isEmitted) && !dispatchOrder?.DOGEmittedItemsSignature;
+  // The items changed since the last emission: re-emit before dispatching.
+  const needsReemit =
     Boolean(isEmitted) &&
-    Boolean(dispatchOrder?.DOGEmittedPdfNeedsWarehouseRefresh);
+    Boolean(dispatchOrder?.DOGEmittedPdfNeedsWarehouseRefresh) &&
+    !isLegacyEmitted;
+  const signedDocumentMissing = dispatchOrder
+    ? isSignedDocumentMissing(dispatchOrder)
+    : false;
 
   const regenerateEmittedPdf = useRegenerateEmittedDispatchPdf();
+  const resendDispatchOrder = useResendDispatchOrder();
   const downloadPdf = useDownloadDispatchPdf();
+  const [isReemitOpen, setIsReemitOpen] = useState(false);
+  const [isResendOpen, setIsResendOpen] = useState(false);
+  const [isSignedDocumentOpen, setIsSignedDocumentOpen] = useState(false);
 
   // State for return dialog
   const [isReturnDialogOpen, setIsReturnDialogOpen] = useState(false);
@@ -111,12 +139,13 @@ export function DispatchOrderDetails({
   // Hook for annulment
   const annulment = useDispatchOrderAnnulment();
 
-  // Fetch documents if dispatched
-  const { data: documentsData, isLoading: isLoadingDocuments } =
-    useDispatchOrderDocuments(
-      parseInt(dispatchOrderSequence),
-      isDispatched && !!dispatchOrder,
-    );
+  // Documents exist from emission on (the generated PDF). While EMITTED, poll until
+  // the first one appears: the background worker generates it after the emit.
+  const { data: documentsData } = useDispatchOrderDocuments(
+    parseInt(dispatchOrderSequence),
+    Boolean(isEmitted || isDispatched || isInvoiced) && !!dispatchOrder,
+    Boolean(isEmitted),
+  );
 
   // Dispatch documents stay on the /dispatch-orders route: it admits
   // warehouse_manager, while the shared /documents route is admin-only.
@@ -272,7 +301,7 @@ export function DispatchOrderDetails({
                   <TableRow>
                     <TableHead>Product</TableHead>
                     <TableHead>Lot #</TableHead>
-                    <TableHead>Lot Document #</TableHead>
+                    <TableHead>Package list #</TableHead>
                     <TableHead>Quantity</TableHead>
                     {canViewPrices && (
                       <>
@@ -440,7 +469,7 @@ export function DispatchOrderDetails({
                                 <TableHead>Date</TableHead>
                                 <TableHead>Product</TableHead>
                                 <TableHead>Lot #</TableHead>
-                                <TableHead>Lot Document #</TableHead>
+                                <TableHead>Package list #</TableHead>
                                 <TableHead>Quantity</TableHead>
                                 {canViewPrices && (
                                   <>
@@ -567,6 +596,28 @@ export function DispatchOrderDetails({
           },
         ]
       : []),
+    ...(dispatchOrder && (isEmitted || isDispatched || isInvoiced)
+      ? [
+          {
+            label: "Resend by email",
+            icon: <Mail className="h-6 w-6" />,
+            onClick: () => {
+              setIsResendOpen(true);
+            },
+          },
+        ]
+      : []),
+    ...(dispatchOrder && (isDispatched || isInvoiced) && canUploadSigned
+      ? [
+          {
+            label: "Upload signed document",
+            icon: <Upload className="h-6 w-6" />,
+            onClick: () => {
+              setIsSignedDocumentOpen(true);
+            },
+          },
+        ]
+      : []),
     ...(isAnulated || !canWrite
       ? [] // No write actions for anulated orders or in a read-only period
       : [
@@ -613,46 +664,39 @@ export function DispatchOrderDetails({
             : []),
           ...(isEmitted && dispatchOrder
             ? [
+                ...(canEditItems && !isLegacyEmitted
+                  ? [
+                      {
+                        label: "Edit Items",
+                        icon: <ListChecks className="h-6 w-6" />,
+                        onClick: () => {
+                          router.push(
+                            `/dispatch-orders/${dispatchOrderSequence}/edit`,
+                          );
+                        },
+                      },
+                    ]
+                  : []),
                 {
                   label: "Dispatch",
                   icon: <Truck className="h-6 w-6" />,
                   onClick: () => {
-                    if (needsPdfRefresh) {
-                      toast.error("PDF refresh required", {
-                        description:
-                          "Regenerate the dispatch PDF and notify the warehouse before dispatching.",
-                      });
-                      return;
-                    }
                     setIsDispatchDialogOpen(true);
                   },
+                  disabled: needsReemit,
+                  tooltip: needsReemit
+                    ? "The items changed after the last emission. Re-emit the order before dispatching."
+                    : undefined,
                 },
-                ...(needsPdfRefresh
+                ...(needsReemit && canReemit
                   ? [
                       {
-                        label: "Regenerate PDF & notify warehouse",
+                        label: "Re-emit & notify",
                         icon: <RefreshCw className="h-6 w-6" />,
                         onClick: () => {
-                          regenerateEmittedPdf.mutate(
-                            dispatchOrder.DOGOrgSecuencia,
-                            {
-                              onSuccess: () => {
-                                toast.success("PDF updated", {
-                                  description:
-                                    "The warehouse has been sent the updated dispatch PDF.",
-                                });
-                              },
-                              onError: (err: unknown) => {
-                                toast.error("Regeneration failed", {
-                                  description:
-                                    err instanceof Error
-                                      ? err.message
-                                      : "Could not regenerate the dispatch PDF.",
-                                });
-                              },
-                            },
-                          );
+                          setIsReemitOpen(true);
                         },
+                        variant: "default" as const,
                       },
                     ]
                   : []),
@@ -672,13 +716,19 @@ export function DispatchOrderDetails({
                       },
                     ]
                   : []),
-                {
-                  label: "Return Inventory",
-                  icon: <RotateCcw className="h-6 w-6" />,
-                  onClick: () => {
-                    setIsReturnDialogOpen(true);
-                  },
-                },
+                // Returns only after dispatch: on an emitted order nothing has
+                // left the warehouse (edit its items and re-emit instead).
+                ...(isDispatched
+                  ? [
+                      {
+                        label: "Return Inventory",
+                        icon: <RotateCcw className="h-6 w-6" />,
+                        onClick: () => {
+                          setIsReturnDialogOpen(true);
+                        },
+                      },
+                    ]
+                  : []),
                 ...(canVoid
                   ? [
                       {
@@ -698,8 +748,24 @@ export function DispatchOrderDetails({
 
   return (
     <>
-      <div className="mx-auto w-full max-w-7xl px-4 pt-4 md:px-8">
+      <div className="mx-auto w-full max-w-7xl space-y-4 px-4 pt-4 md:px-8">
         <InventoryReadOnlyBanner />
+        {signedDocumentMissing && (
+          <SignedDocumentReminder
+            canUpload={canUploadSigned}
+            onUpload={() => setIsSignedDocumentOpen(true)}
+          />
+        )}
+        {needsReemit && (
+          <div
+            role="status"
+            className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
+          >
+            The items changed after the last emission. Re-emit the order so the
+            warehouse and the client get the updated document; it can&apos;t be
+            dispatched until then.
+          </div>
+        )}
       </div>
       <EntityDetails
         title={
@@ -764,6 +830,50 @@ export function DispatchOrderDetails({
             isCreating={invoiceConversion.isCreating}
           />
         )}
+
+      {dispatchOrder && (
+        <>
+          <EmailRecipientsDialog
+            open={isReemitOpen}
+            onOpenChange={setIsReemitOpen}
+            title="Re-emit dispatch order"
+            description="The warehouse gets the updated pick list and the client the updated document."
+            confirmLabel="Re-emit & send"
+            documentLabel="dispatch order"
+            defaultRecipients={[
+              dispatchOrder.DOGCorreo1,
+              dispatchOrder.DOGCorreo2,
+            ]}
+            onConfirm={(emails) =>
+              regenerateEmittedPdf.mutateAsync({
+                emails,
+                secuencia: dispatchOrder.DOGOrgSecuencia,
+              })
+            }
+          />
+          <ResendDocumentDialog
+            open={isResendOpen}
+            onOpenChange={setIsResendOpen}
+            documentLabel="dispatch order"
+            defaultRecipients={[
+              dispatchOrder.DOGCorreo1,
+              dispatchOrder.DOGCorreo2,
+            ]}
+            send={(emails) =>
+              resendDispatchOrder.mutateAsync({
+                emails,
+                secuencia: dispatchOrder.DOGOrgSecuencia,
+              })
+            }
+          />
+          <DispatchOrderSignedDocumentDialog
+            open={isSignedDocumentOpen}
+            onOpenChange={setIsSignedDocumentOpen}
+            dispatchOrderSequence={dispatchOrder.DOGOrgSecuencia}
+            dispatchOrderNumber={dispatchOrder.DOGNro}
+          />
+        </>
+      )}
 
       {/* Annul Modal */}
       {annulment.selectedDispatchOrder && (

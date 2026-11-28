@@ -22,7 +22,9 @@ import { useLotesDisponibles } from "@/features/movements/hooks/useLotesDisponib
 interface LotSelectorProps {
   field: {
     value: { lote: string; nroDocumento: string } | undefined;
-    onChange: (value: { lote: string; nroDocumento: string } | undefined) => void;
+    onChange: (
+      value: { lote: string; nroDocumento: string } | undefined,
+    ) => void;
   };
   productoId?: number;
   almacenId?: number;
@@ -80,7 +82,11 @@ export function LotSelector({
   );
 
   const isDisabled =
-    disabled || !productoId || !almacenId || isLoading || lotesFiltrados.length === 0;
+    disabled ||
+    !productoId ||
+    !almacenId ||
+    isLoading ||
+    lotesFiltrados.length === 0;
 
   return (
     <Field>
@@ -109,7 +115,7 @@ export function LotSelector({
               {selectedLote ? (
                 <span className="flex flex-col items-start">
                   <span>
-                    {`Lot ${selectedLote.KLLote} (Doc: ${selectedLote.KLNroDocumento})`}
+                    {`Lot ${selectedLote.KLLote} (PL: ${selectedLote.KLNroDocumento})`}
                   </span>
                   <span className="text-xs text-muted-foreground">
                     Available: {Number(selectedLote.KLExistenciaFin).toFixed(2)}
@@ -155,16 +161,18 @@ export function LotSelector({
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
-                      selectedLote?.KLId === lote.KLId ? "opacity-100" : "opacity-0",
+                      selectedLote?.KLId === lote.KLId
+                        ? "opacity-100"
+                        : "opacity-0",
                     )}
                   />
                   <div className="flex flex-col">
                     <span className="font-medium">
-                      Lot {lote.KLLote} (Doc: {lote.KLNroDocumento})
+                      Lot {lote.KLLote} (PL: {lote.KLNroDocumento})
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      Available: {Number(lote.KLExistenciaFin).toFixed(2)} · Cost: $
-                      {Number(lote.KLCostoPromedio).toFixed(2)}
+                      Available: {Number(lote.KLExistenciaFin).toFixed(2)} ·
+                      Cost: ${Number(lote.KLCostoPromedio).toFixed(2)}
                     </span>
                   </div>
                 </CommandItem>

@@ -45,18 +45,39 @@ const documentDownloadResponseSchema = z.object({
 async function dispatchWithDocuments(
   sequence: number,
   files: File[],
+  skipSignedDocument = false,
 ): Promise<DispatchOrderResponse> {
   try {
     const formData = new FormData();
     files.forEach((file) => {
       formData.append("documents", file);
     });
+    // multipart sends booleans as strings.
+    if (skipSignedDocument) formData.append("skipSignedDocument", "true");
     const { data } = await apiClient.post(
       `${BASE_URL}/${sequence}/dispatch`,
       formData,
       { headers: { "Content-Type": "multipart/form-data" } },
     );
     return dispatchOrderResponseSchema.parse(data);
+  } catch (error) {
+    handleApiError(error);
+  }
+}
+
+/** Uploads the signed document of an order dispatched without it. */
+async function uploadSignedDocument(
+  sequence: number,
+  files: File[],
+): Promise<void> {
+  try {
+    const formData = new FormData();
+    files.forEach((file) => {
+      formData.append("documents", file);
+    });
+    await apiClient.post(`${BASE_URL}/${sequence}/signed-document`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
   } catch (error) {
     handleApiError(error);
   }
@@ -99,6 +120,7 @@ async function deleteDocument(documentId: number): Promise<void> {
 
 export const dispatchOrderDocumentsService = {
   dispatchWithDocuments,
+  uploadSignedDocument,
   listDocuments,
   getDocumentDownloadUrl,
   deleteDocument,

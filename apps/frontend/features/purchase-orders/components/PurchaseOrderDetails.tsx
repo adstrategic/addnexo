@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Calendar,
@@ -24,6 +24,10 @@ import {
   type EntitySection,
 } from "@/components/shared/EntityDetails";
 import { EntityDeleteModal } from "@/components/shared/EntityDeleteModal";
+import {
+  EmailRecipientsDialog,
+  ResendDocumentDialog,
+} from "@/components/shared/email-recipients-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -42,6 +46,7 @@ import {
   useDownloadPurchaseOrderPdf,
   usePurchaseOrder,
   useReissuePurchaseOrder,
+  useResendPurchaseOrder,
 } from "../hooks/usePurchaseOrders";
 import { usePurchaseOrderDelete } from "../hooks/usePurchaseOrderDelete";
 import { purchaseOrderUtils } from "../lib/utils";
@@ -113,6 +118,9 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
 
   const downloadPdf = useDownloadPurchaseOrderPdf();
   const reissue = useReissuePurchaseOrder();
+  const resend = useResendPurchaseOrder();
+  const [isReissueOpen, setIsReissueOpen] = useState(false);
+  const [isResendOpen, setIsResendOpen] = useState(false);
 
   const { data: documentsData } = useDocumentsForDocument(
     "purchase-order",
@@ -697,15 +705,21 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
               ...(canIssue
                 ? [
                     {
-                      label: reissue.isPending ? "Reissuing…" : "Reissue",
+                      label: "Reissue",
                       icon: <RefreshCw className="h-6 w-6" />,
                       onClick: () => {
-                        if (reissue.isPending || downloadPdf.isPending) return;
-                        reissue.mutate(secuencia);
+                        setIsReissueOpen(true);
                       },
                     },
                   ]
                 : []),
+              {
+                label: "Resend by email",
+                icon: <Mail className="h-6 w-6" />,
+                onClick: () => {
+                  setIsResendOpen(true);
+                },
+              },
               {
                 label: downloadPdf.isPending ? "Downloading…" : "Download PDF",
                 icon: <Download className="h-6 w-6" />,
@@ -732,6 +746,28 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
         notFoundIcon={<FileText className="h-12 w-12 text-muted-foreground" />}
         onBack={() => router.push("/purchase-orders")}
       />
+
+      {po && (
+        <>
+          <EmailRecipientsDialog
+            open={isReissueOpen}
+            onOpenChange={setIsReissueOpen}
+            title="Re-issue purchase order"
+            description="Regenerates the PDF from the current items and sends it again."
+            confirmLabel="Re-issue & send"
+            documentLabel="purchase order"
+            defaultRecipients={[po.POGCorreo1, po.POGCorreo2]}
+            onConfirm={(emails) => reissue.mutateAsync({ emails, secuencia })}
+          />
+          <ResendDocumentDialog
+            open={isResendOpen}
+            onOpenChange={setIsResendOpen}
+            documentLabel="purchase order"
+            defaultRecipients={[po.POGCorreo1, po.POGCorreo2]}
+            send={(emails) => resend.mutateAsync({ emails, secuencia })}
+          />
+        </>
+      )}
 
       <EntityDeleteModal
         isOpen={purchaseOrderDelete.isDeleteModalOpen}

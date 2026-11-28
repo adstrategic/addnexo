@@ -124,10 +124,13 @@ export function useIssuePurchaseOrder(
     mutationFn: ({
       secuencia,
       data,
+      emails,
     }: {
       secuencia: number;
       data?: UpdatePurchaseOrderData;
-    }) => purchaseOrdersService.issue(secuencia, data ?? {}),
+      /** Supplier recipients of the PDF. */
+      emails?: string[];
+    }) => purchaseOrdersService.issue(secuencia, data ?? {}, emails),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({ queryKey: purchaseOrderKeys.lists() });
       queryClient.invalidateQueries({
@@ -139,20 +142,38 @@ export function useIssuePurchaseOrder(
   });
 }
 
+/** Re-issue with chosen recipients. Errors are shown by the recipients dialog. */
 export function useReissuePurchaseOrder() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (secuencia: number) =>
-      purchaseOrdersService.reissue(secuencia),
-    onSuccess: (_, secuencia) => {
+    mutationFn: ({
+      secuencia,
+      emails,
+    }: {
+      secuencia: number;
+      emails?: string[];
+    }) => purchaseOrdersService.reissue(secuencia, emails),
+    onSuccess: (_, { secuencia }) => {
       queryClient.invalidateQueries({ queryKey: purchaseOrderKeys.lists() });
       queryClient.invalidateQueries({
         queryKey: purchaseOrderKeys.detail(secuencia),
       });
       toast.success("Purchase order reissued");
     },
-    onError: (err) => handleMutationError(err),
+  });
+}
+
+/** Resend the PDF to chosen recipients. Errors are shown by the dialog. */
+export function useResendPurchaseOrder() {
+  return useMutation({
+    mutationFn: ({
+      secuencia,
+      emails,
+    }: {
+      secuencia: number;
+      emails: string[];
+    }) => purchaseOrdersService.resend(secuencia, emails),
   });
 }
 
@@ -160,8 +181,7 @@ export function useDeletePurchaseOrder() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (secuencia: number) =>
-      purchaseOrdersService.remove(secuencia),
+    mutationFn: (secuencia: number) => purchaseOrdersService.remove(secuencia),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: purchaseOrderKeys.lists() });
       toast.success("Purchase order deleted");

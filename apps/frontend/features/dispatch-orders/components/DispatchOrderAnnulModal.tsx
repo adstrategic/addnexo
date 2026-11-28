@@ -34,6 +34,12 @@ export function DispatchOrderAnnulModal({
 
   if (!dispatchOrder) return null;
 
+  // An emitted order holds reserved stock only; orders emitted before inventory
+  // moved to dispatch time (no signature) already took it out, like dispatched ones.
+  const releasesReservationsOnly =
+    dispatchOrder.DOGEstado === "EMITTED" &&
+    Boolean(dispatchOrder.DOGEmittedItemsSignature);
+
   const handleConfirm = async () => {
     await onConfirm(razonAnulacion.trim() || undefined);
     setRazonAnulacion(""); // Reset on close
@@ -55,19 +61,30 @@ export function DispatchOrderAnnulModal({
           <div>
             Are you sure you want to annul dispatch order{" "}
             <strong>#{dispatchOrder.DOGNro}</strong>? This will:
-            <ul className="list-disc list-inside mt-2 space-y-1">
-              <li>Change the status to Annulled</li>
-              <li>Restore inventory quantities (create entry movements)</li>
-              <li>
-                Use the same cost as the original exit (no average cost
-                recalculation)
-              </li>
-            </ul>
+            {releasesReservationsOnly ? (
+              <ul className="list-disc list-inside mt-2 space-y-1">
+                <li>Change the status to Annulled</li>
+                <li>
+                  Release the reserved stock (no inventory has left the
+                  warehouse yet)
+                </li>
+              </ul>
+            ) : (
+              <ul className="list-disc list-inside mt-2 space-y-1">
+                <li>Change the status to Annulled</li>
+                <li>Restore inventory quantities (create entry movements)</li>
+                <li>
+                  Use the same cost as the original exit (no average cost
+                  recalculation)
+                </li>
+              </ul>
+            )}
             <div className="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-md flex items-start space-x-2">
               <AlertTriangle className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
               <span className="text-sm text-yellow-800">
-                This action cannot be undone. All inventory movements will be
-                reversed.
+                {releasesReservationsOnly
+                  ? "This action cannot be undone. The reserved stock becomes available to other orders."
+                  : "This action cannot be undone. All inventory movements will be reversed."}
               </span>
             </div>
           </div>

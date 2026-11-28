@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { apiClient } from "@/lib/api/client";
 import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 import type {
@@ -163,11 +164,28 @@ async function removeItem(
 async function issue(
   secuencia: number,
   dto: UpdatePurchaseOrderData = {},
+  emails?: string[],
+): Promise<PurchaseOrderDetail> {
+  try {
+    // `emails`: supplier recipients of the PDF (default: POGCorreo1/2).
+    const { data } = await apiClient.patch(`${BASE_URL}/${secuencia}/issue`, {
+      ...dto,
+      ...(emails?.length ? { emails } : {}),
+    });
+    return parsePurchaseOrder(data);
+  } catch (error) {
+    handleApiError(error);
+  }
+}
+
+async function reissue(
+  secuencia: number,
+  emails?: string[],
 ): Promise<PurchaseOrderDetail> {
   try {
     const { data } = await apiClient.patch(
-      `${BASE_URL}/${secuencia}/issue`,
-      dto,
+      `${BASE_URL}/${secuencia}/reissue`,
+      emails?.length ? { emails } : {},
     );
     return parsePurchaseOrder(data);
   } catch (error) {
@@ -175,13 +193,16 @@ async function issue(
   }
 }
 
-async function reissue(secuencia: number): Promise<PurchaseOrderDetail> {
+/** Sends the purchase order PDF to chosen recipients (no internal copies). */
+async function resend(
+  secuencia: number,
+  emails: string[],
+): Promise<{ message: string }> {
   try {
-    const { data } = await apiClient.patch(
-      `${BASE_URL}/${secuencia}/reissue`,
-      {},
-    );
-    return parsePurchaseOrder(data);
+    const { data } = await apiClient.post(`${BASE_URL}/${secuencia}/resend`, {
+      emails,
+    });
+    return z.object({ message: z.string() }).parse(data);
   } catch (error) {
     handleApiError(error);
   }
@@ -219,5 +240,6 @@ export const purchaseOrdersService = {
   removeItem,
   issue,
   reissue,
+  resend,
   downloadPdf,
 };

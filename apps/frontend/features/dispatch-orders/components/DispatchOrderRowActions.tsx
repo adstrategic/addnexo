@@ -21,8 +21,11 @@ import {
   Send,
   Trash2,
   Truck,
+  Upload,
+  ListChecks,
   XCircle,
 } from "lucide-react";
+import { isSignedDocumentMissing } from "./SignedDocumentReminder";
 import type { DispatchOrderResponse } from "../schemas/dispatch-order-response.schema";
 import { INVOICE_CONVERSION_ENABLED } from "../lib/utils";
 
@@ -33,7 +36,9 @@ interface DispatchOrderRowActionsProps {
   onReturn: (dispatchOrder: DispatchOrderResponse) => void;
   onConvertToInvoice: (dispatchOrder: DispatchOrderResponse) => void;
   onAnnul: (dispatchOrder: DispatchOrderResponse) => void;
+  /** Opens the re-emit (recipients) dialog. */
   onRegeneratePdf: (sequence: number) => void;
+  onUploadSignedDocument: (dispatchOrder: DispatchOrderResponse) => void;
   isRegeneratingPdf?: boolean;
 }
 
@@ -45,6 +50,7 @@ export function DispatchOrderRowActions({
   onConvertToInvoice,
   onAnnul,
   onRegeneratePdf,
+  onUploadSignedDocument,
   isRegeneratingPdf = false,
 }: DispatchOrderRowActionsProps) {
   const { can } = useRole();
@@ -55,14 +61,21 @@ export function DispatchOrderRowActions({
   const canEmit = canWrite && can({ dispatchOrder: ["emit"] });
   const canVoid = canWrite && can({ dispatchOrder: ["void"] });
   const canDelete = canWrite && can({ dispatchOrder: ["delete"] });
+  const canEditItems = canWrite && can({ dispatchOrder: ["update"] });
+  const canReemit = canWrite && can({ dispatchOrder: ["create"] });
+  const canUploadSigned = can({ dispatchOrder: ["dispatch"] });
 
   const isDraft = dispatchOrder.DOGEstado === "DRAFT";
   const isEmitted = dispatchOrder.DOGEstado === "EMITTED";
   const isDispatched = dispatchOrder.DOGEstado === "DISPATCHED";
   const isAnulated = dispatchOrder.DOGEstado === "ANULATED";
-  const needsPdfRefresh = Boolean(
-    dispatchOrder.DOGEmittedPdfNeedsWarehouseRefresh,
-  );
+  // Emitted before inventory moved to dispatch time: items can't be edited.
+  const isLegacyEmitted = isEmitted && !dispatchOrder.DOGEmittedItemsSignature;
+  // The items changed since the last emission: re-emit before dispatching.
+  const needsPdfRefresh =
+    Boolean(dispatchOrder.DOGEmittedPdfNeedsWarehouseRefresh) &&
+    !isLegacyEmitted;
+  const signedDocumentMissing = isSignedDocumentMissing(dispatchOrder);
   const sequence = dispatchOrder.DOGOrgSecuencia;
   const label = `Actions for dispatch order #${dispatchOrder.DOGNro}`;
 
@@ -134,6 +147,24 @@ export function DispatchOrderRowActions({
               </>
             ) : null}
 
+            {isEmitted && canEditItems && !isLegacyEmitted ? (
+              <DropdownMenuItem
+                asChild
+                className="cursor-pointer text-amber-600 focus:text-amber-600 dark:text-amber-400 dark:focus:text-amber-400"
+              >
+                <Link
+                  href={`/dispatch-orders/${sequence}/edit`}
+                  className="flex items-center gap-2"
+                >
+                  <ListChecks
+                    className="size-4 text-amber-600 dark:text-amber-400"
+                    aria-hidden
+                  />
+                  Edit items
+                </Link>
+              </DropdownMenuItem>
+            ) : null}
+
             {isEmitted && canWrite ? (
               <>
                 <DropdownMenuItem
@@ -141,7 +172,7 @@ export function DispatchOrderRowActions({
                   disabled={needsPdfRefresh}
                   title={
                     needsPdfRefresh
-                      ? "Regenerate the dispatch PDF and notify the warehouse before dispatching."
+                      ? "The items changed after the last emission. Re-emit the order before dispatching."
                       : undefined
                   }
                   onClick={() => {
@@ -154,14 +185,14 @@ export function DispatchOrderRowActions({
                   />
                   Dispatch
                 </DropdownMenuItem>
-                {needsPdfRefresh ? (
+                {needsPdfRefresh && canReemit ? (
                   <DropdownMenuItem
                     className="cursor-pointer text-amber-700 focus:text-amber-700 dark:text-amber-400 dark:focus:text-amber-400"
                     disabled={isRegeneratingPdf}
                     onClick={() => onRegeneratePdf(sequence)}
                   >
                     <RefreshCw className="size-4" aria-hidden />
-                    Regenerate PDF & notify warehouse
+                    Re-emit & notify
                   </DropdownMenuItem>
                 ) : null}
               </>
@@ -177,7 +208,18 @@ export function DispatchOrderRowActions({
               </DropdownMenuItem>
             ) : null}
 
-            {(isDispatched || isEmitted) && canWrite ? (
+            {signedDocumentMissing && canUploadSigned ? (
+              <DropdownMenuItem
+                className="cursor-pointer text-amber-700 focus:text-amber-700 dark:text-amber-400 dark:focus:text-amber-400"
+                onClick={() => onUploadSignedDocument(dispatchOrder)}
+              >
+                <Upload className="size-4" aria-hidden />
+                Upload signed document
+              </DropdownMenuItem>
+            ) : null}
+
+            {/* Returns only after dispatch: an emitted order hasn't left the warehouse. */}
+            {isDispatched && canWrite ? (
               <DropdownMenuItem
                 className="cursor-pointer text-orange-600 focus:text-orange-600 dark:text-orange-400 dark:focus:text-orange-400"
                 onClick={() => onReturn(dispatchOrder)}

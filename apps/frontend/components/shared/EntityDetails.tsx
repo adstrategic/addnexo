@@ -26,6 +26,9 @@ export interface EntityAction {
   icon: React.ReactNode;
   onClick: () => void;
   variant?: "default" | "outline" | "destructive";
+  disabled?: boolean;
+  /** Why the action is disabled: shown under the label. */
+  tooltip?: string;
 }
 
 export interface EntityDetailsProps {
@@ -172,7 +175,7 @@ export function EntityDetails({
                   </div>
                 </CardContent>
               </Card>
-            )
+            ),
         )}
       </div>
       <div className="grid grid-cols-1 gap-6">
@@ -192,7 +195,7 @@ export function EntityDetails({
                   </div>
                 </CardContent>
               </Card>
-            )
+            ),
         )}
       </div>
 
@@ -208,11 +211,18 @@ export function EntityDetails({
                 <Button
                   key={index}
                   variant={action.variant || "outline"}
-                  className="h-auto p-4 flex flex-col items-center space-y-2"
+                  className="h-auto p-4 flex flex-col items-center space-y-2 whitespace-normal"
                   onClick={action.onClick}
+                  disabled={action.disabled}
+                  title={action.tooltip}
                 >
                   {action.icon}
                   <span>{action.label}</span>
+                  {action.disabled && action.tooltip && (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {action.tooltip}
+                    </span>
+                  )}
                 </Button>
               ))}
             </div>

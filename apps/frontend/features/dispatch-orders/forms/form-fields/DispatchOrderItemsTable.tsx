@@ -26,6 +26,7 @@ interface DispatchOrderItemsTableProps {
   DOGPago: "CONTADO" | "CANJE" | "CREDITO";
   details?: DispatchOrderItemResponse[];
   manualLotSelection: "MANUAL" | "AUTOMATICO";
+  isEmitted?: boolean;
 }
 
 export function DispatchOrderItemsTable({
@@ -35,6 +36,7 @@ export function DispatchOrderItemsTable({
   DOGPago,
   details,
   manualLotSelection,
+  isEmitted = false,
 }: DispatchOrderItemsTableProps) {
   const { control } = useFormContext<DispatchOrderItemsFormValues>();
   const formItems = useWatch({ control, name: "dispatchOrderU" });
@@ -88,6 +90,7 @@ export function DispatchOrderItemsTable({
                   details={details}
                   existingItem={existingItem}
                   manualLotSelection={manualLotSelection}
+                  isEmitted={isEmitted}
                 />
               );
             })

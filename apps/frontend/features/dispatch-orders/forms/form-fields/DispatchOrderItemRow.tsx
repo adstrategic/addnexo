@@ -80,6 +80,8 @@ interface DispatchOrderItemRowProps {
   /** Resolved by DOUId from parent so row order is preserved when form order differs from server order */
   existingItem?: DispatchOrderItemResponse;
   manualLotSelection: "MANUAL" | "AUTOMATICO";
+  /** EMITTED order: every line is reserved by the server ("Auto"). */
+  isEmitted?: boolean;
 }
 
 export function DispatchOrderItemRow({
@@ -91,6 +93,7 @@ export function DispatchOrderItemRow({
   details,
   existingItem: existingItemProp,
   manualLotSelection,
+  isEmitted = false,
 }: DispatchOrderItemRowProps) {
   const queryClient = useQueryClient();
   const secuencia = orderId;
@@ -827,7 +830,7 @@ export function DispatchOrderItemRow({
             {existingItem?.DOULote ? (
               <>
                 <div>
-                  {`Lot ${existingItem.DOULote}${existingItem.DOUNroDocumento ? ` (Doc: ${existingItem.DOUNroDocumento})` : ""}`}
+                  {`Lot ${existingItem.DOULote}${existingItem.DOUNroDocumento ? ` (PL: ${existingItem.DOUNroDocumento})` : ""}`}
                 </div>
                 {loteDisponibleQty !== null && (
                   <div className="text-xs">
@@ -1022,7 +1025,14 @@ export function DispatchOrderItemRow({
 
       {/* Reserve Checkbox - Solo visible si está en DB */}
       <TableCell>
-        {showEditableFields ? (
+        {isEmitted ? (
+          <div
+            className="text-center text-xs text-muted-foreground"
+            title="Every item of an emitted order stays reserved until it is dispatched."
+          >
+            Auto
+          </div>
+        ) : showEditableFields ? (
           <Controller
             control={control}
             name={`dispatchOrderU.${index}.DOUReservar`}

@@ -5,6 +5,10 @@ import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import type { DispatchOrderResponse } from "../schemas/dispatch-order-response.schema";
 import { DispatchOrderRowActions } from "./DispatchOrderRowActions";
 import { DispatchOrderStatusBadge } from "./DispatchOrderStatusBadge";
+import {
+  isSignedDocumentMissing,
+  SignedDocumentMissingBadge,
+} from "./SignedDocumentReminder";
 
 interface DispatchOrderMobileCardProps {
   dispatchOrder: DispatchOrderResponse;
@@ -15,6 +19,7 @@ interface DispatchOrderMobileCardProps {
   onConvertToInvoice: (dispatchOrder: DispatchOrderResponse) => void;
   onAnnul: (dispatchOrder: DispatchOrderResponse) => void;
   onRegeneratePdf: (sequence: number) => void;
+  onUploadSignedDocument: (dispatchOrder: DispatchOrderResponse) => void;
   isRegeneratingPdf?: boolean;
 }
 
@@ -27,6 +32,7 @@ export function DispatchOrderMobileCard({
   onConvertToInvoice,
   onAnnul,
   onRegeneratePdf,
+  onUploadSignedDocument,
   isRegeneratingPdf,
 }: DispatchOrderMobileCardProps) {
   const clientName = dispatchOrder.cltemae?.CRazonSocial || "N/A";
@@ -63,12 +69,16 @@ export function DispatchOrderMobileCard({
               onConvertToInvoice={onConvertToInvoice}
               onAnnul={onAnnul}
               onRegeneratePdf={onRegeneratePdf}
+              onUploadSignedDocument={onUploadSignedDocument}
               isRegeneratingPdf={isRegeneratingPdf}
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <DispatchOrderStatusBadge status={dispatchOrder.DOGEstado} />
+            {isSignedDocumentMissing(dispatchOrder) ? (
+              <SignedDocumentMissingBadge />
+            ) : null}
           </div>
 
           <div className="space-y-1 text-xs text-muted-foreground">

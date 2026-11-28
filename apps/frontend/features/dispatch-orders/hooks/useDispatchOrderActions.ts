@@ -50,12 +50,16 @@ export function useDispatchOrderActions(
     );
   };
 
-  const handleEmit = (
+  /** Emits with the chosen client recipients; resolves once the order is emitted. */
+  const handleEmit = async (
     secuencia: number,
     data: UpdateDispatchOrderData,
+    emails: string[],
     callbacks?: DispatchOrderMutationCallbacks,
   ) => {
-    emitMutation.mutate({ secuencia, data }, { onSuccess: callbacks?.onSuccess });
+    const order = await emitMutation.mutateAsync({ secuencia, data, emails });
+    callbacks?.onSuccess?.(order);
+    return order;
   };
 
   const handleDelete = (

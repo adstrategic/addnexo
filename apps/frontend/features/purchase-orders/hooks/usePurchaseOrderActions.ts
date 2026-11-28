@@ -52,24 +52,28 @@ export function usePurchaseOrderActions(
     );
   };
 
-  const handleIssue = (
+  /** Issues with the chosen supplier recipients; resolves once issued. */
+  const handleIssue = async (
     secuencia: number,
-    data?: UpdatePurchaseOrderData,
+    data: UpdatePurchaseOrderData | undefined,
+    emails: string[],
     callbacks?: PurchaseOrderMutationCallbacks,
   ) => {
-    issueMutation.mutate(
-      { secuencia, data },
-      { onSuccess: callbacks?.onSuccess },
-    );
+    const order = await issueMutation.mutateAsync({ data, emails, secuencia });
+    callbacks?.onSuccess?.(order);
+    return order;
   };
 
   const handleReissue = (
     secuencia: number,
     callbacks?: PurchaseOrderMutationCallbacks,
   ) => {
-    reissueMutation.mutate(secuencia, {
-      onSuccess: callbacks?.onSuccess,
-    });
+    reissueMutation.mutate(
+      { secuencia },
+      {
+        onSuccess: callbacks?.onSuccess,
+      },
+    );
   };
 
   const handleDelete = (

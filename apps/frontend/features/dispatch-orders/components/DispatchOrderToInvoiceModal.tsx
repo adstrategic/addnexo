@@ -20,13 +20,26 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FileText, Loader2 } from "lucide-react";
+import {
+  MAX_DOCUMENT_RECIPIENTS,
+  RECIPIENTS_HINT,
+} from "@/components/shared/email-recipients-dialog";
+import {
+  EmailRecipientsFields,
+  initialRecipients,
+  validateRecipients,
+} from "@/components/shared/email-recipients-fields";
 import type { DispatchOrderResponse } from "../schemas/dispatch-order-response.schema";
 import type { TipoPago } from "../schemas/dispatch-order-to-invoice.schema";
 
 interface DispatchOrderToInvoiceModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onConfirm: (diasParaVencimiento: number, pago: TipoPago) => Promise<void>;
+  onConfirm: (
+    diasParaVencimiento: number,
+    pago: TipoPago,
+    emails: string[],
+  ) => Promise<void>;
   dispatchOrder: DispatchOrderResponse | null;
   isCreating: boolean;
 }
@@ -44,6 +57,8 @@ export function DispatchOrderToInvoiceModal({
   >(defaultDays);
   const [pago, setPago] = useState<TipoPago>("CONTADO");
   const [error, setError] = useState<string>("");
+  const [recipients, setRecipients] = useState<string[]>([""]);
+  const validRecipients = validateRecipients(recipients);
 
   // Reset to default when modal opens or dispatch order changes
   useEffect(() => {
@@ -52,6 +67,9 @@ export function DispatchOrderToInvoiceModal({
       setDiasParaVencimiento(defaultDays);
       setPago("CONTADO");
       setError("");
+      setRecipients(
+        initialRecipients([dispatchOrder.DOGCorreo1, dispatchOrder.DOGCorreo2]),
+      );
     }
   }, [isOpen, dispatchOrder]);
 
@@ -104,14 +122,15 @@ export function DispatchOrderToInvoiceModal({
       return;
     }
 
+    if (!validRecipients) return;
     // Clear any previous errors
     setError("");
-    await onConfirm(numValue, pago);
+    await onConfirm(numValue, pago, validRecipients);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center space-x-2">
             <FileText className="h-5 w-5 text-blue-600" />
@@ -183,6 +202,18 @@ export function DispatchOrderToInvoiceModal({
           </div>
         </div>
 
+        <div className="space-y-2">
+          <Label>Send the invoice to</Label>
+          <EmailRecipientsFields
+            idPrefix="invoice-recipient"
+            max={MAX_DOCUMENT_RECIPIENTS}
+            value={recipients}
+            onChange={setRecipients}
+            disabled={isCreating}
+            hint={RECIPIENTS_HINT}
+          />
+        </div>
+
         <DialogFooter className="flex space-x-2">
           <Button variant="outline" onClick={onClose} disabled={isCreating}>
             Cancel
@@ -190,7 +221,12 @@ export function DispatchOrderToInvoiceModal({
           <Button
             variant="default"
             onClick={handleConfirm}
-            disabled={isCreating || !!error || diasParaVencimiento === ""}
+            disabled={
+              isCreating ||
+              !!error ||
+              diasParaVencimiento === "" ||
+              !validRecipients
+            }
             className="flex items-center space-x-2"
           >
             {isCreating ? (

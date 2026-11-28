@@ -18,6 +18,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ErrorBoundary } from "@/components/error-boundary";
 import type { PurchaseOrderStatus } from "../schemas/purchase-order-response.schema";
+import { EmailRecipientsDialog } from "@/components/shared/email-recipients-dialog";
 
 interface PurchaseOrderFormProps {
   mode: "create" | "edit" | "issue";
@@ -48,6 +49,7 @@ export function PurchaseOrderForm({ mode, sequence }: PurchaseOrderFormProps) {
     handleSubmit,
     rootError,
     isSubmitting,
+    issueDialog,
   } = usePurchaseOrderFormLogic({
     initialData: currentPurchaseOrder,
     mode,
@@ -204,6 +206,23 @@ export function PurchaseOrderForm({ mode, sequence }: PurchaseOrderFormProps) {
           {submitButtonText}
         </Button>
       </div>
+      {mode === "issue" && (
+        <EmailRecipientsDialog
+          open={issueDialog.open}
+          onOpenChange={(open) => {
+            if (!open) issueDialog.close();
+          }}
+          title="Issue purchase order"
+          description="The supplier gets the purchase order PDF."
+          confirmLabel="Issue & send"
+          documentLabel="purchase order"
+          defaultRecipients={[
+            form.getValues("POGCorreo1"),
+            form.getValues("POGCorreo2"),
+          ]}
+          onConfirm={issueDialog.confirm}
+        />
+      )}
     </form>
   );
 }

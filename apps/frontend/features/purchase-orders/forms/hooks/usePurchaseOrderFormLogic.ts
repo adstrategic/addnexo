@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { usePurchaseOrderForm } from "./usePurchaseOrderForm";
 import { usePurchaseOrderItemsForm } from "./usePurchaseOrderItemsForm";
 import { useFormScroll } from "@/hooks/useFormScroll";
@@ -37,6 +39,33 @@ export function usePurchaseOrderFormLogic({
 
   const { scrollToField } = useFormScroll();
 
+  // Issue asks for the supplier recipients first: the validated data waits here.
+  const [pendingIssueData, setPendingIssueData] =
+    useState<null | UpdatePurchaseOrderData>(null);
+
+  const confirmIssue = async (emails: string[]) => {
+    if (!initialData || !pendingIssueData) return;
+    try {
+      await actions.handleIssue(
+        initialData.POGOrgSecuencia,
+        pendingIssueData,
+        emails,
+        {
+          onSuccess: (order) => {
+            toast.success(
+              `Purchase order issued and sent to ${emails.join(", ")}`,
+            );
+            router.push(`/purchase-orders/${order.POGOrgSecuencia}`);
+          },
+        },
+      );
+    } catch {
+      // The mutation reported the error (and set field errors) on the form.
+    } finally {
+      setPendingIssueData(null);
+    }
+  };
+
   const handleSubmit = form.handleSubmit(
     (data) => {
       const apiData = processFormData(data);
@@ -67,11 +96,11 @@ export function usePurchaseOrderFormLogic({
       }
 
       if (mode === "issue") {
-        actions.handleIssue(secuencia, apiData as UpdatePurchaseOrderData, {
-          onSuccess: (order) => {
-            router.push(`/purchase-orders/${order.POGOrgSecuencia}`);
-          },
-        });
+        if ((initialData.purchaseOrderU?.length ?? 0) === 0) {
+          toast.error("Add at least one item before issuing");
+          return;
+        }
+        setPendingIssueData(apiData as UpdatePurchaseOrderData);
       }
     },
     (errors) => {
@@ -92,5 +121,10 @@ export function usePurchaseOrderFormLogic({
     isDirty,
     rootError: form.formState.errors.root,
     isSubmitting: actions.isMutating,
+    issueDialog: {
+      close: () => setPendingIssueData(null),
+      confirm: confirmIssue,
+      open: pendingIssueData !== null,
+    },
   };
 }

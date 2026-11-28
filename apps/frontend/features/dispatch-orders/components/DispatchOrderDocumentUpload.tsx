@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import { Upload, X, FileText, Image, File } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,6 +29,8 @@ export function DispatchOrderDocumentUpload({
   onFilesChange,
   disabled = false,
 }: DispatchOrderDocumentUploadProps) {
+  // Unique per instance: two upload widgets can be on the same page.
+  const inputId = useId();
   const [isDragging, setIsDragging] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -55,7 +57,7 @@ export function DispatchOrderDocumentUpload({
         } else {
           // Check for duplicates
           const isDuplicate = files.some(
-            (f) => f.name === file.name && f.size === file.size
+            (f) => f.name === file.name && f.size === file.size,
           );
           if (!isDuplicate) {
             validFiles.push(file);
@@ -72,7 +74,7 @@ export function DispatchOrderDocumentUpload({
         onFilesChange([...files, ...validFiles]);
       }
     },
-    [files, onFilesChange]
+    [files, onFilesChange],
   );
 
   const handleDrop = useCallback(
@@ -87,15 +89,18 @@ export function DispatchOrderDocumentUpload({
         handleFiles(droppedFiles);
       }
     },
-    [handleFiles, disabled]
+    [handleFiles, disabled],
   );
 
-  const handleDragOver = useCallback((e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    if (!disabled) {
-      setIsDragging(true);
-    }
-  }, [disabled]);
+  const handleDragOver = useCallback(
+    (e: React.DragEvent<HTMLDivElement>) => {
+      e.preventDefault();
+      if (!disabled) {
+        setIsDragging(true);
+      }
+    },
+    [disabled],
+  );
 
   const handleDragLeave = useCallback(() => {
     setIsDragging(false);
@@ -107,7 +112,7 @@ export function DispatchOrderDocumentUpload({
         handleFiles(e.target.files);
       }
     },
-    [handleFiles]
+    [handleFiles],
   );
 
   const removeFile = useCallback(
@@ -115,7 +120,7 @@ export function DispatchOrderDocumentUpload({
       const newFiles = files.filter((_, i) => i !== index);
       onFilesChange(newFiles);
     },
-    [files, onFilesChange]
+    [files, onFilesChange],
   );
 
   const formatFileSize = (bytes: number): string => {
@@ -146,12 +151,12 @@ export function DispatchOrderDocumentUpload({
           isDragging && !disabled
             ? "border-primary bg-primary/5"
             : "border-gray-300 hover:border-gray-400",
-          disabled && "opacity-50 cursor-not-allowed"
+          disabled && "opacity-50 cursor-not-allowed",
         )}
       >
         <input
           type="file"
-          id="file-upload"
+          id={inputId}
           className="hidden"
           multiple
           accept=".pdf,.jpg,.jpeg,.png"
@@ -159,18 +164,16 @@ export function DispatchOrderDocumentUpload({
           disabled={disabled}
         />
         <label
-          htmlFor="file-upload"
+          htmlFor={inputId}
           className={cn(
             "cursor-pointer flex flex-col items-center gap-2",
-            disabled && "cursor-not-allowed"
+            disabled && "cursor-not-allowed",
           )}
         >
           <Upload className="h-10 w-10 text-gray-400" />
           <div>
-            <span className="text-primary font-medium">
-              Click to upload
-            </span>{" "}
-            or drag and drop
+            <span className="text-primary font-medium">Click to upload</span> or
+            drag and drop
           </div>
           <p className="text-sm text-gray-500">
             PDF, JPG, PNG (max 5MB per file)
@@ -192,7 +195,9 @@ export function DispatchOrderDocumentUpload({
       {/* File List */}
       {files.length > 0 && (
         <div className="space-y-2">
-          <h4 className="text-sm font-medium">Selected Files ({files.length})</h4>
+          <h4 className="text-sm font-medium">
+            Selected Files ({files.length})
+          </h4>
           <div className="space-y-2">
             {files.map((file, index) => (
               <Card key={`${file.name}-${index}`}>
@@ -200,7 +205,9 @@ export function DispatchOrderDocumentUpload({
                   <div className="flex items-center gap-3 flex-1 min-w-0">
                     {getFileIcon(file)}
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate">{file.name}</p>
+                      <p className="text-sm font-medium truncate">
+                        {file.name}
+                      </p>
                       <p className="text-xs text-gray-500">
                         {formatFileSize(file.size)}
                       </p>
@@ -225,6 +232,3 @@ export function DispatchOrderDocumentUpload({
     </div>
   );
 }
-
-
-

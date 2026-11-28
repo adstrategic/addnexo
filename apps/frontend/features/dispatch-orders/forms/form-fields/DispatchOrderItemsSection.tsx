@@ -14,11 +14,17 @@ import { cn } from "@/lib/utils";
 
 interface DispatchOrderItemsSectionProps {
   orderId: number;
-  fields: FieldArrayWithId<{ dispatchOrderU: DispatchOrderItem[] }, "dispatchOrderU", "id">[];
+  fields: FieldArrayWithId<
+    { dispatchOrderU: DispatchOrderItem[] },
+    "dispatchOrderU",
+    "id"
+  >[];
   DOGPago: "CONTADO" | "CANJE" | "CREDITO";
   details?: DispatchOrderItemResponse[];
   onAppend: () => void;
   onRemove: (index: number) => void;
+  /** Items of an EMITTED order: every line stays reserved (server-managed). */
+  isEmitted?: boolean;
 }
 
 export function DispatchOrderItemsSection({
@@ -28,6 +34,7 @@ export function DispatchOrderItemsSection({
   details,
   onAppend,
   onRemove,
+  isEmitted = false,
 }: DispatchOrderItemsSectionProps) {
   const initialMode =
     details && details.length > 0
@@ -67,7 +74,12 @@ export function DispatchOrderItemsSection({
                   : "Automatic lot selection"}
               </Label>
             </div>
-            <Button type="button" variant="outline" size="sm" onClick={onAppend}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={onAppend}
+            >
               <Plus className="h-4 w-4 mr-2" />
               Add Item
             </Button>
@@ -82,6 +94,7 @@ export function DispatchOrderItemsSection({
           DOGPago={DOGPago}
           details={details}
           manualLotSelection={manualLotSelection}
+          isEmitted={isEmitted}
         />
       </CardContent>
     </Card>

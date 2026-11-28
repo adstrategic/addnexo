@@ -161,7 +161,7 @@ export function LotDetailTable({
               </th>
               <th className={headerCls} onClick={() => handleSort("documento")}>
                 <div className="flex items-center">
-                  Document # <SortIcon columnKey="documento" />
+                  Package list # <SortIcon columnKey="documento" />
                 </div>
               </th>
               <th

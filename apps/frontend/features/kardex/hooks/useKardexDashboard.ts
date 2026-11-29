@@ -143,10 +143,15 @@ export function useKardexLots(query: InventoryDashboardQuery) {
   });
 }
 
-/** Transaction log from GET /movements (not period-scoped server-side). */
+/**
+ * Transaction log from GET /movements, scoped server-side to the active
+ * period; `mes`/`ano` are in the key so switching periods refetches.
+ */
 export function useKardexMovements(query: KardexMovementsQuery) {
+  const { mes, ano, loading: periodLoading } = usePeriod();
+
   return useQuery({
-    queryKey: kardexKeys.movements(query),
+    queryKey: kardexKeys.movements({ ...query, mes, ano }),
     queryFn: () => kardexService.listMovements(query),
     select: useCallback(
       (data: { data: KardexMovement[]; pagination: { page: number; limit: number; totalItems: number; totalPages: number } }) => ({
@@ -157,5 +162,6 @@ export function useKardexMovements(query: KardexMovementsQuery) {
     ),
     staleTime: STALE_TIME,
     placeholderData: keepPreviousData,
+    enabled: !periodLoading,
   });
 }

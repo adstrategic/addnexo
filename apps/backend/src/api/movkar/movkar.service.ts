@@ -11,6 +11,7 @@ import type {
   BuscarMovimientosOptions,
   CrearMovimientoDto,
 } from "./movkar.validator.js";
+import { clampRangeToPeriod, type PeriodRef } from "../period/period-dates.js";
 
 import {
   EntityNotFoundError,
@@ -133,9 +134,13 @@ export const obtenerCostoPromedioProducto = async (
 };
 
 export const listarMovimientos = async (
-  options: BuscarMovimientosOptions & { organizationId: string },
+  options: BuscarMovimientosOptions & {
+    organizationId: string;
+    period: PeriodRef;
+  },
 ) => {
   const {
+    period,
     page,
     limit,
     search,
@@ -174,12 +179,8 @@ export const listarMovimientos = async (
     };
   }
 
-  if (fechaInicio && fechaFin) {
-    where.MVFecha = {
-      gte: fechaInicio,
-      lte: fechaFin,
-    };
-  }
+  // Always scoped to the working period; client dates can only narrow it.
+  where.MVFecha = clampRangeToPeriod(period, fechaInicio, fechaFin);
 
   if (proveedorId) {
     where.MVProveedorId = proveedorId;

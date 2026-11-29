@@ -4,6 +4,7 @@ import {
   ConflictError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { expandAno } from "./period-dates.js";
 
 export interface Period {
   ano: number;
@@ -69,9 +70,7 @@ export function comparePeriods(a: Period, b: Period): number {
   return periodSortKey(a.mes, a.ano) - periodSortKey(b.mes, b.ano);
 }
 
-export function expandAno(ano: number): number {
-  return ano >= 100 ? ano : 2000 + ano;
-}
+export { expandAno };
 
 export function currentPeriod(): Period {
   const now = new Date();

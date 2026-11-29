@@ -3,6 +3,9 @@ import { Prisma, prisma } from "@repo/db";
 import type { InventoryDashboardQueryDto } from "./dashboard.validator.js";
 
 import { computeItemDio, computeWeightedGlobalDio, roundTo } from "./dio.js";
+import { toDateStringInTimezone } from "../../lib/business-dates.js";
+import { toPrismaDateOnly } from "../../lib/civil-date.js";
+import { clampRangeToPeriod, inclusiveDays } from "../period/period-dates.js";
 
 export interface InventoryDashboardRow {
   code: string;
@@ -124,14 +127,17 @@ interface InventoryDashboardParams extends InventoryDashboardQueryDto {
   organizationId: string;
 }
 
-const getPeriodDays = (
-  dateRange: InventoryDashboardQueryDto["dateRange"],
-): number => {
-  if (dateRange === "30d") return 30;
-  if (dateRange === "60d") return 60;
-  if (dateRange === "90d") return 90;
-  if (dateRange === "1y") return 365;
-  return 180;
+/**
+ * DIO window: the working period, from its first day to its last day — or to
+ * today while the period is still running.
+ */
+const getRotationWindow = (
+  mes: number,
+  ano: number,
+  now: Date = new Date(),
+): { gte: Date; lte: Date } => {
+  const today = toPrismaDateOnly(toDateStringInTimezone(now));
+  return clampRangeToPeriod({ mes, ano }, undefined, today);
 };
 
 const buildStockKey = (productId: number, almacenId: number): string =>
@@ -173,7 +179,7 @@ type KardexRowWithProduct = Prisma.KardexGetPayload<{
 const fetchMovementFlows = async (
   organizationId: string,
   kardexRows: KardexRowWithProduct[],
-  periodDays: number,
+  window: { gte: Date; lte: Date },
 ): Promise<Map<string, { inflow: number; outflow: number }>> => {
   const productIds = Array.from(new Set(kardexRows.map((k) => k.KInvcaruniId)));
   const almacenIds = Array.from(new Set(kardexRows.map((k) => k.KAlmacenId)));
@@ -183,16 +189,12 @@ const fetchMovementFlows = async (
     return flows;
   }
 
-  const now = new Date();
-  const cutoff = new Date(now);
-  cutoff.setDate(cutoff.getDate() - periodDays);
-
   const movimientos = await prisma.movkar.findMany({
     where: {
       MVOrganizationId: organizationId,
       MVInvcaruniId: { in: productIds },
       MVAlmacenId: { in: almacenIds },
-      MVFecha: { gte: cutoff, lte: now },
+      MVFecha: window,
       tmovkar: { TTipo: { in: [1, 2] } },
     },
     select: {
@@ -462,11 +464,12 @@ export const getInventoryDashboard = async (
     mes,
     ano,
     search,
-    dateRange,
     productPage,
     productLimit,
   } = params;
-  const periodDays = getPeriodDays(dateRange);
+  const rotationWindow = getRotationWindow(mes, ano);
+  // Future period (nothing elapsed yet): avoid a zero/negative day count.
+  const periodDays = Math.max(inclusiveDays(rotationWindow), 1);
   const invcaruniWhere = buildInvcaruniWhere(params);
 
   const kardexRows = await prisma.kardex.findMany({
@@ -492,7 +495,7 @@ export const getInventoryDashboard = async (
   };
 
   const [flows, lotPageResult] = await Promise.all([
-    fetchMovementFlows(organizationId, kardexRows, periodDays),
+    fetchMovementFlows(organizationId, kardexRows, rotationWindow),
     fetchLotPage(params, invcaruniWhere),
   ]);
   const dioByProductAlmacen = computeDioByProductAlmacen(

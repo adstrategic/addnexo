@@ -1,18 +1,26 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { movementsKeys, movementsApi } from "../services/movements.services";
 import { useMovementTypesQueries } from "@/features/movement-types/services/movement-types.services";
+import { usePeriod } from "@/lib/context/period-context";
 import type { FiltrosMovimientos } from "../types/server-types";
 import type {
   MovementFormData,
   MovementFormDataSingle,
 } from "../schemas/movement-form-schema";
 
-// Hook para obtener lista de movimientos
+/**
+ * Movement list for the working period. The backend scopes GET /movements to
+ * the session's active period; `mes`/`ano` are in the key so switching
+ * periods never shows cached rows from another month.
+ */
 export function useMovements(params?: FiltrosMovimientos) {
+  const { mes, ano, loading: periodLoading } = usePeriod();
+
   return useQuery({
-    queryKey: movementsKeys.list(params ?? {}),
+    queryKey: [...movementsKeys.list(params ?? {}), { mes, ano }],
     queryFn: () => movementsApi.obtenerMovimientos(params),
     staleTime: 5 * 60 * 1000, // 5 minutos
+    enabled: !periodLoading,
   });
 }
 

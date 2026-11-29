@@ -15,7 +15,7 @@ import {
 } from "./movkar.validator.js";
 
 export const listarMovimientosHandler = async (req: Request, res: Response) => {
-  const { organizationId } = getContext(req);
+  const { organizationId, mes, ano } = getContext(req);
 
   const parsed = buscarMovimientosSchema.safeParse(req.query);
   if (!parsed.success) {
@@ -29,6 +29,7 @@ export const listarMovimientosHandler = async (req: Request, res: Response) => {
   const { movimientos, total } = await service.listarMovimientos({
     ...validatedQuery,
     organizationId,
+    period: { mes, ano },
   });
 
   res.status(200).json({

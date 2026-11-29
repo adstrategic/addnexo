@@ -1,18 +1,8 @@
 import type { Period } from "../../period/period.service.js";
 
-import { expandAno } from "../../period/period.service.js";
+import { periodBounds } from "../../period/period-dates.js";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** First and last civil day (YYYY-MM-DD) of an accounting period. */
-export function periodBounds(period: Period): { first: string; last: string } {
-  const year = expandAno(period.ano);
-  const lastDay = new Date(Date.UTC(year, period.mes, 0)).getUTCDate();
-  return {
-    first: `${String(year)}-${pad(period.mes)}-01`,
-    last: `${String(year)}-${pad(period.mes)}-${pad(lastDay)}`,
-  };
-}
+export { periodBounds };
 
 /**
  * Default created date for a voice-created document: today when today is

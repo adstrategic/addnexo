@@ -14,7 +14,7 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { usePeriod } from "@/lib/context/period-context";
 
 export function MovementContent() {
-  const { closed } = usePeriod();
+  const { closed, label: periodLabel } = usePeriod();
   const {
     currentPage,
     setPage,
@@ -49,7 +49,7 @@ export function MovementContent() {
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-8">
       <MovementPageHeader
         title="Kardex Movements"
-        description="Inventory entry and exit management"
+        description={`Inventory entries and exits — ${periodLabel || "current period"}`}
         actions={
           <MovementActions
             onOpenCreateModal={movementManager.openCreate}

@@ -18,6 +18,7 @@ import {
 import {
   LOGO_ALLOWED_TYPES,
   LOGO_MAX_BYTES,
+  LOGO_MAX_LABEL,
   type OrganizationSettings,
 } from "../services/organization-settings.api";
 
@@ -74,7 +75,7 @@ export function OrganizationLogoCard({
     }
     if (file.size > LOGO_MAX_BYTES) {
       setError(
-        `The logo is too large (${Math.round(file.size / 1024)} KB). The maximum is ${LOGO_MAX_BYTES / 1024} KB.`,
+        `The logo is too large (${(file.size / (1024 * 1024)).toFixed(1)} MB). The maximum is ${LOGO_MAX_LABEL}.`,
       );
       return;
     }
@@ -180,7 +181,7 @@ export function OrganizationLogoCard({
           <p className="text-xs text-muted-foreground">
             Recommended: transparent PNG, {RECOMMENDED.width} ×{" "}
             {RECOMMENDED.height} px (3:1 landscape), under{" "}
-            {LOGO_MAX_BYTES / 1024} KB. PNG or JPEG. It is shown about 140 px
+            {LOGO_MAX_LABEL}. PNG or JPEG. It is shown about 140 px
             wide in emails and at the top of your documents.
           </p>
           <input

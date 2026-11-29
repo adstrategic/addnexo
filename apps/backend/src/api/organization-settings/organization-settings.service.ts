@@ -9,6 +9,7 @@ import {
   computeInitials,
   LOGO_ALLOWED_MIME_TYPES,
   LOGO_MAX_BYTES,
+  LOGO_MAX_LABEL,
 } from "../../lib/org-branding.utils.js";
 import { deleteS3ObjectsBestEffort } from "../documents/documents.service.js";
 
@@ -93,7 +94,7 @@ export async function uploadOrganizationLogo(
   }
   if (file.size > LOGO_MAX_BYTES) {
     throw new EntityValidationError(
-      `The logo is too large. The maximum size is ${Math.round(LOGO_MAX_BYTES / 1024)} KB.`,
+      `The logo is too large. The maximum size is ${LOGO_MAX_LABEL}.`,
     );
   }
 

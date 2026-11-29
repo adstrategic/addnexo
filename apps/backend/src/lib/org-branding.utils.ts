@@ -6,8 +6,12 @@
 /** Max addresses an organization can set as internal (BCC) copies. */
 export const MAX_INTERNAL_COPY_EMAILS = 5;
 
-/** Logo upload rules. 500 KB keeps the base64 logo well inside the pdf-service body limit. */
-export const LOGO_MAX_BYTES = 500 * 1024;
+/**
+ * Logo upload rules. 2 MB is ~2.7 MB once base64-encoded into each PDF request:
+ * the pdf-service JSON body limit (apps/pdf-service/src/server.ts) must stay above it.
+ */
+export const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+export const LOGO_MAX_LABEL = "2 MB";
 export const LOGO_ALLOWED_MIME_TYPES = ["image/png", "image/jpeg"] as const;
 export type LogoMimeType = (typeof LOGO_ALLOWED_MIME_TYPES)[number];
 

@@ -33,6 +33,24 @@ function describe(product: null | undefined | { CKDescripcion: string }) {
 }
 
 /**
+ * The description a substituted line ships under. A substitute id without its
+ * product loaded is a bug upstream: fail instead of falling back to the real
+ * product, which would print the name the client must not see.
+ */
+function dispatchAsDescriptionOf(
+  line: DispatchOrderLineSource,
+): string | undefined {
+  if (line.DOUDispatchAsInvcaruniId == null) return undefined;
+  const description = describe(line.dispatchAsInvcaruni);
+  if (!description) {
+    throw new Error(
+      `Dispatch order line (product ${String(line.DOUInvcaruniId)}) is dispatched as product ${String(line.DOUDispatchAsInvcaruniId)}, but that product was not loaded.`,
+    );
+  }
+  return description;
+}
+
+/**
  * Warehouse copy: one row per stored line, naming the product the picker must physically
  * take, annotated with the description it will be dispatched under when substituted.
  */
@@ -40,7 +58,7 @@ export function buildWarehouseLines(
   lines: readonly DispatchOrderLineSource[],
 ): DispatchOrderPdfItem[] {
   return lines.map((line) => {
-    const dispatchAs = describe(line.dispatchAsInvcaruni);
+    const dispatchAs = dispatchAsDescriptionOf(line);
     return {
       lot: lotOf(line),
       product: describe(line.invcaruni) ?? "N/A",
@@ -83,7 +101,7 @@ export function buildClientLines(
     groups.set(key, {
       lot,
       product:
-        describe(line.dispatchAsInvcaruni) ?? describe(line.invcaruni) ?? "N/A",
+        dispatchAsDescriptionOf(line) ?? describe(line.invcaruni) ?? "N/A",
       quantity: quantityOf(line),
       totalWeightKg: weightOf(line),
     });

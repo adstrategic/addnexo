@@ -6,6 +6,7 @@ import { EntityValidationError } from "../errors/EntityErrors.js";
 import {
   LOGO_ALLOWED_MIME_TYPES,
   LOGO_MAX_BYTES,
+  LOGO_MAX_LABEL,
 } from "../lib/org-branding.utils.js";
 
 const logoMulter = multer({
@@ -46,7 +47,7 @@ export const uploadLogo: RequestHandler = (
       next(
         new EntityValidationError(
           err.code === "LIMIT_FILE_SIZE"
-            ? `The logo is too large. The maximum size is ${Math.round(LOGO_MAX_BYTES / 1024)} KB.`
+            ? `The logo is too large. The maximum size is ${LOGO_MAX_LABEL}.`
             : `Invalid logo upload: ${err.message}`,
         ),
       );

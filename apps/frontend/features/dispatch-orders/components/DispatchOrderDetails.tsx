@@ -54,6 +54,7 @@ import {
   Download,
   ListChecks,
   Upload,
+  Tag,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { dispatchOrderUtils } from "../lib/utils";
@@ -331,10 +332,12 @@ export function DispatchOrderDetails({
                       <TableRow key={index}>
                         <TableCell>
                           {item.invcaruni?.CKDescripcion || "N/A"}
-                          {item.dispatchAsInvcaruni?.CKDescripcion && (
-                            <div className="text-xs font-medium text-amber-700 dark:text-amber-500">
+                          {item.DOUDispatchAsInvcaruniId != null && (
+                            <div className="mt-1 flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-500">
+                              <Tag className="size-3 shrink-0" aria-hidden />
                               Dispatched as:{" "}
-                              {item.dispatchAsInvcaruni.CKDescripcion}
+                              {item.dispatchAsInvcaruni?.CKDescripcion ??
+                                "another product"}
                             </div>
                           )}
                           {item.invcaruni?.origenPais?.nombre && (

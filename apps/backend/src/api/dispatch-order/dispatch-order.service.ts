@@ -235,6 +235,8 @@ export const getDispatchOrderBySecuencia = async (
               unidadDeMedida: true,
             },
           },
+          // "Dispatch as" substitute: the PDFs, emails and detail page need its name.
+          dispatchAsInvcaruni: true,
         },
         orderBy: [
           { invcaruni: { CKDescripcion: "asc" } },

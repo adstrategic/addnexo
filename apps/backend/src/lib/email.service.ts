@@ -59,18 +59,56 @@ export function assertEmailDelivered(
   }
 }
 
-// Error classification helper
-function isTransientError(error: any): boolean {
-  const transientCodes = ["rate_limit_exceeded", "internal_server_error"];
-  const transientStatusCodes = [429, 500, 502, 503, 504];
+const TRANSIENT_ERROR_NAMES = new Set([
+  "internal_server_error",
+  "rate_limit_exceeded",
+]);
+const TRANSIENT_STATUS_CODES = new Set([408, 429, 500, 502, 503, 504]);
+/** Node / undici network failures: the request never got an answer. */
+const NETWORK_ERROR_CODES = new Set([
+  "EAI_AGAIN",
+  "ECONNABORTED",
+  "ECONNREFUSED",
+  "ECONNRESET",
+  "ENETUNREACH",
+  "ENOTFOUND",
+  "EPIPE",
+  "ETIMEDOUT",
+  "UND_ERR_CONNECT_TIMEOUT",
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_SOCKET",
+]);
 
-  return (
-    transientCodes.includes(error?.name) ||
-    transientStatusCodes.includes(error?.statusCode) ||
-    error?.code === "ECONNREFUSED" ||
-    error?.code === "ETIMEDOUT" ||
-    error?.code === "ENOTFOUND"
-  );
+/**
+ * Whether a failed send is worth retrying (temporary) rather than final (e.g. an
+ * invalid or rejected address). Temporary failures make the outbox retry only the
+ * pending addresses; permanent ones are recorded and never retried.
+ *
+ * Temporary: rate limits, Resend 5xx/timeouts, and any network problem, including
+ * Resend's "couldn't reach the API" result: the SDK does not throw then, it returns
+ * `{ name: "application_error", statusCode: null }` (e.g. DNS failing in Docker).
+ */
+export function isTransientError(error: unknown, depth = 0): boolean {
+  if (!error || typeof error !== "object" || depth > 3) return false;
+  const { cause, code, name, statusCode } = error as {
+    cause?: unknown;
+    code?: unknown;
+    name?: unknown;
+    statusCode?: unknown;
+  };
+
+  if (typeof name === "string" && TRANSIENT_ERROR_NAMES.has(name)) return true;
+  if (
+    typeof statusCode === "number" &&
+    TRANSIENT_STATUS_CODES.has(statusCode)
+  ) {
+    return true;
+  }
+  // Resend could not be reached at all: nothing was sent, so it is safe to retry.
+  if (name === "application_error" && statusCode == null) return true;
+  if (typeof code === "string" && NETWORK_ERROR_CODES.has(code)) return true;
+  // fetch() wraps the network error: TypeError("fetch failed", { cause }).
+  return isTransientError(cause, depth + 1);
 }
 
 export interface AuthEmailTemplate {

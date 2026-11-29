@@ -199,3 +199,20 @@ void describe("buildClientLines", () => {
     assert.equal(rows[0]?.lot, "N/A");
   });
 });
+
+void describe("missing substitute product", () => {
+  const unloaded = line({
+    DOUDispatchAsInvcaruniId: TAHITI,
+    DOUInvcaruniId: MANDARINE,
+    dispatchAsInvcaruni: null,
+    invcaruni: { CKDescripcion: "Mandarine Lime" },
+  });
+
+  void it("refuses to build the client copy instead of leaking the real name", () => {
+    assert.throws(() => buildClientLines([unloaded]), /was not loaded/);
+  });
+
+  void it("refuses to build the warehouse copy without the dispatch-as name", () => {
+    assert.throws(() => buildWarehouseLines([unloaded]), /was not loaded/);
+  });
+});

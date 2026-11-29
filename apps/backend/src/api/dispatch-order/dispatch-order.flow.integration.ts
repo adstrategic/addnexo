@@ -791,3 +791,38 @@ void describe("documents and recipients", () => {
     assert.deepEqual(sent.at(0)?.to, ["ap2@example.test"]);
   });
 });
+
+void describe("dispatch-as substitution", () => {
+  void it("S1 the detail read carries the substitute: documents use its name", async () => {
+    const { buildClientLines, buildWarehouseLines } =
+      await import("./pdf/build-dispatch-order-lines.js");
+    const real = await makeProduct([{ qty: 10 }]);
+    const promised = await makeProduct([{ qty: 10 }]);
+    const promisedName = (
+      await prisma.invcaruni.findUniqueOrThrow({ where: { CKId: promised.id } })
+    ).CKDescripcion;
+    const realName = (
+      await prisma.invcaruni.findUniqueOrThrow({ where: { CKId: real.id } })
+    ).CKDescripcion;
+
+    const seq = await newOrder();
+    await addItem(seq, real.id, real.lots[0]!, 3);
+    await updateItem(seq, await firstItemId(seq), {
+      DOUDispatchAsInvcaruniId: promised.id,
+    });
+
+    const detail = await service.getDispatchOrderBySecuencia(seq, ctx.org);
+    const line = detail.dispatchOrderU.at(0);
+    const substitute = detail.dispatchOrderU.at(0)?.dispatchAsInvcaruni;
+    assert.equal(line?.DOUDispatchAsInvcaruniId, promised.id);
+    assert.equal(substitute?.CKDescripcion, promisedName);
+
+    const client = buildClientLines(detail.dispatchOrderU);
+    assert.equal(client.at(0)?.product, promisedName);
+    assert.ok(!JSON.stringify(client).includes(realName));
+
+    const warehouse = buildWarehouseLines(detail.dispatchOrderU);
+    assert.equal(warehouse.at(0)?.product, realName);
+    assert.equal(warehouse.at(0)?.dispatchAsDescription, promisedName);
+  });
+});

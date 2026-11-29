@@ -6,7 +6,8 @@ const BASE_URL = "/organization-settings";
 
 /** Must match the backend limits (apps/backend/src/lib/org-branding.utils.ts). */
 export const MAX_INTERNAL_COPY_EMAILS = 5;
-export const LOGO_MAX_BYTES = 500 * 1024;
+export const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+export const LOGO_MAX_LABEL = "2 MB";
 export const LOGO_ALLOWED_TYPES = ["image/png", "image/jpeg"] as const;
 
 export const organizationSettingsSchema = z.object({

@@ -16,8 +16,9 @@ import {
 import { requirePdfServiceSecret } from "./validate-secret.js";
 
 const app = express();
-// Room for an organization logo (max 500 KB upload, ~670 KB once base64-encoded).
-app.use(express.json({ limit: "2mb" }));
+// Room for an organization logo (max 2 MB upload, ~2.7 MB once base64-encoded) plus
+// the document data.
+app.use(express.json({ limit: "4mb" }));
 
 app.get("/health", (_req: Request, res: Response) => {
   res.json({ status: "ok" });

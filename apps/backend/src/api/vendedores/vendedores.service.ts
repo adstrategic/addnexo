@@ -1,5 +1,12 @@
 import { prisma, type Prisma } from "@repo/db";
 
+import type { VendorSortKey } from "./vendedores.validator.js";
+
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   ActualizarVendedorDto,
   CrearVendedorDto,
@@ -9,15 +16,35 @@ import {
 interface ListVendedoresOptions extends ListVendedoresQuery {
   limit: number;
   organizationId: string;
+  sortBy?: VendorSortKey;
+  sortOrder?: SortOrder;
 }
 
 // ===== SERVICIOS DE LISTADO Y CONSULTA =====
+
+const VENDOR_SORT_MAP: SortMap<
+  VendorSortKey,
+  Prisma.VendedorOrderByWithRelationInput
+> = {
+  email: (o) => ({ VCorreo: o }),
+  name: (o) => ({ VNombre: o }),
+  nit: (o) => ({ VNitCedula: o }),
+  phone: (o) => ({ VTelefono: o }),
+  sequence: (o) => ({ VOrgSecuencia: o }),
+};
 
 /**
  * Lista todos los clientes con paginación y búsqueda
  */
 export const listVendedores = async (options: ListVendedoresOptions) => {
-  const { page, limit, search, organizationId } = options;
+  const {
+    page,
+    limit,
+    search,
+    organizationId,
+    sortBy = "sequence",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -34,9 +61,11 @@ export const listVendedores = async (options: ListVendedoresOptions) => {
   const [vendedores, total] = await prisma.$transaction([
     prisma.vendedor.findMany({
       where,
+      orderBy: buildOrderBy(VENDOR_SORT_MAP, sortBy, sortOrder, {
+        VId: "asc",
+      }),
       skip,
       take: limit,
-      orderBy: { VOrgSecuencia: "asc" },
     }),
     prisma.vendedor.count({ where }),
   ]);

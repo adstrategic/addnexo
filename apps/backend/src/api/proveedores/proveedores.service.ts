@@ -2,10 +2,17 @@
 // import { verificarYDesactivarCiudad } from "../locations/locations.service";
 import { type Prisma, prisma } from "@repo/db";
 
+import type { SupplierSortKey } from "./proveedores.validator.js";
+
 import {
   EntityNotFoundError,
   FieldValidationError,
 } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   ActualizarProveedorDto,
   CrearProveedorDto,
@@ -82,14 +89,34 @@ function buildProveedoresSearchWhere(
     : { AND: andConditions };
 }
 
+const SUPPLIER_SORT_MAP: SortMap<
+  SupplierSortKey,
+  Prisma.MprovedOrderByWithRelationInput
+> = {
+  location: (o) => ({ ciudad: { nombre: o } }),
+  name: (o) => ({ MPDescripcion: o }),
+  responsible: (o) => ({ MPResponsable: o }),
+  sequence: (o) => ({ MPOrgSecuencia: o }),
+};
+
 export const listProveedores = async (options: {
   countryId?: number;
   limit: number;
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: SupplierSortKey;
+  sortOrder?: SortOrder;
 }) => {
-  const { page, limit, organizationId, search, countryId } = options;
+  const {
+    page,
+    limit,
+    organizationId,
+    search,
+    countryId,
+    sortBy = "sequence",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
   const where = buildProveedoresSearchWhere(organizationId, search, countryId);
@@ -108,6 +135,9 @@ export const listProveedores = async (options: {
           },
         },
       },
+      orderBy: buildOrderBy(SUPPLIER_SORT_MAP, sortBy, sortOrder, {
+        MPId: "asc",
+      }),
       skip,
       take: limit,
     }),

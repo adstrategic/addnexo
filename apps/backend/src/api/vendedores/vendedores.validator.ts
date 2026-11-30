@@ -2,6 +2,16 @@ import { z } from "zod";
 
 // ===== ESQUEMAS DE VALIDACIÓN =====
 
+export const VENDOR_SORT_KEYS = [
+  "email",
+  "name",
+  "nit",
+  "phone",
+  "sequence",
+] as const;
+
+export type VendorSortKey = (typeof VENDOR_SORT_KEYS)[number];
+
 // Esquema para listado de vendedores
 export const listVendedoresSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),

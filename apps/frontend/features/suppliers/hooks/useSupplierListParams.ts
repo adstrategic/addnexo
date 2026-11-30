@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { SUPPLIER_SORT_KEYS } from "../schemas/SupplierSchemas";
 
 const DEBOUNCE_MS = 300;
 
@@ -76,6 +78,8 @@ export function useSupplierListParams() {
 
   const hasActiveFilters = Boolean(searchTerm || countryId);
 
+  const sort = useListSort(SUPPLIER_SORT_KEYS, "sequence", "asc");
+
   return {
     currentPage,
     setPage,
@@ -86,5 +90,6 @@ export function useSupplierListParams() {
     setCountryId,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

@@ -4,10 +4,17 @@ import { z } from "zod";
 /**
  * Schema for listing units (query params)
  */
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const UNIT_SORT_KEYS = ["code", "description"] as const;
+
+export type UnitSortKey = (typeof UNIT_SORT_KEYS)[number];
+
 export const listUnitsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(UNIT_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

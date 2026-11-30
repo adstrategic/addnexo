@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { GROUP_SORT_KEYS } from "../schemas/groups.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useGroupListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(GROUP_SORT_KEYS, "number", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useGroupListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

@@ -1,5 +1,17 @@
 import { z } from "zod";
 
+export const PRODUCT_SORT_KEYS = [
+  "code",
+  "group",
+  "name",
+  "origin",
+  "price",
+  "unit",
+  "vat",
+] as const;
+
+export type ProductSortKey = (typeof PRODUCT_SORT_KEYS)[number];
+
 export const listProductosSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   search: z.string().optional(),

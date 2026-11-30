@@ -28,6 +28,8 @@ async function listExpenseCatalogs(
       params: {
         page: params?.page ?? 1,
         search: params?.search,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
 

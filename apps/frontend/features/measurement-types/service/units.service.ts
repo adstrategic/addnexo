@@ -25,6 +25,8 @@ async function listUnits(params?: ListUnitsParams): Promise<UnitResponseList> {
         page: params?.page ?? 1,
         limit: params?.limit ?? 10,
         search: params?.search,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
     const validated = unitResponseListSchema.parse(data);

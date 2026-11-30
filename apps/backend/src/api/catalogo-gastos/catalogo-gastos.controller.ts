@@ -1,9 +1,11 @@
 import type { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./catalogo-gastos.service.js";
 import {
   type CreateCatalogoGastoDto,
+  EXPENSE_SORT_KEYS,
   type UpdateCatalogoGastoDto,
 } from "./catalogo-gastos.validator.js";
 
@@ -19,6 +21,12 @@ export const listCatalogoGastosHandler = async (
   const { organizationId } = getContext(req);
 
   const { page = "1", search } = req.query;
+  const sort = parseSortQuery(
+    req.query,
+    EXPENSE_SORT_KEYS,
+    "description",
+    "asc",
+  );
   const limit = 10;
 
   const { gastos, total } = await service.listCatalogoGastos({
@@ -26,6 +34,7 @@ export const listCatalogoGastosHandler = async (
     organizationId,
     page: Number(page),
     search,
+    ...sort,
   });
 
   res.status(200).json({

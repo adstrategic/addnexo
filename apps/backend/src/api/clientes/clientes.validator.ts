@@ -5,6 +5,17 @@ import { nullableOptional } from "../../lib/utils.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN =====
 
+export const CLIENT_SORT_KEYS = [
+  "contact",
+  "email",
+  "location",
+  "name",
+  "phone",
+  "sequence",
+] as const;
+
+export type ClientSortKey = (typeof CLIENT_SORT_KEYS)[number];
+
 // Esquema para listado de clientes
 export const listClientesSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),

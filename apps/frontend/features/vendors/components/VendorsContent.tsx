@@ -23,6 +23,9 @@ export function VendorsContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useVendorListParams();
 
   const vendorManager = useVendorManager();
@@ -31,6 +34,8 @@ export function VendorsContent() {
   const { data, isLoading, isFetching, error } = useVendors({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -68,6 +73,9 @@ export function VendorsContent() {
             totalPages={data?.pagination.totalPages ?? 1}
             totalItems={data?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={vendorManager.openCreate}

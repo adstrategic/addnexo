@@ -23,6 +23,9 @@ export function MovementTypesContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useMovementTypeListParams();
 
   const movementTypeManager = useMovementTypeManager();
@@ -31,6 +34,8 @@ export function MovementTypesContent() {
   const { data, isLoading, isFetching, error } = useMovementTypes({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -72,6 +77,9 @@ export function MovementTypesContent() {
             totalPages={data?.pagination.totalPages ?? 1}
             totalItems={data?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={movementTypeManager.openCreate}

@@ -4,10 +4,17 @@ import { z } from "zod";
 /**
  * Schema for listing groups (query params)
  */
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const GROUP_SORT_KEYS = ["name", "number"] as const;
+
+export type GroupSortKey = (typeof GROUP_SORT_KEYS)[number];
+
 export const listGroupsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(GROUP_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

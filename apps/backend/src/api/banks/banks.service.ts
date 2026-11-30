@@ -1,9 +1,16 @@
 import { prisma, Prisma } from "@repo/db";
 
+import type { BankSortKey } from "./banks.validator.js";
+
 import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import { CreateBankDto, UpdateBankDto } from "./banks.validator.js";
 
 interface ListBanksOptions {
@@ -11,13 +18,27 @@ interface ListBanksOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: BankSortKey;
+  sortOrder?: SortOrder;
 }
+
+const BANK_SORT_MAP: SortMap<BankSortKey, Prisma.BankOrderByWithRelationInput> =
+  {
+    name: (o) => ({ BNombre: o }),
+  };
 
 /**
  * List banks with pagination and optional search
  */
 export const listBanks = async (options: ListBanksOptions) => {
-  const { page, limit, search, organizationId } = options;
+  const {
+    page,
+    limit,
+    search,
+    organizationId,
+    sortBy = "name",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -32,9 +53,11 @@ export const listBanks = async (options: ListBanksOptions) => {
   const [banks, total] = await prisma.$transaction([
     prisma.bank.findMany({
       where,
+      orderBy: buildOrderBy(BANK_SORT_MAP, sortBy, sortOrder, {
+        BId: "asc",
+      }),
       skip,
       take: limit,
-      orderBy: { BNombre: "asc" },
     }),
     prisma.bank.count({ where }),
   ]);

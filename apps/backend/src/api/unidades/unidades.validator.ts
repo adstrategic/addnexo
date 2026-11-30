@@ -1,5 +1,9 @@
 import * as z from "zod";
 
+export const UNIT_SORT_KEYS = ["code", "description"] as const;
+
+export type UnitSortKey = (typeof UNIT_SORT_KEYS)[number];
+
 export const unidadMedidaSchema = z.object({
   UMDescripcion: z
     .string({ error: "The description is required." })

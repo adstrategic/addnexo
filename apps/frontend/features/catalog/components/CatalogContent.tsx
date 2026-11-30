@@ -29,6 +29,9 @@ export function ProductContent() {
     setGrupoId,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useCatalogListParams();
 
   const productManager = useProductManager();
@@ -37,6 +40,8 @@ export function ProductContent() {
   const { data, isLoading, isFetching, error } = useProducts({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     paisId: originId,
     unidadId: unitId,
     grupoId,
@@ -87,6 +92,9 @@ export function ProductContent() {
             totalPages={data?.pagination.totalPages ?? 1}
             totalItems={data?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={productManager.openCreate}

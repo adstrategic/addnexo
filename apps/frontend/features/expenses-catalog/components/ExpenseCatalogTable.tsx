@@ -24,6 +24,9 @@ import { ExpenseCatalogEmptyState } from "./ExpenseCatalogEmptyState";
 import { ExpenseCatalogMobileCard } from "./ExpenseCatalogMobileCard";
 import { ExpenseCatalogRowActions } from "./ExpenseCatalogRowActions";
 import { ExpenseCatalogTableSkeleton } from "./ExpenseCatalogTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { ExpenseSortKey } from "../schemas/expense-catalog-response.schema";
 
 interface ExpenseCatalogTableProps {
   expenses: ExpenseCatalogResponse[];
@@ -38,6 +41,9 @@ interface ExpenseCatalogTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: ExpenseSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: ExpenseSortKey) => void;
 }
 
 function ExpenseCatalogPagination({
@@ -121,7 +127,12 @@ export function ExpenseCatalogTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: ExpenseCatalogTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <ExpenseCatalogTableSkeleton />;
   }
@@ -158,8 +169,18 @@ export function ExpenseCatalogTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Description</TableHead>
-                <TableHead className="text-right">Public Price</TableHead>
+                <SortableTableHead
+                  label="Description"
+                  columnKey="description"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Public Price"
+                  columnKey="price"
+                  className="text-right"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

@@ -8,10 +8,13 @@ import type {
 } from "../schemas/groups.schema";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
+import type { GroupSortKey } from "../schemas/groups.schema";
 
 type ListGroupsParams = {
   page?: number;
   search?: string;
+  sortBy?: GroupSortKey;
+  sortOrder?: "asc" | "desc";
   limit?: number;
   enabled?: boolean;
   initialData?: GroupResponseList;

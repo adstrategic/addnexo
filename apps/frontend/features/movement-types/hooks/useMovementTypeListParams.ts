@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { MOVEMENT_TYPE_SORT_KEYS } from "./useMovementTypes";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useMovementTypeListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(MOVEMENT_TYPE_SORT_KEYS, "sequence", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useMovementTypeListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

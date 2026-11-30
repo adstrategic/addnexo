@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { EXPENSE_SORT_KEYS } from "../schemas/expense-catalog-response.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useExpenseCatalogListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(EXPENSE_SORT_KEYS, "description", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useExpenseCatalogListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

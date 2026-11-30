@@ -1,10 +1,23 @@
 import { paginationMetaSchema } from "@/lib/api/types";
 import { z } from "zod";
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const VENDOR_SORT_KEYS = [
+  "email",
+  "name",
+  "nit",
+  "phone",
+  "sequence",
+] as const;
+
+export type VendorSortKey = (typeof VENDOR_SORT_KEYS)[number];
+
 export const listVendorsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(VENDOR_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export const createVendorSchema = z.object({

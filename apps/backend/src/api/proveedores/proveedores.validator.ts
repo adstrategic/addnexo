@@ -9,6 +9,15 @@ const nullableOptional = <T extends z.ZodType>(schema: T) =>
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
+export const SUPPLIER_SORT_KEYS = [
+  "location",
+  "name",
+  "responsible",
+  "sequence",
+] as const;
+
+export type SupplierSortKey = (typeof SUPPLIER_SORT_KEYS)[number];
+
 // Esquema para listado de proveedores
 export const listProveedoresSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),

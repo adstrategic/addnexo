@@ -24,6 +24,9 @@ import { BankEmptyState } from "./BankEmptyState";
 import { BankMobileCard } from "./BankMobileCard";
 import { BankRowActions } from "./BankRowActions";
 import { BankTableSkeleton } from "./BankTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { BankSortKey } from "../schemas/BankSchema";
 
 interface BankTableProps {
   banks: BankResponse[];
@@ -38,6 +41,9 @@ interface BankTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: BankSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: BankSortKey) => void;
 }
 
 function BankPagination({
@@ -121,7 +127,12 @@ export function BankTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: BankTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <BankTableSkeleton />;
   }
@@ -156,7 +167,12 @@ export function BankTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Bank Name</TableHead>
+                <SortableTableHead
+                  label="Bank Name"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

@@ -1,5 +1,12 @@
 import { Prisma, prisma } from "@repo/db";
 
+import type { WarehouseSortKey } from "./almacenes.validator.js";
+
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import { ActualizarAlmacenDto, AlmacenDto } from "./almacenes.validator.js";
 
 interface ListAlmacenesOptions {
@@ -7,10 +14,28 @@ interface ListAlmacenesOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: WarehouseSortKey;
+  sortOrder?: SortOrder;
 }
 
+const WAREHOUSE_SORT_MAP: SortMap<
+  WarehouseSortKey,
+  Prisma.AlmacenOrderByWithRelationInput
+> = {
+  location: (o) => ({ ciudad: { nombre: o } }),
+  name: (o) => ({ ALNombre: o }),
+  responsible: (o) => ({ ALResponsable: o }),
+};
+
 export const listAlmacenes = async (options: ListAlmacenesOptions) => {
-  const { limit, organizationId, page, search } = options;
+  const {
+    limit,
+    organizationId,
+    page,
+    search,
+    sortBy = "name",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -37,7 +62,9 @@ export const listAlmacenes = async (options: ListAlmacenesOptions) => {
       include: {
         ciudad: { include: { estado: { include: { pais: true } } } },
       },
-      orderBy: { ALNombre: "asc" },
+      orderBy: buildOrderBy(WAREHOUSE_SORT_MAP, sortBy, sortOrder, {
+        ALId: "asc",
+      }),
       skip,
       take: limit,
       where,

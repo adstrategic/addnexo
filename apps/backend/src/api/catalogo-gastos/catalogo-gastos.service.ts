@@ -4,8 +4,14 @@ import type {
   CreateCatalogoGastoDto,
   UpdateCatalogoGastoDto,
 } from "./catalogo-gastos.validator.js";
+import type { ExpenseSortKey } from "./catalogo-gastos.validator.js";
 
 import { EntityNotFoundError } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   mapCatalogoGastoListToApi,
   mapCatalogoGastoToApi,
@@ -16,12 +22,29 @@ interface ListCatalogoGastosOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: ExpenseSortKey;
+  sortOrder?: SortOrder;
 }
+
+const EXPENSE_SORT_MAP: SortMap<
+  ExpenseSortKey,
+  Prisma.CatalogoGastosOrderByWithRelationInput
+> = {
+  description: (o) => ({ CGDescripcion: o }),
+  price: (o) => ({ CGPrecioPublico: o }),
+};
 
 export const listCatalogoGastos = async (
   options: ListCatalogoGastosOptions,
 ) => {
-  const { limit, organizationId, page, search } = options;
+  const {
+    limit,
+    organizationId,
+    page,
+    search,
+    sortBy = "description",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -35,9 +58,11 @@ export const listCatalogoGastos = async (
   const [gastos, total] = await prisma.$transaction([
     prisma.catalogoGastos.findMany({
       where,
+      orderBy: buildOrderBy(EXPENSE_SORT_MAP, sortBy, sortOrder, {
+        CGId: "asc",
+      }),
       skip,
       take: limit,
-      orderBy: { CGDescripcion: "asc" },
     }),
     prisma.catalogoGastos.count({ where }),
   ]);

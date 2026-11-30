@@ -4,10 +4,17 @@ import { z } from "zod";
 /**
  * Schema for listing expense catalog items (query params).
  */
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const EXPENSE_SORT_KEYS = ["description", "price"] as const;
+
+export type ExpenseSortKey = (typeof EXPENSE_SORT_KEYS)[number];
+
 export const listExpenseCatalogsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(EXPENSE_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

@@ -1,10 +1,12 @@
 import { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./vendedores.service.js";
 import {
   ActualizarVendedorDto,
   CrearVendedorDto,
+  VENDOR_SORT_KEYS,
 } from "./vendedores.validator.js";
 
 /**
@@ -17,6 +19,7 @@ export const listVendedoresHandler = async (req: Request, res: Response) => {
     page?: string;
     search?: string;
   };
+  const sort = parseSortQuery(req.query, VENDOR_SORT_KEYS, "sequence", "asc");
   const limit = 10;
 
   const { vendedores, total } = await service.listVendedores({
@@ -24,6 +27,7 @@ export const listVendedoresHandler = async (req: Request, res: Response) => {
     limit,
     search,
     organizationId,
+    ...sort,
   });
 
   res.status(200).json({

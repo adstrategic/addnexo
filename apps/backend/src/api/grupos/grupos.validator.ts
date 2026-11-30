@@ -2,6 +2,10 @@ import { z } from "zod";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
 
+export const GROUP_SORT_KEYS = ["name", "number"] as const;
+
+export type GroupSortKey = (typeof GROUP_SORT_KEYS)[number];
+
 // Esquema para listado de grupos
 export const listGruposSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),

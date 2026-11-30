@@ -4,10 +4,17 @@ import { z } from "zod";
 /**
  * Schema for listing banks (query params)
  */
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const BANK_SORT_KEYS = ["name"] as const;
+
+export type BankSortKey = (typeof BANK_SORT_KEYS)[number];
+
 export const listBanksSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(BANK_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

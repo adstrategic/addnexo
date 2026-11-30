@@ -23,6 +23,9 @@ export function InventoryGroupsContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useGroupListParams();
 
   const groupManager = useGroupManager();
@@ -36,6 +39,8 @@ export function InventoryGroupsContent() {
   } = useGroups({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -69,6 +74,9 @@ export function InventoryGroupsContent() {
             totalPages={groupsData?.pagination.totalPages ?? 1}
             totalItems={groupsData?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={groupManager.openCreate}

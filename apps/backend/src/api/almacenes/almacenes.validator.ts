@@ -1,5 +1,9 @@
 import * as z from "zod";
 
+export const WAREHOUSE_SORT_KEYS = ["location", "name", "responsible"] as const;
+
+export type WarehouseSortKey = (typeof WAREHOUSE_SORT_KEYS)[number];
+
 export const almacenSchema = z.object({
   ALCiudadId: z
     .number({

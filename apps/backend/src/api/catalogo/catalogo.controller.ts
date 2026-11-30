@@ -1,11 +1,13 @@
 import { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./catalogo.service.js";
 import {
   ActualizarProductoDto,
   CrearProductoDto,
   listProductosSchema,
+  PRODUCT_SORT_KEYS,
 } from "./catalogo.validator.js";
 
 export const listProductosHandler = async (req: Request, res: Response) => {
@@ -20,6 +22,7 @@ export const listProductosHandler = async (req: Request, res: Response) => {
     unidadMedidaId,
     excludeGrupoNro,
   } = q;
+  const sort = parseSortQuery(req.query, PRODUCT_SORT_KEYS, "code", "asc");
   const limit = 10;
 
   const { productos, total } = await service.listProductos({
@@ -32,6 +35,7 @@ export const listProductosHandler = async (req: Request, res: Response) => {
     unidadMedidaId,
     excludeGrupoNro,
     organizationId: organizationId,
+    ...sort,
   });
 
   res.status(200).json({

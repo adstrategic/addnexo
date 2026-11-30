@@ -25,6 +25,9 @@ export function SuppliersContent() {
     setCountryId,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useSupplierListParams();
 
   const supplierManager = useSupplierFormManager();
@@ -38,6 +41,8 @@ export function SuppliersContent() {
   } = useSuppliers({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     countryId,
   });
 
@@ -82,6 +87,9 @@ export function SuppliersContent() {
             totalPages={suppliersData?.pagination.totalPages ?? 1}
             totalItems={suppliersData?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={supplierManager.openCreate}

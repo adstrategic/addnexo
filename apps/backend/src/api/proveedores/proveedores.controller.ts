@@ -1,10 +1,12 @@
 import { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./proveedores.service.js";
 import {
   ActualizarProveedorDto,
   CrearProveedorDto,
+  SUPPLIER_SORT_KEYS,
 } from "./proveedores.validator.js";
 
 export const listProveedoresHandler = async (req: Request, res: Response) => {
@@ -19,6 +21,7 @@ export const listProveedoresHandler = async (req: Request, res: Response) => {
     page?: string;
     search?: string;
   };
+  const sort = parseSortQuery(req.query, SUPPLIER_SORT_KEYS, "sequence", "asc");
   const limit = 10;
   const parsedCountryId = countryId ? Number(countryId) : undefined;
 
@@ -31,6 +34,7 @@ export const listProveedoresHandler = async (req: Request, res: Response) => {
         ? parsedCountryId
         : undefined,
     organizationId,
+    ...sort,
   });
 
   res.status(200).json({

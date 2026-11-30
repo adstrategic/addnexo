@@ -1,13 +1,19 @@
 import { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./grupos.service.js";
-import { ActualizarGrupoDto, CrearGrupoDto } from "./grupos.validator.js";
+import {
+  ActualizarGrupoDto,
+  CrearGrupoDto,
+  GROUP_SORT_KEYS,
+} from "./grupos.validator.js";
 
 export const listGruposHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
   const { page = 1, search } = req.query as { page?: string; search: string };
+  const sort = parseSortQuery(req.query, GROUP_SORT_KEYS, "number", "asc");
   const limit = 10;
 
   const { grupos, total } = await service.listGrupos({
@@ -15,6 +21,7 @@ export const listGruposHandler = async (req: Request, res: Response) => {
     organizationId,
     page: Number(page),
     search,
+    ...sort,
   });
 
   res.status(200).json({

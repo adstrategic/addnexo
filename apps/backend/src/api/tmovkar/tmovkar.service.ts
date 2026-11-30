@@ -1,11 +1,18 @@
 import { prisma, type Prisma, TipoPropositoMovkar } from "@repo/db";
 import { z } from "zod";
 
+import type { MovementTypeSortKey } from "./tmovkar.validator.js";
+
 import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
 import { FieldValidationError } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   ActualizarTipoMovimientoDto,
   inventoryAdjustmentRefinement,
@@ -17,12 +24,34 @@ interface ListTiposMovimientoOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: MovementTypeSortKey;
+  sortOrder?: SortOrder;
 }
+
+const MOVEMENT_TYPE_SORT_MAP: SortMap<
+  MovementTypeSortKey,
+  Prisma.TmovkarOrderByWithRelationInput
+> = {
+  abbreviation: (o) => ({ TAbreviatura: o }),
+  affects: (o) => ({ TAfecta: o }),
+  class: (o) => ({ TClase: o }),
+  name: (o) => ({ TDescripcion: o }),
+  purpose: (o) => ({ TProposito: o }),
+  sequence: (o) => ({ TOrgSecuencia: o }),
+  supplier: (o) => ({ TProv: o }),
+};
 
 export const listTiposMovimiento = async (
   options: ListTiposMovimientoOptions,
 ) => {
-  const { page, limit, search, organizationId } = options;
+  const {
+    page,
+    limit,
+    search,
+    organizationId,
+    sortBy = "sequence",
+    sortOrder = "asc",
+  } = options;
   const skip = (page - 1) * limit;
 
   const where: Prisma.TmovkarWhereInput = { TOrganizationId: organizationId };
@@ -39,9 +68,11 @@ export const listTiposMovimiento = async (
   const [items, total] = await prisma.$transaction([
     prisma.tmovkar.findMany({
       where,
+      orderBy: buildOrderBy(MOVEMENT_TYPE_SORT_MAP, sortBy, sortOrder, {
+        TId: "asc",
+      }),
       skip,
       take: limit,
-      orderBy: { TOrgSecuencia: "asc" },
     }),
     prisma.tmovkar.count({ where }),
   ]);

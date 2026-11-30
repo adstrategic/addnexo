@@ -1,8 +1,13 @@
 import { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./banks.service.js";
-import { CreateBankDto, UpdateBankDto } from "./banks.validator.js";
+import {
+  BANK_SORT_KEYS,
+  CreateBankDto,
+  UpdateBankDto,
+} from "./banks.validator.js";
 
 /**
  * Handler to list banks with pagination and search
@@ -14,6 +19,7 @@ export const listBanksHandler = async (
   const { organizationId } = getContext(req);
 
   const { page = 1, search } = req.query;
+  const sort = parseSortQuery(req.query, BANK_SORT_KEYS, "name", "asc");
   const limit = 10;
 
   const { banks, total } = await service.listBanks({
@@ -21,6 +27,7 @@ export const listBanksHandler = async (
     limit,
     search,
     organizationId,
+    ...sort,
   });
 
   res.status(200).json({

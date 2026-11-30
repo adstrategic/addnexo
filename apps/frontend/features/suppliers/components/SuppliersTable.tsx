@@ -25,6 +25,9 @@ import { SupplierEmptyState } from "./SupplierEmptyState";
 import { SupplierMobileCard } from "./SupplierMobileCard";
 import { SupplierRowActions } from "./SupplierRowActions";
 import { SupplierTableSkeleton } from "./SupplierTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { SupplierSortKey } from "../schemas/SupplierSchemas";
 
 interface SupplierTableProps {
   proveedores: SupplierResponse[];
@@ -39,6 +42,9 @@ interface SupplierTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: SupplierSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: SupplierSortKey) => void;
 }
 
 function SupplierPagination({
@@ -122,7 +128,12 @@ export function SupplierTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: SupplierTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <SupplierTableSkeleton />;
   }
@@ -157,9 +168,22 @@ export function SupplierTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Supplier</TableHead>
-                <TableHead>Responsible</TableHead>
-                <TableHead>Location</TableHead>
+                <SortableTableHead
+                  label="Supplier"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Responsible"
+                  columnKey="responsible"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Location"
+                  columnKey="location"
+                  {...sortProps}
+                />
                 <TableHead>Contact</TableHead>
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>

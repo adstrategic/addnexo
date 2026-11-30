@@ -32,6 +32,9 @@ import {
   getBooleanDisplayText,
   getMovementTypeDescription,
 } from "../lib/utils";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { MovementTypeSortKey } from "../hooks/useMovementTypes";
 
 interface MovementTypeTableProps {
   tiposMovimiento: TipoMovimiento[];
@@ -46,6 +49,9 @@ interface MovementTypeTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: MovementTypeSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: MovementTypeSortKey) => void;
 }
 
 function MovementTypePagination({
@@ -129,7 +135,12 @@ export function MovementTypeTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: MovementTypeTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <MovementTypeTableSkeleton />;
   }
@@ -166,12 +177,37 @@ export function MovementTypeTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Movement Type</TableHead>
-                <TableHead>Class</TableHead>
-                <TableHead>Abbrev.</TableHead>
-                <TableHead>Affects</TableHead>
-                <TableHead>Purpose</TableHead>
-                <TableHead>Supplier</TableHead>
+                <SortableTableHead
+                  label="Movement Type"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Class"
+                  columnKey="class"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Abbrev."
+                  columnKey="abbreviation"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Affects"
+                  columnKey="affects"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Purpose"
+                  columnKey="purpose"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Supplier"
+                  columnKey="supplier"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

@@ -1,11 +1,26 @@
 import { type Prisma, prisma } from "@repo/db";
 
+import type { GroupSortKey } from "./grupos.validator.js";
+
 import {
   EntityNotFoundError,
   EntityValidationError,
   FieldValidationError,
 } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import { ActualizarGrupoDto, CrearGrupoDto } from "./grupos.validator.js";
+
+const GROUP_SORT_MAP: SortMap<
+  GroupSortKey,
+  Prisma.InvgruposOrderByWithRelationInput
+> = {
+  name: (o) => ({ GDescripcion: o }),
+  number: (o) => ({ GNro: o }),
+};
 
 // Lista todos los grupos con paginación y búsqueda
 export const listGrupos = async (options: {
@@ -13,8 +28,17 @@ export const listGrupos = async (options: {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: GroupSortKey;
+  sortOrder?: SortOrder;
 }) => {
-  const { limit, organizationId, page, search } = options;
+  const {
+    limit,
+    organizationId,
+    page,
+    search,
+    sortBy = "number",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -31,7 +55,9 @@ export const listGrupos = async (options: {
   // Ejecutar ambas consultas (obtener datos y contar total) en una transacción
   const [grupos, total] = await prisma.$transaction([
     prisma.invgrupos.findMany({
-      orderBy: { GNro: "asc" },
+      orderBy: buildOrderBy(GROUP_SORT_MAP, sortBy, sortOrder, {
+        GId: "asc",
+      }),
       skip,
       take: limit,
       where,

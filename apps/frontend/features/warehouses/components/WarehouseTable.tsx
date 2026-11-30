@@ -25,6 +25,9 @@ import { WarehouseEmptyState } from "./WarehouseEmptyState";
 import { WarehouseMobileCard } from "./WarehouseMobileCard";
 import { WarehouseRowActions } from "./WarehouseRowActions";
 import { WarehouseTableSkeleton } from "./WarehouseTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { WarehouseSortKey } from "../schemas/almacenes.schema";
 
 interface WarehouseTableProps {
   almacenes: AlmacenResponse[];
@@ -39,6 +42,9 @@ interface WarehouseTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: WarehouseSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: WarehouseSortKey) => void;
 }
 
 function WarehousePagination({
@@ -122,7 +128,12 @@ export function WarehouseTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: WarehouseTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <WarehouseTableSkeleton />;
   }
@@ -157,9 +168,22 @@ export function WarehouseTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Warehouse</TableHead>
-                <TableHead>Responsible</TableHead>
-                <TableHead>Location</TableHead>
+                <SortableTableHead
+                  label="Warehouse"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Responsible"
+                  columnKey="responsible"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Location"
+                  columnKey="location"
+                  {...sortProps}
+                />
                 <TableHead>Contact</TableHead>
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>

@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const BANK_SORT_KEYS = ["name"] as const;
+
+export type BankSortKey = (typeof BANK_SORT_KEYS)[number];
+
 export const listBanksSchema = z.object({
   page: z.coerce.number().int().positive().optional().default(1),
   search: z.string().optional(),

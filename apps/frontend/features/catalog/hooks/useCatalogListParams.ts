@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { PRODUCT_SORT_KEYS } from "../service/CatalogService";
 
 const DEBOUNCE_MS = 300;
 
@@ -107,6 +109,8 @@ export function useCatalogListParams() {
 
   const hasActiveFilters = Boolean(searchTerm || originId || unitId || grupoId);
 
+  const sort = useListSort(PRODUCT_SORT_KEYS, "code", "asc");
+
   return {
     currentPage,
     setPage,
@@ -121,5 +125,6 @@ export function useCatalogListParams() {
     setGrupoId,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

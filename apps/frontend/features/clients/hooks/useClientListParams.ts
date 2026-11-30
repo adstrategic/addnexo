@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { CLIENT_SORT_KEYS } from "../schemas/ClientSchema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useClientListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(CLIENT_SORT_KEYS, "sequence", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useClientListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

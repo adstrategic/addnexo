@@ -9,9 +9,24 @@ import {
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const MOVEMENT_TYPE_SORT_KEYS = [
+  "abbreviation",
+  "affects",
+  "class",
+  "name",
+  "purpose",
+  "sequence",
+  "supplier",
+] as const;
+
+export type MovementTypeSortKey = (typeof MOVEMENT_TYPE_SORT_KEYS)[number];
+
 export interface ListMovementTypesParams {
   page?: number;
   search?: string;
+  sortBy?: MovementTypeSortKey;
+  sortOrder?: "asc" | "desc";
   enabled?: boolean;
   initialData?: TiposMovimientoResponse;
 }

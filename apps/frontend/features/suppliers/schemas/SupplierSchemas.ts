@@ -2,11 +2,23 @@ import { paginationMetaSchema } from "@/lib/api/types";
 import { nullableOptional } from "@/lib/utils";
 import { z } from "zod";
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const SUPPLIER_SORT_KEYS = [
+  "location",
+  "name",
+  "responsible",
+  "sequence",
+] as const;
+
+export type SupplierSortKey = (typeof SUPPLIER_SORT_KEYS)[number];
+
 export const listSuppliersSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
   countryId: z.coerce.number().int().positive().optional(),
+  sortBy: z.enum(SUPPLIER_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 // Supplier form validation schema (create)

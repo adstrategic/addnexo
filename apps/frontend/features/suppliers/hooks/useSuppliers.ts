@@ -9,10 +9,13 @@ import type {
 } from "../schemas/SupplierSchemas";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
+import type { SupplierSortKey } from "../schemas/SupplierSchemas";
 
 export type ListSuppliersParams = {
   page?: number;
   search?: string;
+  sortBy?: SupplierSortKey;
+  sortOrder?: "asc" | "desc";
   countryId?: number;
   limit?: number;
   enabled?: boolean;

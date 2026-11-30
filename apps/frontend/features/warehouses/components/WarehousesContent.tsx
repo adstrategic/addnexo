@@ -23,6 +23,9 @@ export function WarehousesContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useWarehouseListParams();
 
   const almacenManager = useAlmacenManager();
@@ -36,6 +39,8 @@ export function WarehousesContent() {
   } = useAlmacenes({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -73,6 +78,9 @@ export function WarehousesContent() {
             totalPages={almacenesData?.pagination.totalPages ?? 1}
             totalItems={almacenesData?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={almacenManager.openCreate}

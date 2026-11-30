@@ -2,7 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { z } from "zod";
 
-import { buildOrderBy, type SortMap, sortParamsSchema } from "./list-sort.js";
+import { FieldValidationError } from "../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  parseSortQuery,
+  type SortMap,
+  sortParamsSchema,
+} from "./list-sort.js";
 
 const KEYS = ["date", "client"] as const;
 const schema = z.object({
@@ -33,9 +39,10 @@ void describe("sortParamsSchema", () => {
 
 void describe("buildOrderBy", () => {
   type OrderBy = Record<string, unknown>;
-  const map: SortMap<"client" | "date", OrderBy> = {
-    date: (o) => ({ createdAt: o }),
+  const map: SortMap<"client" | "code" | "date", OrderBy> = {
     client: (o) => ({ client: { name: o } }),
+    code: (o) => [{ group: o }, { code: o }],
+    date: (o) => ({ createdAt: o }),
   };
 
   void it("maps the key and appends the tiebreaker", () => {
@@ -50,5 +57,31 @@ void describe("buildOrderBy", () => {
       { createdAt: "desc" },
       { id: "desc" },
     ]);
+  });
+
+  void it("flattens multi-column keys before the tiebreaker", () => {
+    assert.deepEqual(buildOrderBy(map, "code", "asc", { id: "desc" }), [
+      { group: "asc" },
+      { code: "asc" },
+      { id: "desc" },
+    ]);
+  });
+});
+
+void describe("parseSortQuery", () => {
+  const keys = ["name", "phone"] as const;
+
+  void it("defaults when the query has no sort params", () => {
+    assert.deepEqual(parseSortQuery({ page: "2" }, keys, "name", "asc"), {
+      sortBy: "name",
+      sortOrder: "asc",
+    });
+  });
+
+  void it("throws a 400 FieldValidationError for unknown keys", () => {
+    assert.throws(
+      () => parseSortQuery({ sortBy: "CPassword" }, keys, "name", "asc"),
+      (err) => err instanceof FieldValidationError && err.statusCode === 400,
+    );
   });
 });

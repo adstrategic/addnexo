@@ -1,10 +1,17 @@
 import { prisma, Prisma } from "@repo/db";
 
+import type { ProductSortKey } from "./catalogo.validator.js";
+
 import {
   EntityNotFoundError,
   EntityValidationError,
   FieldValidationError,
 } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   ActualizarProductoDto,
   CrearProductoDto,
@@ -50,8 +57,23 @@ interface ListProductosOptions {
   /** Origin country id (matches Invcaruni.CKOrigenId). */
   paisId?: number;
   search?: string;
+  sortBy?: ProductSortKey;
+  sortOrder?: SortOrder;
   unidadMedidaId?: number;
 }
+
+const PRODUCT_SORT_MAP: SortMap<
+  ProductSortKey,
+  Prisma.InvcaruniOrderByWithRelationInput
+> = {
+  code: (o) => [{ grupo: { GNro: o } }, { CKCodigo: o }],
+  group: (o) => ({ grupo: { GDescripcion: o } }),
+  name: (o) => ({ CKDescripcion: o }),
+  origin: (o) => ({ origenPais: { nombre: o } }),
+  price: (o) => ({ CKPrecioPublico: o }),
+  unit: (o) => ({ unidadDeMedida: { UMNombre: o } }),
+  vat: (o) => ({ CKIva: o }),
+};
 
 export const listProductos = async (options: ListProductosOptions) => {
   const {
@@ -64,6 +86,8 @@ export const listProductos = async (options: ListProductosOptions) => {
     unidadMedidaId,
     excludeGrupoNro,
     organizationId,
+    sortBy = "code",
+    sortOrder = "asc",
   } = options;
 
   const skip = (page - 1) * limit;
@@ -90,7 +114,9 @@ export const listProductos = async (options: ListProductosOptions) => {
       where,
       skip,
       take: limit,
-      orderBy: [{ grupo: { GNro: "asc" } }, { CKCodigo: "asc" }],
+      orderBy: buildOrderBy(PRODUCT_SORT_MAP, sortBy, sortOrder, {
+        CKId: "asc",
+      }),
       include: productoInclude,
     }),
     prisma.invcaruni.count({ where }),

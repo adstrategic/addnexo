@@ -1,6 +1,13 @@
 import { prisma, type Prisma } from "@repo/db";
 
+import type { ClientSortKey } from "./clientes.validator.js";
+
 import { EntityNotFoundError } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import { mapClienteListToApi, mapClienteToApi } from "./clientes.mapper.js";
 import {
   ActualizarClienteDto,
@@ -11,15 +18,36 @@ import {
 interface ListClientesOptions extends ListClientesQuery {
   limit: number;
   organizationId: string;
+  sortBy?: ClientSortKey;
+  sortOrder?: SortOrder;
 }
 
 // ===== SERVICIOS DE LISTADO Y CONSULTA =====
+
+const CLIENT_SORT_MAP: SortMap<
+  ClientSortKey,
+  Prisma.CltemaeOrderByWithRelationInput
+> = {
+  contact: (o) => ({ CNombreCliente: o }),
+  email: (o) => ({ CCorreo1: o }),
+  location: (o) => ({ ciudad: { nombre: o } }),
+  name: (o) => ({ CRazonSocial: o }),
+  phone: (o) => ({ CTelefono1: o }),
+  sequence: (o) => ({ COrgSecuencia: o }),
+};
 
 /**
  * Lista todos los clientes con paginación y búsqueda
  */
 export const listClientes = async (options: ListClientesOptions) => {
-  const { page, limit, search, organizationId } = options;
+  const {
+    page,
+    limit,
+    search,
+    organizationId,
+    sortBy = "sequence",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -44,7 +72,9 @@ export const listClientes = async (options: ListClientesOptions) => {
       where,
       skip,
       take: limit,
-      orderBy: { COrgSecuencia: "asc" },
+      orderBy: buildOrderBy(CLIENT_SORT_MAP, sortBy, sortOrder, {
+        CId: "asc",
+      }),
       include: {
         ciudad: {
           include: {

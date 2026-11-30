@@ -23,6 +23,9 @@ import { VendorEmptyState } from "./VendorEmptyState";
 import { VendorMobileCard } from "./VendorMobileCard";
 import { VendorRowActions } from "./VendorRowActions";
 import { VendorTableSkeleton } from "./VendorTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { VendorSortKey } from "../schemas/VendorSchema";
 
 interface VendorTableProps {
   vendors: VendorResponse[];
@@ -37,6 +40,9 @@ interface VendorTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: VendorSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: VendorSortKey) => void;
 }
 
 function VendorPagination({
@@ -120,7 +126,12 @@ export function VendorTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: VendorTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <VendorTableSkeleton />;
   }
@@ -155,10 +166,27 @@ export function VendorTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Vendor</TableHead>
-                <TableHead>NIT/ID</TableHead>
-                <TableHead>Phone</TableHead>
-                <TableHead>Email</TableHead>
+                <SortableTableHead
+                  label="Vendor"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="NIT/ID"
+                  columnKey="nit"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Phone"
+                  columnKey="phone"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Email"
+                  columnKey="email"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

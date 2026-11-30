@@ -23,6 +23,9 @@ export function BanksContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useBankListParams();
 
   const bankManager = useBankManager();
@@ -31,6 +34,8 @@ export function BanksContent() {
   const { data, isLoading, isFetching, error } = useBanks({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -64,6 +69,9 @@ export function BanksContent() {
             totalPages={data?.pagination?.totalPages ?? 1}
             totalItems={data?.pagination?.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={bankManager.openCreate}

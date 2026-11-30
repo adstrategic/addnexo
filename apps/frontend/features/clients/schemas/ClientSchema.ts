@@ -118,10 +118,24 @@ export const clientResponseListSchema = z.object({
   pagination: paginationMetaSchema,
 });
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const CLIENT_SORT_KEYS = [
+  "contact",
+  "email",
+  "location",
+  "name",
+  "phone",
+  "sequence",
+] as const;
+
+export type ClientSortKey = (typeof CLIENT_SORT_KEYS)[number];
+
 export const listClientsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().max(30).optional(),
   search: z.string().optional(),
+  sortBy: z.enum(CLIENT_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export type ClienteResponse = z.infer<typeof clientResponseSchema>;

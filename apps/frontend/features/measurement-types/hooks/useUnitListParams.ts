@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { UNIT_SORT_KEYS } from "../schemas/units.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useUnitListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(UNIT_SORT_KEYS, "code", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useUnitListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

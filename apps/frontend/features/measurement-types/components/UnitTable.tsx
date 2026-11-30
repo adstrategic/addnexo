@@ -25,6 +25,9 @@ import { UnitEmptyState } from "./UnitEmptyState";
 import { UnitMobileCard } from "./UnitMobileCard";
 import { UnitRowActions } from "./UnitRowActions";
 import { UnitTableSkeleton } from "./UnitTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { UnitSortKey } from "../schemas/units.schema";
 
 interface UnitTableProps {
   units: UnitResponse[];
@@ -39,6 +42,9 @@ interface UnitTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: UnitSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: UnitSortKey) => void;
 }
 
 function UnitPagination({
@@ -122,7 +128,12 @@ export function UnitTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: UnitTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <UnitTableSkeleton />;
   }
@@ -157,8 +168,17 @@ export function UnitTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Code</TableHead>
-                <TableHead>Description</TableHead>
+                <SortableTableHead
+                  label="Code"
+                  columnKey="code"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Description"
+                  columnKey="description"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

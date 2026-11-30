@@ -8,6 +8,19 @@ import type {
 
 const BASE_URL = "/catalog";
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const PRODUCT_SORT_KEYS = [
+  "code",
+  "group",
+  "name",
+  "origin",
+  "price",
+  "unit",
+  "vat",
+] as const;
+
+export type ProductSortKey = (typeof PRODUCT_SORT_KEYS)[number];
+
 export type ListProductsParams = {
   page?: number;
   limit?: number;
@@ -18,6 +31,8 @@ export type ListProductsParams = {
   paisId?: number;
   unidadId?: number;
   excludeGrupoNro?: number;
+  sortBy?: ProductSortKey;
+  sortOrder?: "asc" | "desc";
 };
 
 async function list(params?: ListProductsParams): Promise<ProductosResponse> {
@@ -27,6 +42,8 @@ async function list(params?: ListProductsParams): Promise<ProductosResponse> {
         page: params?.page ?? 1,
         limit: params?.limit ?? 10,
         search: params?.search,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
         grupoId: params?.grupoId,
         grupoNro: params?.grupoNro,
         paisId: params?.paisId,

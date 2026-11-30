@@ -14,12 +14,15 @@ export const listTiposMovimientoHandler = async (
 ) => {
   const { organizationId } = getContext(req);
 
-  const { page, limit, search } = listTiposMovimientoSchema.parse(req.query);
+  const { page, limit, search, sortBy, sortOrder } =
+    listTiposMovimientoSchema.parse(req.query);
 
   const { tipos, total } = await service.listTiposMovimiento({
     page,
     limit,
     search,
+    sortBy,
+    sortOrder,
     organizationId,
   });
 

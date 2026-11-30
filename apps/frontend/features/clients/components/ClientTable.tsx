@@ -23,6 +23,9 @@ import { ClientEmptyState } from "./ClientEmptyState";
 import { ClientMobileCard } from "./ClientMobileCard";
 import { ClientRowActions } from "./ClientRowActions";
 import { ClientTableSkeleton } from "./ClientTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { ClientSortKey } from "../schemas/ClientSchema";
 
 interface ClientTableProps {
   clientes: ClienteResponse[];
@@ -37,6 +40,9 @@ interface ClientTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: ClientSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: ClientSortKey) => void;
 }
 
 function ClientPagination({
@@ -120,7 +126,12 @@ export function ClientTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: ClientTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <ClientTableSkeleton />;
   }
@@ -155,11 +166,32 @@ export function ClientTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Client</TableHead>
-                <TableHead>Contact</TableHead>
-                <TableHead>Location</TableHead>
-                <TableHead>Phone</TableHead>
-                <TableHead>Email</TableHead>
+                <SortableTableHead
+                  label="Client"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Contact"
+                  columnKey="contact"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Location"
+                  columnKey="location"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Phone"
+                  columnKey="phone"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Email"
+                  columnKey="email"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

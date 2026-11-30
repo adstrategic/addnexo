@@ -1,16 +1,19 @@
 import type { Request, Response } from "express";
 
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import * as service from "./unidades.service.js";
 import {
   ActualizarUnidadMedidaDto,
   UnidadMedidaDto,
+  UNIT_SORT_KEYS,
 } from "./unidades.validator.js";
 
 export const listUnidadesHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
   const { page = 1, search } = req.query as { page?: string; search: string };
+  const sort = parseSortQuery(req.query, UNIT_SORT_KEYS, "code", "asc");
   const limit = 10;
 
   const { total, unidades } = await service.listUnidades({
@@ -18,6 +21,7 @@ export const listUnidadesHandler = async (req: Request, res: Response) => {
     organizationId,
     page: Number(page),
     search,
+    ...sort,
   });
 
   res.status(200).json({

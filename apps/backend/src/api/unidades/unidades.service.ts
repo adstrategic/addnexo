@@ -1,5 +1,12 @@
 import { Prisma, prisma } from "@repo/db";
 
+import type { UnitSortKey } from "./unidades.validator.js";
+
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 import {
   ActualizarUnidadMedidaDto,
   UnidadMedidaDto,
@@ -10,11 +17,28 @@ interface ListUnidadesOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: UnitSortKey;
+  sortOrder?: SortOrder;
 }
+
+const UNIT_SORT_MAP: SortMap<
+  UnitSortKey,
+  Prisma.UnidadMedidaOrderByWithRelationInput
+> = {
+  code: (o) => ({ UMNombre: o }),
+  description: (o) => ({ UMDescripcion: o }),
+};
 
 // Lista, pagina y busca unidades de medida
 export const listUnidades = async (options: ListUnidadesOptions) => {
-  const { limit, organizationId, page, search } = options;
+  const {
+    limit,
+    organizationId,
+    page,
+    search,
+    sortBy = "code",
+    sortOrder = "asc",
+  } = options;
 
   const skip = (page - 1) * limit;
 
@@ -32,7 +56,9 @@ export const listUnidades = async (options: ListUnidadesOptions) => {
   // Transacción para obtener datos y conteo total de forma eficiente
   const [unidades, total] = await prisma.$transaction([
     prisma.unidadMedida.findMany({
-      orderBy: { UMNombre: "asc" },
+      orderBy: buildOrderBy(UNIT_SORT_MAP, sortBy, sortOrder, {
+        UMId: "asc",
+      }),
       skip,
       take: limit,
       where,

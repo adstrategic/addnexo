@@ -23,6 +23,9 @@ export function ExpenseCatalogContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useExpenseCatalogListParams();
 
   const expenseManager = useExpenseCatalogManager();
@@ -31,6 +34,8 @@ export function ExpenseCatalogContent() {
   const { data, isLoading, isFetching, error } = useExpenseCatalogs({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -70,6 +75,9 @@ export function ExpenseCatalogContent() {
             totalPages={data?.pagination?.totalPages ?? 1}
             totalItems={data?.pagination?.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={expenseManager.openCreate}

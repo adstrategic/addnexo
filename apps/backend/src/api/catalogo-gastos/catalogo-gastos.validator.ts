@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const EXPENSE_SORT_KEYS = ["description", "price"] as const;
+
+export type ExpenseSortKey = (typeof EXPENSE_SORT_KEYS)[number];
+
 export const listCatalogoGastosSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   search: z.string().optional(),

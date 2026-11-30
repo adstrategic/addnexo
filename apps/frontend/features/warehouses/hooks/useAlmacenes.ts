@@ -8,10 +8,13 @@ import type {
 } from "../schemas/almacenes.schema";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
+import type { WarehouseSortKey } from "../schemas/almacenes.schema";
 
 type ListAlmacenesParams = {
   page?: number;
   search?: string;
+  sortBy?: WarehouseSortKey;
+  sortOrder?: "asc" | "desc";
   limit?: number;
   enabled?: boolean;
   initialData?: AlmacenResponseList;

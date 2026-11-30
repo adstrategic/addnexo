@@ -23,6 +23,9 @@ export function MeasurementUnitsContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useUnitListParams();
 
   const unitManager = useUnitManager();
@@ -36,6 +39,8 @@ export function MeasurementUnitsContent() {
   } = useUnits({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -69,6 +74,9 @@ export function MeasurementUnitsContent() {
             totalPages={unitsData?.pagination.totalPages ?? 1}
             totalItems={unitsData?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={unitManager.openCreate}

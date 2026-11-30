@@ -7,6 +7,7 @@ import {
   TiposMovimientoResponse,
   TipoPropositoMovkar,
 } from "../types/server-types";
+import type { MovementTypeSortKey } from "../hooks/useMovementTypes";
 
 const BASE_URL = "/movement-types";
 
@@ -17,12 +18,16 @@ export const movementTypesApi = {
   async obtenerTiposMovimiento(params?: {
     page?: number;
     search?: string;
+    sortBy?: MovementTypeSortKey;
+    sortOrder?: "asc" | "desc";
   }): Promise<TiposMovimientoResponse> {
     try {
       const { data } = await apiClient.get<TiposMovimientoResponse>(BASE_URL, {
         params: {
           page: params?.page ?? 1,
           search: params?.search,
+          sortBy: params?.sortBy,
+          sortOrder: params?.sortOrder,
         },
       });
       return data;

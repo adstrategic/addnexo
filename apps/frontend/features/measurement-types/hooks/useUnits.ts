@@ -8,10 +8,13 @@ import type {
 } from "../schemas/units.schema";
 import { toast } from "sonner";
 import { handleMutationError } from "@/lib/errors/handle-error";
+import type { UnitSortKey } from "../schemas/units.schema";
 
 type ListUnitsParams = {
   page?: number;
   search?: string;
+  sortBy?: UnitSortKey;
+  sortOrder?: "asc" | "desc";
   limit?: number;
   enabled?: boolean;
   initialData?: UnitResponseList;

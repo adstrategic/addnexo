@@ -24,6 +24,9 @@ import { CatalogEmptyState } from "./CatalogEmptyState";
 import { CatalogMobileCard } from "./CatalogMobileCard";
 import { CatalogRowActions } from "./CatalogRowActions";
 import { CatalogTableSkeleton } from "./CatalogTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { ProductSortKey } from "../service/CatalogService";
 
 interface ProductTableProps {
   productos: Producto[];
@@ -38,6 +41,9 @@ interface ProductTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: ProductSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: ProductSortKey) => void;
 }
 
 function formatPrice(value: number) {
@@ -129,7 +135,12 @@ export const ProductTable = ({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: ProductTableProps) => {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <CatalogTableSkeleton />;
   }
@@ -164,12 +175,33 @@ export const ProductTable = ({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Product</TableHead>
-                <TableHead>Group</TableHead>
-                <TableHead>Origin</TableHead>
-                <TableHead>Unit</TableHead>
-                <TableHead>Pricing</TableHead>
-                <TableHead>VAT</TableHead>
+                <SortableTableHead
+                  label="Product"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Group"
+                  columnKey="group"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Origin"
+                  columnKey="origin"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Unit"
+                  columnKey="unit"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Pricing"
+                  columnKey="price"
+                  {...sortProps}
+                />
+                <SortableTableHead label="VAT" columnKey="vat" {...sortProps} />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

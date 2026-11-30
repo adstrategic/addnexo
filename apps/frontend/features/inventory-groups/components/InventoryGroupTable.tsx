@@ -26,6 +26,9 @@ import { GroupEmptyState } from "./GroupEmptyState";
 import { GroupMobileCard } from "./GroupMobileCard";
 import { GroupRowActions } from "./GroupRowActions";
 import { GroupTableSkeleton } from "./GroupTableSkeleton";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { GroupSortKey } from "../schemas/groups.schema";
 
 interface InventoryGroupTableProps {
   groups: GroupResponse[];
@@ -40,6 +43,9 @@ interface InventoryGroupTableProps {
   hasActiveFilters: boolean;
   onClearFilters: () => void;
   onCreate?: () => void;
+  sortBy: GroupSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: GroupSortKey) => void;
 }
 
 function GroupPagination({
@@ -123,7 +129,12 @@ export function InventoryGroupTable({
   hasActiveFilters,
   onClearFilters,
   onCreate,
+  sortBy,
+  sortOrder,
+  onSort,
 }: InventoryGroupTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <GroupTableSkeleton />;
   }
@@ -158,8 +169,17 @@ export function InventoryGroupTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Group</TableHead>
-                <TableHead>Number</TableHead>
+                <SortableTableHead
+                  label="Group"
+                  columnKey="name"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Number"
+                  columnKey="number"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

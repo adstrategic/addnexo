@@ -23,6 +23,9 @@ export function ClientsContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useClientListParams();
 
   const clientManager = useClientManager();
@@ -31,6 +34,8 @@ export function ClientsContent() {
   const { data, isLoading, isFetching, error } = useClients({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -66,6 +71,9 @@ export function ClientsContent() {
             totalPages={data?.pagination.totalPages ?? 1}
             totalItems={data?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
             onCreate={clientManager.openCreate}

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { VENDOR_SORT_KEYS } from "../schemas/VendorSchema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useVendorListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(VENDOR_SORT_KEYS, "sequence", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useVendorListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

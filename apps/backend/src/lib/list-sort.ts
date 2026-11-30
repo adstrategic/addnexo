@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { zodErrorToFieldValidationError } from "./zodError.js";
+
 /**
  * Server-side sorting for paginated list endpoints.
  *
@@ -25,7 +27,29 @@ export const sortParamsSchema = <
   sortOrder: z.enum(["asc", "desc"]).optional().default(defaultOrder),
 });
 
-export type SortMap<K extends string, T> = Record<K, (order: SortOrder) => T>;
+/**
+ * Parse only `sortBy` / `sortOrder` from a raw query, for handlers that read
+ * `req.query` without a full schema. Invalid values become a 400
+ * FieldValidationError instead of an unhandled ZodError (500).
+ */
+export const parseSortQuery = <const K extends readonly [string, ...string[]]>(
+  query: unknown,
+  keys: K,
+  defaultKey: K[number],
+  defaultOrder: SortOrder,
+): { sortBy: K[number]; sortOrder: SortOrder } => {
+  const parsed = z
+    .object(sortParamsSchema(keys, defaultKey, defaultOrder))
+    .safeParse(query);
+  if (!parsed.success) throw zodErrorToFieldValidationError(parsed.error);
+  return parsed.data as { sortBy: K[number]; sortOrder: SortOrder };
+};
+
+/** A sort key maps to one orderBy clause, or several for multi-column sorts. */
+export type SortMap<K extends string, T> = Record<
+  K,
+  (order: SortOrder) => T | T[]
+>;
 
 /**
  * Build the `orderBy` array for a sort key, always ending with a stable
@@ -36,4 +60,4 @@ export const buildOrderBy = <K extends string, T>(
   sortBy: K,
   sortOrder: SortOrder,
   tiebreaker: T,
-): T[] => [map[sortBy](sortOrder), tiebreaker];
+): T[] => [map[sortBy](sortOrder), tiebreaker].flat() as T[];

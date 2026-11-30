@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { BANK_SORT_KEYS } from "../schemas/BankSchema";
 
 const DEBOUNCE_MS = 300;
 
@@ -58,6 +60,8 @@ export function useBankListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(BANK_SORT_KEYS, "name", "asc");
+
   return {
     currentPage,
     setPage,
@@ -66,5 +70,6 @@ export function useBankListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

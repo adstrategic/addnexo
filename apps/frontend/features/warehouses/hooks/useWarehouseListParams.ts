@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { WAREHOUSE_SORT_KEYS } from "../schemas/almacenes.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -62,6 +64,8 @@ export function useWarehouseListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(WAREHOUSE_SORT_KEYS, "name", "asc");
+
   return {
     currentPage,
     setPage,
@@ -70,5 +74,6 @@ export function useWarehouseListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

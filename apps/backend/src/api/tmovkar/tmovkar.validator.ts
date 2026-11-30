@@ -1,6 +1,8 @@
 import { TipoPropositoMovkar } from "@repo/db";
 import { z } from "zod";
 
+import { sortParamsSchema } from "../../lib/list-sort.js";
+
 const tipoMovimientoBaseSchema = z.object({
   TTipo: z
     .number({ error: "The type is required." })
@@ -39,6 +41,18 @@ const tipoMovimientoBaseSchema = z.object({
     .default(false),
   TProposito: z.enum(TipoPropositoMovkar).nullable().optional(),
 });
+
+export const MOVEMENT_TYPE_SORT_KEYS = [
+  "abbreviation",
+  "affects",
+  "class",
+  "name",
+  "purpose",
+  "sequence",
+  "supplier",
+] as const;
+
+export type MovementTypeSortKey = (typeof MOVEMENT_TYPE_SORT_KEYS)[number];
 
 // Flags that cannot be combined with an inventory adjustment type
 export const FLAGS_EXCLUYENTES_AJUSTE = [
@@ -118,6 +132,7 @@ export const listTiposMovimientoSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(50),
   search: z.string().optional().default(""),
+  ...sortParamsSchema(MOVEMENT_TYPE_SORT_KEYS, "sequence", "asc"),
 });
 
 export type ListTiposMovimientoOptions = z.infer<

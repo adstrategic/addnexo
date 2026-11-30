@@ -20,7 +20,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { toast } from "sonner";
-import { SortableTableHead } from "./SortableTableHead";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
 import type { SortOrder } from "../hooks/usePayableInvoiceListParams";
 import { cn, formatearFecha, formatearMoneda, getPageNumbers } from "@/lib/utils";
 import { handleMutationError } from "@/lib/errors/handle-error";

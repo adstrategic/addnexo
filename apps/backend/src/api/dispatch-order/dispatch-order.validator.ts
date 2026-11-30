@@ -4,6 +4,7 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { sortParamsSchema } from "../../lib/list-sort.js";
 import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 import { nullableOptional } from "../../lib/utils.js";
 
@@ -40,6 +41,17 @@ export const dispatchOrderItemSchema = z.object({
   DOUNroDocumento: nullableOptional(z.string().min(1)),
 });
 
+export const DISPATCH_ORDER_SORT_KEYS = [
+  "date",
+  "number",
+  "client",
+  "vendor",
+  "total",
+  "status",
+] as const;
+
+export type DispatchOrderSortKey = (typeof DISPATCH_ORDER_SORT_KEYS)[number];
+
 // Esquema para listado de dispatch orders
 export const listDispatchOrdersSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
@@ -51,6 +63,7 @@ export const listDispatchOrdersSchema = z.object({
   vendedorId: z.coerce.number().int().positive().optional(),
   dateFrom: optionalCivilDateToPrismaSchema,
   dateTo: optionalCivilDateToPrismaSchema,
+  ...sortParamsSchema(DISPATCH_ORDER_SORT_KEYS, "date", "desc"),
 });
 
 // Esquema para obtener dispatch order por ID

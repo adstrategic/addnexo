@@ -14,6 +14,7 @@ import type {
   ActualizarDispatchOrderDto,
   CrearDispatchOrderHeaderDto,
   DispatchOrderItemDto,
+  DispatchOrderSortKey,
   EmitirDispatchOrderDto,
 } from "./dispatch-order.validator.js";
 
@@ -30,6 +31,7 @@ import {
   sendDispatchOrderEmailBatch,
   sendDispatchOrderIssuedClientEmailBatch,
 } from "../../lib/email.service.js";
+import { buildOrderBy, type SortMap, type SortOrder } from "../../lib/list-sort.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
@@ -96,9 +98,23 @@ interface ListDispatchOrdersOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: DispatchOrderSortKey;
+  sortOrder?: SortOrder;
   vendedorId?: number;
 }
 // ===== SERVICIOS DE LISTADO Y CONSULTA =====
+
+const DISPATCH_ORDER_SORT_MAP: SortMap<
+  DispatchOrderSortKey,
+  Prisma.DispatchOrderGOrderByWithRelationInput
+> = {
+  date: (o) => ({ DOGFechaCreado: o }),
+  number: (o) => ({ DOGNro: o }),
+  client: (o) => ({ cltemae: { CRazonSocial: o } }),
+  vendor: (o) => ({ vendedor: { VNombre: o } }),
+  total: (o) => ({ DOGValorTotalNeto: o }),
+  status: (o) => ({ DOGEstado: o }),
+};
 
 /**
  * Lista todas las dispatch orders con paginación y filtros
@@ -116,6 +132,8 @@ export const listDispatchOrders = async (
     dateFrom,
     dateTo,
     organizationId,
+    sortBy = "date",
+    sortOrder = "desc",
   } = options;
 
   const skip = (page - 1) * limit;
@@ -164,7 +182,9 @@ export const listDispatchOrders = async (
       where,
       skip,
       take: limit,
-      orderBy: { DOGFechaCreado: "desc" },
+      orderBy: buildOrderBy(DISPATCH_ORDER_SORT_MAP, sortBy, sortOrder, {
+        DOGId: "desc",
+      }),
       include: {
         cltemae: true,
         vendedor: true,

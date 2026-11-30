@@ -21,8 +21,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { formatearFecha, formatearMoneda, getPageNumbers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
 import { useRole } from "@/hooks/useRole";
-import type { DispatchOrderResponse } from "../schemas/dispatch-order-response.schema";
+import type {
+  DispatchOrderResponse,
+  DispatchOrderSortKey,
+} from "../schemas/dispatch-order-response.schema";
 import { useDispatchOrderToInvoice } from "../hooks/useDispatchOrderToInvoice";
 import { useDispatchOrderAnnulment } from "../hooks/useDispatchOrderAnnulment";
 import { useRegenerateEmittedDispatchPdf } from "../hooks/useDispatchOrders";
@@ -53,6 +58,9 @@ interface DispatchOrdersTableProps {
   totalPages: number;
   totalItems: number;
   onPageChange: (page: number) => void;
+  sortBy: DispatchOrderSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: DispatchOrderSortKey) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
 }
@@ -135,6 +143,9 @@ export function DispatchOrdersTable({
   totalPages,
   totalItems,
   onPageChange,
+  sortBy,
+  sortOrder,
+  onSort,
   hasActiveFilters,
   onClearFilters,
 }: DispatchOrdersTableProps) {
@@ -156,6 +167,7 @@ export function DispatchOrdersTable({
   const regenerateEmittedPdf = useRegenerateEmittedDispatchPdf();
   const { can } = useRole();
   const canViewPrices = can({ dispatchOrder: ["read"] });
+  const sortProps = { sortBy, sortOrder, onSort };
 
   const handleDispatch = (sequence: number) => {
     setSelectedDispatchOrderSequence(sequence);
@@ -219,12 +231,39 @@ export function DispatchOrdersTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Order</TableHead>
-                <TableHead>Client</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Vendor</TableHead>
-                {canViewPrices ? <TableHead>Total</TableHead> : null}
-                <TableHead>Status</TableHead>
+                <SortableTableHead
+                  label="Order"
+                  columnKey="number"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Client"
+                  columnKey="client"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Date"
+                  columnKey="date"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Vendor"
+                  columnKey="vendor"
+                  {...sortProps}
+                />
+                {canViewPrices ? (
+                  <SortableTableHead
+                    label="Total"
+                    columnKey="total"
+                    {...sortProps}
+                  />
+                ) : null}
+                <SortableTableHead
+                  label="Status"
+                  columnKey="status"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

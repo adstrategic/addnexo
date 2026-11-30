@@ -52,6 +52,8 @@ async function list(
         vendedorId: params?.vendedorId,
         dateFrom: params?.dateFrom,
         dateTo: params?.dateTo,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
     return dispatchOrderListResponseSchema.parse(data);

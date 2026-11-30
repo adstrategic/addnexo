@@ -4,6 +4,9 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { fromDateParam, toDateParam } from "@/lib/date";
 import type { PayableInvoiceSortKey } from "../services/payable-invoice-api";
+import type { SortOrder } from "@/hooks/useListSort";
+
+export type { SortOrder };
 
 const DEBOUNCE_MS = 300;
 const DATE_FROM = "dateFrom";
@@ -19,8 +22,6 @@ export const PAYABLE_INVOICE_TABS = [
 ] as const;
 
 export type PayableInvoiceTab = (typeof PAYABLE_INVOICE_TABS)[number];
-
-export type SortOrder = "asc" | "desc";
 
 const SORT_KEYS: PayableInvoiceSortKey[] = [
   "PIGFechaCreado",

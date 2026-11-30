@@ -26,6 +26,9 @@ export function DispatchOrdersContent() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useDispatchOrderListParams();
 
   const dispatchOrderDelete = useDispatchOrderDelete();
@@ -43,6 +46,8 @@ export function DispatchOrdersContent() {
   } = useDispatchOrders({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isAllTab,
   });
 
@@ -55,6 +60,8 @@ export function DispatchOrdersContent() {
     page: currentPage,
     estado: "DRAFT",
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isUnissuedTab,
   });
 
@@ -67,6 +74,8 @@ export function DispatchOrdersContent() {
     page: currentPage,
     estado: "EMITTED",
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isIssuedTab,
   });
 
@@ -79,6 +88,8 @@ export function DispatchOrdersContent() {
     page: currentPage,
     estado: "DISPATCHED",
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isDispatchedTab,
   });
 
@@ -157,6 +168,9 @@ export function DispatchOrdersContent() {
                 totalPages={activeData?.pagination.totalPages ?? 1}
                 totalItems={activeData?.pagination.totalItems ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
                 onDelete={({ sequence, number }) =>

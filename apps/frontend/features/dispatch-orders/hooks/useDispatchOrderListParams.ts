@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { DISPATCH_ORDER_SORT_KEYS } from "../schemas/dispatch-order-response.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -33,6 +35,8 @@ export function useDispatchOrderListParams() {
   const selectedTab: DispatchOrderTab = isDispatchOrderTab(tabParam)
     ? tabParam
     : "all";
+
+  const sort = useListSort(DISPATCH_ORDER_SORT_KEYS, "date", "desc");
 
   const [debouncedSearch, setDebouncedSearch] = useState(searchTerm);
 
@@ -101,5 +105,6 @@ export function useDispatchOrderListParams() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

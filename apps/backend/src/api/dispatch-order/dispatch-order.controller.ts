@@ -57,6 +57,8 @@ export const listDispatchOrdersHandler = async (
     vendedorId: query.vendedorId,
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
     organizationId,
   });
 

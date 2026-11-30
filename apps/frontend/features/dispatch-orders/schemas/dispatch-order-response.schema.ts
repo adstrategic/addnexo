@@ -57,6 +57,18 @@ export const dispatchOrderItemResponseSchema = z
   })
   .loose();
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const DISPATCH_ORDER_SORT_KEYS = [
+  "date",
+  "number",
+  "client",
+  "vendor",
+  "total",
+  "status",
+] as const;
+
+export type DispatchOrderSortKey = (typeof DISPATCH_ORDER_SORT_KEYS)[number];
+
 export const listDispatchOrdersParamsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().optional(),
@@ -66,6 +78,8 @@ export const listDispatchOrdersParamsSchema = z.object({
   vendedorId: z.coerce.number().int().optional(),
   dateFrom: z.iso.date().optional(),
   dateTo: z.iso.date().optional(),
+  sortBy: z.enum(DISPATCH_ORDER_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

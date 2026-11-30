@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TableHead } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import type { SortOrder } from "../hooks/usePayableInvoiceListParams";
+import type { SortOrder } from "@/hooks/useListSort";
 
 interface SortableTableHeadProps<T extends string> {
   label: string;

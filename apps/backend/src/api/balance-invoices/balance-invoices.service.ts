@@ -13,6 +13,8 @@ import {
   EntityValidationError,
   FieldValidationError,
 } from "../../errors/EntityErrors.js";
+import { buildOrderBy } from "../../lib/list-sort.js";
+import { INVOICE_SORT_MAP } from "../invoices/invoices.utils.js";
 import {
   mapFacturagToApi,
   mapFacturauListToApi,
@@ -57,6 +59,8 @@ export const listSaldosFacturas = async (
     dateFrom,
     dateTo,
     organizationId,
+    sortBy,
+    sortOrder,
   } = options;
 
   const skip = (page - 1) * limit;
@@ -102,7 +106,9 @@ export const listSaldosFacturas = async (
       where,
       skip,
       take: limit,
-      orderBy: { FGFechaCreado: "desc" },
+      orderBy: buildOrderBy(INVOICE_SORT_MAP, sortBy, sortOrder, {
+        FGId: "desc",
+      }),
       include: {
         cltemae: true,
         vendedor: true,

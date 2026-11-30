@@ -28,6 +28,9 @@ export function InvoicesContent() {
     setDateRange,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useInvoiceListParams();
 
   const isAllTab = selectedTab === "all";
@@ -41,6 +44,8 @@ export function InvoicesContent() {
     search: debouncedSearch,
     dateFrom: dateFrom || undefined,
     dateTo: dateTo || undefined,
+    sortBy,
+    sortOrder,
   };
 
   const {
@@ -177,6 +182,9 @@ export function InvoicesContent() {
                 totalPages={activeData?.pagination.totalPages ?? 1}
                 totalItems={activeData?.pagination.totalItems ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
               />

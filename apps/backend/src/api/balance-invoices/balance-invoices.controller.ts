@@ -34,6 +34,8 @@ export const listSaldosFacturasHandler = async (
     vendedorId: query.vendedorId,
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
     organizationId,
   });
 

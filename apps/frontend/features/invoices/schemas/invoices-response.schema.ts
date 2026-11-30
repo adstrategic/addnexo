@@ -203,6 +203,22 @@ export const outstandingClientsResponseSchema = z.object({
 });
 
 /** List query params. */
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const INVOICE_SORT_KEYS = [
+  "balance",
+  "client",
+  "dueDate",
+  "invoiceNumber",
+  "issuedDate",
+  "originalLoad",
+  "purchaseOrder",
+  "status",
+  "totalAmount",
+  "vendor",
+] as const;
+
+export type InvoiceSortKey = (typeof INVOICE_SORT_KEYS)[number];
+
 export const listInvoicesParamsSchema = z.object({
   page: z.number().int().positive().optional(),
   limit: z.number().int().positive().optional(),
@@ -212,6 +228,8 @@ export const listInvoicesParamsSchema = z.object({
   vendedorId: z.number().int().positive().optional(),
   dateFrom: z.iso.date().optional(),
   dateTo: z.iso.date().optional(),
+  sortBy: z.enum(INVOICE_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

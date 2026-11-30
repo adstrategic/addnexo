@@ -10,6 +10,8 @@ import type {
   EstadoFacturaValue,
   Factura,
 } from "../schemas/BalanceInvoicesResponseSchema";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { InvoiceSortKey } from "@/features/invoices/schemas/invoices-response.schema";
 
 const _all = ["saldos-facturas"] as const;
 
@@ -21,6 +23,8 @@ export const balanceInvoiceKeys = {
     estado?: EstadoFacturaValue;
     clienteId?: number;
     search?: string;
+    sortBy?: InvoiceSortKey;
+    sortOrder?: SortOrder;
   }) => [..._all, "list", params] as const,
   details: () => [..._all, "detail"] as const,
   detail: (secuencia: number) => [..._all, "detail", secuencia] as const,
@@ -35,6 +39,8 @@ export function useBalanceInvoices(params?: {
   dateFrom?: string;
   dateTo?: string;
   search?: string;
+  sortBy?: InvoiceSortKey;
+  sortOrder?: SortOrder;
   enabled?: boolean;
 }) {
   const { enabled = true, ...queryParams } = params || {};

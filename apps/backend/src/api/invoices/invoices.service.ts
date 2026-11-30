@@ -10,6 +10,7 @@ import {
 import type { Period } from "../period/period.service.js";
 import type {
   CrearFacturaDto,
+  InvoiceSortKey,
   RegistrarNotaCreditoConDevolucionDto,
   RegistrarNotaCreditoDto,
   RegistrarNotaDebitoDto,
@@ -25,6 +26,7 @@ import {
   toDateStringInTimezone,
 } from "../../lib/business-dates.js";
 import { toPrismaDateOnly } from "../../lib/civil-date.js";
+import { buildOrderBy, type SortOrder } from "../../lib/list-sort.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import { sumReturnsByOriginalItemId } from "../dispatch-order/dispatch-order.utils.js";
@@ -38,6 +40,7 @@ import { assertInventoryPeriodWritable } from "../period/inventory-period.guard.
 import { mapFacturaGToApi } from "./invoices.mapper.js";
 import {
   dedupeStatementInvoices,
+  INVOICE_SORT_MAP,
   sumFacturaReturnsByOriginalItemId,
 } from "./invoices.utils.js";
 
@@ -52,6 +55,8 @@ interface ListFacturasOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: InvoiceSortKey;
+  sortOrder?: SortOrder;
   vendedorId?: number;
 }
 
@@ -69,6 +74,8 @@ export const listFacturas = async (options: ListFacturasOptions) => {
     dateFrom,
     dateTo,
     organizationId,
+    sortBy = "issuedDate",
+    sortOrder = "desc",
   } = options;
 
   const skip = (page - 1) * limit;
@@ -176,7 +183,9 @@ export const listFacturas = async (options: ListFacturasOptions) => {
       where,
       skip,
       take: limit,
-      orderBy: { FGFechaCreado: "desc" },
+      orderBy: buildOrderBy(INVOICE_SORT_MAP, sortBy, sortOrder, {
+        FGId: "desc",
+      }),
       include: {
         cltemae: true,
         vendedor: true,

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { INVOICE_SORT_KEYS } from "../schemas/invoices-response.schema";
 
 const DEBOUNCE_MS = 300;
 const DATE_FROM = "dateFrom";
@@ -51,6 +53,8 @@ export function useInvoiceListParams() {
   const selectedTab: InvoiceTab = isInvoiceTab(tabParam) ? tabParam : "all";
   const dateFromStr = searchParams.get(DATE_FROM) ?? undefined;
   const dateToStr = searchParams.get(DATE_TO) ?? undefined;
+
+  const sort = useListSort(INVOICE_SORT_KEYS, "issuedDate", "desc");
 
   const [debouncedSearch, setDebouncedSearch] = useState(searchTerm);
 
@@ -147,5 +151,6 @@ export function useInvoiceListParams() {
     setDateRange,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

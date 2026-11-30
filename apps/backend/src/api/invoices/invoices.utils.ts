@@ -1,3 +1,25 @@
+import type { Prisma } from "@repo/db";
+
+import type { SortMap } from "../../lib/list-sort.js";
+import type { InvoiceSortKey } from "./invoices.validator.js";
+
+/** Readable list sort keys → Prisma orderBy (shared by invoices and balance invoices). */
+export const INVOICE_SORT_MAP: SortMap<
+  InvoiceSortKey,
+  Prisma.FacturagOrderByWithRelationInput
+> = {
+  balance: (o) => ({ FGSaldo: o }),
+  client: (o) => ({ cltemae: { CRazonSocial: o } }),
+  dueDate: (o) => ({ FGFechaVencimiento: o }),
+  invoiceNumber: (o) => ({ FGNro: o }),
+  issuedDate: (o) => ({ FGFechaCreado: o }),
+  originalLoad: (o) => ({ FGFacturaDeSaldo: o }),
+  purchaseOrder: (o) => ({ FGPurchaseOrder: { nulls: "last", sort: o } }),
+  status: (o) => ({ FGEstado: o }),
+  totalAmount: (o) => ({ FGValorTotalNeto: o }),
+  vendor: (o) => ({ vendedor: { VNombre: o } }),
+};
+
 interface FacturaOriginalRowLike {
   FUCantidad: number;
   FUId: number;

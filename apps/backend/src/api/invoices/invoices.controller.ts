@@ -38,6 +38,8 @@ export const listFacturasHandler = async (req: Request, res: Response) => {
     vendedorId: query.vendedorId,
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
     organizationId,
   });
 

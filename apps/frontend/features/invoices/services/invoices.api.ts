@@ -42,6 +42,8 @@ export const invoiceApi = {
           vendedorId: params?.vendedorId,
           dateFrom: params?.dateFrom,
           dateTo: params?.dateTo,
+          sortBy: params?.sortBy,
+          sortOrder: params?.sortOrder,
         },
       });
       return serverInvoicesResponseSchema.parse(data);

@@ -19,6 +19,9 @@ import {
 } from "@/components/ui/pagination";
 import { formatearFecha, formatearMoneda, getPageNumbers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { InvoiceSortKey } from "@/features/invoices/schemas/invoices-response.schema";
 import type { Factura } from "../schemas/BalanceInvoicesResponseSchema";
 import { BalanceInvoiceEmptyState } from "./BalanceInvoiceEmptyState";
 import { BalanceInvoiceMobileCard } from "./BalanceInvoiceMobileCard";
@@ -36,6 +39,9 @@ interface BalanceInvoicesTableProps {
   totalPages: number;
   totalItems: number;
   onPageChange: (page: number) => void;
+  sortBy: InvoiceSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: InvoiceSortKey) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
 }
@@ -117,9 +123,14 @@ export function BalanceInvoicesTable({
   totalPages,
   totalItems,
   onPageChange,
+  sortBy,
+  sortOrder,
+  onSort,
   hasActiveFilters,
   onClearFilters,
 }: BalanceInvoicesTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <BalanceInvoiceTableSkeleton />;
   }
@@ -154,14 +165,47 @@ export function BalanceInvoicesTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Invoice</TableHead>
-                <TableHead>PO</TableHead>
-                <TableHead>Client</TableHead>
-                <TableHead>Issued</TableHead>
-                <TableHead>Vendor</TableHead>
-                <TableHead>Total</TableHead>
-                <TableHead>Balance</TableHead>
-                <TableHead>Status</TableHead>
+                <SortableTableHead
+                  label="Invoice"
+                  columnKey="invoiceNumber"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="PO"
+                  columnKey="purchaseOrder"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Client"
+                  columnKey="client"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Issued"
+                  columnKey="issuedDate"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Vendor"
+                  columnKey="vendor"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Total"
+                  columnKey="totalAmount"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Balance"
+                  columnKey="balance"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Status"
+                  columnKey="status"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

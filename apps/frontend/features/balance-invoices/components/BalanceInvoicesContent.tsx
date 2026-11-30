@@ -26,6 +26,9 @@ export function BalanceInvoicesContent() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useBalanceInvoiceListParams();
 
   const deleteModal = useBalanceInvoiceDelete();
@@ -38,6 +41,8 @@ export function BalanceInvoicesContent() {
   const listParams = {
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   };
 
   const {
@@ -160,6 +165,9 @@ export function BalanceInvoicesContent() {
                 totalPages={activeListData?.pagination.totalPages ?? 1}
                 totalItems={activeListData?.pagination.totalItems ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
               />

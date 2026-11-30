@@ -5,9 +5,25 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { sortParamsSchema } from "../../lib/list-sort.js";
 import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 
 // ===== ESQUEMAS DE VALIDACIÓN (para middleware) =====
+
+export const INVOICE_SORT_KEYS = [
+  "balance",
+  "client",
+  "dueDate",
+  "invoiceNumber",
+  "issuedDate",
+  "originalLoad",
+  "purchaseOrder",
+  "status",
+  "totalAmount",
+  "vendor",
+] as const;
+
+export type InvoiceSortKey = (typeof INVOICE_SORT_KEYS)[number];
 
 // Esquema para listado de facturas
 export const listFacturasSchema = z.object({
@@ -18,6 +34,7 @@ export const listFacturasSchema = z.object({
   vendedorId: z.coerce.number().int().positive().optional(),
   dateFrom: optionalCivilDateToPrismaSchema,
   dateTo: optionalCivilDateToPrismaSchema,
+  ...sortParamsSchema(INVOICE_SORT_KEYS, "issuedDate", "desc"),
 });
 
 // Esquema para obtener factura por ID

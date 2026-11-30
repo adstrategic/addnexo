@@ -1,3 +1,5 @@
+import type { SortOrder } from "@/hooks/useListSort";
+import type { InvoiceSortKey } from "@/features/invoices/schemas/invoices-response.schema";
 import { apiClient } from "@/lib/api/client";
 import { handleApiBlobError, handleApiError } from "@/lib/errors/handler";
 import type {
@@ -42,6 +44,8 @@ async function obtenerFacturas(params?: {
   vendedorId?: number;
   dateFrom?: string;
   dateTo?: string;
+  sortBy?: InvoiceSortKey;
+  sortOrder?: SortOrder;
 }): Promise<ServerFacturasResponse> {
   try {
     const { data } = await apiClient.get(BASE_URL, {
@@ -54,6 +58,8 @@ async function obtenerFacturas(params?: {
         vendedorId: params?.vendedorId,
         dateFrom: params?.dateFrom,
         dateTo: params?.dateTo,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
     return balanceInvoiceListResponseSchema.parse(data);

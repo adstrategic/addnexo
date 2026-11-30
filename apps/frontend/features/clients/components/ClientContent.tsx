@@ -47,7 +47,9 @@ export function ClientsContent() {
 
       <Card className="overflow-hidden border-border shadow-sm">
         <CardContent className="space-y-0 p-0">
-          <div className={`border-b border-border ${clientListPadding.toolbar}`}>
+          <div
+            className={`border-b border-border ${clientListPadding.toolbar}`}
+          >
             <ClientListToolbar
               searchTerm={searchTerm}
               onSearchChange={setSearch}

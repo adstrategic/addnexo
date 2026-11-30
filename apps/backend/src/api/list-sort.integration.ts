@@ -7,7 +7,13 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
-import { ctx, PERIOD, prisma, seed, service } from "./dispatch-order/dispatch-order.integration-harness.js";
+import {
+  ctx,
+  PERIOD,
+  prisma,
+  seed,
+  service,
+} from "./dispatch-order/dispatch-order.integration-harness.js";
 import { DISPATCH_ORDER_SORT_KEYS } from "./dispatch-order/dispatch-order.validator.js";
 import { INVOICE_SORT_KEYS } from "./invoices/invoices.validator.js";
 import { MOVEMENT_SORT_KEYS } from "./movkar/movkar.validator.js";
@@ -15,14 +21,12 @@ import { PURCHASE_ORDER_SORT_KEYS } from "./purchase-order/purchase-order.valida
 
 // Services load only after the harness has mocked the queue and email modules
 // (a static import would be hoisted above it and open a real Redis connection).
-const { listSaldosFacturas } = await import(
-  "./balance-invoices/balance-invoices.service.js"
-);
+const { listSaldosFacturas } =
+  await import("./balance-invoices/balance-invoices.service.js");
 const { listFacturas } = await import("./invoices/invoices.service.js");
 const { listarMovimientos } = await import("./movkar/movkar.service.js");
-const { listPurchaseOrders } = await import(
-  "./purchase-order/purchase-order.service.js"
-);
+const { listPurchaseOrders } =
+  await import("./purchase-order/purchase-order.service.js");
 
 /** Base options every list needs; sortBy is cast since each list has its own key union. */
 const base = () => ({ limit: 10, organizationId: ctx.org, page: 1 });
@@ -96,7 +100,10 @@ void describe("every list sort key runs on Postgres", () => {
     void it(name, async () => {
       for (const key of keys) {
         for (const order of ORDERS) {
-          await assert.doesNotReject(list(key, order), `${name} ${key} ${order}`);
+          await assert.doesNotReject(
+            list(key, order),
+            `${name} ${key} ${order}`,
+          );
         }
       }
     });

@@ -53,7 +53,10 @@ export function MeasurementUnitsContent() {
       <Card className="overflow-hidden border-border shadow-sm">
         <CardContent className="space-y-0 p-0">
           <div className={`border-b border-border ${unitListPadding.toolbar}`}>
-            <UnitListToolbar searchTerm={searchTerm} onSearchChange={setSearch} />
+            <UnitListToolbar
+              searchTerm={searchTerm}
+              onSearchChange={setSearch}
+            />
           </div>
 
           <UnitTable

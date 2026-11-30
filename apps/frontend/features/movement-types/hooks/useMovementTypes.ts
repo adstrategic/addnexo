@@ -19,11 +19,11 @@ export interface ListMovementTypesParams {
 export const movementTypeKeys = {
   all: ["movement-types"] as const,
   lists: () => [...movementTypeKeys.all, "list"] as const,
-  list: (
-    params?: Omit<ListMovementTypesParams, "enabled" | "initialData">,
-  ) => [...movementTypeKeys.lists(), params] as const,
+  list: (params?: Omit<ListMovementTypesParams, "enabled" | "initialData">) =>
+    [...movementTypeKeys.lists(), params] as const,
   details: () => [...movementTypeKeys.all, "detail"] as const,
-  detail: (sequence: number) => [...movementTypeKeys.details(), sequence] as const,
+  detail: (sequence: number) =>
+    [...movementTypeKeys.details(), sequence] as const,
   bySequence: (sequence: number) =>
     [...movementTypeKeys.details(), "sequence", sequence] as const,
   availablePurposes: () =>
@@ -68,7 +68,8 @@ export function useCreateMovementType(
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: MovementTypeFormData) => movementTypesApi.crearTipoMovimiento(data),
+    mutationFn: (data: MovementTypeFormData) =>
+      movementTypesApi.crearTipoMovimiento(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: movementTypeKeys.lists() });
       queryClient.invalidateQueries({
@@ -93,8 +94,13 @@ export function useUpdateMovementType(
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: ActualizarMovementTypeData }) =>
-      movementTypesApi.actualizarTipoMovimiento(id, data),
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: number;
+      data: ActualizarMovementTypeData;
+    }) => movementTypesApi.actualizarTipoMovimiento(id, data),
     onSuccess: (updated) => {
       queryClient.invalidateQueries({ queryKey: movementTypeKeys.lists() });
       queryClient.invalidateQueries({

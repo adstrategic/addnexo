@@ -105,9 +105,7 @@ export function useCatalogListParams() {
     });
   }, [replaceParams]);
 
-  const hasActiveFilters = Boolean(
-    searchTerm || originId || unitId || grupoId,
-  );
+  const hasActiveFilters = Boolean(searchTerm || originId || unitId || grupoId);
 
   return {
     currentPage,

@@ -11,12 +11,17 @@ import { z } from "zod";
 export type SortOrder = "asc" | "desc";
 
 /** Zod fields for `sortBy` / `sortOrder`, to spread into a list query schema. */
-export const sortParamsSchema = <const K extends readonly [string, ...string[]]>(
+export const sortParamsSchema = <
+  const K extends readonly [string, ...string[]],
+>(
   keys: K,
   defaultKey: K[number],
   defaultOrder: SortOrder,
 ) => ({
-  sortBy: z.enum(keys).optional().default(defaultKey as never),
+  sortBy: z
+    .enum(keys)
+    .optional()
+    .default(defaultKey as never),
   sortOrder: z.enum(["asc", "desc"]).optional().default(defaultOrder),
 });
 

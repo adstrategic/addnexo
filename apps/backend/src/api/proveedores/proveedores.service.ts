@@ -92,11 +92,7 @@ export const listProveedores = async (options: {
   const { page, limit, organizationId, search, countryId } = options;
 
   const skip = (page - 1) * limit;
-  const where = buildProveedoresSearchWhere(
-    organizationId,
-    search,
-    countryId,
-  );
+  const where = buildProveedoresSearchWhere(organizationId, search, countryId);
 
   const [proveedores, total] = await prisma.$transaction([
     prisma.mproved.findMany({

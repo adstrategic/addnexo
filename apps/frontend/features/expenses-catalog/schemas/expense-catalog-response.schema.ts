@@ -53,15 +53,21 @@ export const expenseCatalogResponseEnvelopeSchema = z.object({
   data: expenseCatalogResponseSchema,
 });
 
-export type CreateExpenseCatalogDto = z.infer<typeof createExpenseCatalogSchema>;
-export type UpdateExpenseCatalogDto = z.infer<typeof updateExpenseCatalogSchema>;
+export type CreateExpenseCatalogDto = z.infer<
+  typeof createExpenseCatalogSchema
+>;
+export type UpdateExpenseCatalogDto = z.infer<
+  typeof updateExpenseCatalogSchema
+>;
 export type ExpenseCatalogResponse = z.infer<
   typeof expenseCatalogResponseSchema
 >;
 export type ExpenseCatalogsResponse = z.infer<
   typeof expenseCatalogListResponseSchema
 >;
-export type ListExpenseCatalogParams = z.infer<typeof listExpenseCatalogsSchema>;
+export type ListExpenseCatalogParams = z.infer<
+  typeof listExpenseCatalogsSchema
+>;
 
 /** Alias for consumers that import `ExpenseCatalog`. */
 export type ExpenseCatalog = ExpenseCatalogResponse;

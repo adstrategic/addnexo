@@ -140,7 +140,9 @@ export function ExpenseCatalogTable({
     <div
       className={cn("relative", isFetching && "opacity-70 transition-opacity")}
     >
-      <div className={cn("space-y-3 py-4 md:hidden", expenseCatalogListPadding.x)}>
+      <div
+        className={cn("space-y-3 py-4 md:hidden", expenseCatalogListPadding.x)}
+      >
         {expenses.map((expense) => (
           <ExpenseCatalogMobileCard
             key={expense.CGId}

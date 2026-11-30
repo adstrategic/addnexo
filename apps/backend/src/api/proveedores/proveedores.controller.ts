@@ -10,7 +10,11 @@ import {
 export const listProveedoresHandler = async (req: Request, res: Response) => {
   const { organizationId } = getContext(req);
 
-  const { page = 1, search, countryId } = req.query as {
+  const {
+    page = 1,
+    search,
+    countryId,
+  } = req.query as {
     countryId?: string;
     page?: string;
     search?: string;

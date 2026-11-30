@@ -34,12 +34,7 @@ export function ProductContent() {
   const productManager = useProductManager();
   const productDelete = useProductDelete();
 
-  const {
-    data,
-    isLoading,
-    isFetching,
-    error,
-  } = useProducts({
+  const { data, isLoading, isFetching, error } = useProducts({
     page: currentPage,
     search: debouncedSearch,
     paisId: originId,

@@ -138,7 +138,9 @@ export function SupplierTable({
   }
 
   return (
-    <div className={cn("relative", isFetching && "opacity-70 transition-opacity")}>
+    <div
+      className={cn("relative", isFetching && "opacity-70 transition-opacity")}
+    >
       <div className={cn("space-y-3 py-4 md:hidden", supplierListPadding.x)}>
         {proveedores.map((proveedor) => (
           <SupplierMobileCard

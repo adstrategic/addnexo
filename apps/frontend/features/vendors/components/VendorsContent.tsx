@@ -49,7 +49,9 @@ export function VendorsContent() {
 
       <Card className="overflow-hidden border-border shadow-sm">
         <CardContent className="space-y-0 p-0">
-          <div className={`border-b border-border ${vendorListPadding.toolbar}`}>
+          <div
+            className={`border-b border-border ${vendorListPadding.toolbar}`}
+          >
             <VendorListToolbar
               searchTerm={searchTerm}
               onSearchChange={setSearch}

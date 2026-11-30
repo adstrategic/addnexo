@@ -43,7 +43,9 @@ export function ExpenseCatalogContent() {
         title="Expense Catalog"
         description="Manage the services and expenses used on secondary purchase orders"
         actions={
-          <ExpenseCatalogActions onOpenCreateModal={expenseManager.openCreate} />
+          <ExpenseCatalogActions
+            onOpenCreateModal={expenseManager.openCreate}
+          />
         }
       />
 

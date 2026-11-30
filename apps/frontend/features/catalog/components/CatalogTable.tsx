@@ -145,7 +145,9 @@ export const ProductTable = ({
   }
 
   return (
-    <div className={cn("relative", isFetching && "opacity-70 transition-opacity")}>
+    <div
+      className={cn("relative", isFetching && "opacity-70 transition-opacity")}
+    >
       <div className={cn("space-y-3 py-4 md:hidden", catalogListPadding.x)}>
         {productos.map((producto) => (
           <CatalogMobileCard

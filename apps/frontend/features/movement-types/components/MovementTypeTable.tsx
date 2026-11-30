@@ -215,9 +215,7 @@ export function MovementTypeTable({
                     )}
                   </TableCell>
                   <TableCell>
-                    <Badge
-                      variant={getBooleanBadgeVariant(movementType.TProv)}
-                    >
+                    <Badge variant={getBooleanBadgeVariant(movementType.TProv)}>
                       {getBooleanDisplayText(movementType.TProv)}
                     </Badge>
                   </TableCell>

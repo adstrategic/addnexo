@@ -10,8 +10,8 @@ import {
 import type {
   BuscarMovimientosOptions,
   CrearMovimientoDto,
+  MovementSortKey,
 } from "./movkar.validator.js";
-import { clampRangeToPeriod, type PeriodRef } from "../period/period-dates.js";
 
 import {
   EntityNotFoundError,
@@ -19,6 +19,8 @@ import {
   InsufficientStockError,
 } from "../../errors/EntityErrors.js";
 import { toIsoDateOnly } from "../../lib/civil-date.js";
+import { buildOrderBy, type SortMap } from "../../lib/list-sort.js";
+import { clampRangeToPeriod, type PeriodRef } from "../period/period-dates.js";
 import {
   buildPeriodLabel,
   isPeriodOpen,
@@ -133,6 +135,18 @@ export const obtenerCostoPromedioProducto = async (
   };
 };
 
+const MOVEMENT_SORT_MAP: SortMap<
+  MovementSortKey,
+  Prisma.MovkarOrderByWithRelationInput
+> = {
+  date: (o) => ({ MVFecha: o }),
+  lot: (o) => ({ MVLote: o }),
+  number: (o) => ({ MVNroDocumento: o }),
+  product: (o) => ({ invcaruni: { CKDescripcion: o } }),
+  quantity: (o) => ({ MVCantidad: o }),
+  type: (o) => ({ tmovkar: { TDescripcion: o } }),
+};
+
 export const listarMovimientos = async (
   options: BuscarMovimientosOptions & {
     organizationId: string;
@@ -155,6 +169,8 @@ export const listarMovimientos = async (
     invcaruniId,
     group,
     country,
+    sortBy,
+    sortOrder,
   } = options;
 
   const skip = (page - 1) * limit;
@@ -223,7 +239,9 @@ export const listarMovimientos = async (
       where,
       skip,
       take: limit,
-      orderBy: [{ MVFecha: "asc" }, { MVId: "asc" }],
+      orderBy: buildOrderBy(MOVEMENT_SORT_MAP, sortBy, sortOrder, {
+        MVId: "asc",
+      }),
       include: {
         tmovkar: {
           select: {

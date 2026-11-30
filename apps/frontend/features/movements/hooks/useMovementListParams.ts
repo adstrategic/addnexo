@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { MOVEMENT_SORT_KEYS } from "../types/server-types";
 
 const DEBOUNCE_MS = 300;
 
@@ -111,6 +113,8 @@ export function useMovementListParams() {
   const parseId = (id: number | undefined) =>
     id != null && !Number.isNaN(id) ? id : undefined;
 
+  const sort = useListSort(MOVEMENT_SORT_KEYS, "date", "asc");
+
   return {
     currentPage,
     setPage,
@@ -125,5 +129,6 @@ export function useMovementListParams() {
     setCustomerId,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

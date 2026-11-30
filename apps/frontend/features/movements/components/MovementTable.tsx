@@ -30,6 +30,9 @@ import {
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { ActualizarCostoModal } from "./ActualizarCostoModal";
 import { cn } from "@/lib/utils";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { MovementSortKey } from "../types/server-types";
 import { Movimiento } from "../types/server-types";
 import { useRouter } from "next/navigation";
 import { TablePagination } from "@/components/shared/TablePagination";
@@ -42,6 +45,9 @@ interface MovementTableProps {
   totalPages: number;
   totalItems: number;
   onPageChange: (page: number) => void;
+  sortBy: MovementSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: MovementSortKey) => void;
 }
 
 export const MovementTable = ({
@@ -51,7 +57,11 @@ export const MovementTable = ({
   totalPages,
   totalItems,
   onPageChange,
+  sortBy,
+  sortOrder,
+  onSort,
 }: MovementTableProps) => {
+  const sortProps = { sortBy, sortOrder, onSort };
   // Estado para el modal de actualizar costo
   const [movimientoParaActualizar, setMovimientoParaActualizar] =
     useState<Movimiento | null>(null);
@@ -101,13 +111,42 @@ export const MovementTable = ({
         <Table>
           <TableHeader className="sticky top-0 bg-background z-10">
             <TableRow className="bg-gray-50">
-              <TableHead className="w-20">No.</TableHead>
-              <TableHead className="w-24">Type</TableHead>
-              <TableHead>Product</TableHead>
-              <TableHead className="w-24">Lot</TableHead>
+              <SortableTableHead
+                label="No."
+                columnKey="number"
+                className="w-20"
+                {...sortProps}
+              />
+              <SortableTableHead
+                label="Type"
+                columnKey="type"
+                className="w-24"
+                {...sortProps}
+              />
+              <SortableTableHead
+                label="Product"
+                columnKey="product"
+                {...sortProps}
+              />
+              <SortableTableHead
+                label="Lot"
+                columnKey="lot"
+                className="w-24"
+                {...sortProps}
+              />
               <TableHead className="w-24">Package list #</TableHead>
-              <TableHead className="w-28">Date</TableHead>
-              <TableHead className="w-20 text-right">Qty.</TableHead>
+              <SortableTableHead
+                label="Date"
+                columnKey="date"
+                className="w-28"
+                {...sortProps}
+              />
+              <SortableTableHead
+                label="Qty."
+                columnKey="quantity"
+                className="w-20 text-right"
+                {...sortProps}
+              />
               <TableHead className="w-28 text-right">Cost/Price</TableHead>
               <TableHead className="w-32">Supplier/Customer</TableHead>
             </TableRow>

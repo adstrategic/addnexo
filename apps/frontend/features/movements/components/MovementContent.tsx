@@ -29,6 +29,9 @@ export function MovementContent() {
     setCustomerId,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useMovementListParams();
 
   const movementManager = useMovementManager();
@@ -39,6 +42,8 @@ export function MovementContent() {
     invcaruniId: productId,
     proveedorId: supplierId,
     clienteId: customerId,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -85,6 +90,9 @@ export function MovementContent() {
               totalPages={data?.pagination.totalPages ?? 1}
               totalItems={data?.pagination.totalItems ?? 0}
               onPageChange={setPage}
+              sortBy={sortBy}
+              sortOrder={sortOrder}
+              onSort={handleSort}
             />
           </div>
         </CardContent>

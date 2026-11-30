@@ -7,9 +7,10 @@
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
 
-import { ctx, prisma, seed, service } from "./dispatch-order/dispatch-order.integration-harness.js";
+import { ctx, PERIOD, prisma, seed, service } from "./dispatch-order/dispatch-order.integration-harness.js";
 import { DISPATCH_ORDER_SORT_KEYS } from "./dispatch-order/dispatch-order.validator.js";
 import { INVOICE_SORT_KEYS } from "./invoices/invoices.validator.js";
+import { MOVEMENT_SORT_KEYS } from "./movkar/movkar.validator.js";
 import { PURCHASE_ORDER_SORT_KEYS } from "./purchase-order/purchase-order.validator.js";
 
 // Services load only after the harness has mocked the queue and email modules
@@ -18,6 +19,7 @@ const { listSaldosFacturas } = await import(
   "./balance-invoices/balance-invoices.service.js"
 );
 const { listFacturas } = await import("./invoices/invoices.service.js");
+const { listarMovimientos } = await import("./movkar/movkar.service.js");
 const { listPurchaseOrders } = await import(
   "./purchase-order/purchase-order.service.js"
 );
@@ -74,6 +76,18 @@ const LISTS: { keys: readonly string[]; list: ListFn; name: string }[] = [
     list: (sortBy, sortOrder) =>
       listPurchaseOrders({ ...base(), sortBy: sortBy as never, sortOrder }),
     name: "purchase orders",
+  },
+  {
+    keys: MOVEMENT_SORT_KEYS,
+    list: (sortBy, sortOrder) =>
+      listarMovimientos({
+        ...base(),
+        period: { ano: PERIOD.ano, mes: PERIOD.mes },
+        search: "",
+        sortBy: sortBy as never,
+        sortOrder,
+      }),
+    name: "movements",
   },
 ];
 

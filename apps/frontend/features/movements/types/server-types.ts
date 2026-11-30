@@ -68,6 +68,18 @@ export interface MovimientosResponse {
   };
 }
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const MOVEMENT_SORT_KEYS = [
+  "date",
+  "lot",
+  "number",
+  "product",
+  "quantity",
+  "type",
+] as const;
+
+export type MovementSortKey = (typeof MOVEMENT_SORT_KEYS)[number];
+
 export interface FiltrosMovimientos {
   page?: number;
   limit?: number;
@@ -80,6 +92,8 @@ export interface FiltrosMovimientos {
   proveedorId?: number;
   clienteId?: number;
   nroDocumento?: string;
+  sortBy?: MovementSortKey;
+  sortOrder?: "asc" | "desc";
 }
 
 /** Matches list payload from GET /almacenes (includes nested ciudad). */

@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { toPrismaDateOnly } from "../../lib/civil-date.js";
 import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
+import { sortParamsSchema } from "../../lib/list-sort.js";
 
 /** Local calendar today as `YYYY-MM-DD` (server TZ). Not UTC — see civil-date contract. */
 function localTodayIso(): string {
@@ -149,6 +150,18 @@ export const crearMovimientoSchema = z
       path: ["MVCostoPrecio"],
     },
   );
+
+export const MOVEMENT_SORT_KEYS = [
+  "date",
+  "lot",
+  "number",
+  "product",
+  "quantity",
+  "type",
+] as const;
+
+export type MovementSortKey = (typeof MOVEMENT_SORT_KEYS)[number];
+
 export const buscarMovimientosSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(10),
@@ -168,6 +181,7 @@ export const buscarMovimientosSchema = z.object({
       val === "" || val === undefined || val === null ? undefined : val,
     z.string().trim().max(100).optional(),
   ),
+  ...sortParamsSchema(MOVEMENT_SORT_KEYS, "date", "asc"),
 });
 
 // export const crearMovimientoCompletoSchema = z.object({

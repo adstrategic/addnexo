@@ -27,6 +27,9 @@ import { DebitNoteMobileCard } from "./DebitNoteMobileCard";
 import { DebitNoteRowActions } from "./DebitNoteRowActions";
 import { DebitNoteTableSkeleton } from "./DebitNoteTableSkeleton";
 import { debitNoteListPadding } from "./layout/debit-note-list-layout";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { MovCxcSortKey } from "@/lib/schemas/mov-cxc-note-response.schema";
 
 interface DebitNoteTableProps {
   debitNotes: DebitNoteResponse[];
@@ -38,6 +41,9 @@ interface DebitNoteTableProps {
   onPageChange: (page: number) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
+  sortBy: MovCxcSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: MovCxcSortKey) => void;
 }
 
 function DebitNotePagination({
@@ -118,7 +124,12 @@ export function DebitNoteTable({
   onPageChange,
   hasActiveFilters,
   onClearFilters,
+  sortBy,
+  sortOrder,
+  onSort,
 }: DebitNoteTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <DebitNoteTableSkeleton />;
   }
@@ -147,12 +158,37 @@ export function DebitNoteTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Debit note</TableHead>
-                <TableHead>Invoice</TableHead>
-                <TableHead>Client</TableHead>
-                <TableHead>Issue date</TableHead>
-                <TableHead>Amount</TableHead>
-                <TableHead>Invoice status</TableHead>
+                <SortableTableHead
+                  label="Debit note"
+                  columnKey="number"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Invoice"
+                  columnKey="invoice"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Client"
+                  columnKey="client"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Issue date"
+                  columnKey="date"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Amount"
+                  columnKey="amount"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Invoice status"
+                  columnKey="invoiceStatus"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

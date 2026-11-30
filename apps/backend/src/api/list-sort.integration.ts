@@ -22,6 +22,7 @@ import {
 import { DISPATCH_ORDER_SORT_KEYS } from "./dispatch-order/dispatch-order.validator.js";
 import { GROUP_SORT_KEYS } from "./grupos/grupos.validator.js";
 import { INVOICE_SORT_KEYS } from "./invoices/invoices.validator.js";
+import { MOV_CXC_SORT_KEYS } from "./mov-cxc/mov-cxc.validator.js";
 import { MOVEMENT_SORT_KEYS } from "./movkar/movkar.validator.js";
 import { SUPPLIER_SORT_KEYS } from "./proveedores/proveedores.validator.js";
 import { PURCHASE_ORDER_SORT_KEYS } from "./purchase-order/purchase-order.validator.js";
@@ -50,6 +51,8 @@ const { listCatalogoGastos } =
 const { listGrupos } = await import("./grupos/grupos.service.js");
 const { listUnidades } = await import("./unidades/unidades.service.js");
 const { listTiposMovimiento } = await import("./tmovkar/tmovkar.service.js");
+
+const { listMovCXC } = await import("./mov-cxc/mov-cxc.service.js");
 
 /** Base options every list needs; sortBy is cast since each list has its own key union. */
 const base = () => ({ limit: 10, organizationId: ctx.org, page: 1 });
@@ -115,6 +118,17 @@ const LISTS: { keys: readonly string[]; list: ListFn; name: string }[] = [
         sortOrder,
       }),
     name: "movements",
+  },
+  {
+    keys: MOV_CXC_SORT_KEYS,
+    list: (sortBy, sortOrder) =>
+      listMovCXC({
+        ...base(),
+        movementTypes: ["CREDIT_NOTE", "DEBIT_NOTE"],
+        sortBy: sortBy as never,
+        sortOrder,
+      }),
+    name: "credit and debit notes",
   },
   {
     keys: CLIENT_SORT_KEYS,

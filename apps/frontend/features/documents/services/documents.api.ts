@@ -23,12 +23,14 @@ export const documentsApi = {
     params: ListDocumentsParams,
   ): Promise<DocumentsGroupedResponse> {
     try {
-      const { type, page = 1, limit = 10, search } = params;
+      const { type, page = 1, limit = 10, search, sortBy, sortOrder } = params;
       const { data } = await apiClient.get(`${BASE_URL}/${type}`, {
         params: {
           page,
           limit,
           search: search?.trim() || undefined,
+          sortBy,
+          sortOrder,
         },
       });
       return documentsGroupedResponseSchema.parse(data);

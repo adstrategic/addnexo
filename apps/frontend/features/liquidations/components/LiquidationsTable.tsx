@@ -27,6 +27,9 @@ import { LiquidationMobileCard } from "./LiquidationMobileCard";
 import { LiquidationRowActions } from "./LiquidationRowActions";
 import { LiquidationTableSkeleton } from "./LiquidationTableSkeleton";
 import { liquidationListPadding } from "./layout/liquidation-list-layout";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { PurchaseOrderSortKey } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
 
 interface LiquidationsTableProps {
   purchaseOrders: PurchaseOrderListItem[];
@@ -38,6 +41,9 @@ interface LiquidationsTableProps {
   onPageChange: (page: number) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
+  sortBy: PurchaseOrderSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: PurchaseOrderSortKey) => void;
 }
 
 function LiquidationPagination({
@@ -118,7 +124,12 @@ export function LiquidationsTable({
   onPageChange,
   hasActiveFilters,
   onClearFilters,
+  sortBy,
+  sortOrder,
+  onSort,
 }: LiquidationsTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <LiquidationTableSkeleton />;
   }
@@ -150,10 +161,27 @@ export function LiquidationsTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Purchase Order</TableHead>
-                <TableHead>Supplier</TableHead>
-                <TableHead>Created</TableHead>
-                <TableHead>Status</TableHead>
+                <SortableTableHead
+                  label="Purchase Order"
+                  columnKey="number"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Supplier"
+                  columnKey="supplier"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Created"
+                  columnKey="date"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Status"
+                  columnKey="status"
+                  {...sortProps}
+                />
                 <TableHead>Receptions</TableHead>
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>

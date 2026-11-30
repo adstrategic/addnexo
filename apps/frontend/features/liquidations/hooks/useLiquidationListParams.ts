@@ -3,6 +3,8 @@
 import { useCallback } from "react";
 
 import { useDebouncedTableParams } from "@/hooks/useDebouncedTableParams";
+import { useListSort } from "@/hooks/useListSort";
+import { PURCHASE_ORDER_SORT_KEYS } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
 
 /**
  * URL-synced list params for the liquidations module.
@@ -22,6 +24,8 @@ export function useLiquidationListParams() {
     setPage(1);
   }, [setPage, setSearch]);
 
+  const sort = useListSort(PURCHASE_ORDER_SORT_KEYS, "date", "desc");
+
   return {
     currentPage,
     setPage,
@@ -30,5 +34,6 @@ export function useLiquidationListParams() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

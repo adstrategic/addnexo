@@ -1,6 +1,13 @@
 import { EstadoFactura, type MovCXCType, prisma, type Prisma } from "@repo/db";
 
+import type { MovCxcSortKey } from "./mov-cxc.validator.js";
+
 import { EntityNotFoundError } from "../../errors/EntityErrors.js";
+import {
+  buildOrderBy,
+  type SortMap,
+  type SortOrder,
+} from "../../lib/list-sort.js";
 
 interface ListMovCXCOptions {
   dateFrom?: Date;
@@ -11,7 +18,22 @@ interface ListMovCXCOptions {
   organizationId: string;
   page: number;
   search?: string;
+  sortBy?: MovCxcSortKey;
+  sortOrder?: SortOrder;
 }
+
+const MOV_CXC_SORT_MAP: SortMap<
+  MovCxcSortKey,
+  Prisma.MovCXCOrderByWithRelationInput
+> = {
+  amount: (o) => ({ MCValor: o }),
+  client: (o) => ({ facturag: { cltemae: { CRazonSocial: o } } }),
+  created: (o) => ({ creadoOModificado: o }),
+  date: (o) => ({ MCFecha: o }),
+  invoice: (o) => ({ facturag: { FGNro: o } }),
+  invoiceStatus: (o) => ({ facturag: { FGEstado: o } }),
+  number: (o) => ({ MCNro: o }),
+};
 
 /**
  * Lista movimientos CXC (credit notes o debit notes) con paginación y filtros
@@ -26,6 +48,8 @@ export const listMovCXC = async (options: ListMovCXCOptions) => {
     estado,
     organizationId,
     movementTypes,
+    sortBy = "created",
+    sortOrder = "desc",
   } = options;
 
   const skip = (page - 1) * limit;
@@ -81,7 +105,9 @@ export const listMovCXC = async (options: ListMovCXCOptions) => {
       where,
       skip,
       take: limit,
-      orderBy: { creadoOModificado: "desc" },
+      orderBy: buildOrderBy(MOV_CXC_SORT_MAP, sortBy, sortOrder, {
+        MCId: "desc",
+      }),
       include: {
         facturag: {
           include: {

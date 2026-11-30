@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { MOV_CXC_SORT_KEYS } from "@/lib/schemas/mov-cxc-note-response.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -88,6 +90,8 @@ export function useCreditNoteListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(MOV_CXC_SORT_KEYS, "created", "desc");
+
   return {
     currentPage,
     setPage,
@@ -98,5 +102,6 @@ export function useCreditNoteListParams() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

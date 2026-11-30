@@ -108,6 +108,19 @@ export const movCxcNoteListResponseSchema = z.object({
   pagination: listPaginationSchema,
 });
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const MOV_CXC_SORT_KEYS = [
+  "amount",
+  "client",
+  "created",
+  "date",
+  "invoice",
+  "invoiceStatus",
+  "number",
+] as const;
+
+export type MovCxcSortKey = (typeof MOV_CXC_SORT_KEYS)[number];
+
 export const listMovCxcNotesParamsSchema = z.object({
   page: z.coerce.number().int().optional(),
   limit: z.coerce.number().int().optional(),
@@ -115,6 +128,8 @@ export const listMovCxcNotesParamsSchema = z.object({
   dateFrom: z.string().optional(),
   dateTo: z.string().optional(),
   estado: estadoInvoiceSchema.optional(),
+  sortBy: z.enum(MOV_CXC_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export type MovCxcNoteResponse = z.infer<typeof movCxcNoteResponseSchema>;

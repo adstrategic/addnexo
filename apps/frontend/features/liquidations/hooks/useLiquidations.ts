@@ -7,6 +7,7 @@ import { usePurchaseOrders } from "@/features/purchase-orders/hooks/usePurchaseO
 import { handleMutationError } from "@/lib/errors/handle-error";
 
 import { liquidationsService } from "../services/liquidations.service";
+import type { PurchaseOrderSortKey } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
 
 export const liquidationKeys = {
   all: ["liquidations"] as const,
@@ -30,6 +31,8 @@ export const liquidationKeys = {
 export function useLiquidationOrders(params?: {
   page?: number;
   search?: string;
+  sortBy?: PurchaseOrderSortKey;
+  sortOrder?: "asc" | "desc";
   enabled?: boolean;
 }) {
   return usePurchaseOrders({

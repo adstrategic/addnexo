@@ -23,6 +23,8 @@ export const listCreditNotesHandler = async (req: Request, res: Response) => {
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
     estado: query.estado,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
     organizationId,
     movementTypes: [MovCXCType.CREDIT_NOTE, MovCXCType.CREDIT_NOTE_WITH_RETURN],
   });
@@ -54,6 +56,8 @@ export const listDebitNotesHandler = async (req: Request, res: Response) => {
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
     estado: query.estado,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
     organizationId,
     movementTypes: [MovCXCType.DEBIT_NOTE],
   });

@@ -26,6 +26,8 @@ async function list(
         dateFrom: params?.dateFrom,
         dateTo: params?.dateTo,
         estado: params?.estado,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
     return creditNoteListResponseSchema.parse(data);

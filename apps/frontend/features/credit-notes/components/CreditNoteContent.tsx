@@ -23,6 +23,9 @@ export function CreditNoteContent() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useCreditNoteListParams();
 
   const isAllTab = selectedTab === "all";
@@ -34,6 +37,8 @@ export function CreditNoteContent() {
   const listParams = {
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   };
 
   const {
@@ -167,6 +172,9 @@ export function CreditNoteContent() {
                 totalPages={activeListData?.pagination.totalPages ?? 1}
                 totalItems={activeListData?.pagination.totalItems ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
               />

@@ -6,7 +6,9 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { parseSortQuery } from "../../lib/list-sort.js";
 import { getContext } from "../../middleware/context.middleware.js";
+import { DOCUMENT_SORT_KEYS } from "./documents-sort.js";
 import * as service from "./documents.service.js";
 import { mapApiDocumentTypeToPrisma } from "./documents.validator.js";
 
@@ -89,6 +91,12 @@ export const listDocumentsByTypeHandler = async (
   const { organizationId } = getContext(req);
   const { type } = req.params;
   const { page, limit, search } = req.query;
+  const { sortBy, sortOrder } = parseSortQuery(
+    req.query,
+    DOCUMENT_SORT_KEYS,
+    "uploaded",
+    "desc",
+  );
 
   const documentType = mapApiDocumentTypeToPrisma(
     type as "dispatch-order" | "invoice" | "purchase-order",
@@ -99,6 +107,8 @@ export const listDocumentsByTypeHandler = async (
     Number(page),
     Number(limit),
     search?.trim() ?? undefined,
+    sortBy,
+    sortOrder,
   );
 
   res.status(200).json(result);

@@ -18,11 +18,16 @@ export function LiquidationsContent() {
     setSearch,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useLiquidationListParams();
 
   const { data, error, isLoading, isFetching } = useLiquidationOrders({
     page: currentPage,
     search: debouncedSearch || undefined,
+    sortBy,
+    sortOrder,
   });
 
   if (error) {
@@ -57,6 +62,9 @@ export function LiquidationsContent() {
             totalPages={data?.pagination.totalPages ?? 1}
             totalItems={data?.pagination.totalItems ?? 0}
             onPageChange={setPage}
+            sortBy={sortBy}
+            sortOrder={sortOrder}
+            onSort={handleSort}
             hasActiveFilters={hasActiveFilters}
             onClearFilters={clearFilters}
           />

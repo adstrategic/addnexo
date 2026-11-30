@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import type { DocumentType } from "../schemas/documents-response.schema";
+import { useListSort } from "@/hooks/useListSort";
+import { DOCUMENT_SORT_KEYS } from "../schemas/documents-response.schema";
 
 const DEBOUNCE_MS = 300;
 
@@ -88,6 +90,8 @@ export function useDocumentListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(DOCUMENT_SORT_KEYS, "uploaded", "desc");
+
   return {
     currentPage,
     setPage,
@@ -98,5 +102,6 @@ export function useDocumentListParams() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

@@ -31,6 +31,9 @@ import { DocumentMobileCard } from "./DocumentMobileCard";
 import { DocumentRowActions } from "./DocumentRowActions";
 import { DocumentTableSkeleton } from "./DocumentTableSkeleton";
 import { documentListPadding } from "./layout/document-list-layout";
+import { SortableTableHead } from "@/components/shared/SortableTableHead";
+import type { SortOrder } from "@/hooks/useListSort";
+import type { DocumentSortKey } from "../schemas/documents-response.schema";
 
 interface DocumentsTableProps {
   documents: ParentDocument[];
@@ -43,6 +46,9 @@ interface DocumentsTableProps {
   onPageChange: (page: number) => void;
   hasActiveFilters: boolean;
   onClearFilters: () => void;
+  sortBy: DocumentSortKey;
+  sortOrder: SortOrder;
+  onSort: (key: DocumentSortKey) => void;
 }
 
 function DocumentPagination({
@@ -124,7 +130,12 @@ export function DocumentsTable({
   onPageChange,
   hasActiveFilters,
   onClearFilters,
+  sortBy,
+  sortOrder,
+  onSort,
 }: DocumentsTableProps) {
+  const sortProps = { sortBy, sortOrder, onSort };
+
   if (isLoading) {
     return <DocumentTableSkeleton />;
   }
@@ -161,10 +172,27 @@ export function DocumentsTable({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="pl-0">Document</TableHead>
-                <TableHead>{entityLabel}</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Files</TableHead>
+                <SortableTableHead
+                  label="Document"
+                  columnKey="number"
+                  className="pl-0"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label={entityLabel}
+                  columnKey="name"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Date"
+                  columnKey="date"
+                  {...sortProps}
+                />
+                <SortableTableHead
+                  label="Files"
+                  columnKey="files"
+                  {...sortProps}
+                />
                 <TableHead className="w-[72px] pr-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>

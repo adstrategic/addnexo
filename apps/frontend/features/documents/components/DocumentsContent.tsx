@@ -25,6 +25,9 @@ export function DocumentsContent() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = useDocumentListParams();
 
   const isDispatchOrderTab = selectedTab === "dispatch-order";
@@ -35,6 +38,8 @@ export function DocumentsContent() {
     page: currentPage,
     limit: PAGE_SIZE,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
   };
 
   const {
@@ -139,6 +144,9 @@ export function DocumentsContent() {
                 totalPages={totalPages}
                 totalItems={activeData?.total ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
               />

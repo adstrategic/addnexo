@@ -6,8 +6,14 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { DocumentType, prisma, type Prisma } from "@repo/db";
 
+import type { SortOrder } from "../../lib/list-sort.js";
+
 import { S3_BUCKET_NAME, s3Client } from "../../config/aws.config.js";
 import { isDispatchOrderAutoPdfName } from "./dispatch-order-auto-pdf-name.js";
+import {
+  type DocumentSortKey,
+  sortGroupedDocuments,
+} from "./documents-sort.js";
 
 /**
  * Sanitize a string for use in filenames
@@ -474,6 +480,8 @@ export const listDocumentsGroupedByParent = async (
   page = 1,
   limit = 50,
   search?: string,
+  sortBy: DocumentSortKey = "uploaded",
+  sortOrder: SortOrder = "desc",
 ) => {
   const skip = (page - 1) * limit;
 
@@ -582,7 +590,13 @@ export const listDocumentsGroupedByParent = async (
     : parentDocuments;
 
   const total = filteredDocuments.length;
-  const paginated = filteredDocuments.slice(skip, skip + limit);
+  // Everything is in memory at this point, so sorting before the slice is
+  // correct across pages.
+  const paginated = sortGroupedDocuments(
+    filteredDocuments,
+    sortBy,
+    sortOrder,
+  ).slice(skip, skip + limit);
 
   return {
     documents: paginated,

@@ -83,11 +83,24 @@ export type UploadDocumentResponse = z.infer<
   typeof uploadDocumentResponseSchema
 >;
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const DOCUMENT_SORT_KEYS = [
+  "date",
+  "files",
+  "name",
+  "number",
+  "uploaded",
+] as const;
+
+export type DocumentSortKey = (typeof DOCUMENT_SORT_KEYS)[number];
+
 export const listDocumentsParamsSchema = z.object({
   type: documentTypeSchema,
   page: z.coerce.number().int().positive().optional(),
   limit: z.coerce.number().int().positive().optional(),
   search: z.string().optional(),
+  sortBy: z.enum(DOCUMENT_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export type ListDocumentsParams = z.infer<typeof listDocumentsParamsSchema>;

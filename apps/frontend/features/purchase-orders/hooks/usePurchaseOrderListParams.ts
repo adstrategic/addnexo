@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useListSort } from "@/hooks/useListSort";
+import { PURCHASE_ORDER_SORT_KEYS } from "../schemas/purchase-order-response.schema";
 import type { PurchaseOrderStatus } from "../schemas/purchase-order-response.schema";
 
 const DEBOUNCE_MS = 300;
@@ -96,6 +98,8 @@ export function usePurchaseOrderListParams() {
 
   const hasActiveFilters = Boolean(searchTerm);
 
+  const sort = useListSort(PURCHASE_ORDER_SORT_KEYS, "date", "desc");
+
   return {
     currentPage,
     setPage,
@@ -106,5 +110,6 @@ export function usePurchaseOrderListParams() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    ...sort,
   };
 }

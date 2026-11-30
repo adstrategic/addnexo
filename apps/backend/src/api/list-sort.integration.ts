@@ -10,6 +10,7 @@ import { after, before, describe, it } from "node:test";
 import { ctx, prisma, seed, service } from "./dispatch-order/dispatch-order.integration-harness.js";
 import { DISPATCH_ORDER_SORT_KEYS } from "./dispatch-order/dispatch-order.validator.js";
 import { INVOICE_SORT_KEYS } from "./invoices/invoices.validator.js";
+import { PURCHASE_ORDER_SORT_KEYS } from "./purchase-order/purchase-order.validator.js";
 
 // Services load only after the harness has mocked the queue and email modules
 // (a static import would be hoisted above it and open a real Redis connection).
@@ -17,6 +18,12 @@ const { listSaldosFacturas } = await import(
   "./balance-invoices/balance-invoices.service.js"
 );
 const { listFacturas } = await import("./invoices/invoices.service.js");
+const { listPurchaseOrders } = await import(
+  "./purchase-order/purchase-order.service.js"
+);
+
+/** Base options every list needs; sortBy is cast since each list has its own key union. */
+const base = () => ({ limit: 10, organizationId: ctx.org, page: 1 });
 
 before(seed);
 after(() => prisma.$disconnect());
@@ -61,6 +68,12 @@ const LISTS: { keys: readonly string[]; list: ListFn; name: string }[] = [
         sortOrder,
       }),
     name: "balance invoices",
+  },
+  {
+    keys: PURCHASE_ORDER_SORT_KEYS,
+    list: (sortBy, sortOrder) =>
+      listPurchaseOrders({ ...base(), sortBy: sortBy as never, sortOrder }),
+    name: "purchase orders",
   },
 ];
 

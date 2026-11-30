@@ -28,6 +28,9 @@ export function PurchaseOrdersContent() {
     setTab,
     clearFilters,
     hasActiveFilters,
+    sortBy,
+    sortOrder,
+    handleSort,
   } = usePurchaseOrderListParams();
 
   const purchaseOrderDelete = usePurchaseOrderDelete();
@@ -44,6 +47,8 @@ export function PurchaseOrdersContent() {
   } = usePurchaseOrders({
     page: currentPage,
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isAllTab,
   });
 
@@ -56,6 +61,8 @@ export function PurchaseOrdersContent() {
     page: currentPage,
     estado: purchaseOrderTabToEstado("draft"),
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isDraftTab,
   });
 
@@ -68,6 +75,8 @@ export function PurchaseOrdersContent() {
     page: currentPage,
     estado: purchaseOrderTabToEstado("issued"),
     search: debouncedSearch,
+    sortBy,
+    sortOrder,
     enabled: isIssuedTab,
   });
 
@@ -136,6 +145,9 @@ export function PurchaseOrdersContent() {
                 totalPages={activeData?.pagination.totalPages ?? 1}
                 totalItems={activeData?.pagination.totalItems ?? 0}
                 onPageChange={setPage}
+                sortBy={sortBy}
+                sortOrder={sortOrder}
+                onSort={handleSort}
                 hasActiveFilters={hasActiveFilters}
                 onClearFilters={clearFilters}
                 onDelete={({ sequence, number }) =>

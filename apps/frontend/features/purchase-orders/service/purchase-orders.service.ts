@@ -45,6 +45,8 @@ async function list(
         proveedorId: params?.proveedorId,
         dateFrom: params?.dateFrom,
         dateTo: params?.dateTo,
+        sortBy: params?.sortBy,
+        sortOrder: params?.sortOrder,
       },
     });
     return purchaseOrderListResponseSchema.parse(data);

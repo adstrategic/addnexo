@@ -16,6 +16,17 @@ export const purchaseOrderStatusSchema = z.enum(["DRAFT", "ISSUED"]);
 /** Prisma `TipoPurchaseOrder`. */
 export const purchaseOrderTipoSchema = z.enum(["MAIN", "SECONDARY"]);
 
+/** Columns the list endpoint can sort by (mirrors the backend enum). */
+export const PURCHASE_ORDER_SORT_KEYS = [
+  "date",
+  "number",
+  "status",
+  "supplier",
+  "type",
+] as const;
+
+export type PurchaseOrderSortKey = (typeof PURCHASE_ORDER_SORT_KEYS)[number];
+
 export const listPurchaseOrdersParamsSchema = z.object({
   page: z.coerce.number().int().optional(),
   search: z.string().optional(),
@@ -25,6 +36,8 @@ export const listPurchaseOrdersParamsSchema = z.object({
   proveedorId: z.coerce.number().int().optional(),
   dateFrom: z.iso.date().optional(),
   dateTo: z.iso.date().optional(),
+  sortBy: z.enum(PURCHASE_ORDER_SORT_KEYS).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 /**

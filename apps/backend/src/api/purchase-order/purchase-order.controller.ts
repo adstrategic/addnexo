@@ -38,6 +38,8 @@ export const listPurchaseOrdersHandler = async (
     proveedorId: query.proveedorId,
     dateFrom: query.dateFrom,
     dateTo: query.dateTo,
+    sortBy: query.sortBy,
+    sortOrder: query.sortOrder,
   });
 
   res.status(200).json({

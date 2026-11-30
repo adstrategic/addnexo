@@ -13,6 +13,7 @@ import type {
   CreatePurchaseOrderHeaderDto,
   IssuePurchaseOrderDto,
   ListPurchaseOrdersQuery,
+  PurchaseOrderSortKey,
   UpdatePurchaseOrderDto,
   UpdatePurchaseOrderItemDto,
 } from "./purchase-order.validator.js";
@@ -21,6 +22,7 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { buildOrderBy, type SortMap } from "../../lib/list-sort.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import {
@@ -78,6 +80,17 @@ const itemInclude = {
 
 // ===== LISTADO Y CONSULTA =====
 
+const PURCHASE_ORDER_SORT_MAP: SortMap<
+  PurchaseOrderSortKey,
+  Prisma.PurchaseOrderGOrderByWithRelationInput
+> = {
+  date: (o) => ({ POGFechaCreado: o }),
+  number: (o) => ({ POGNro: o }),
+  status: (o) => ({ POGEstado: o }),
+  supplier: (o) => ({ mproved: { MPDescripcion: o } }),
+  type: (o) => ({ POGTipo: o }),
+};
+
 export const listPurchaseOrders = async (
   options: ListPurchaseOrdersOptions,
 ) => {
@@ -92,6 +105,8 @@ export const listPurchaseOrders = async (
     proveedorId,
     search,
     tipo,
+    sortBy,
+    sortOrder,
   } = options;
 
   const skip = (page - 1) * limit;
@@ -129,7 +144,9 @@ export const listPurchaseOrders = async (
       where,
       skip,
       take: limit,
-      orderBy: { POGFechaCreado: "desc" },
+      orderBy: buildOrderBy(PURCHASE_ORDER_SORT_MAP, sortBy, sortOrder, {
+        POGId: "desc",
+      }),
       include: {
         mproved: true,
         parent: true,

@@ -5,10 +5,21 @@ import {
   civilDateToPrismaSchema,
   optionalCivilDateToPrismaSchema,
 } from "../../lib/civil-date.schema.js";
+import { sortParamsSchema } from "../../lib/list-sort.js";
 import { emailRecipientsSchema } from "../../lib/resend-document.validator.js";
 import { nullableOptional, patchNullable } from "../../lib/utils.js";
 
 // ===== LISTADO =====
+
+export const PURCHASE_ORDER_SORT_KEYS = [
+  "date",
+  "number",
+  "status",
+  "supplier",
+  "type",
+] as const;
+
+export type PurchaseOrderSortKey = (typeof PURCHASE_ORDER_SORT_KEYS)[number];
 
 export const listPurchaseOrdersSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
@@ -21,6 +32,7 @@ export const listPurchaseOrdersSchema = z.object({
   proveedorId: z.coerce.number().int().positive().optional(),
   dateFrom: optionalCivilDateToPrismaSchema,
   dateTo: optionalCivilDateToPrismaSchema,
+  ...sortParamsSchema(PURCHASE_ORDER_SORT_KEYS, "date", "desc"),
 });
 
 // ===== HEADER =====

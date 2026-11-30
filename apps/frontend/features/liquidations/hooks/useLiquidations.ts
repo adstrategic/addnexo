@@ -84,7 +84,8 @@ export function useLiquidationPdfUrl(secuencia: number, enabled = true) {
 
 export function useDownloadLiquidationPdf() {
   return useMutation({
-    mutationFn: (secuencia: number) => liquidationsService.downloadPdf(secuencia),
+    mutationFn: (secuencia: number) =>
+      liquidationsService.downloadPdf(secuencia),
     onError: (error) => {
       handleMutationError(error);
     },

@@ -118,5 +118,7 @@ export const listMovCxcNotesParamsSchema = z.object({
 });
 
 export type MovCxcNoteResponse = z.infer<typeof movCxcNoteResponseSchema>;
-export type MovCxcNoteListResponse = z.infer<typeof movCxcNoteListResponseSchema>;
+export type MovCxcNoteListResponse = z.infer<
+  typeof movCxcNoteListResponseSchema
+>;
 export type ListMovCxcNotesParams = z.infer<typeof listMovCxcNotesParamsSchema>;

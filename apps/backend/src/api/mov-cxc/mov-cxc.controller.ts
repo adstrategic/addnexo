@@ -24,10 +24,7 @@ export const listCreditNotesHandler = async (req: Request, res: Response) => {
     dateTo: query.dateTo,
     estado: query.estado,
     organizationId,
-    movementTypes: [
-      MovCXCType.CREDIT_NOTE,
-      MovCXCType.CREDIT_NOTE_WITH_RETURN,
-    ],
+    movementTypes: [MovCXCType.CREDIT_NOTE, MovCXCType.CREDIT_NOTE_WITH_RETURN],
   });
 
   res.status(200).json({

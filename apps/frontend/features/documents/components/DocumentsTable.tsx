@@ -21,11 +21,11 @@ import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { formatearFecha, getPageNumbers } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import type { DocumentType, ParentDocument } from "../schemas/documents-response.schema";
-import {
-  getDocumentEntityLabel,
-  getDocumentTypeLabel,
-} from "../lib/utils";
+import type {
+  DocumentType,
+  ParentDocument,
+} from "../schemas/documents-response.schema";
+import { getDocumentEntityLabel, getDocumentTypeLabel } from "../lib/utils";
 import { DocumentEmptyState } from "./DocumentEmptyState";
 import { DocumentMobileCard } from "./DocumentMobileCard";
 import { DocumentRowActions } from "./DocumentRowActions";

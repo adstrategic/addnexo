@@ -30,4 +30,5 @@ node --import tsx --experimental-test-module-mocks --test --test-concurrency=1 \
   src/api/dispatch-order/dispatch-order.flow.integration.ts \
   src/api/dispatch-order/dispatch-order.concurrency.integration.ts \
   src/api/dispatch-order/dispatch-order.sorting.integration.ts \
-  src/api/list-sort.integration.ts
+  src/api/list-sort.integration.ts \
+  src/api/organization-timezone.integration.ts

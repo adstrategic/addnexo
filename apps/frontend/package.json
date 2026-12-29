@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "check-types": "next typegen && tsc --noEmit",
-    "test": "node --import tsx --test \"features/**/*.test.ts\""
+    "test": "node --import tsx --test \"features/**/*.test.ts\" \"lib/**/*.test.ts\""
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

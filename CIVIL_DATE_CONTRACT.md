@@ -53,6 +53,42 @@ creadoOModificado DateTime @default(now()) // instant
 
 **Do not** apply civil-date helpers to instants. You would strip the time.
 
+### 2.1 What day is today
+
+The sections below cover days the user **picks**. When the system needs "today" or
+"this month" by itself, the rule is:
+
+> **Today is the organization's**, wherever the server or the user are.
+
+At 4 pm on December 31 in Los Angeles it is 7 pm in Bogota and already January 1
+in UTC. The server clock and the device clock both give wrong answers.
+
+Each organization has one IANA timezone (`OrganizationSettings.OSTimezone`), set
+when it is created and editable in Settings. Empty means not confirmed yet: it runs
+on `America/Bogota` and its admins see a notice. Changing it never rewrites saved
+documents.
+
+| Need | Backend (`apps/backend/src/lib/organization-clock.ts`) | Frontend (`usePeriod()`) |
+|---|---|---|
+| Today, `YYYY-MM-DD` | `getOrganizationToday(organizationId)` | `todayIso()` |
+| Today for a `@db.Date` column | `getOrganizationTodayDateOnly(organizationId)` | send the string |
+| Current month | `currentPeriod(organizationId)` | `periodOfIsoDate(todayIso())` |
+| Day of an instant | `toDateStringInTimezone(instant, timeZone)` | `toIsoDateInTimeZone(instant, timezone)` |
+| Today for many organizations (jobs) | `getTodayByOrganization(ids)` | n/a |
+
+- Call `todayIso()` when the form or dialog opens, not once per page: a tab can stay
+  open past midnight.
+- Exact moments (audit, emission, payment time) keep using `new Date()`. Only the
+  **day** they are shown on needs the timezone.
+- `clock-guard.test.ts` (one per app) fails on code that asks the machine what day it
+  is. If a new case is legitimate, add its file to `allowedIn` with the reason.
+- Scheduled jobs work out the day per organization, so **they must run every hour**,
+  not once a day at a fixed UTC time: at 06:00 UTC on Monday it is still Sunday in
+  Los Angeles. Repeated runs are safe, each send is logged per day. They are not
+  scheduled yet; add a local sending hour before turning them on.
+- Governments change their clocks now and then. The rules come with Node, so rebuild
+  the server image from time to time to get them.
+
 ---
 
 ## 3. End-to-end flow (calendar day)
@@ -86,7 +122,8 @@ Table / details display
 **Form type = request type = response type** for calendar days: `string`.
 
 Instants skip this path: keep ISO datetime, parse with `prismaDateTimeNullableSchema`,
-display with `formatearFecha(value, { conTiempo: true })`.
+display with `formatearFecha(value, { conTiempo: true, timeZone })`, where `timeZone`
+is `usePeriod().timezone`.
 
 ---
 
@@ -151,7 +188,6 @@ These remain because **other features are not migrated yet**.
 |---|---|---|
 | `prismaDateOnlySchema` | API sends `"2026-09-03T00:00:00.000Z"`, form holds `Date` | `z.iso.date()` |
 | `fromPrismaDateOnly` | Same ISO-midnight normalization | not needed if API sends `YYYY-MM-DD` |
-| `combineDateWithCurrentTimeUTC` | Submit hack: attach current UTC time to a calendar day | post the string as-is |
 | `isoDateOnlyToLocalDateSchema` | Wire is `YYYY-MM-DD` but form still wants `Date` | Option B: keep string + `DateOnlyField` |
 | `z.date()` on form schemas for `@db.Date` | Form state is `Date` | `z.iso.date()` |
 | Inline `<Calendar selected={field.value} onSelect={field.onChange} />` | `field.value` is `Date` | `DateOnlyField` |
@@ -279,10 +315,10 @@ them to `Date`.
 
 File: `apps/frontend/features/dispatch-orders/forms/hooks/useDispatchOrderForm.ts`
 
-Create default:
+Create default (the organization's today, from `usePeriod()`):
 
 ```ts
-DOGFechaCreado: toDateParam(new Date()),
+DOGFechaCreado: todayIso(),
 ```
 
 Edit: `values: toHeaderFormValues(initialData)` copies the API string as-is.
@@ -334,7 +370,7 @@ Post the validated form DTO. No serialize-on-submit helper.
 Tables / details / mobile cards: `formatearFecha(dispatchOrder.DOGFechaCreado)`
 **without** `{ conTiempo: true }`.
 
-Instants: `formatearFecha(dispatchOrder.DOGFechaEmision ?? null, { conTiempo: true })`.
+Instants: `formatearFecha(dispatchOrder.DOGFechaEmision ?? null, { conTiempo: true, timeZone: timezone })`.
 
 ---
 
@@ -356,11 +392,10 @@ still returns ISO midnight (or the reverse).
 6. **Frontend form schema:** `z.date()` → `z.iso.date()`.
 7. **Frontend response schema:** `prismaDateOnlySchema` → `z.iso.date()`.
    Instants stay on `prismaDateTime*`.
-8. **Form defaults:** `toDateParam(new Date())` (or a business default day).
+8. **Form defaults:** `todayIso()` from `usePeriod()` (or a business default day).
 9. **UI:** `DateOnlyField` / `DateOnlyPicker`; remove inline Calendar that
    binds `Date` to RHF.
-10. **Service / hooks:** delete `combineDateWithCurrentTimeUTC` and submit
-    date mappers.
+10. **Service / hooks:** delete submit date mappers.
 11. **Display:** drop `{ conTiempo: true }` on calendar days.
 12. **Typecheck** frontend + backend. Round-trip create → list → edit in a
     timezone that is not UTC (e.g. `America/Bogota` or a UTC+ offset).
@@ -370,8 +405,7 @@ still returns ISO midnight (or the reverse).
 ## 7. Features still on the old pattern
 
 Treat these as migration candidates. They typically use `z.date()`,
-`prismaDateOnlySchema`, `combineDateWithCurrentTimeUTC`, and a `Date`-backed
-`<Calendar />`.
+`prismaDateOnlySchema` and a `Date`-backed `<Calendar />`.
 
 - Invoices / balance invoices
 - Purchase orders
@@ -400,7 +434,7 @@ Prisma column?
 └─ DateTime (instant)
       Backend:      datetime validation (not civil-date helpers)
       Frontend:     prismaDateTimeNullableSchema
-      Display:      formatearFecha(value, { conTiempo: true })
+      Display:      formatearFecha(value, { conTiempo: true, timeZone })
 ```
 
 ---
@@ -413,7 +447,7 @@ Prisma column?
 | `z.coerce.date()` on civil fields | Accepts ISO datetimes; ambiguous day |
 | `new Date("2026-09-03")` in the browser | ES5 UTC-date parsing; can shift the day |
 | `toISOString().slice(0, 10)` from a local `Date` | Can be yesterday/tomorrow vs local calendar |
-| `combineDateWithCurrentTimeUTC` on new work | Legacy workaround |
+| `new Date()` to get today or this month | Machine's day, not the organization's (see 2.1) |
 | Per-field `mapFooFechaToPrisma` | Validator transform already did it |
 | `toIsoDateOnly` on `DOGFechaEmision` | That is an instant |
 | `DateOnlyField` while form schema is still `z.date()` | Types and wire format disagree |
@@ -428,6 +462,9 @@ Prisma column?
 | `apps/backend/src/lib/civil-date.ts` | UTC civil ↔ Prisma `Date` |
 | `apps/backend/src/lib/civil-date.schema.ts` | Request/query Zod |
 | `apps/backend/src/lib/civil-date.test.ts` | Unit tests |
+| `apps/backend/src/lib/organization-clock.ts` | Today and timezone of an organization |
+| `apps/frontend/lib/context/period-context.tsx` | `todayIso()` and `timezone` for screens |
+| `apps/{backend/src,frontend}/lib/clock-guard.test.ts` | Fail when code uses the machine's day |
 | `apps/backend/src/api/dispatch-order/dispatch-order.validator.ts` | Inbound example |
 | `apps/backend/src/api/dispatch-order/dispatch-order.mapper.ts` | Outbound example |
 | `apps/backend/src/api/dispatch-order/dispatch-order.service.ts` | Persist / filter `Date` |

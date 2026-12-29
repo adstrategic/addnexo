@@ -1,3 +1,5 @@
+import { toPrismaDateOnly } from "./civil-date.js";
+
 /** Business timezone for date-only comparisons (avoids UTC vs local mismatches). */
 export const BUSINESS_TZ = "America/Bogota";
 
@@ -15,6 +17,15 @@ export function toDateStringInTimezone(
   timeZone: string = BUSINESS_TZ,
 ): string {
   return date.toLocaleDateString("en-CA", { timeZone });
+}
+
+/**
+ * The business calendar day of `now`, as Prisma `@db.Date` stores it (UTC midnight).
+ * A plain `new Date()` in those columns keeps the UTC day, which from 7 pm in
+ * Bogota is already tomorrow (and, on the last evening, next month).
+ */
+export function businessDateOnly(now: Date = new Date()): Date {
+  return toPrismaDateOnly(toDateStringInTimezone(now));
 }
 
 /**

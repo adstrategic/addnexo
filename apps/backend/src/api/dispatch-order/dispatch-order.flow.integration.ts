@@ -587,6 +587,43 @@ void describe("manual exits vs reservations", () => {
 });
 
 void describe("periods", () => {
+  void it("P2 on the last evening of the month, dispatch, return and void keep that day", async (t) => {
+    // 11 pm in Bogota on the last day of PERIOD: in UTC it is already next month.
+    const lastEvening = new Date(
+      Date.UTC(2000 + PERIOD.ano, PERIOD.mes, 1, 4),
+    );
+    const lastDay = new Date(
+      Date.UTC(2000 + PERIOD.ano, PERIOD.mes, 0),
+    ).toISOString();
+    const p = await makeProduct([{ qty: 10 }]);
+    const returned = await newOrder();
+    await addItem(returned, p.id, p.lots[0]!, 4);
+    await emit(returned);
+    const voided = await newOrder();
+    await addItem(voided, p.id, p.lots[0]!, 2);
+    await emit(voided);
+
+    t.mock.timers.enable({ apis: ["Date"], now: lastEvening });
+    await dispatch(returned);
+    await service.crearDevoluciones(
+      returned,
+      [{ DOUCantidad: 1, DOUId: await firstItemId(returned) }],
+      ctx.org,
+      USER,
+      PERIOD,
+    );
+    await dispatch(voided);
+    await voidOrder(voided);
+    t.mock.timers.reset();
+
+    const movements = [
+      ...(await orderMovements(returned)),
+      ...(await orderMovements(voided)),
+    ];
+    assert.equal(movements.length, 4); // two exits, one return, one void
+    for (const m of movements) assert.equal(m.MVFecha.toISOString(), lastDay);
+  });
+
   void it("P1 emitted in month N, N closed, dispatched in N+1: the reservation carries over", async () => {
     const p = await makeProduct([{ qty: 10 }], PREV_PERIOD, PREV_DATE);
     const seq = await newOrder();

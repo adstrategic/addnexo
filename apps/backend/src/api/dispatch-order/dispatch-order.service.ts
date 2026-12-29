@@ -26,6 +26,7 @@ import {
   InsufficientStockError,
   InternalError,
 } from "../../errors/EntityErrors.js";
+import { businessDateOnly } from "../../lib/business-dates.js";
 import {
   assertEmailDelivered,
   sendDispatchOrderEmailBatch,
@@ -1410,7 +1411,7 @@ async function dischargeInventoryForDispatch(
   period: Period,
 ): Promise<void> {
   const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
-  const fechaDespacho = new Date();
+  const fechaDespacho = businessDateOnly();
 
   // 1. Resolve and lock every lot this order discharges.
   const lotIdByItem = new Map<number, number>();
@@ -3892,7 +3893,7 @@ export const crearDevoluciones = async (
   period: Period,
 ) => {
   // The route guard only lets inventory change in the current, open period.
-  const fechaDevolucion = new Date();
+  const fechaDevolucion = businessDateOnly();
   const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
@@ -4567,7 +4568,7 @@ export const anularDispatchOrder = async (
             MVClienteId: null,
             MVProveedorId: null,
             MVNroDocumento: dispatchOrder.DOGNro.toString(),
-            MVFecha: fechaAnulacion,
+            MVFecha: businessDateOnly(fechaAnulacion),
             MVCostoPrecio: Number(itemOriginal.DOUVrUnitario),
             MVCostoSalida: costoSalidaOriginal, // Usar el costo original de salida
             MVDescuento: Number(itemOriginal.DOUDescuento),

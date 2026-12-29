@@ -31,6 +31,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { usePeriod } from "@/lib/context/period-context";
 import {
   formatearFecha,
   formatearMoneda,
@@ -54,6 +55,7 @@ interface InvoicesDetailsProps {
 }
 
 export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
+  const { timezone, todayIso } = usePeriod();
   const {
     data: invoice,
     isLoading,
@@ -80,7 +82,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
 
   // Prepare information sections
   const dueDaysInfo = invoice
-    ? getDaysFromDueDate(invoice.FGFechaVencimiento)
+    ? getDaysFromDueDate(invoice.FGFechaVencimiento, todayIso())
     : { days: null, isOverdue30: false };
   const isOverdue = invoice?.FGEstado === EstadoInvoice.OVERDUE;
   const showRedAmounts =
@@ -139,6 +141,7 @@ export function InvoicesDetails({ invoiceSequence }: InvoicesDetailsProps) {
                     label: "Dispatch Date",
                     value: formatearFecha(invoice.FGFechaPago, {
                       conTiempo: true,
+                      timeZone: timezone,
                     }),
                     icon: (
                       <Calendar className="h-4 w-4 text-muted-foreground" />

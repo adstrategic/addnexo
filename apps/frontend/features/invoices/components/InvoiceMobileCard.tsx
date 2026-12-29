@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Building2, Calendar, FileText, User } from "lucide-react";
+import { usePeriod } from "@/lib/context/period-context";
 import { formatearFecha, formatearMoneda, getDaysFromDueDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import {
@@ -33,11 +34,15 @@ export function InvoiceMobileCard({
   onCreditNote,
   onReturnInventory,
 }: InvoiceMobileCardProps) {
+  const { todayIso } = usePeriod();
   const clientName = invoice.cltemae?.CRazonSocial || "N/A";
   const vendorName = invoice.vendedor?.VNombre;
   const isActive = invoice.FGEstado === EstadoInvoice.ACTIVE;
   const isOverdue = invoice.FGEstado === EstadoInvoice.OVERDUE;
-  const { isOverdue30 } = getDaysFromDueDate(invoice.FGFechaVencimiento);
+  const { isOverdue30 } = getDaysFromDueDate(
+    invoice.FGFechaVencimiento,
+    todayIso(),
+  );
   const showRedAmounts = (isActive || isOverdue) && isOverdue30;
 
   return (

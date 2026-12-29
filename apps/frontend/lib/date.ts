@@ -10,7 +10,54 @@
  * Instant columns must be left untouched.
  *
  * For Zod schema building blocks that apply these rules, see `date.schema.ts`.
+ *
+ * "Today" is the organization's, never the device's: use `todayIso()` from
+ * `usePeriod()`. An argless `new Date()` is only allowed in this file.
  */
+
+/** Timezone of this device. Only a fallback until the organization's is known. */
+export function deviceTimeZone(): string {
+  return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+/** Civil day (`YYYY-MM-DD`) of an exact moment in a timezone. */
+export function toIsoDateInTimeZone(instant: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    day: "2-digit",
+    month: "2-digit",
+    timeZone,
+    year: "numeric",
+  }).formatToParts(instant);
+  const part = (type: string) => parts.find((p) => p.type === type)!.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
+
+/** Today's civil day (`YYYY-MM-DD`) in a timezone. */
+export function todayInTimeZone(timeZone: string): string {
+  return toIsoDateInTimeZone(new Date(), timeZone);
+}
+
+/** Working period (two-digit year) a civil `YYYY-MM-DD` day belongs to. */
+export function periodOfIsoDate(iso: string): { mes: number; ano: number } {
+  const [year, month] = iso.split("-").map(Number);
+  return { mes: month!, ano: year! % 100 };
+}
+
+/**
+ * Last day that can be picked in a working period: today while the period is the
+ * current month, its last day otherwise.
+ */
+export function lastSelectableDay(
+  mes: number,
+  ano: number,
+  todayIso: string,
+): string {
+  const year = ano >= 100 ? ano : 2000 + ano;
+  const month = `${year}-${String(mes).padStart(2, "0")}`;
+  if (todayIso.startsWith(month)) return todayIso;
+  const lastDay = new Date(Date.UTC(year, mes, 0)).getUTCDate();
+  return `${month}-${lastDay}`;
+}
 
 /**
  * Normalize a Prisma `@db.Date` value (serialized as a DateTime at UTC midnight,
@@ -29,32 +76,6 @@ export function fixedDateFromPrisma(date: Date): Date {
  */
 export function fromPrismaDateOnly(value: string | Date): Date {
   return fixedDateFromPrisma(value instanceof Date ? value : new Date(value));
-}
-
-/** Strip the time component, returning a Date at local midnight (for date-only comparisons). */
-export function toDateOnly(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
-}
-
-/**
- * Combine a calendar date with the current time-of-day in UTC and return it as
- * an ISO string. Used when submitting `@db.Date` fields so the stored day is
- * stable regardless of the client timezone.
- */
-export function combineDateWithCurrentTimeUTC(date: Date): string {
-  const now = new Date();
-  const combined = new Date(
-    Date.UTC(
-      date.getFullYear(),
-      date.getMonth(),
-      date.getDate(),
-      now.getUTCHours(),
-      now.getUTCMinutes(),
-      now.getUTCSeconds(),
-      now.getUTCMilliseconds(),
-    ),
-  );
-  return combined.toISOString();
 }
 
 /**

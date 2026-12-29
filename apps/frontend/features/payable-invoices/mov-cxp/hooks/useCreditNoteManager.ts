@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaCreditoPayable } from "./useMovCXP";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UseCreditNoteManagerOptions {
   onAfterSubmit?: () => void;
@@ -23,23 +23,24 @@ export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
 
   const registrarMutation = useRegistrarNotaCreditoPayable();
 
-  const defaultValues: DefaultValues<PayableCreditNoteFormData> = {
+  const { todayIso } = usePeriod();
+  const buildDefaultValues = (): DefaultValues<PayableCreditNoteFormData> => ({
     MCPNroDocumento: "",
     MCPDescripcion: "",
-    MCPFecha: toDateParam(new Date()),
-  };
+    MCPFecha: todayIso(),
+  });
 
   const form = useForm<PayableCreditNoteFormData>({
     resolver: zodResolver(payableCreditNoteFormSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   const open = (invoiceSecuencia: number, invoiceCreatedAtDate: string) => {
     setSecuencia(invoiceSecuencia);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
     setIsOpen(true);
   };
 
@@ -47,7 +48,7 @@ export function useCreditNoteManager(options?: UseCreditNoteManagerOptions) {
     setIsOpen(false);
     setSecuencia(null);
     setInvoiceCreatedAt(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
   };
 
   const onSubmit = form.handleSubmit(async (data) => {

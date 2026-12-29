@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/table";
 import { Loader2, Plus } from "lucide-react";
 import { usePeriod } from "@/lib/context/period-context";
-import { fromDateParam, toDateParam } from "@/lib/date";
+import { fromDateParam, lastSelectableDay, toDateParam } from "@/lib/date";
 import { useAlmacenes } from "@/features/warehouses/hooks/useAlmacenes";
 import type { AlmacenResponse } from "@/features/warehouses/schemas/almacenes.schema";
 import type { TipoMovimiento } from "@/features/movement-types";
@@ -98,7 +98,7 @@ export function MovementForm({
   isLoading = false,
   tiposMovimiento,
 }: MovementFormProps) {
-  const { mes, ano, label: periodLabel } = usePeriod();
+  const { mes, ano, label: periodLabel, todayIso } = usePeriod();
   const [origenPaisId, setOrigenPaisId] = useState<number | undefined>(
     undefined,
   );
@@ -394,14 +394,10 @@ export function MovementForm({
               control={form.control}
               name="MVFecha"
               render={({ field, fieldState }) => {
-                const today = new Date();
                 const periodYear = ano >= 100 ? ano : 2000 + ano;
-                const isCurrentMonth =
-                  mes === today.getMonth() + 1 &&
-                  periodYear === today.getFullYear();
-                const lastDay = isCurrentMonth
-                  ? today.getDate()
-                  : new Date(periodYear, mes, 0).getDate();
+                const lastDay = Number(
+                  lastSelectableDay(mes, ano, todayIso()).slice(-2),
+                );
                 const diasDelPeriodo = Array.from(
                   { length: lastDay },
                   (_, i) => i + 1,

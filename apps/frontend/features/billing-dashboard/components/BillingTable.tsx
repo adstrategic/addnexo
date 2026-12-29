@@ -3,6 +3,7 @@
 import { Download, Eye } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { usePeriod } from "@/lib/context/period-context";
 import { cn, formatearMoneda, getDaysFromDueDate } from "@/lib/utils";
 import type { BillingInvoice, BillingStatus } from "../schemas/BillingSchemas";
 
@@ -47,6 +48,7 @@ export function BillingTable({
   totalItems,
   onPageChange,
 }: BillingTableProps) {
+  const today = usePeriod().todayIso();
   const subAmount = invoices.reduce((acc, curr) => acc + curr.amount, 0);
   const subTax = invoices.reduce((acc, curr) => acc + curr.tax, 0);
   const subTotal = invoices.reduce((acc, curr) => acc + curr.total, 0);
@@ -95,7 +97,10 @@ export function BillingTable({
           <tbody>
             {invoices.map((inv) => {
               const isOverdue = inv.status === "overdue";
-              const { days: daysFromDue } = getDaysFromDueDate(inv.due_date);
+              const { days: daysFromDue } = getDaysFromDueDate(
+                inv.due_date,
+                today,
+              );
               return (
                 <tr
                   key={inv.id}

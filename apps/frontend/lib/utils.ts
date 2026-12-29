@@ -1,3 +1,4 @@
+import { toDateParam } from "./date";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { z } from "zod";
@@ -92,12 +93,16 @@ export const parsearFechaSinZonaHoraria = (fechaISO: string): Date => {
  * Acepta tanto strings ISO como Date objects.
  *
  * @param fecha - String ISO o Date object
- * @param conTiempo - Si true, incluye la hora en el formato (ej: "Dec 2, 2025 10:00 AM")
+ * @param conTiempo - Si true, `fecha` es un instante exacto y no un día del calendario
+ * @param timeZone - Zona horaria de la empresa: decide el día en que cayó ese instante
  * @returns String formateado (ej: "Dec 2, 2025")
  */
 export const formatearFecha = (
   fecha: string | Date | null,
-  { conTiempo = false } = {},
+  {
+    conTiempo = false,
+    timeZone,
+  }: { conTiempo?: boolean; timeZone?: string } = {},
 ): string => {
   if (!fecha) {
     return "N/A";
@@ -110,6 +115,7 @@ export const formatearFecha = (
       year: "numeric",
       month: "short",
       day: "numeric",
+      timeZone,
     });
   } else {
     // Si es un Date object, úsalo directamente
@@ -142,28 +148,22 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
  * Uses date-only comparison to avoid timezone shifts.
  *
  * @param dueDate - ISO string or Date (or null)
+ * @param todayIso - The organization's today (`todayIso()` from `usePeriod()`)
  * @returns { days: number | null, isOverdue30: boolean } - days null if no date; isOverdue30 true when days >= 30
  */
-export function getDaysFromDueDate(dueDate: string | Date | null): {
+export function getDaysFromDueDate(
+  dueDate: string | Date | null,
+  todayIso: string,
+): {
   days: number | null;
   isOverdue30: boolean;
 } {
   if (dueDate == null || dueDate === "") {
     return { days: null, isOverdue30: false };
   }
-  const due =
-    dueDate instanceof Date ? dueDate : parsearFechaSinZonaHoraria(dueDate);
-  const today = new Date();
-  const dueStart = new Date(due.getFullYear(), due.getMonth(), due.getDate());
-  const todayStart = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate(),
-  );
-  const diffMs = dueStart.getTime() - todayStart.getTime();
-  const days = Math.round(diffMs / MS_PER_DAY);
-  return {
-    days: -days,
-    isOverdue30: -days >= 30,
-  };
+  const dueIso =
+    dueDate instanceof Date ? toDateParam(dueDate) : dueDate.slice(0, 10);
+  // Both are civil days, which JS parses at UTC midnight: the difference is exact.
+  const days = (Date.parse(todayIso) - Date.parse(dueIso)) / MS_PER_DAY;
+  return { days, isOverdue30: days >= 30 };
 }

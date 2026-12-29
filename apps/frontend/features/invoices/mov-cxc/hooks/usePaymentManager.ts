@@ -11,7 +11,7 @@ import type { TipoPago } from "../../schemas/invoices-response.schema";
 import { useRegistrarPago } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UsePaymentManagerOptions {
   onAfterSubmit?: () => void;
@@ -27,22 +27,23 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
   const registrarPagoMutation = useRegistrarPago();
 
   // === FORM CONFIGURATION ===
-  const defaultValues: DefaultValues<PaymentFormData> = {
+  const { todayIso } = usePeriod();
+  const buildDefaultValues = (): DefaultValues<PaymentFormData> => ({
     MCTipoPago: "CONTADO",
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: toDateParam(new Date()),
+    MCFecha: todayIso(),
     walletDetails: undefined,
     creditCardDetails: undefined,
     transferDetails: undefined,
     checkDetails: undefined,
-  };
+  });
 
   const form = useForm<PaymentFormData>({
     resolver: zodResolver(paymentFormSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   // === HANDLERS ===
@@ -55,9 +56,10 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
   ) => {
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
+    const defaults = buildDefaultValues();
     form.reset({
-      ...defaultValues,
-      MCTipoPago: invoicePaymentType ?? defaultValues.MCTipoPago,
+      ...defaults,
+      MCTipoPago: invoicePaymentType ?? defaults.MCTipoPago,
     });
     setIsOpen(true);
   };
@@ -66,7 +68,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     setIsOpen(false);
     setInvoiceId(null);
     setInvoiceCreatedAt(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
   };
 
   // Form submission

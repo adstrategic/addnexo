@@ -27,6 +27,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { usePeriod } from "@/lib/context/period-context";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 
 interface BalanceInvoicesDetailsProps {
@@ -36,6 +37,7 @@ interface BalanceInvoicesDetailsProps {
 export function BalanceInvoicesDetails({
   facturaSequence,
 }: BalanceInvoicesDetailsProps) {
+  const { timezone } = usePeriod();
   const {
     data: factura,
     isLoading,
@@ -80,6 +82,7 @@ export function BalanceInvoicesDetails({
                     label: "Payment Date",
                     value: formatearFecha(factura.FGFechaPago, {
                       conTiempo: true,
+                      timeZone: timezone,
                     }),
                     icon: (
                       <Calendar className="h-4 w-4 text-muted-foreground" />

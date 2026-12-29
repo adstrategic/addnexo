@@ -12,6 +12,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { usePeriod } from "@/lib/context/period-context";
 import { cn, formatearFecha } from "@/lib/utils";
 import { fromDateParam, toDateParam } from "@/lib/date";
 
@@ -64,6 +65,7 @@ export function DateOnlyPicker({
   toDate,
   defaultMonth,
 }: DateOnlyPickerProps) {
+  const { todayIso } = usePeriod();
   const selected = value ? fromDateParam(value) : undefined;
   // The bounds need BOTH props below. `startMonth`/`endMonth` gate which months
   // you can navigate to; `disabled` gates the days within a month you can see.
@@ -95,6 +97,7 @@ export function DateOnlyPicker({
         <Calendar
           mode="single"
           selected={selected}
+          today={fromDateParam(todayIso())}
           onSelect={(date) => onChange(date ? toDateParam(date) : undefined)}
           startMonth={minDate}
           endMonth={maxDate}

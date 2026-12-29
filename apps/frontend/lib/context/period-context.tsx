@@ -16,6 +16,11 @@ import {
   type ActivePeriodResponse,
   type Period,
 } from "@/lib/api/period";
+import {
+  deviceTimeZone,
+  periodOfIsoDate,
+  todayInTimeZone,
+} from "@/lib/date";
 
 export type PeriodContextValue = {
   mes: number;
@@ -27,9 +32,25 @@ export type PeriodContextValue = {
   /** User-facing reason inventory is read-only, when it is. */
   inventoryReadOnlyReason: string | null;
   loading: boolean;
+  /** True once the server has answered (or failed) for the first time. */
+  loaded: boolean;
+  /** The organization's timezone. */
+  timezone: string;
+  /** False when an admin still has to confirm the timezone. */
+  timezoneConfirmed: boolean;
+  /**
+   * The organization's today (`YYYY-MM-DD`). A function so that a tab left open
+   * past midnight gets the new day.
+   */
+  todayIso: () => string;
   setActivePeriod: (mes: number, ano: number) => Promise<void>;
   refreshPeriod: () => Promise<void>;
 };
+
+type PeriodState = Omit<
+  PeriodContextValue,
+  "refreshPeriod" | "setActivePeriod" | "todayIso"
+>;
 
 const PeriodContext = createContext<PeriodContextValue | null>(null);
 
@@ -53,9 +74,7 @@ function buildFallbackLabel(mes: number, ano: number): string {
 }
 
 function applyActivePeriod(
-  setState: React.Dispatch<
-    React.SetStateAction<Omit<PeriodContextValue, "setActivePeriod" | "refreshPeriod">>
-  >,
+  setState: React.Dispatch<React.SetStateAction<PeriodState>>,
   data: ActivePeriodResponse,
 ) {
   setState((prev) => ({
@@ -67,27 +86,35 @@ function applyActivePeriod(
     inventoryWritable: data.inventoryWritable ?? true,
     inventoryReadOnlyReason: data.inventoryReadOnlyReason ?? null,
     loading: false,
+    loaded: true,
+    timezone: data.timezone ?? prev.timezone,
+    timezoneConfirmed: data.timezoneConfirmed ?? true,
   }));
 }
 
-export function PeriodProvider({ children }: { children: React.ReactNode }) {
-  const queryClient = useQueryClient();
-  const generationRef = useRef(0);
-  const [state, setState] = useState<
-    Omit<PeriodContextValue, "setActivePeriod" | "refreshPeriod">
-  >({
-    mes: new Date().getMonth() + 1,
-    ano: new Date().getFullYear() % 100,
-    label: buildFallbackLabel(
-      new Date().getMonth() + 1,
-      new Date().getFullYear() % 100,
-    ),
+/** Shown only until the server answers, or when it can't. */
+function initialState(): PeriodState {
+  const timezone = deviceTimeZone();
+  const { mes, ano } = periodOfIsoDate(todayInTimeZone(timezone));
+  return {
+    mes,
+    ano,
+    label: buildFallbackLabel(mes, ano),
     closed: false,
     // Optimistic until the server answers; it enforces the rule anyway.
     inventoryWritable: true,
     inventoryReadOnlyReason: null,
     loading: true,
-  });
+    loaded: false,
+    timezone,
+    timezoneConfirmed: true,
+  };
+}
+
+export function PeriodProvider({ children }: { children: React.ReactNode }) {
+  const queryClient = useQueryClient();
+  const generationRef = useRef(0);
+  const [state, setState] = useState<PeriodState>(initialState);
 
   const refreshPeriod = useCallback(async () => {
     const generation = ++generationRef.current;
@@ -103,7 +130,7 @@ export function PeriodProvider({ children }: { children: React.ReactNode }) {
       if (generation !== generationRef.current) {
         return;
       }
-      setState((prev) => ({ ...prev, loading: false }));
+      setState((prev) => ({ ...prev, loading: false, loaded: true }));
     }
   }, []);
 
@@ -146,13 +173,17 @@ export function PeriodProvider({ children }: { children: React.ReactNode }) {
     [queryClient, refreshPeriod, state.ano, state.closed, state.label, state.mes],
   );
 
+  const { timezone } = state;
+  const todayIso = useCallback(() => todayInTimeZone(timezone), [timezone]);
+
   const value = useMemo<PeriodContextValue>(
     () => ({
       ...state,
+      todayIso,
       setActivePeriod,
       refreshPeriod,
     }),
-    [refreshPeriod, setActivePeriod, state],
+    [refreshPeriod, setActivePeriod, state, todayIso],
   );
 
   return (

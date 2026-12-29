@@ -8,6 +8,7 @@ import { PeriodDropdown } from "@/components/shared/PeriodDropdown";
 import { useSidebar } from "@/components/ui/sidebar";
 // Conversational analyst paused (work in progress): uncomment with its button below.
 // import { AnalystButton } from "@/features/analyst";
+import { TimezoneNotice } from "@/features/organization-settings/components/TimezoneNotice";
 import { VoiceCreateButton } from "@/features/voice";
 
 interface LayoutWrapperProps {
@@ -38,6 +39,7 @@ function LayoutContent({ children }: LayoutWrapperProps) {
             <PeriodDropdown />
           </div>
         </header>
+        <TimezoneNotice />
         <main className="flex-1 overflow-auto">{children}</main>
       </div>
     </div>

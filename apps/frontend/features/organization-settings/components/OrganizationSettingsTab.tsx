@@ -4,8 +4,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useOrganizationSettings } from "../hooks/useOrganizationSettings";
 import { InternalCopiesCard } from "./InternalCopiesCard";
 import { OrganizationLogoCard } from "./OrganizationLogoCard";
+import { TimezoneCard } from "./TimezoneCard";
 
-/** Branding and email settings of the active organization (admins only). */
+/** Branding, time zone and email settings of the active organization (admins only). */
 export function OrganizationSettingsTab() {
   const { data, isLoading, isError, error } = useOrganizationSettings();
 
@@ -31,6 +32,7 @@ export function OrganizationSettingsTab() {
   return (
     <div className="space-y-4">
       <OrganizationLogoCard settings={data} />
+      <TimezoneCard settings={data} />
       <InternalCopiesCard settings={data} />
     </div>
   );

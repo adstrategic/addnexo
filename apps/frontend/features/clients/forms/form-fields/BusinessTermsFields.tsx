@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
+import { usePeriod } from "@/lib/context/period-context";
 import { ClientFormData } from "../../schemas/ClientSchema";
 
 interface BusinessTermsFieldsProps {
@@ -20,6 +21,7 @@ export function BusinessTermsFields({
   control,
   isLoading = false,
 }: BusinessTermsFieldsProps) {
+  const { todayIso } = usePeriod();
   return (
     <div className="space-y-4">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -141,7 +143,7 @@ export function BusinessTermsFields({
               fieldState={fieldState}
               disabled={isLoading}
               fromDate="1900-01-01"
-              toDate={new Date()}
+              toDate={todayIso()}
             />
           )}
         />

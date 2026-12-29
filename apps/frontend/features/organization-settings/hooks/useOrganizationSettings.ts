@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { usePeriod } from "@/lib/context/period-context";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import {
   organizationSettingsApi,
@@ -38,6 +39,16 @@ export function useUpdateInternalCopyEmails() {
       organizationSettingsApi.updateInternalCopyEmails(emails),
     "Internal copies updated",
   );
+}
+
+/** Saves the timezone and moves the whole app to the new "today". */
+export function useUpdateTimezone() {
+  const { refreshPeriod } = usePeriod();
+  return useSettingsMutation(async (timezone: string) => {
+    const settings = await organizationSettingsApi.updateTimezone(timezone);
+    await refreshPeriod();
+    return settings;
+  }, "Time zone updated");
 }
 
 export function useUploadOrganizationLogo() {

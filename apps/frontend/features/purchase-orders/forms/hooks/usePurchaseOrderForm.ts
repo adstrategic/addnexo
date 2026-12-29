@@ -8,7 +8,7 @@ import {
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import type { PurchaseOrderResponse } from "../../schemas/purchase-order-response.schema";
 import { toHeaderFormValues } from "../../lib/purchase-order-mappers";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UsePurchaseOrderFormProps {
   initialData?: PurchaseOrderResponse;
@@ -21,6 +21,7 @@ export function usePurchaseOrderForm({
   mode,
   isLoading = false,
 }: UsePurchaseOrderFormProps) {
+  const { todayIso } = usePeriod();
   const defaultValues: CreatePurchaseOrderHeaderData = {
     POGProveedorId: 0,
     POGTipo: "MAIN",
@@ -31,7 +32,7 @@ export function usePurchaseOrderForm({
     POGCiudadId: null,
     POGContacto: null,
     POGObservaciones: null,
-    POGFechaCreado: toDateParam(new Date()),
+    POGFechaCreado: todayIso(),
     POGFechaEnvio: null,
     POGTerminosPago: null,
     POGTerminoVenta: null,

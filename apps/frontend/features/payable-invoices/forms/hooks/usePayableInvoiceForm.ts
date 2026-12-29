@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import {
   registerPayableInvoiceSchema,
   type PayableInvoicePackageListFormData,
@@ -55,13 +55,14 @@ function toFormPackageList(
  * package lists because existing groups are never rebuilt.
  */
 export function usePayableInvoiceForm() {
+  const { todayIso } = usePeriod();
   const form = useForm<RegisterPayableInvoiceFormData>({
     resolver: zodResolver(registerPayableInvoiceSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
     defaultValues: {
       PIGNroFactura: "",
-      PIGFechaCreado: toDateParam(new Date()),
+      PIGFechaCreado: todayIso(),
       PIGFechaVencimiento: null,
       packageLists: [],
     },

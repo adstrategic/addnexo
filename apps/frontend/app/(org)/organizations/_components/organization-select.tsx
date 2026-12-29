@@ -1,7 +1,9 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { usePeriod } from "@/lib/context/period-context";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +16,8 @@ import {
 export function OrganizationSelect() {
   const { data: activeOrganization } = authClient.useActiveOrganization();
   const { data: organizations } = authClient.useListOrganizations();
+  const { refreshPeriod } = usePeriod();
+  const queryClient = useQueryClient();
 
   if (organizations == null || organizations.length === 0) {
     return null;
@@ -23,6 +27,11 @@ export function OrganizationSelect() {
     authClient.organization.setActive(
       { organizationId },
       {
+        // Settings, period and timezone on screen belong to the previous one.
+        onSuccess: () => {
+          void refreshPeriod();
+          void queryClient.invalidateQueries();
+        },
         onError: (error) => {
           toast.error(
             (error as { error?: { message?: string } })?.error?.message ||

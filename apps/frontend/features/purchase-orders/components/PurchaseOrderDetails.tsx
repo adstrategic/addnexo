@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/table";
 import { DocumentList } from "@/features/documents/components/DocumentList";
 import { useDocumentsForDocument } from "@/features/documents/hooks/useDocuments";
+import { usePeriod } from "@/lib/context/period-context";
 import { formatearFecha, formatearMoneda } from "@/lib/utils";
 import { useRole } from "@/hooks/useRole";
 import {
@@ -106,6 +107,7 @@ function formatDate(value?: string | Date | null): string {
 }
 
 export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
+  const { timezone } = usePeriod();
   const router = useRouter();
   const { data: po, isLoading, error } = usePurchaseOrder(secuencia);
   const purchaseOrderDelete = usePurchaseOrderDelete({
@@ -202,6 +204,7 @@ export function PurchaseOrderDetails({ secuencia }: { secuencia: number }) {
               label: "Issue Date",
               value: formatearFecha(po.POGFechaEmision ?? null, {
                 conTiempo: true,
+                timeZone: timezone,
               }),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },

@@ -1,3 +1,4 @@
+import { usePeriod } from "@/lib/context/period-context";
 import { cn, getDaysFromDueDate } from "@/lib/utils";
 import { EstadoInvoice } from "../schemas/invoices-response.schema";
 
@@ -12,11 +13,12 @@ export function InvoiceDueIndicator({
   status,
   className,
 }: InvoiceDueIndicatorProps) {
+  const { todayIso } = usePeriod();
   if (status === EstadoInvoice.PAID) {
     return <span className={cn("text-muted-foreground", className)}>Paid</span>;
   }
 
-  const { days } = getDaysFromDueDate(dueDate);
+  const { days } = getDaysFromDueDate(dueDate, todayIso());
 
   if (days === null) {
     return <span className={cn("text-muted-foreground", className)}>—</span>;

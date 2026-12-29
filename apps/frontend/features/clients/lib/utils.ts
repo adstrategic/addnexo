@@ -46,25 +46,6 @@ export function obtenerEstadoCupo(
 }
 
 /**
- * Generar próxima fecha de vencimiento
- */
-export function calcularFechaVencimiento(diasParaVencer: number): Date {
-  const fecha = new Date();
-  fecha.setDate(fecha.getDate() + diasParaVencer);
-  return fecha;
-}
-
-/**
- * Obtener días hasta vencimiento
- */
-export function diasHastaVencimiento(fechaVencimiento: string): number {
-  const hoy = new Date();
-  const vencimiento = new Date(fechaVencimiento);
-  const diferencia = vencimiento.getTime() - hoy.getTime();
-  return Math.ceil(diferencia / (1000 * 3600 * 24));
-}
-
-/**
  * Obtener estado de la factura por días de vencimiento
  */
 export function obtenerEstadoFactura(diasHastaVencimiento: number): {

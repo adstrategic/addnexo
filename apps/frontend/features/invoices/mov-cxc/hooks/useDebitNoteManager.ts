@@ -10,7 +10,7 @@ import {
 import { useRegistrarNotaDebito } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UseDebitNoteManagerOptions {
   onAfterSubmit?: () => void;
@@ -26,17 +26,18 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
   const registrarNotaDebitoMutation = useRegistrarNotaDebito();
 
   // === FORM CONFIGURATION ===
-  const defaultValues: DefaultValues<DebitNoteFormData> = {
+  const { todayIso } = usePeriod();
+  const buildDefaultValues = (): DefaultValues<DebitNoteFormData> => ({
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: toDateParam(new Date()),
-  };
+    MCFecha: todayIso(),
+  });
 
   const form = useForm<DebitNoteFormData>({
     resolver: zodResolver(debitNoteFormSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   // === HANDLERS ===
@@ -45,7 +46,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
   const open = (invoiceId: number, invoiceCreatedAtDate: string) => {
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
     setIsOpen(true);
   };
 
@@ -53,7 +54,7 @@ export function useDebitNoteManager(options?: UseDebitNoteManagerOptions) {
     setIsOpen(false);
     setInvoiceId(null);
     setInvoiceCreatedAt(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
   };
 
   // Form submission

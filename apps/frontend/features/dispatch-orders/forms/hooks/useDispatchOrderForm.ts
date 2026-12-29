@@ -9,7 +9,7 @@ import {
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import type { DispatchOrderResponse } from "../../schemas/dispatch-order-response.schema";
 import { toHeaderFormValues } from "../../lib/dispatch-order-mappers";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import { useFirstAlmacen } from "../../hooks/useFirstAlmacen";
 
 interface UseDispatchOrderFormProps {
@@ -23,6 +23,7 @@ export function useDispatchOrderForm({
   mode,
   isLoading = false,
 }: UseDispatchOrderFormProps) {
+  const { todayIso } = usePeriod();
   const defaultValues: CreateDispatchOrderHeaderData = {
     DOGClienteId: 0,
     DOGVendedorId: 0,
@@ -36,7 +37,7 @@ export function useDispatchOrderForm({
     DOGDireccionEntrega: "",
     DOGPickup: "",
     DOGCiudadId: 0,
-    DOGFechaCreado: toDateParam(new Date()),
+    DOGFechaCreado: todayIso(),
     DOGCondicion1: "",
     DOGCondicion2: "",
     DOGCondicion3: "",

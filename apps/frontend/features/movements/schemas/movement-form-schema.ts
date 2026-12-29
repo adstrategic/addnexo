@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { TipoMovimiento } from "@/features/movement-types";
-import { toDateParam } from "@/lib/date";
+import { lastSelectableDay } from "@/lib/date";
 
 /** One line: product, quantity, cost/price. Entrada uses header MVLote; exit manual uses line lots / lotesManual. */
 export const lineaSchema = z.object({
@@ -38,19 +38,15 @@ function pad2(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-/** Last civil day of month as `YYYY-MM-DD`. */
-function lastDayOfMonthIso(year: number, month1Based: number): string {
-  const lastDay = new Date(year, month1Based, 0).getDate();
-  return `${String(year)}-${pad2(month1Based)}-${pad2(lastDay)}`;
-}
-
 // Factory function para crear el schema con validaciones condicionales.
 // periodMes/periodAno scope MVFecha to the active working period (not the
-// calendar month), matching the date picker in MovementForm.
+// calendar month), matching the date picker in MovementForm. `todayIso` is the
+// organization's today, read when validating.
 export const createMovementFormSchema = (
   tiposMovimiento: TipoMovimiento[],
   periodMes: number,
   periodAno: number,
+  todayIso: () => string,
 ) => {
   return z
     .object({
@@ -69,15 +65,9 @@ export const createMovementFormSchema = (
       MVFecha: z.iso.date({ error: "Select the movement date" }).refine(
         (fecha) => {
           const periodYear = periodAno >= 100 ? periodAno : 2000 + periodAno;
-          const hoy = new Date();
-          const isCurrentMonth =
-            periodMes === hoy.getMonth() + 1 &&
-            periodYear === hoy.getFullYear();
           const inicio = `${String(periodYear)}-${pad2(periodMes)}-01`;
           // Current period is capped at today; a past period spans its full month.
-          const fin = isCurrentMonth
-            ? toDateParam(hoy)
-            : lastDayOfMonthIso(periodYear, periodMes);
+          const fin = lastSelectableDay(periodMes, periodAno, todayIso());
           return fecha >= inicio && fecha <= fin;
         },
         {

@@ -22,6 +22,7 @@ import { useState } from "react";
 import { SortableTableHead } from "@/components/shared/SortableTableHead";
 import type { SortOrder } from "@/hooks/useListSort";
 import invoiceApi from "../services/invoices.api";
+import { usePeriod } from "@/lib/context/period-context";
 import {
   cn,
   formatearFecha,
@@ -155,6 +156,7 @@ export function InvoicesTable({
   const [invoicePdfDownloadingSecuencia, setInvoicePdfDownloadingSecuencia] =
     useState<number | null>(null);
 
+  const today = usePeriod().todayIso();
   const paymentManager = usePaymentManager();
   const debitNoteManager = useDebitNoteManager();
   const creditNoteManager = useCreditNoteManager();
@@ -292,6 +294,7 @@ export function InvoicesTable({
                 const isOverdue = invoice.FGEstado === EstadoInvoice.OVERDUE;
                 const { isOverdue30 } = getDaysFromDueDate(
                   invoice.FGFechaVencimiento,
+                  today,
                 );
                 const showRedAmounts = (isActive || isOverdue) && isOverdue30;
 

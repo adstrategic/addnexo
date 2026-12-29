@@ -16,6 +16,8 @@ export const organizationSettingsSchema = z.object({
   logoUpdatedAt: z.string().nullable(),
   logoUrl: z.string().nullable(),
   organizationName: z.string(),
+  timezone: z.string(),
+  timezoneConfirmed: z.boolean(),
 });
 export type OrganizationSettings = z.infer<typeof organizationSettingsSchema>;
 
@@ -38,6 +40,15 @@ export const organizationSettingsApi = {
   ): Promise<OrganizationSettings> {
     try {
       const { data } = await apiClient.patch(BASE_URL, { internalCopyEmails });
+      return organizationSettingsSchema.parse(data);
+    } catch (error) {
+      handleApiError(error);
+    }
+  },
+
+  async updateTimezone(timezone: string): Promise<OrganizationSettings> {
+    try {
+      const { data } = await apiClient.patch(BASE_URL, { timezone });
       return organizationSettingsSchema.parse(data);
     } catch (error) {
       handleApiError(error);

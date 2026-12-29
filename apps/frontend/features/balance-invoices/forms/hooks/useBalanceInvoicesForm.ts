@@ -7,6 +7,7 @@ import {
 } from "../../schemas/BalanceInvoicesSchema";
 import type { Factura } from "../../schemas/BalanceInvoicesResponseSchema";
 import { useDirtyFields } from "@/hooks/useDirtyValues";
+import { usePeriod } from "@/lib/context/period-context";
 import { fromDateParam, toDateParam } from "@/lib/date";
 import { toHeaderFormValues } from "../../lib/BalanceInvoicesMappers";
 
@@ -23,7 +24,8 @@ export function useBalanceInvoicesForm({
   mode,
   isLoading = false,
 }: UseBalanceInvoicesFormProps) {
-  const issue = toDateParam(new Date());
+  const { todayIso } = usePeriod();
+  const issue = todayIso();
   const dueLocal = fromDateParam(issue);
   dueLocal.setDate(dueLocal.getDate() + 30);
 

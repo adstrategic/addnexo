@@ -17,6 +17,7 @@ import { MoreHorizontal, Eye, Edit, Trash2 } from "lucide-react";
 import { TipoMovimiento } from "../types/server-types";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { formatearFecha } from "@/lib/utils";
 import { Card, CardTitle, CardHeader, CardContent } from "@/components/ui/card";
 
 interface MovementTypeMovementsTableProps {
@@ -146,7 +147,7 @@ export function MovementTypeMovementsTable({
             {movements.map((movement) => (
               <TableRow key={movement.id}>
                 <TableCell className="font-medium">
-                  {new Date(movement.fecha).toLocaleDateString()}
+                  {formatearFecha(movement.fecha)}
                 </TableCell>
                 <TableCell>{movement.producto}</TableCell>
                 <TableCell>{movement.almacen}</TableCell>

@@ -96,7 +96,7 @@ export function DispatchOrderDetails({
   const { can } = useRole();
   // Inventory only changes in the current, open period; any other active
   // period is read-only here (the server enforces the same rule).
-  const { inventoryWritable: canWrite } = usePeriod();
+  const { inventoryWritable: canWrite, timezone } = usePeriod();
   // Action-level gating: warehouse_manager lacks emit/void/delete.
   const canEmit = canWrite && can({ dispatchOrder: ["emit"] });
   const canVoid = canWrite && can({ dispatchOrder: ["void"] });
@@ -189,6 +189,7 @@ export function DispatchOrderDetails({
               label: "Issue Date",
               value: formatearFecha(dispatchOrder.DOGFechaEmision ?? null, {
                 conTiempo: true,
+                timeZone: timezone,
               }),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },
@@ -198,6 +199,7 @@ export function DispatchOrderDetails({
                     label: "Dispatch Date",
                     value: formatearFecha(dispatchOrder.DOGFechaDespacho, {
                       conTiempo: true,
+                      timeZone: timezone,
                     }),
                     icon: (
                       <Calendar className="h-4 w-4 text-muted-foreground" />
@@ -209,6 +211,7 @@ export function DispatchOrderDetails({
               label: "Due Date",
               value: formatearFecha(dispatchOrder.DOGFechaVencimiento ?? null, {
                 conTiempo: true,
+                timeZone: timezone,
               }),
               icon: <Calendar className="h-4 w-4 text-muted-foreground" />,
             },

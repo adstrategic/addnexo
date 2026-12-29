@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import type { DebitNoteFormData } from "../schemas/mov-cxc-schema";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import { NumericFormat } from "react-number-format";
 import { numericFormatSelectAllIfZero } from "@/lib/numeric-format";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
@@ -28,6 +28,7 @@ export function DebitNoteForm({
   isLoading = false,
   invoiceCreatedAt,
 }: DebitNoteFormProps) {
+  const { todayIso } = usePeriod();
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {/* Amount */}
@@ -111,7 +112,7 @@ export function DebitNoteForm({
             fieldState={fieldState}
             disabled={isLoading}
             fromDate={invoiceCreatedAt ?? undefined}
-            toDate={toDateParam(new Date())}
+            toDate={todayIso()}
           />
         )}
       />

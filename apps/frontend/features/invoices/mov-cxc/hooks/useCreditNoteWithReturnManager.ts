@@ -10,7 +10,6 @@ import {
 import { useRegistrarNotaCreditoConDevolucion } from "./useMovCXC";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { toDateParam } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 
 interface UseCreditNoteWithReturnManagerOptions {
@@ -27,25 +26,26 @@ export function useCreditNoteWithReturnManager(
 
   // A return puts goods back into inventory: only in the current, open
   // period (the server enforces the same rule).
-  const { inventoryWritable, inventoryReadOnlyReason } = usePeriod();
+  const { inventoryWritable, inventoryReadOnlyReason, todayIso } =
+    usePeriod();
 
   // === MUTATIONS ===
   const registrarNotaCreditoConDevolucionMutation =
     useRegistrarNotaCreditoConDevolucion();
 
   // === FORM CONFIGURATION ===
-  const defaultValues: CreditNoteWithReturnFormData = {
+  const buildDefaultValues = (): CreditNoteWithReturnFormData => ({
     MCNroDocumento: "",
     MCDescripcion: "",
-    MCFecha: toDateParam(new Date()),
+    MCFecha: todayIso(),
     items: [],
-  };
+  });
 
   const form = useForm<CreditNoteWithReturnFormData>({
     resolver: zodResolver(creditNoteWithReturnFormSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   // === HANDLERS ===
@@ -60,7 +60,7 @@ export function useCreditNoteWithReturnManager(
     }
     setInvoiceId(invoiceId);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
     setIsOpen(true);
   };
 
@@ -68,7 +68,7 @@ export function useCreditNoteWithReturnManager(
     setIsOpen(false);
     setInvoiceId(null);
     setInvoiceCreatedAt(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
   };
 
   // Form submission

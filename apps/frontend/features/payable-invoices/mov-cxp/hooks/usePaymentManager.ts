@@ -10,7 +10,7 @@ import {
 import { useRegistrarPagoPayable } from "./useMovCXP";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { toast } from "sonner";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UsePaymentManagerOptions {
   onAfterSubmit?: () => void;
@@ -23,28 +23,29 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
 
   const registrarPagoMutation = useRegistrarPagoPayable();
 
-  const defaultValues: DefaultValues<PayablePaymentFormData> = {
+  const { todayIso } = usePeriod();
+  const buildDefaultValues = (): DefaultValues<PayablePaymentFormData> => ({
     MCPTipoPago: "CONTADO",
     MCPNroDocumento: "",
     MCPDescripcion: "",
-    MCPFecha: toDateParam(new Date()),
+    MCPFecha: todayIso(),
     walletDetails: undefined,
     creditCardDetails: undefined,
     transferDetails: undefined,
     checkDetails: undefined,
-  };
+  });
 
   const form = useForm<PayablePaymentFormData>({
     resolver: zodResolver(payablePaymentFormSchema),
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   const open = (invoiceSecuencia: number, invoiceCreatedAtDate: string) => {
     setSecuencia(invoiceSecuencia);
     setInvoiceCreatedAt(invoiceCreatedAtDate);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
     setIsOpen(true);
   };
 
@@ -52,7 +53,7 @@ export function usePaymentManager(options?: UsePaymentManagerOptions) {
     setIsOpen(false);
     setSecuencia(null);
     setInvoiceCreatedAt(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
   };
 
   const onSubmit = form.handleSubmit(async (data) => {

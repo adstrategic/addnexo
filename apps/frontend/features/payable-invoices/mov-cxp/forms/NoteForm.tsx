@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import type { PayableCreditNoteFormData } from "../schemas/mov-cxp-schema";
 import { NumericFormat } from "react-number-format";
 import { numericFormatSelectAllIfZero } from "@/lib/numeric-format";
@@ -38,6 +38,7 @@ export function NoteForm({
   invoiceCreatedAt,
   submitLabel,
 }: NoteFormProps) {
+  const { todayIso } = usePeriod();
   return (
     <Form {...form}>
       <form onSubmit={onSubmit} className="space-y-4">
@@ -115,7 +116,7 @@ export function NoteForm({
               fieldState={fieldState}
               disabled={isLoading}
               fromDate={invoiceCreatedAt ?? undefined}
-              toDate={toDateParam(new Date())}
+              toDate={todayIso()}
             />
           )}
         />

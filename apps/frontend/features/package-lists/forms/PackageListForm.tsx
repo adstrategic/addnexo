@@ -30,7 +30,11 @@ import {
 import { LoadingComponent } from "@/components/loading-component";
 import { DateOnlyField } from "@/components/date-only-picker/DateOnlyPicker";
 import { formatearMoneda } from "@/lib/utils";
-import { fromDateParam, toDateOnly, toDateParam } from "@/lib/date";
+import {
+  fromDateParam,
+  toDateParam,
+  toIsoDateInTimeZone,
+} from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 import { usePurchaseOrder } from "@/features/purchase-orders/hooks/usePurchaseOrders";
 import type { PurchaseOrderResponse } from "@/features/purchase-orders/schemas/purchase-order-response.schema";
@@ -86,30 +90,27 @@ function PackageListFormContent({
   // mirroring assertReceptionDateAllowed in package-list.dates.ts. Goods cannot
   // arrive before they were ordered, nor tomorrow; the active period frames the
   // whole window because that is where the kardex entries are filed.
-  const { mes, ano } = usePeriod();
-  const purchaseOrderDate = po.POGFechaEmision ?? po.POGFechaCreado;
+  const { mes, ano, timezone, todayIso } = usePeriod();
+  // The issue is an exact moment: its day is the one it was for the organization.
+  const purchaseOrderDay = po.POGFechaEmision
+    ? toIsoDateInTimeZone(new Date(po.POGFechaEmision), timezone)
+    : po.POGFechaCreado;
   const periodoBounds = useMemo(() => {
     const year = ano >= 100 ? ano : 2000 + ano;
     const monthIdx = mes - 1;
     const periodoInicio = new Date(year, monthIdx, 1);
     const periodoFin = new Date(year, mes, 0);
-    const hoy = toDateOnly(new Date());
-    const poDate = toDateOnly(
-      purchaseOrderDate instanceof Date
-        ? purchaseOrderDate
-        : /^\d{4}-\d{2}-\d{2}$/.test(purchaseOrderDate)
-          ? fromDateParam(purchaseOrderDate)
-          : new Date(purchaseOrderDate),
-    );
+    const hoy = fromDateParam(todayIso());
+    const poDate = fromDateParam(purchaseOrderDay);
     const fromDate = poDate > periodoInicio ? poDate : periodoInicio;
     const toDate = hoy < periodoFin ? hoy : periodoFin;
     // Today when today is inside the window, otherwise its nearest edge — the
-    // period's last day whenever the active period is already in the past. A
-    // raw `new Date()` seeds a value the picker cannot even display as soon as
-    // the active period stops being the current month.
+    // period's last day whenever the active period is already in the past.
+    // Seeding today would give a value the picker cannot even display as soon
+    // as the active period stops being the current month.
     const defaultValue = hoy > toDate ? toDate : hoy < fromDate ? fromDate : hoy;
     return { fromDate, toDate, defaultValue, defaultMonth: defaultValue };
-  }, [mes, ano, purchaseOrderDate]);
+  }, [mes, ano, purchaseOrderDay, todayIso]);
 
   // Cumulative quantity already received per PO line across prior package lists.
   // packageLists is typed loosely on PurchaseOrderResponse; narrow for access.

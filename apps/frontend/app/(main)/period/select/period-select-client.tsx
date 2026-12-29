@@ -21,6 +21,7 @@ import {
   type PeriodWithLabel,
 } from "@/lib/api/period";
 import { usePeriod } from "@/lib/context/period-context";
+import { periodOfIsoDate } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 function displayYear(ano: number): number {
@@ -33,12 +34,9 @@ function getMonthName(mes: number): string {
   );
 }
 
-function isCurrentMonth(period: AvailablePeriod): boolean {
-  const today = new Date();
-  return (
-    period.mes === today.getMonth() + 1 &&
-    displayYear(period.ano) === today.getFullYear()
-  );
+function isCurrentMonth(period: AvailablePeriod, todayIso: string): boolean {
+  const current = periodOfIsoDate(todayIso);
+  return period.mes === current.mes && period.ano === current.ano;
 }
 
 function groupByYear(
@@ -91,7 +89,8 @@ type PeriodCardProps = {
 };
 
 function PeriodCard({ period, isSelecting, onSelect }: PeriodCardProps) {
-  const current = isCurrentMonth(period);
+  const { todayIso } = usePeriod();
+  const current = isCurrentMonth(period, todayIso());
   const month = getMonthName(period.mes);
   const year = displayYear(period.ano);
 
@@ -163,7 +162,7 @@ export default function PeriodSelectPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackURL = searchParams.get("callbackURL") || "/";
-  const { setActivePeriod } = usePeriod();
+  const { setActivePeriod, todayIso } = usePeriod();
 
   const [loading, setLoading] = useState(true);
   const [available, setAvailable] = useState<AvailablePeriod[]>([]);
@@ -229,12 +228,7 @@ export default function PeriodSelectPage() {
   );
 
   const handleSelectPeriod = async (period: AvailablePeriod) => {
-    const periodYear = displayYear(period.ano);
-    const today = new Date();
-    const isCurrent =
-      period.mes === today.getMonth() + 1 && periodYear === today.getFullYear();
-
-    if (isCurrent && periodsNeedingClose.length > 0) {
+    if (isCurrentMonth(period, todayIso()) && periodsNeedingClose.length > 0) {
       setPendingPeriod({ mes: period.mes, ano: period.ano });
       setClosingPeriod(periodsNeedingClose[0] ?? null);
       return;

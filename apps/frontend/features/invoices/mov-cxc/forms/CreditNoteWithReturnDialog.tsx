@@ -21,7 +21,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import { Loader2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -56,6 +56,7 @@ export function CreditNoteWithReturnDialog({
   isLoading = false,
   invoiceCreatedAt,
 }: CreditNoteWithReturnDialogProps) {
+  const { todayIso } = usePeriod();
   const [returnQuantities, setReturnQuantities] = useState<
     Record<number, number>
   >({});
@@ -209,7 +210,7 @@ export function CreditNoteWithReturnDialog({
                   fieldState={fieldState}
                   disabled={isLoading}
                   fromDate={invoiceCreatedAt ?? undefined}
-                  toDate={toDateParam(new Date())}
+                  toDate={todayIso()}
                 />
               )}
             />

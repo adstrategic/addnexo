@@ -25,6 +25,10 @@ export type ActivePeriodResponse = PeriodWithLabel & {
   inventoryWritable?: boolean;
   /** Why inventory is read-only in this period, when it is. */
   inventoryReadOnlyReason?: string | null;
+  /** The organization's IANA timezone: decides what day is "today". */
+  timezone?: string;
+  /** False while the organization has not confirmed its timezone. */
+  timezoneConfirmed?: boolean;
 };
 
 export type ClosingStatusResponse = {

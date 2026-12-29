@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import * as z from "zod";
 import {
   Field,
@@ -12,7 +13,11 @@ import {
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { TimezoneSelect } from "@/features/organization-settings/components/TimezoneSelect";
+import { organizationSettingsApi } from "@/features/organization-settings/services/organization-settings.api";
 import { authClient } from "@/lib/auth-client";
+import { usePeriod } from "@/lib/context/period-context";
+import { deviceTimeZone } from "@/lib/date";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -26,6 +31,7 @@ import {
 
 const createOrganizationSchema = z.object({
   name: z.string().min(1, "Name is required"),
+  timezone: z.string().min(1, "Time zone is required"),
 });
 
 type CreateOrganizationForm = z.infer<typeof createOrganizationSchema>;
@@ -34,10 +40,12 @@ export function CreateOrganizationButton() {
   const [open, setOpen] = useState(false);
   const form = useForm<CreateOrganizationForm>({
     resolver: zodResolver(createOrganizationSchema),
-    defaultValues: { name: "" },
+    defaultValues: { name: "", timezone: deviceTimeZone() },
   });
 
   const { isSubmitting } = form.formState;
+  const { refreshPeriod } = usePeriod();
+  const queryClient = useQueryClient();
 
   async function handleCreateOrganization(data: CreateOrganizationForm) {
     const slug = data.name
@@ -58,6 +66,13 @@ export function CreateOrganizationButton() {
       form.reset();
       setOpen(false);
       await authClient.organization.setActive({ organizationId: res.data.id });
+      try {
+        await organizationSettingsApi.updateTimezone(data.timezone);
+      } catch {
+        // The organization exists: its admin is asked to confirm the zone later.
+        toast.error("The time zone could not be saved. Set it in Settings.");
+      }
+      await Promise.all([refreshPeriod(), queryClient.invalidateQueries()]);
     }
   }
 
@@ -87,6 +102,26 @@ export function CreateOrganizationButton() {
               />
               <FieldError errors={[form.formState.errors.name]} />
             </Field>
+            <Controller
+              control={form.control}
+              name="timezone"
+              render={({ field }) => (
+                <Field>
+                  <FieldLabel htmlFor="organization-timezone">
+                    Time zone
+                  </FieldLabel>
+                  <TimezoneSelect
+                    id="organization-timezone"
+                    value={field.value}
+                    onChange={field.onChange}
+                    disabled={isSubmitting}
+                  />
+                  <p className="text-sm text-muted-foreground">
+                    Decides the date of your documents and when each month ends.
+                  </p>
+                </Field>
+              )}
+            />
           </FieldGroup>
           <DialogFooter>
             <Button

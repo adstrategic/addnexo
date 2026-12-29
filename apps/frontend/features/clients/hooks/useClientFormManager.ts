@@ -14,7 +14,7 @@ import { useClientBySequence } from "./useClients";
 import { useDirtyFields } from "@/hooks/useDirtyValues";
 import { useFormScroll } from "@/hooks/useFormScroll";
 import { handleMutationError } from "@/lib/errors/handle-error";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 
 interface UseClientManagerOptions {
   onAfterSubmit?: () => void;
@@ -35,7 +35,8 @@ export function useClientManager(options?: UseClientManagerOptions) {
   );
 
   // === CONFIGURACIÓN DEL FORMULARIO ===
-  const defaultValues: DefaultValues<ClientFormData> = {
+  const { todayIso } = usePeriod();
+  const buildDefaultValues = (): DefaultValues<ClientFormData> => ({
     CNitCedula: "",
     CRazonSocial: "",
     CNombreCliente: "",
@@ -50,14 +51,14 @@ export function useClientManager(options?: UseClientManagerOptions) {
     CRecordatorioPostVencido: 5,
     CCupoAutorizado: 0,
     CAbonos: 0,
-    CFechaIngreso: toDateParam(new Date()),
-  };
+    CFechaIngreso: todayIso(),
+  });
 
   const form = useForm<ClientFormData>({
     resolver: zodResolver(clientFormSchema) as Resolver<ClientFormData>,
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   // === DATA FETCHING ===
@@ -105,7 +106,7 @@ export function useClientManager(options?: UseClientManagerOptions) {
   const openCreate = () => {
     setMode("create");
     setClientSequence(null);
-    form.reset(defaultValues);
+    form.reset(buildDefaultValues());
     setIsOpen(true);
   };
 

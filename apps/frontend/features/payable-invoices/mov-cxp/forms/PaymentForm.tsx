@@ -23,7 +23,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import type { PayablePaymentFormData } from "../schemas/mov-cxp-schema";
-import { toDateParam } from "@/lib/date";
+import { usePeriod } from "@/lib/context/period-context";
 import { NumericFormat } from "react-number-format";
 import { numericFormatSelectAllIfZero } from "@/lib/numeric-format";
 import { BankSelector } from "@/components/shared/selectors/BankSelector";
@@ -44,6 +44,7 @@ export function PaymentForm({
   isLoading = false,
   invoiceCreatedAt,
 }: PaymentFormProps) {
+  const { todayIso } = usePeriod();
   const selectedPaymentType = form.watch("MCPTipoPago");
 
   useEffect(() => {
@@ -165,7 +166,7 @@ export function PaymentForm({
               fieldState={fieldState}
               disabled={isLoading}
               fromDate={invoiceCreatedAt ?? undefined}
-              toDate={toDateParam(new Date())}
+              toDate={todayIso()}
             />
           )}
         />
@@ -439,7 +440,7 @@ export function PaymentForm({
                   onChange={(value) => field.onChange(value ?? "")}
                   fieldState={fieldState}
                   disabled={isLoading}
-                  toDate={toDateParam(new Date())}
+                  toDate={todayIso()}
                 />
               )}
             />

@@ -12,26 +12,27 @@ import { useMovementActions } from "./useMovementActions";
 import { handleMutationError } from "@/lib/errors/handle-error";
 import { useFormScroll } from "@/hooks/useFormScroll";
 import { useMovementTypes } from "@/features/movement-types";
-import { toDateParam } from "@/lib/date";
+import { periodOfIsoDate, toDateParam } from "@/lib/date";
 import { usePeriod } from "@/lib/context/period-context";
 
 interface UseMovementManagerOptions {
   onAfterSubmit?: () => void;
 }
 
-function getDefaultMovementDate(mes: number, ano: number): string {
-  const today = new Date();
+/** Today while the working period is the current month, else its first day. */
+function getDefaultMovementDate(
+  mes: number,
+  ano: number,
+  todayIso: string,
+): string {
+  const current = periodOfIsoDate(todayIso);
+  if (mes === current.mes && ano === current.ano) return todayIso;
   const periodYear = ano >= 100 ? ano : 2000 + ano;
-  const isCurrentMonth =
-    mes === today.getMonth() + 1 && periodYear === today.getFullYear();
-  if (isCurrentMonth) {
-    return toDateParam(today);
-  }
   return toDateParam(new Date(periodYear, mes - 1, 1));
 }
 
 export function useMovementManager(options?: UseMovementManagerOptions) {
-  const { mes, ano, closed } = usePeriod();
+  const { mes, ano, closed, todayIso } = usePeriod();
 
   // === ESTADO UI ===
   const [isOpen, setIsOpen] = useState(false);
@@ -42,10 +43,10 @@ export function useMovementManager(options?: UseMovementManagerOptions) {
     useMovementTypes();
 
   // === CONFIGURACIÓN DEL FORMULARIO ===
-  const defaultValues: DefaultValues<MovementFormData> = {
+  const buildDefaultValues = (): DefaultValues<MovementFormData> => ({
     grupoNro: undefined,
     modoSalida: "automatico",
-    MVFecha: getDefaultMovementDate(mes, ano),
+    MVFecha: getDefaultMovementDate(mes, ano, todayIso()),
     MVClienteId: undefined,
     MVProveedorId: undefined,
     MVLote: undefined,
@@ -60,19 +61,19 @@ export function useMovementManager(options?: UseMovementManagerOptions) {
         MVLoteNroDocumento: undefined,
       },
     ],
-  };
+  });
 
   // Crear schema dinámicamente con validaciones condicionales.
   // mes/ano scope MVFecha to the active period (see usePeriod above).
   const schema = tiposMovimiento?.data
-    ? createMovementFormSchema(tiposMovimiento.data, mes, ano)
-    : createMovementFormSchema([], mes, ano);
+    ? createMovementFormSchema(tiposMovimiento.data, mes, ano, todayIso)
+    : createMovementFormSchema([], mes, ano, todayIso);
 
   const form = useForm<MovementFormData>({
     resolver: zodResolver(schema) as Resolver<MovementFormData>,
     mode: "onSubmit",
     reValidateMode: "onChange",
-    defaultValues,
+    defaultValues: buildDefaultValues(),
   });
 
   const { scrollToField } = useFormScroll();
@@ -85,8 +86,8 @@ export function useMovementManager(options?: UseMovementManagerOptions) {
       return;
     }
     form.reset({
-      ...defaultValues,
-      MVFecha: getDefaultMovementDate(mes, ano),
+      ...buildDefaultValues(),
+      MVFecha: getDefaultMovementDate(mes, ano, todayIso()),
     });
     setIsOpen(true);
   };

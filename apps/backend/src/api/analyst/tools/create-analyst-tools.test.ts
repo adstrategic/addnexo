@@ -17,6 +17,18 @@ const toolCtx = {
   ctx: { session: { generateReply: () => undefined } },
 };
 
+/**
+ * The tool with that id. Looking it up in the mixed list makes TypeScript ask for
+ * every tool's parameters at once, so each test passes just its own tool's.
+ */
+function findTool(tools: ReturnType<typeof createAnalystTools>, id: string) {
+  const tool = tools.find((t) => t.id === id);
+  assert.ok(tool, `tool ${id} not found`);
+  return tool as unknown as {
+    execute: (args: unknown, ctx: unknown) => Promise<unknown>;
+  };
+}
+
 void test("createAnalystTools exposes the MVP + phase-3 catalog", () => {
   const tools = createAnalystTools(trusted);
   const names = tools.map((t) => t.id).sort();
@@ -56,8 +68,7 @@ void test("lookupInvoice throws ToolError when invoice is missing (failure path)
   const tools = createAnalystTools(trusted, {
     lookupInvoice: async () => null,
   });
-  const tool = tools.find((t) => t.id === "lookupInvoice");
-  assert.ok(tool);
+  const tool = findTool(tools, "lookupInvoice");
   await assert.rejects(
     () => tool.execute({ invoiceNumber: 42 }, toolCtx),
     (err: unknown) => {
@@ -78,8 +89,7 @@ void test("getReceivablesAging throws ToolError on empty outstanding (failure pa
       byClient: [],
     }),
   });
-  const tool = tools.find((t) => t.id === "getReceivablesAging");
-  assert.ok(tool);
+  const tool = findTool(tools, "getReceivablesAging");
   await assert.rejects(
     () => tool.execute({}, toolCtx),
     (err: unknown) => {
@@ -114,8 +124,7 @@ void test("getReceivablesAging happy path injects trusted organizationId", async
       };
     },
   });
-  const tool = tools.find((t) => t.id === "getReceivablesAging");
-  assert.ok(tool);
+  const tool = findTool(tools, "getReceivablesAging");
   const result = (await tool.execute({}, toolCtx)) as {
     totalOutstanding: number;
   };
@@ -141,8 +150,7 @@ void test("getSalesSummary defaults omitted period to trusted active period", as
       };
     },
   });
-  const tool = tools.find((t) => t.id === "getSalesSummary");
-  assert.ok(tool);
+  const tool = findTool(tools, "getSalesSummary");
   await tool.execute({ mes: null, ano: null }, toolCtx);
   assert.deepEqual(seen, [{ org: "org_test", mes: 6, ano: 26 }]);
 });
@@ -165,8 +173,7 @@ void test("getSalesSummary passes explicit period for comparisons", async () => 
       };
     },
   });
-  const tool = tools.find((t) => t.id === "getSalesSummary");
-  assert.ok(tool);
+  const tool = findTool(tools, "getSalesSummary");
   await tool.execute({ mes: 1, ano: 26 }, toolCtx);
   assert.deepEqual(seen, [{ mes: 1, ano: 26 }]);
 });
@@ -181,8 +188,7 @@ void test("getSalesSummary throws ToolError when period has no invoices", async 
       topProducts: [],
     }),
   });
-  const tool = tools.find((t) => t.id === "getSalesSummary");
-  assert.ok(tool);
+  const tool = findTool(tools, "getSalesSummary");
   await assert.rejects(
     () => tool.execute({ mes: null, ano: null }, toolCtx),
     (err: unknown) => {
@@ -223,8 +229,7 @@ void test("getPartnerRanking all-time when period omitted; injects orgId", async
       };
     },
   });
-  const tool = tools.find((t) => t.id === "getPartnerRanking");
-  assert.ok(tool);
+  const tool = findTool(tools, "getPartnerRanking");
   const result = (await tool.execute(
     { side: "suppliers", mes: null, ano: null },
     toolCtx,
@@ -251,8 +256,7 @@ void test("getPartnerRanking passes explicit period", async () => {
       };
     },
   });
-  const tool = tools.find((t) => t.id === "getPartnerRanking");
-  assert.ok(tool);
+  const tool = findTool(tools, "getPartnerRanking");
   await tool.execute({ side: "clients", mes: 1, ano: 26 }, toolCtx);
   assert.deepEqual(seen, [{ mes: 1, ano: 26 }]);
 });
@@ -266,8 +270,7 @@ void test("getPartnerRanking throws ToolError when empty", async () => {
       top: [],
     }),
   });
-  const tool = tools.find((t) => t.id === "getPartnerRanking");
-  assert.ok(tool);
+  const tool = findTool(tools, "getPartnerRanking");
   await assert.rejects(
     () =>
       tool.execute({ side: "clients", mes: null, ano: null }, toolCtx),

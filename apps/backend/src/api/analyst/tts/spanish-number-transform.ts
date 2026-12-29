@@ -8,6 +8,8 @@
  * Buffer until the last whitespace so a number split across streaming chunks
  * (e.g. "17" + ",200") is still rewritten as "diecisiete mil doscientos".
  */
+// LiveKit types its transforms with the node:stream/web stream, not the global one.
+import { ReadableStream } from "node:stream/web";
 
 const UNITS = [
   "cero",

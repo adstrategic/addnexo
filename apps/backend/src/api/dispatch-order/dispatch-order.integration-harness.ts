@@ -6,6 +6,8 @@
  * in-memory fakes BEFORE the service is imported: nothing leaves this machine.
  * Requires `node --experimental-test-module-mocks`.
  */
+import type { Prisma } from "@repo/db";
+
 import { randomUUID } from "node:crypto";
 import { mock } from "node:test";
 
@@ -494,7 +496,11 @@ export const fifoExit = (productId: number, qty: number) =>
     ),
   );
 
-export const getOrder = (seq: number) =>
+export const getOrder = (
+  seq: number,
+): Promise<
+  Prisma.DispatchOrderGGetPayload<{ include: { dispatchOrderU: true } }>
+> =>
   prisma.dispatchOrderG.findUniqueOrThrow({
     include: { dispatchOrderU: { orderBy: { DOUId: "asc" } } },
     where: {

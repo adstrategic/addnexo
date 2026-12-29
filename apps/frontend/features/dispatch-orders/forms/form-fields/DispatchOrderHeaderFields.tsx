@@ -36,7 +36,7 @@ export function DispatchOrderHeaderFields({
           control={control}
           name="DOGPurchaseOrder"
           render={({ field, fieldState }) => (
-            <Field className="col-span-2">
+            <Field className="md:col-span-2">
               <FieldLabel>Purchase Order (Optional)</FieldLabel>
 
               <Input

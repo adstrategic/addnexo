@@ -7537,6 +7537,7 @@ export const OrganizationSettingsScalarFieldEnum = {
   OSLogoMimeType: 'OSLogoMimeType',
   OSLogoUpdatedAt: 'OSLogoUpdatedAt',
   OSInternalCopyEmails: 'OSInternalCopyEmails',
+  OSTimezone: 'OSTimezone',
   creadoOModificado: 'creadoOModificado',
   usuario: 'usuario'
 } as const

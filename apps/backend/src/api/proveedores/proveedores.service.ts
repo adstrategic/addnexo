@@ -13,6 +13,7 @@ import {
   type SortMap,
   type SortOrder,
 } from "../../lib/list-sort.js";
+import { getOrganizationTodayDateOnly } from "../../lib/organization-clock.js";
 import {
   ActualizarProveedorDto,
   CrearProveedorDto,
@@ -220,6 +221,7 @@ export const createProveedor = async (
     const nuevoProveedor = await tx.mproved.create({
       data: {
         ...data,
+        MPFechaCreado: await getOrganizationTodayDateOnly(organizationId, tx),
         MPOrganizationId: organizationId,
         usuario: usuario,
         MPOrgSecuencia: siguienteSecuencial,

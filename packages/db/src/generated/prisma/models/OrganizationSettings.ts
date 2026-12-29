@@ -40,6 +40,7 @@ export type OrganizationSettingsMinAggregateOutputType = {
   OSLogoFileKey: string | null
   OSLogoMimeType: string | null
   OSLogoUpdatedAt: Date | null
+  OSTimezone: string | null
   creadoOModificado: Date | null
   usuario: string | null
 }
@@ -50,6 +51,7 @@ export type OrganizationSettingsMaxAggregateOutputType = {
   OSLogoFileKey: string | null
   OSLogoMimeType: string | null
   OSLogoUpdatedAt: Date | null
+  OSTimezone: string | null
   creadoOModificado: Date | null
   usuario: string | null
 }
@@ -61,6 +63,7 @@ export type OrganizationSettingsCountAggregateOutputType = {
   OSLogoMimeType: number
   OSLogoUpdatedAt: number
   OSInternalCopyEmails: number
+  OSTimezone: number
   creadoOModificado: number
   usuario: number
   _all: number
@@ -81,6 +84,7 @@ export type OrganizationSettingsMinAggregateInputType = {
   OSLogoFileKey?: true
   OSLogoMimeType?: true
   OSLogoUpdatedAt?: true
+  OSTimezone?: true
   creadoOModificado?: true
   usuario?: true
 }
@@ -91,6 +95,7 @@ export type OrganizationSettingsMaxAggregateInputType = {
   OSLogoFileKey?: true
   OSLogoMimeType?: true
   OSLogoUpdatedAt?: true
+  OSTimezone?: true
   creadoOModificado?: true
   usuario?: true
 }
@@ -102,6 +107,7 @@ export type OrganizationSettingsCountAggregateInputType = {
   OSLogoMimeType?: true
   OSLogoUpdatedAt?: true
   OSInternalCopyEmails?: true
+  OSTimezone?: true
   creadoOModificado?: true
   usuario?: true
   _all?: true
@@ -200,6 +206,7 @@ export type OrganizationSettingsGroupByOutputType = {
   OSLogoMimeType: string | null
   OSLogoUpdatedAt: Date | null
   OSInternalCopyEmails: string[]
+  OSTimezone: string | null
   creadoOModificado: Date
   usuario: string
   _count: OrganizationSettingsCountAggregateOutputType | null
@@ -234,6 +241,7 @@ export type OrganizationSettingsWhereInput = {
   OSLogoMimeType?: Prisma.StringNullableFilter<"OrganizationSettings"> | string | null
   OSLogoUpdatedAt?: Prisma.DateTimeNullableFilter<"OrganizationSettings"> | Date | string | null
   OSInternalCopyEmails?: Prisma.StringNullableListFilter<"OrganizationSettings">
+  OSTimezone?: Prisma.StringNullableFilter<"OrganizationSettings"> | string | null
   creadoOModificado?: Prisma.DateTimeFilter<"OrganizationSettings"> | Date | string
   usuario?: Prisma.StringFilter<"OrganizationSettings"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -246,6 +254,7 @@ export type OrganizationSettingsOrderByWithRelationInput = {
   OSLogoMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
   OSLogoUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   OSInternalCopyEmails?: Prisma.SortOrder
+  OSTimezone?: Prisma.SortOrderInput | Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
@@ -261,6 +270,7 @@ export type OrganizationSettingsWhereUniqueInput = Prisma.AtLeast<{
   OSLogoMimeType?: Prisma.StringNullableFilter<"OrganizationSettings"> | string | null
   OSLogoUpdatedAt?: Prisma.DateTimeNullableFilter<"OrganizationSettings"> | Date | string | null
   OSInternalCopyEmails?: Prisma.StringNullableListFilter<"OrganizationSettings">
+  OSTimezone?: Prisma.StringNullableFilter<"OrganizationSettings"> | string | null
   creadoOModificado?: Prisma.DateTimeFilter<"OrganizationSettings"> | Date | string
   usuario?: Prisma.StringFilter<"OrganizationSettings"> | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
@@ -273,6 +283,7 @@ export type OrganizationSettingsOrderByWithAggregationInput = {
   OSLogoMimeType?: Prisma.SortOrderInput | Prisma.SortOrder
   OSLogoUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   OSInternalCopyEmails?: Prisma.SortOrder
+  OSTimezone?: Prisma.SortOrderInput | Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
   _count?: Prisma.OrganizationSettingsCountOrderByAggregateInput
@@ -292,6 +303,7 @@ export type OrganizationSettingsScalarWhereWithAggregatesInput = {
   OSLogoMimeType?: Prisma.StringNullableWithAggregatesFilter<"OrganizationSettings"> | string | null
   OSLogoUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OrganizationSettings"> | Date | string | null
   OSInternalCopyEmails?: Prisma.StringNullableListFilter<"OrganizationSettings">
+  OSTimezone?: Prisma.StringNullableWithAggregatesFilter<"OrganizationSettings"> | string | null
   creadoOModificado?: Prisma.DateTimeWithAggregatesFilter<"OrganizationSettings"> | Date | string
   usuario?: Prisma.StringWithAggregatesFilter<"OrganizationSettings"> | string
 }
@@ -301,6 +313,7 @@ export type OrganizationSettingsCreateInput = {
   OSLogoMimeType?: string | null
   OSLogoUpdatedAt?: Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsCreateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: string | null
   creadoOModificado?: Date | string
   usuario: string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrganizationSettingsInput
@@ -313,6 +326,7 @@ export type OrganizationSettingsUncheckedCreateInput = {
   OSLogoMimeType?: string | null
   OSLogoUpdatedAt?: Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsCreateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -322,6 +336,7 @@ export type OrganizationSettingsUpdateInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrganizationSettingsNestedInput
@@ -334,6 +349,7 @@ export type OrganizationSettingsUncheckedUpdateInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -345,6 +361,7 @@ export type OrganizationSettingsCreateManyInput = {
   OSLogoMimeType?: string | null
   OSLogoUpdatedAt?: Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsCreateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -354,6 +371,7 @@ export type OrganizationSettingsUpdateManyMutationInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -365,6 +383,7 @@ export type OrganizationSettingsUncheckedUpdateManyInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -389,6 +408,7 @@ export type OrganizationSettingsCountOrderByAggregateInput = {
   OSLogoMimeType?: Prisma.SortOrder
   OSLogoUpdatedAt?: Prisma.SortOrder
   OSInternalCopyEmails?: Prisma.SortOrder
+  OSTimezone?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -403,6 +423,7 @@ export type OrganizationSettingsMaxOrderByAggregateInput = {
   OSLogoFileKey?: Prisma.SortOrder
   OSLogoMimeType?: Prisma.SortOrder
   OSLogoUpdatedAt?: Prisma.SortOrder
+  OSTimezone?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -413,6 +434,7 @@ export type OrganizationSettingsMinOrderByAggregateInput = {
   OSLogoFileKey?: Prisma.SortOrder
   OSLogoMimeType?: Prisma.SortOrder
   OSLogoUpdatedAt?: Prisma.SortOrder
+  OSTimezone?: Prisma.SortOrder
   creadoOModificado?: Prisma.SortOrder
   usuario?: Prisma.SortOrder
 }
@@ -467,6 +489,7 @@ export type OrganizationSettingsCreateWithoutOrganizationInput = {
   OSLogoMimeType?: string | null
   OSLogoUpdatedAt?: Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsCreateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -477,6 +500,7 @@ export type OrganizationSettingsUncheckedCreateWithoutOrganizationInput = {
   OSLogoMimeType?: string | null
   OSLogoUpdatedAt?: Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsCreateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: string | null
   creadoOModificado?: Date | string
   usuario: string
 }
@@ -502,6 +526,7 @@ export type OrganizationSettingsUpdateWithoutOrganizationInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -512,6 +537,7 @@ export type OrganizationSettingsUncheckedUpdateWithoutOrganizationInput = {
   OSLogoMimeType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   OSLogoUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   OSInternalCopyEmails?: Prisma.OrganizationSettingsUpdateOSInternalCopyEmailsInput | string[]
+  OSTimezone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creadoOModificado?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usuario?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -525,6 +551,7 @@ export type OrganizationSettingsSelect<ExtArgs extends runtime.Types.Extensions.
   OSLogoMimeType?: boolean
   OSLogoUpdatedAt?: boolean
   OSInternalCopyEmails?: boolean
+  OSTimezone?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -537,6 +564,7 @@ export type OrganizationSettingsSelectCreateManyAndReturn<ExtArgs extends runtim
   OSLogoMimeType?: boolean
   OSLogoUpdatedAt?: boolean
   OSInternalCopyEmails?: boolean
+  OSTimezone?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -549,6 +577,7 @@ export type OrganizationSettingsSelectUpdateManyAndReturn<ExtArgs extends runtim
   OSLogoMimeType?: boolean
   OSLogoUpdatedAt?: boolean
   OSInternalCopyEmails?: boolean
+  OSTimezone?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -561,11 +590,12 @@ export type OrganizationSettingsSelectScalar = {
   OSLogoMimeType?: boolean
   OSLogoUpdatedAt?: boolean
   OSInternalCopyEmails?: boolean
+  OSTimezone?: boolean
   creadoOModificado?: boolean
   usuario?: boolean
 }
 
-export type OrganizationSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"OSId" | "OSOrganizationId" | "OSLogoFileKey" | "OSLogoMimeType" | "OSLogoUpdatedAt" | "OSInternalCopyEmails" | "creadoOModificado" | "usuario", ExtArgs["result"]["organizationSettings"]>
+export type OrganizationSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"OSId" | "OSOrganizationId" | "OSLogoFileKey" | "OSLogoMimeType" | "OSLogoUpdatedAt" | "OSInternalCopyEmails" | "OSTimezone" | "creadoOModificado" | "usuario", ExtArgs["result"]["organizationSettings"]>
 export type OrganizationSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -597,6 +627,11 @@ export type $OrganizationSettingsPayload<ExtArgs extends runtime.Types.Extension
      * Up to 5 addresses that get a hidden copy (BCC) of document emails.
      */
     OSInternalCopyEmails: string[]
+    /**
+     * IANA timezone (e.g. "America/New_York") that decides what day it is for the
+     * organization. Null = not confirmed yet, America/Bogota is used.
+     */
+    OSTimezone: string | null
     creadoOModificado: Date
     usuario: string
   }, ExtArgs["result"]["organizationSettings"]>
@@ -1029,6 +1064,7 @@ export interface OrganizationSettingsFieldRefs {
   readonly OSLogoMimeType: Prisma.FieldRef<"OrganizationSettings", 'String'>
   readonly OSLogoUpdatedAt: Prisma.FieldRef<"OrganizationSettings", 'DateTime'>
   readonly OSInternalCopyEmails: Prisma.FieldRef<"OrganizationSettings", 'String[]'>
+  readonly OSTimezone: Prisma.FieldRef<"OrganizationSettings", 'String'>
   readonly creadoOModificado: Prisma.FieldRef<"OrganizationSettings", 'DateTime'>
   readonly usuario: Prisma.FieldRef<"OrganizationSettings", 'String'>
 }

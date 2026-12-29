@@ -12,6 +12,7 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
+import { getOrganizationTimezone } from "../../lib/organization-clock.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import {
@@ -205,6 +206,7 @@ export const registerPackageList = async (
         period,
         poFechaCreado: purchaseOrder.POGFechaCreado,
         poFechaEmision: purchaseOrder.POGFechaEmision,
+        timeZone: await getOrganizationTimezone(organizationId, tx),
       });
 
       // 3. Validate every line maps to a product line of this purchase order.

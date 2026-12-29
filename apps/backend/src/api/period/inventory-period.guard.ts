@@ -1,8 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 
 import { EntityValidationError } from "../../errors/EntityErrors.js";
-import { toDateStringInTimezone } from "../../lib/business-dates.js";
+import { getOrganizationToday } from "../../lib/organization-clock.js";
 import { getContext } from "../../middleware/context.middleware.js";
+import { periodOfIsoDate } from "./period-dates.js";
 import {
   buildPeriodLabel,
   checkClosingStatus,
@@ -13,17 +14,11 @@ import {
 
 /**
  * Inventory may only change in the CURRENT period: the active period must be
- * open, be the current calendar month (business timezone), and every earlier
+ * open, be the organization's current calendar month, and every earlier
  * month must be closed. Any other active period is read-only for inventory —
  * that is what closing periods is for.
  */
 export type InventoryPeriodCheck = { ok: false; reason: string } | { ok: true };
-
-/** Calendar period of a civil date `YYYY-MM-DD`. */
-export function periodOfIsoDate(iso: string): Period {
-  const [year, month] = iso.split("-").map(Number);
-  return { ano: (year ?? 0) % 100, mes: month ?? 0 };
-}
 
 /** Pure decision, so the rule can be tested without a database. */
 export function evaluateInventoryPeriodWrite(input: {
@@ -31,7 +26,7 @@ export function evaluateInventoryPeriodWrite(input: {
   earlierNeedingClose: Period[];
   isClosed: boolean;
   period: Period;
-  /** Today's civil date in the business timezone. */
+  /** Today's civil date for the organization. */
   todayIso: string;
 }): InventoryPeriodCheck {
   const label = buildPeriodLabel(input.period.mes, input.period.ano);
@@ -75,17 +70,17 @@ export function evaluateInventoryPeriodWrite(input: {
 export async function checkInventoryPeriodWritable(
   organizationId: string,
   period: Period,
-  now: Date = new Date(),
 ): Promise<InventoryPeriodCheck> {
-  const [open, status] = await Promise.all([
+  const [open, status, todayIso] = await Promise.all([
     isPeriodOpen(organizationId, period.mes, period.ano),
     checkClosingStatus(organizationId),
+    getOrganizationToday(organizationId),
   ]);
   return evaluateInventoryPeriodWrite({
     earlierNeedingClose: status.periodsNeedingClose,
     isClosed: !open,
     period,
-    todayIso: toDateStringInTimezone(now),
+    todayIso,
   });
 }
 

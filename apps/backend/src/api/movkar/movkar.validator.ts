@@ -4,13 +4,6 @@ import { toPrismaDateOnly } from "../../lib/civil-date.js";
 import { optionalCivilDateToPrismaSchema } from "../../lib/civil-date.schema.js";
 import { sortParamsSchema } from "../../lib/list-sort.js";
 
-/** Local calendar today as `YYYY-MM-DD` (server TZ). Not UTC — see civil-date contract. */
-function localTodayIso(): string {
-  const hoy = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${String(hoy.getFullYear())}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
-}
-
 export const crearMovimientoSchema = z
   .object({
     MVTipoMovimientoId: z
@@ -49,12 +42,10 @@ export const crearMovimientoSchema = z
       .optional(),
 
     // Period membership is enforced in assertMovementDateInPeriod (active period
-    // from request context), not here — the UI scopes days to that period.
-    MVFecha: z
-      .iso.date({ error: "Date is required." })
-      .refine((iso) => iso <= localTodayIso(), {
-        message: "Date cannot be in the future.",
-      })
+    // from request context), not here — the UI scopes days to that period. "Not in
+    // the future" depends on the organization's timezone, so the service checks it.
+    MVFecha: z.iso
+      .date({ error: "Date is required." })
       .transform(toPrismaDateOnly),
 
     MVNroDocumento: z

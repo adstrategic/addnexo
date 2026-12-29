@@ -66,10 +66,13 @@ const dbPaymentToUi: Partial<
   [TipoPago.CONTADO]: "Cash",
 };
 
+/** Month of a `@db.Date` value (UTC midnight), hence the UTC timezone. */
 const toMonthLabel = (date: Date): string =>
-  new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" }).format(
-    date,
-  );
+  new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(date);
 
 const sortMonthKeys = (keys: string[]): string[] =>
   keys.sort(

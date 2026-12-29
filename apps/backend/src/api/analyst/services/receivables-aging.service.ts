@@ -1,7 +1,8 @@
 import { EstadoFactura, prisma } from "@repo/db";
 
+import { toPrismaDateOnly } from "../../../lib/civil-date.js";
+import { getOrganizationToday } from "../../../lib/organization-clock.js";
 import { roundTo } from "../../dashboard/dio.js";
-import { toIsoDateOnly } from "../../../lib/civil-date.js";
 
 export interface AgingBucket {
   amount: number;
@@ -44,7 +45,6 @@ const BUCKET_LABELS: Record<string, string> = {
  */
 export async function getReceivablesAging(
   organizationId: string,
-  asOf: Date = new Date(),
 ): Promise<ReceivablesAgingResult> {
   const invoices = await prisma.facturag.findMany({
     where: {
@@ -75,7 +75,8 @@ export async function getReceivablesAging(
 
   let totalOutstanding = 0;
   let overdueAmount = 0;
-  const asOfMs = asOf.getTime();
+  const asOf = await getOrganizationToday(organizationId);
+  const asOfMs = toPrismaDateOnly(asOf).getTime();
 
   for (const inv of invoices) {
     const balance = Number(inv.FGSaldo);
@@ -127,7 +128,7 @@ export async function getReceivablesAging(
     .slice(0, 25);
 
   return {
-    asOf: toIsoDateOnly(asOf),
+    asOf,
     totalOutstanding: roundTo(totalOutstanding, 2),
     overdueAmount: roundTo(overdueAmount, 2),
     buckets,

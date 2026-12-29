@@ -2,6 +2,7 @@ import { GetObjectCommand } from "@aws-sdk/client-s3";
 import { prisma, type Prisma } from "@repo/db";
 
 import { S3_BUCKET_NAME, s3Client } from "../config/aws.config.js";
+import { DEFAULT_TIMEZONE } from "./business-dates.js";
 import {
   bufferToDataUrl,
   computeInitials,
@@ -23,6 +24,8 @@ export interface OrgBranding {
   /** For PDFs: the logo, or an initials tile when there is none. */
   logoOrInitialsDataUrl: string;
   name: string;
+  /** Timezone of the dates printed on documents and emails. */
+  timezone: string;
 }
 
 /**
@@ -110,6 +113,7 @@ export async function getOrgBranding(
         OSLogoFileKey: true,
         OSLogoMimeType: true,
         OSLogoUpdatedAt: true,
+        OSTimezone: true,
       },
     }),
   ]);
@@ -124,6 +128,7 @@ export async function getOrgBranding(
     logo,
     logoOrInitialsDataUrl: logo?.dataUrl ?? initialsSvgDataUrl(initials),
     name,
+    timezone: settings?.OSTimezone ?? DEFAULT_TIMEZONE,
   };
 }
 

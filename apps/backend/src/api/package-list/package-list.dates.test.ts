@@ -18,10 +18,15 @@ const businessNoon = (iso: string) => new Date(`${iso}T17:00:00.000Z`);
 
 const JULY = { mes: 7, ano: 26 };
 
-/** Defers the call so assert can run it, with braces so nothing is returned. */
+type ReceptionInput = Parameters<typeof assertReceptionDateAllowed>[0];
+
+/**
+ * Defers the call so assert can run it, with braces so nothing is returned.
+ * The organization is in Bogota unless the case says otherwise.
+ */
 const check =
-  (input: Parameters<typeof assertReceptionDateAllowed>[0]) => () => {
-    assertReceptionDateAllowed(input);
+  (input: Omit<ReceptionInput, "timeZone"> & { timeZone?: string }) => () => {
+    assertReceptionDateAllowed({ timeZone: "America/Bogota", ...input });
   };
 
 /** Issued mid-period, well clear of any timezone boundary. */
@@ -191,6 +196,23 @@ describe("assertReceptionDateAllowed", () => {
           period: JULY,
           today: businessNoon("2026-07-20"),
         }),
+      );
+    });
+
+    it("uses the day of the organization's own timezone", () => {
+      // 05:30Z on July 21: July 20 in Los Angeles, already July 21 in Sao Paulo.
+      const receivedOn21 = {
+        ...issuedJuly10,
+        fechaRecepcion: day("2026-07-21"),
+        period: JULY,
+        today: instant("2026-07-21T05:30:00.000Z"),
+      };
+      assert.throws(
+        check({ ...receivedOn21, timeZone: "America/Los_Angeles" }),
+        /cannot be in the future/,
+      );
+      assert.doesNotThrow(
+        check({ ...receivedOn21, timeZone: "America/Sao_Paulo" }),
       );
     });
 

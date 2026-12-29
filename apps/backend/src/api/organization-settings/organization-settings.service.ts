@@ -2,8 +2,11 @@ import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { prisma } from "@repo/db";
 
+import type { UpdateOrganizationSettingsBody } from "./organization-settings.validator.js";
+
 import { S3_BUCKET_NAME, s3Client } from "../../config/aws.config.js";
 import { EntityValidationError } from "../../errors/EntityErrors.js";
+import { DEFAULT_TIMEZONE } from "../../lib/business-dates.js";
 import { getOrCreateOrganizationSettings } from "../../lib/org-branding.js";
 import {
   computeInitials,
@@ -22,6 +25,9 @@ export interface OrganizationSettingsDto {
   logoUpdatedAt: null | string;
   logoUrl: null | string;
   organizationName: string;
+  timezone: string;
+  /** False while the organization still runs on the default timezone. */
+  timezoneConfirmed: boolean;
 }
 
 async function toDto(organizationId: string): Promise<OrganizationSettingsDto> {
@@ -53,6 +59,8 @@ async function toDto(organizationId: string): Promise<OrganizationSettingsDto> {
     logoUpdatedAt: settings?.OSLogoUpdatedAt?.toISOString() ?? null,
     logoUrl,
     organizationName,
+    timezone: settings?.OSTimezone ?? DEFAULT_TIMEZONE,
+    timezoneConfirmed: Boolean(settings?.OSTimezone),
   };
 }
 
@@ -61,13 +69,17 @@ export const getOrganizationSettings = (organizationId: string) =>
 
 export async function updateOrganizationSettings(
   organizationId: string,
-  data: { internalCopyEmails: string[] },
+  data: UpdateOrganizationSettingsBody,
   usuario: string,
 ): Promise<OrganizationSettingsDto> {
   await getOrCreateOrganizationSettings(organizationId, prisma, usuario);
   await prisma.organizationSettings.update({
     where: { OSOrganizationId: organizationId },
-    data: { OSInternalCopyEmails: data.internalCopyEmails, usuario },
+    data: {
+      OSInternalCopyEmails: data.internalCopyEmails,
+      OSTimezone: data.timezone,
+      usuario,
+    },
   });
   return toDto(organizationId);
 }

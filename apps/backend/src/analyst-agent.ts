@@ -17,7 +17,7 @@ import {
 import { buildAnalystSystemPrompt } from "./api/analyst/prompt.js";
 import { createAnalystTools } from "./api/analyst/tools/create-analyst-tools.js";
 import { spanishNumbers } from "./api/analyst/tts/spanish-number-transform.js";
-import { toIsoDateOnly } from "./lib/civil-date.js";
+import { getOrganizationToday } from "./lib/organization-clock.js";
 
 /**
  * Self-hosted LiveKit agent worker for the ERP conversational analyst.
@@ -31,7 +31,7 @@ import { toIsoDateOnly } from "./lib/civil-date.js";
 export default defineAgent({
   entry: async (ctx: JobContext) => {
     const trusted = parseAnalystContext(ctx.job.metadata);
-    const todayIso = toIsoDateOnly(new Date());
+    const todayIso = await getOrganizationToday(trusted.organizationId);
     const tools = createAnalystTools(trusted);
 
     const session = new voice.AgentSession({

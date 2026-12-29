@@ -2,6 +2,8 @@ import type { Request, Response } from "express";
 
 import type { ClosePeriodDto, SetActiveDto } from "./period.validator.js";
 
+import { DEFAULT_TIMEZONE } from "../../lib/business-dates.js";
+import { getConfirmedTimezone } from "../../lib/organization-clock.js";
 import { getContext } from "../../middleware/context.middleware.js";
 import { checkInventoryPeriodWritable } from "./inventory-period.guard.js";
 import * as service from "./period.service.js";
@@ -30,12 +32,16 @@ export const listAvailablePeriodsHandler = async (
 export const getActivePeriodHandler = async (req: Request, res: Response) => {
   const { organizationId, userId, mes, ano } = getContext(req);
   const closed = !(await service.isPeriodOpen(organizationId, mes, ano));
+  const timezone = await getConfirmedTimezone(organizationId);
 
   res.status(200).json({
     mes,
     ano,
     label: service.buildPeriodLabel(mes, ano),
     closed,
+    // The UI computes "today" in this timezone, never with the device's clock.
+    timezone: timezone ?? DEFAULT_TIMEZONE,
+    timezoneConfirmed: timezone !== null,
     userId,
     ...(await inventoryStatus(organizationId, mes, ano)),
   });

@@ -1,11 +1,9 @@
 import { prisma } from "@repo/db";
 
-import {
-  BUSINESS_TZ,
-  isMondayOrThursdayInBogota,
-  toDateStringInTimezone,
-} from "../../lib/business-dates.js";
+import { isMondayOrThursday } from "../../lib/business-dates.js";
 import { sendStatementScheduledReminderEmail } from "../../lib/email.service.js";
+import { getOrgBranding } from "../../lib/org-branding.js";
+import { getTodayByOrganization } from "../../lib/organization-clock.js";
 import {
   createEmailSendLog,
   hasEmailSendLog,
@@ -15,7 +13,6 @@ import {
   getStatementData,
 } from "./invoices.service.js";
 import { generateStatementPDF } from "./pdf/statement-pdf.service.js";
-import { getOrgBranding } from "../../lib/org-branding.js";
 
 export function statementCycleScopeKey(
   clienteId: number,
@@ -38,7 +35,8 @@ export interface StatementScheduledRunStats {
   skippedAlreadySent: number;
   skippedDisabled: number;
   skippedNoEmail: number;
-  skippedNotMonThu: boolean;
+  /** Organizations where it is neither Monday nor Thursday. */
+  skippedNotMonThu: number;
 }
 
 export interface StatementScheduledTestRunStats extends Omit<
@@ -58,11 +56,10 @@ function clienteDisplayName(row: {
 
 export async function runStatementScheduledReminders(): Promise<StatementScheduledRunStats> {
   const dryRun = parseStatementScheduledDryRun();
-  const now = new Date();
 
   const stats: StatementScheduledRunStats = {
     dryRun,
-    skippedNotMonThu: false,
+    skippedNotMonThu: 0,
     sent: 0,
     skippedAlreadySent: 0,
     skippedNoEmail: 0,
@@ -70,19 +67,12 @@ export async function runStatementScheduledReminders(): Promise<StatementSchedul
     errors: 0,
   };
 
-  if (!isMondayOrThursdayInBogota(now)) {
-    stats.skippedNotMonThu = true;
-    console.log(
-      `[statement-scheduled] skip: not Monday or Thursday in ${BUSINESS_TZ} (today=${toDateStringInTimezone(now, BUSINESS_TZ)})`,
-    );
-    return stats;
-  }
-
-  const todayStr = toDateStringInTimezone(now, BUSINESS_TZ);
-
   const orgs = await prisma.organization.findMany({
     select: { id: true, statementScheduledRemindersEnabled: true },
   });
+  const todayByOrganization = await getTodayByOrganization(
+    orgs.map((org) => org.id),
+  );
 
   for (const {
     id: organizationId,
@@ -91,6 +81,15 @@ export async function runStatementScheduledReminders(): Promise<StatementSchedul
     if (!statementScheduledRemindersEnabled) {
       stats.skippedDisabled += 1;
       console.log(`[statement-scheduled] skip disabled org=${organizationId}`);
+      continue;
+    }
+
+    const todayStr = todayByOrganization.get(organizationId) ?? "";
+    if (!todayStr || !isMondayOrThursday(todayStr)) {
+      stats.skippedNotMonThu += 1;
+      console.log(
+        `[statement-scheduled] skip: not Monday or Thursday org=${organizationId} today=${todayStr}`,
+      );
       continue;
     }
 
@@ -189,7 +188,6 @@ export async function runStatementScheduledRemindersForTestEmail(
   testEmail: string,
 ): Promise<StatementScheduledTestRunStats> {
   const dryRun = parseStatementScheduledDryRun();
-  const now = new Date();
   const redirectTo = testEmail.trim();
 
   const stats: StatementScheduledTestRunStats = {

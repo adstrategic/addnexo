@@ -1339,6 +1339,10 @@ model OrganizationSettings {
   /// Up to 5 addresses that get a hidden copy (BCC) of document emails.
   OSInternalCopyEmails String[] @default([])
 
+  /// IANA timezone (e.g. "America/New_York") that decides what day it is for the
+  /// organization. Null = not confirmed yet, America/Bogota is used.
+  OSTimezone String? @db.VarChar(64)
+
   creadoOModificado DateTime @default(now()) @updatedAt
   usuario           String   @db.VarChar(50)
 

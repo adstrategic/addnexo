@@ -14,7 +14,7 @@ import {
 } from "../../../errors/EntityErrors.js";
 import { runAgenticToolLoop } from "../../../lib/ai/agentic-runner.js";
 import { isAnthropicConfigured } from "../../../lib/ai/anthropic.js";
-import { toDateStringInTimezone } from "../../../lib/business-dates.js";
+import { getOrganizationToday } from "../../../lib/organization-clock.js";
 import { getDefaultWarehouse } from "../../../lib/warehouse.js";
 import { buildPeriodLabel } from "../../period/period.service.js";
 import {
@@ -89,7 +89,7 @@ export interface VoiceDispatchOrderDeps {
   loadVendors: (organizationId: string) => Promise<VoiceVendor[]>;
   runExtraction: RunExtraction;
   /** Today's civil date, YYYY-MM-DD, in the business timezone. */
-  today: () => string;
+  today: (organizationId: string) => Promise<string>;
 }
 
 /** Lot numbers are PO numbers stored as strings; sort them numerically. */
@@ -185,7 +185,7 @@ export const defaultVoiceDispatchOrderDeps: VoiceDispatchOrderDeps = {
     return rows.map((v) => ({ id: v.VId, name: v.VNombre }));
   },
   runExtraction: runAgenticToolLoop,
-  today: () => toDateStringInTimezone(new Date()),
+  today: (organizationId) => getOrganizationToday(organizationId),
 };
 
 /**
@@ -272,7 +272,7 @@ export async function createDispatchOrderFromVoice(
       deps,
     ));
 
-  const todayIso = deps.today();
+  const todayIso = await deps.today(params.organizationId);
   const ctx: VoiceDispatchContext = {
     client,
     period: params.period,

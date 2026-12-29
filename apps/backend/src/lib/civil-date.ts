@@ -16,3 +16,10 @@ export function toIsoDateOnly(value: Date | string): string {
   const day = String(d.getUTCDate()).padStart(2, "0");
   return `${y}-${month}-${day}`;
 }
+
+/** The civil date `days` after `isoDate` (`YYYY-MM-DD`). */
+export function addCalendarDays(isoDate: string, days: number): string {
+  const date = toPrismaDateOnly(isoDate);
+  date.setUTCDate(date.getUTCDate() + days);
+  return toIsoDateOnly(date);
+}

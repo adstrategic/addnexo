@@ -102,8 +102,8 @@ export const calculateNewBalance = (
  * one is rejected when out of period, never rewritten.
  */
 export const clampToPeriod = (fecha: Date, mes: number, ano: number): Date => {
-  const first = new Date(2000 + ano, mes - 1, 1);
-  const last = new Date(2000 + ano, mes, 0, 23, 59, 59, 999);
+  const first = new Date(Date.UTC(2000 + ano, mes - 1, 1));
+  const last = new Date(Date.UTC(2000 + ano, mes, 0, 23, 59, 59, 999));
   if (fecha < first) return first;
   if (fecha > last) return last;
   return fecha;

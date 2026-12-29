@@ -26,13 +26,17 @@ import {
   InsufficientStockError,
   InternalError,
 } from "../../errors/EntityErrors.js";
-import { businessDateOnly } from "../../lib/business-dates.js";
+import { addCalendarDays, toPrismaDateOnly } from "../../lib/civil-date.js";
 import {
   assertEmailDelivered,
   sendDispatchOrderEmailBatch,
   sendDispatchOrderIssuedClientEmailBatch,
 } from "../../lib/email.service.js";
 import { buildOrderBy, type SortMap, type SortOrder } from "../../lib/list-sort.js";
+import {
+  getOrganizationToday,
+  getOrganizationTodayDateOnly,
+} from "../../lib/organization-clock.js";
 import { withUniqueRetry } from "../../lib/unique-retry.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
@@ -767,9 +771,7 @@ async function createReservationForItem(
   }
 
   // 4. Calcular fecha de expiración
-  const fechaReserva = new Date();
-  const fechaExpiracion = new Date(fechaReserva);
-  fechaExpiracion.setDate(fechaExpiracion.getDate() + config.RCDiasExpiracion);
+  const hoy = await getOrganizationToday(organizationId, tx);
 
   // 5. Obtener siguiente secuencia
   const ultimoSecuencial = await tx.inventoryReservation.findFirst({
@@ -786,8 +788,10 @@ async function createReservationForItem(
       IRInvcaruniId: invcaruniId,
       IRKardexLoteId: kardexLoteId,
       IRCantidadReservada: cantidad,
-      IRFechaReserva: fechaReserva,
-      IRFechaExpiracion: fechaExpiracion,
+      IRFechaReserva: toPrismaDateOnly(hoy),
+      IRFechaExpiracion: toPrismaDateOnly(
+        addCalendarDays(hoy, config.RCDiasExpiracion),
+      ),
       IREstado: EstadoReserva.ACTIVE,
       IROrgSecuencia: siguienteSecuencial,
       usuario,
@@ -1006,7 +1010,10 @@ async function syncReservationsWithItems(
     await tx.inventoryReservation.updateMany({
       data: {
         IREstado: EstadoReserva.RELEASED,
-        IRFechaLiberacion: new Date(),
+        IRFechaLiberacion: await getOrganizationTodayDateOnly(
+          organizationId,
+          tx,
+        ),
         IRMotivo: "Released: dispatch order items changed",
       },
       where: { IRId: { in: toRelease.map((r) => r.IRId) } },
@@ -1411,7 +1418,7 @@ async function dischargeInventoryForDispatch(
   period: Period,
 ): Promise<void> {
   const almacen = await obtenerAlmacenParaFactura(organizationId, tx);
-  const fechaDespacho = businessDateOnly();
+  const fechaDespacho = await getOrganizationTodayDateOnly(organizationId, tx);
 
   // 1. Resolve and lock every lot this order discharges.
   const lotIdByItem = new Map<number, number>();
@@ -3106,12 +3113,16 @@ const updateDispatchOrderItemInTx = async (
           }
         } else if (tieneReserva) {
           // Liberar reserva existente
+          const fechaLiberacion = await getOrganizationTodayDateOnly(
+            organizationId,
+            tx,
+          );
           for (const reserva of reservasActivas) {
             await tx.inventoryReservation.update({
               where: { IRId: reserva.IRId },
               data: {
                 IREstado: EstadoReserva.RELEASED,
-                IRFechaLiberacion: new Date(),
+                IRFechaLiberacion: fechaLiberacion,
                 IRMotivo: "Reservation deactivated by user",
               },
             });
@@ -3185,12 +3196,16 @@ const updateDispatchOrderItemInTx = async (
         // Manejar reservas después de actualizar el item (modo AUTOMATICO sin cambio de cantidad)
         if (!quiereReservar && tieneReserva) {
           // Liberar todas las reservas activas
+          const fechaLiberacion = await getOrganizationTodayDateOnly(
+            organizationId,
+            tx,
+          );
           for (const reserva of reservasActivas) {
             await tx.inventoryReservation.update({
               where: { IRId: reserva.IRId },
               data: {
                 IREstado: EstadoReserva.RELEASED,
-                IRFechaLiberacion: new Date(),
+                IRFechaLiberacion: fechaLiberacion,
                 IRMotivo: "Reservation deactivated by user",
               },
             });
@@ -3355,12 +3370,16 @@ const updateDispatchOrderItemInTx = async (
       // Manejar reservas después de actualizar el item
       if (!quiereReservar && tieneReserva) {
         // Liberar todas las reservas activas
+        const fechaLiberacion = await getOrganizationTodayDateOnly(
+          organizationId,
+          tx,
+        );
         for (const reserva of reservasActivas) {
           await tx.inventoryReservation.update({
             where: { IRId: reserva.IRId },
             data: {
               IREstado: EstadoReserva.RELEASED,
-              IRFechaLiberacion: new Date(),
+              IRFechaLiberacion: fechaLiberacion,
               IRMotivo: "Reserva desactivada por usuario",
             },
           });
@@ -3893,7 +3912,7 @@ export const crearDevoluciones = async (
   period: Period,
 ) => {
   // The route guard only lets inventory change in the current, open period.
-  const fechaDevolucion = businessDateOnly();
+  const fechaDevolucion = await getOrganizationTodayDateOnly(organizationId);
   const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
@@ -4263,6 +4282,7 @@ export const anularDispatchOrder = async (
 ) => {
   // The route guard only lets inventory change in the current, open period.
   const fechaAnulacion = new Date();
+  const diaAnulacion = await getOrganizationTodayDateOnly(organizationId);
   const targetPeriod = period;
 
   return prisma.$transaction(async (tx) => {
@@ -4317,7 +4337,7 @@ export const anularDispatchOrder = async (
       await tx.inventoryReservation.updateMany({
         data: {
           IREstado: EstadoReserva.RELEASED,
-          IRFechaLiberacion: fechaAnulacion,
+          IRFechaLiberacion: diaAnulacion,
           IRMotivo: "Released: dispatch order voided",
         },
         where: {
@@ -4568,7 +4588,7 @@ export const anularDispatchOrder = async (
             MVClienteId: null,
             MVProveedorId: null,
             MVNroDocumento: dispatchOrder.DOGNro.toString(),
-            MVFecha: businessDateOnly(fechaAnulacion),
+            MVFecha: diaAnulacion,
             MVCostoPrecio: Number(itemOriginal.DOUVrUnitario),
             MVCostoSalida: costoSalidaOriginal, // Usar el costo original de salida
             MVDescuento: Number(itemOriginal.DOUDescuento),

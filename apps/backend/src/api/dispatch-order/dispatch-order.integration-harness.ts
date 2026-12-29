@@ -11,6 +11,12 @@ import type { Prisma } from "@repo/db";
 import { randomUUID } from "node:crypto";
 import { mock } from "node:test";
 
+import {
+  DEFAULT_TIMEZONE,
+  toDateStringInTimezone,
+} from "../../lib/business-dates.js";
+import { periodOfIsoDate } from "../period/period-dates.js";
+
 const dbUrl = process.env.DATABASE_URL ?? "";
 if (!dbUrl.includes("localhost:55432")) {
   throw new Error(
@@ -110,21 +116,17 @@ interface Period {
 }
 
 // ---------- fixtures ----------
-const now = new Date();
-export const PERIOD: Period = {
-  ano: now.getFullYear() % 100,
-  mes: now.getMonth() + 1,
-};
+/** The seeded organization has no timezone, so it runs on the default one. */
+export const PERIOD: Period = periodOfIsoDate(
+  toDateStringInTimezone(new Date(), DEFAULT_TIMEZONE),
+);
 export const PREV_PERIOD: Period =
   PERIOD.mes === 1
     ? { ano: PERIOD.ano - 1, mes: 12 }
     : { ano: PERIOD.ano, mes: PERIOD.mes - 1 };
 /** A date inside the previous month (for stock seeded there). */
 export const PREV_DATE = new Date(
-  now.getFullYear(),
-  now.getMonth() - 1,
-  10,
-  12,
+  Date.UTC(2000 + PREV_PERIOD.ano, PREV_PERIOD.mes - 1, 10),
 );
 export const USER = "tester";
 

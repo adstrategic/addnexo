@@ -257,7 +257,7 @@ function fakeDeps(toolInputs: unknown[]): {
       }
       return result;
     },
-    today: () => "2026-07-15",
+    today: () => Promise.resolve("2026-07-15"),
   };
   return { calls, deps };
 }

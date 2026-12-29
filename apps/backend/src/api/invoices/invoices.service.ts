@@ -21,12 +21,9 @@ import {
   EntityNotFoundError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
-import {
-  BUSINESS_TZ,
-  toDateStringInTimezone,
-} from "../../lib/business-dates.js";
-import { toPrismaDateOnly } from "../../lib/civil-date.js";
+import { addCalendarDays, toPrismaDateOnly } from "../../lib/civil-date.js";
 import { buildOrderBy, type SortOrder } from "../../lib/list-sort.js";
+import { getOrganizationToday } from "../../lib/organization-clock.js";
 import { getDefaultWarehouse } from "../../lib/warehouse.js";
 import { outboxProcessQueue } from "../../queue/queues.js";
 import { sumReturnsByOriginalItemId } from "../dispatch-order/dispatch-order.utils.js";
@@ -647,15 +644,13 @@ export const createFactura = async (
     // diasParaVencimiento es obligatorio según el validador
     const diasParaVencimiento = Number(data.diasParaVencimiento);
 
-    const fechaCreadoIso = toDateStringInTimezone(new Date(), BUSINESS_TZ);
+    const fechaCreadoIso = await getOrganizationToday(
+      dispatchOrder.DOGOrganizationId,
+      tx,
+    );
     const fechaCreado = toPrismaDateOnly(fechaCreadoIso);
-    const [y, m, d] = fechaCreadoIso.split("-").map(Number) as [
-      number,
-      number,
-      number,
-    ];
-    const fechaVencimiento = new Date(
-      Date.UTC(y, m - 1, d + diasParaVencimiento),
+    const fechaVencimiento = toPrismaDateOnly(
+      addCalendarDays(fechaCreadoIso, diasParaVencimiento),
     );
 
     // 10. Crear factura header

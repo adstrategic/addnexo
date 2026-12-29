@@ -2,10 +2,9 @@ import { Prisma, prisma } from "@repo/db";
 
 import type { InventoryDashboardQueryDto } from "./dashboard.validator.js";
 
-import { computeItemDio, computeWeightedGlobalDio, roundTo } from "./dio.js";
-import { toDateStringInTimezone } from "../../lib/business-dates.js";
-import { toPrismaDateOnly } from "../../lib/civil-date.js";
+import { getOrganizationTodayDateOnly } from "../../lib/organization-clock.js";
 import { clampRangeToPeriod, inclusiveDays } from "../period/period-dates.js";
+import { computeItemDio, computeWeightedGlobalDio, roundTo } from "./dio.js";
 
 export interface InventoryDashboardRow {
   code: string;
@@ -134,11 +133,9 @@ interface InventoryDashboardParams extends InventoryDashboardQueryDto {
 const getRotationWindow = (
   mes: number,
   ano: number,
-  now: Date = new Date(),
-): { gte: Date; lte: Date } => {
-  const today = toPrismaDateOnly(toDateStringInTimezone(now));
-  return clampRangeToPeriod({ mes, ano }, undefined, today);
-};
+  today: Date,
+): { gte: Date; lte: Date } =>
+  clampRangeToPeriod({ mes, ano }, undefined, today);
 
 const buildStockKey = (productId: number, almacenId: number): string =>
   `${String(productId)}:${String(almacenId)}`;
@@ -467,7 +464,11 @@ export const getInventoryDashboard = async (
     productPage,
     productLimit,
   } = params;
-  const rotationWindow = getRotationWindow(mes, ano);
+  const rotationWindow = getRotationWindow(
+    mes,
+    ano,
+    await getOrganizationTodayDateOnly(organizationId),
+  );
   // Future period (nothing elapsed yet): avoid a zero/negative day count.
   const periodDays = Math.max(inclusiveDays(rotationWindow), 1);
   const invcaruniWhere = buildInvcaruniWhere(params);

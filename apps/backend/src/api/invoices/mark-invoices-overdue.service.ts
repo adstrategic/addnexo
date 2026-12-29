@@ -1,10 +1,7 @@
 import { EstadoFactura, prisma } from "@repo/db";
 
-import {
-  BUSINESS_TZ,
-  toDateStringInTimezone,
-} from "../../lib/business-dates.js";
 import { toIsoDateOnly } from "../../lib/civil-date.js";
+import { getTodayByOrganization } from "../../lib/organization-clock.js";
 
 export function parseMarkOverdueDryRun(): boolean {
   const v = (process.env.MARK_INVOICES_OVERDUE_DRY_RUN ?? "")
@@ -17,22 +14,21 @@ export interface MarkOverdueRunStats {
   candidates: number;
   dryRun: boolean;
   flipped: number;
-  todayBogota: string;
 }
 
 export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
   const dryRun = parseMarkOverdueDryRun();
   const now = new Date();
-  const todayStr = toDateStringInTimezone(now, BUSINESS_TZ);
 
   console.log(
-    `[mark-overdue] starting today=${todayStr} (${BUSINESS_TZ}) dryRun=${dryRun}`,
+    `[mark-overdue] starting now=${now.toISOString()} dryRun=${dryRun}`,
   );
 
   // Permissive narrowing: any ACTIVE invoice with outstanding balance and a due date
   // strictly before "now" is a candidate. The calendar-day check below filters out
-  // invoices whose due date is today (so today stays ACTIVE, tomorrow flips). Due
-  // dates are @db.Date (UTC midnight); compare civil strings via toIsoDateOnly.
+  // invoices whose due date is today for their organization (so today stays ACTIVE,
+  // tomorrow flips). Due dates are @db.Date (UTC midnight); compare civil strings
+  // via toIsoDateOnly.
   const candidates = await prisma.facturag.findMany({
     where: {
       FGEstado: EstadoFactura.ACTIVE,
@@ -47,12 +43,19 @@ export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
     },
   });
 
+  const todayByOrganization = await getTodayByOrganization(
+    candidates.map((c) => c.FGOrganizationId),
+  );
   const idsToFlip = candidates
-    .filter((c) => toIsoDateOnly(c.FGFechaVencimiento) < todayStr)
+    .filter(
+      (c) =>
+        toIsoDateOnly(c.FGFechaVencimiento) <
+        (todayByOrganization.get(c.FGOrganizationId) ?? ""),
+    )
     .map((c) => c.FGId);
 
   console.log(
-    `[mark-overdue] today=${todayStr} candidates=${candidates.length} toFlip=${idsToFlip.length}`,
+    `[mark-overdue] candidates=${candidates.length} toFlip=${idsToFlip.length}`,
   );
 
   if (dryRun) {
@@ -70,7 +73,6 @@ export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
     }
     return {
       dryRun,
-      todayBogota: todayStr,
       candidates: candidates.length,
       flipped: idsToFlip.length,
     };
@@ -105,7 +107,6 @@ export async function runMarkInvoicesOverdue(): Promise<MarkOverdueRunStats> {
 
   return {
     dryRun,
-    todayBogota: todayStr,
     candidates: candidates.length,
     flipped,
   };

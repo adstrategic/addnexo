@@ -34,6 +34,7 @@ const branding = (overrides: Partial<EmailBranding> = {}): EmailBranding => ({
   internalCopyEmails: [],
   logo: null,
   name: "Acme Foods",
+  timezone: "America/Bogota",
   ...overrides,
 });
 

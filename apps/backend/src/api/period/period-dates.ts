@@ -16,6 +16,12 @@ export function expandAno(ano: number): number {
   return ano >= 100 ? ano : 2000 + ano;
 }
 
+/** Accounting period a civil date `YYYY-MM-DD` belongs to. */
+export function periodOfIsoDate(iso: string): PeriodRef {
+  const [year, month] = iso.split("-").map(Number);
+  return { ano: (year ?? 0) % 100, mes: month ?? 0 };
+}
+
 /** First and last civil day (YYYY-MM-DD) of an accounting period. */
 export function periodBounds(period: PeriodRef): { first: string; last: string } {
   const year = expandAno(period.ano);

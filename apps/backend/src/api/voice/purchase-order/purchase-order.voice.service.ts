@@ -12,7 +12,7 @@ import {
 } from "../../../errors/EntityErrors.js";
 import { runAgenticToolLoop } from "../../../lib/ai/agentic-runner.js";
 import { isAnthropicConfigured } from "../../../lib/ai/anthropic.js";
-import { toDateStringInTimezone } from "../../../lib/business-dates.js";
+import { getOrganizationToday } from "../../../lib/organization-clock.js";
 import {
   type RunExtraction,
   runSingleToolExtraction,
@@ -77,7 +77,7 @@ export interface VoicePurchaseOrderDeps {
   ) => Promise<null | VoiceSupplier>;
   runExtraction: RunExtraction;
   /** Today's civil date, YYYY-MM-DD, in the business timezone. */
-  today: () => string;
+  today: (organizationId: string) => Promise<string>;
 }
 
 export const defaultVoicePurchaseOrderDeps: VoicePurchaseOrderDeps = {
@@ -135,7 +135,7 @@ export const defaultVoicePurchaseOrderDeps: VoicePurchaseOrderDeps = {
     };
   },
   runExtraction: runAgenticToolLoop,
-  today: () => toDateStringInTimezone(new Date()),
+  today: (organizationId) => getOrganizationToday(organizationId),
 };
 
 /**
@@ -202,7 +202,7 @@ export async function createPurchaseOrderFromVoice(
       deps,
     ));
 
-  const todayIso = deps.today();
+  const todayIso = await deps.today(params.organizationId);
   const ctx: VoiceValidationContext = {
     period: params.period,
     productsById: new Map(products.map((p) => [p.id, p])),

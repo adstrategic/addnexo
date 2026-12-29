@@ -1,5 +1,5 @@
 import { EntityValidationError } from "../../errors/EntityErrors.js";
-import { BUSINESS_TZ, toDateStringInTimezone } from "../../lib/business-dates.js";
+import { toDateStringInTimezone } from "../../lib/business-dates.js";
 import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { buildPeriodLabel, expandAno, type Period } from "../period/period.service.js";
 
@@ -12,6 +12,8 @@ export interface ReceptionDateCheck {
   poFechaCreado: Date;
   /** `POGFechaEmision` — a real instant, null until the order is issued. */
   poFechaEmision: Date | null;
+  /** The organization's timezone: decides the day of `today` and of the issue. */
+  timeZone: string;
   /** Injectable for tests; a real instant. */
   today?: Date;
 }
@@ -42,6 +44,7 @@ export function assertReceptionDateAllowed({
   period,
   poFechaCreado,
   poFechaEmision,
+  timeZone,
   today = new Date(),
 }: ReceptionDateCheck): void {
   // Every comparison below is on `YYYY-MM-DD` strings, which order
@@ -57,9 +60,9 @@ export function assertReceptionDateAllowed({
   }
 
   // 2. Not in the future. `today` is an instant, so it collapses to a civil day
-  //    in the business timezone: read as UTC it would roll over at 19:00 local
-  //    and let users date a reception tomorrow.
-  const hoy = toDateStringInTimezone(today, BUSINESS_TZ);
+  //    in the organization's timezone: read as UTC it would roll over in the
+  //    evening and let users date a reception tomorrow.
+  const hoy = toDateStringInTimezone(today, timeZone);
   if (recepcion > hoy) {
     throw new EntityValidationError(
       `Reception date cannot be in the future. Today is ${hoy}.`,
@@ -69,7 +72,7 @@ export function assertReceptionDateAllowed({
   // 3. Not before the order was placed. Only bites when the order was issued
   //    inside the active period — an earlier issue date already sits below
   //    periodStart, which check 1 enforces.
-  const emision = purchaseOrderIssueDay(poFechaEmision, poFechaCreado);
+  const emision = purchaseOrderIssueDay(poFechaEmision, poFechaCreado, timeZone);
   if (recepcion < emision) {
     throw new EntityValidationError(
       `Reception date cannot be earlier than the purchase order's issue date (${emision}).`,
@@ -93,15 +96,16 @@ function periodBounds(period: Period): { periodEnd: string; periodStart: string 
  *
  * The two columns need different treatment and must not be collapsed into one
  * `Date` before reaching here: `POGFechaEmision` is an instant, so it takes the
- * business timezone, while `POGFechaCreado` is a `@db.Date` already anchored at
+ * organization's timezone, while `POGFechaCreado` is a `@db.Date` already anchored at
  * UTC midnight — running that one through a timezone would shift it a day back
  * and quietly widen the window.
  */
 function purchaseOrderIssueDay(
   poFechaEmision: Date | null,
   poFechaCreado: Date,
+  timeZone: string,
 ): string {
   return poFechaEmision
-    ? toDateStringInTimezone(poFechaEmision, BUSINESS_TZ)
+    ? toDateStringInTimezone(poFechaEmision, timeZone)
     : toIsoDateOnly(poFechaCreado);
 }

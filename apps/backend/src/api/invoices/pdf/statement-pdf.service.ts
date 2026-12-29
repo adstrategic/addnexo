@@ -2,10 +2,7 @@ import { EstadoFactura } from "@repo/db";
 
 import type { StatementPdfPayload } from "../../../pdf/pdf-contracts.js";
 
-import {
-  BUSINESS_TZ,
-  formatDateDdMmYyyyInTimezone,
-} from "../../../lib/business-dates.js";
+import { formatDateDdMmYyyyInTimezone } from "../../../lib/business-dates.js";
 import { toIsoDateOnly } from "../../../lib/civil-date.js";
 import { getOrgBranding } from "../../../lib/org-branding.js";
 import { requestStatementPdf } from "../../../pdf/pdf-service.client.js";
@@ -37,11 +34,12 @@ export async function buildStatementPdfPayload(
     throw new Error("No invoices with balance found for this client");
   }
 
+  const branding = await getOrgBranding(organizationId);
   return {
     clientName,
     company: {
       ...STATEMENT_COMPANY,
-      logoDataUrl: (await getOrgBranding(organizationId)).logoOrInitialsDataUrl,
+      logoDataUrl: branding.logoOrInitialsDataUrl,
     },
     rows: rows.map((row) => ({
       amount: row.amount,
@@ -50,7 +48,7 @@ export async function buildStatementPdfPayload(
       isPastDue: row.estado === EstadoFactura.OVERDUE,
       issueDate: formatCivilDdMmYyyy(toIsoDateOnly(row.issueDate)),
     })),
-    statementDate: formatDateDdMmYyyyInTimezone(new Date(), BUSINESS_TZ),
+    statementDate: formatDateDdMmYyyyInTimezone(new Date(), branding.timezone),
     total,
   };
 }

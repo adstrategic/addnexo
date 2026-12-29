@@ -20,7 +20,15 @@ import {
 } from "../../errors/EntityErrors.js";
 import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { buildOrderBy, type SortMap } from "../../lib/list-sort.js";
-import { clampRangeToPeriod, type PeriodRef } from "../period/period-dates.js";
+import {
+  getOrganizationToday,
+  getOrganizationTodayDateOnly,
+} from "../../lib/organization-clock.js";
+import {
+  clampRangeToPeriod,
+  periodOfIsoDate,
+  type PeriodRef,
+} from "../period/period-dates.js";
 import {
   buildPeriodLabel,
   isPeriodOpen,
@@ -486,15 +494,22 @@ export function assertMovementDateInPeriod(
   mvFecha: Date,
   period: Period,
 ): void {
-  // MVFecha is @db.Date (UTC midnight). Use UTC civil parts, not local getters
-  // (periodFromDate), so month boundaries do not shift west of UTC.
-  const iso = toIsoDateOnly(mvFecha);
-  const [y, m] = iso.split("-").map(Number);
-  const fechaPeriod = { mes: m!, ano: y! % 100 };
+  const fechaPeriod = periodOfIsoDate(toIsoDateOnly(mvFecha));
   if (fechaPeriod.mes !== period.mes || fechaPeriod.ano !== period.ano) {
     throw new EntityValidationError(
       `Movements for this period must be dated within ${buildPeriodLabel(period.mes, period.ano)}.`,
     );
+  }
+}
+
+/** Rejects user-entered dates after the organization's today. */
+async function assertMovementDatesNotFuture(
+  organizationId: string,
+  fechas: Date[],
+): Promise<void> {
+  const today = await getOrganizationToday(organizationId);
+  if (fechas.some((fecha) => toIsoDateOnly(fecha) > today)) {
+    throw new EntityValidationError("Date cannot be in the future.");
   }
 }
 
@@ -700,6 +715,7 @@ export const crearMovimiento = async (
   devolucionDeCliente: boolean,
   period: Period,
 ) => {
+  await assertMovementDatesNotFuture(data.organizationId, [data.MVFecha]);
   assertMovementDateInPeriod(data.MVFecha, period);
 
   return prisma.$transaction(async (tx) => {
@@ -724,6 +740,10 @@ export const crearMovimientosBulk = async (
   devolucionDeCliente: boolean,
   period: Period,
 ) => {
+  await assertMovementDatesNotFuture(
+    organizationId,
+    payload.lineas.map((linea) => linea.MVFecha),
+  );
   for (const linea of payload.lineas) {
     assertMovementDateInPeriod(linea.MVFecha, period);
   }
@@ -809,7 +829,10 @@ async function obtenerOCrearKardex(
         KAno: ano,
         usuario,
         // TODO: revisar si se debe setear el valor por defecto
-        KFechaUltimoConteo: new Date(),
+        KFechaUltimoConteo: await getOrganizationTodayDateOnly(
+          organizationId,
+          tx,
+        ),
       },
     });
   }

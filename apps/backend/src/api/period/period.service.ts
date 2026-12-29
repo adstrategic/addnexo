@@ -4,7 +4,8 @@ import {
   ConflictError,
   EntityValidationError,
 } from "../../errors/EntityErrors.js";
-import { expandAno } from "./period-dates.js";
+import { getOrganizationToday } from "../../lib/organization-clock.js";
+import { expandAno, periodOfIsoDate, periodPrismaRange } from "./period-dates.js";
 
 export interface Period {
   ano: number;
@@ -72,12 +73,9 @@ export function comparePeriods(a: Period, b: Period): number {
 
 export { expandAno };
 
-export function currentPeriod(): Period {
-  const now = new Date();
-  return {
-    mes: now.getMonth() + 1,
-    ano: now.getFullYear() % 100,
-  };
+/** The calendar month it is right now for the organization. */
+export async function currentPeriod(organizationId: string): Promise<Period> {
+  return periodOfIsoDate(await getOrganizationToday(organizationId));
 }
 
 export function nextPeriod(mes: number, ano: number): Period {
@@ -90,13 +88,6 @@ export function nextPeriod(mes: number, ano: number): Period {
 export function buildPeriodLabel(mes: number, ano: number): string {
   const monthName = MONTH_NAMES[mes - 1] ?? String(mes);
   return `${monthName} ${expandAno(ano)}`;
-}
-
-export function periodFromDate(date: Date): Period {
-  return {
-    mes: date.getMonth() + 1,
-    ano: date.getFullYear() % 100,
-  };
 }
 
 export async function assertPriorPeriodsClosed(
@@ -150,7 +141,7 @@ export async function getActivePeriod(
     return nextPeriod(lastClosed.mes, lastClosed.ano);
   }
 
-  return currentPeriod();
+  return currentPeriod(organizationId);
 }
 
 export async function setActivePeriod(
@@ -197,7 +188,7 @@ export async function listAvailablePeriods(
   organizationId: string,
 ): Promise<AvailablePeriod[]> {
   const periods = await getDistinctKardexPeriods(organizationId);
-  const current = currentPeriod();
+  const current = await currentPeriod(organizationId);
 
   const hasCurrent = periods.some(
     (p) => p.mes === current.mes && p.ano === current.ano,
@@ -225,7 +216,7 @@ export async function checkClosingStatus(organizationId: string): Promise<{
   periodsNeedingClose: PeriodWithLabel[];
 }> {
   const kardexPeriods = await getDistinctKardexPeriods(organizationId);
-  const current = currentPeriod();
+  const current = await currentPeriod(organizationId);
   const lastClosedPeriod = await getLastClosedPeriod(organizationId);
 
   if (kardexPeriods.length === 0) {
@@ -284,10 +275,7 @@ async function collectPendingPackageListWarnings(
       // Receptions are forced into the active period by
       // assertMovementDateInPeriod, so the reception date identifies the period
       // the kardex entries landed in.
-      PLGFechaRecepcion: {
-        gte: new Date(expandAno(ano), mes - 1, 1),
-        lt: new Date(expandAno(ano), mes, 1),
-      },
+      PLGFechaRecepcion: periodPrismaRange({ ano, mes }),
     },
   });
 

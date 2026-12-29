@@ -1,17 +1,14 @@
 import { EstadoFactura, prisma } from "@repo/db";
 
-import {
-  BUSINESS_TZ,
-  toDateStringInTimezone,
-} from "../../lib/business-dates.js";
 import { toIsoDateOnly } from "../../lib/civil-date.js";
 import { sendInvoiceDueTodayEmailBatch } from "../../lib/email.service.js";
+import { getOrgBranding } from "../../lib/org-branding.js";
+import { getTodayByOrganization } from "../../lib/organization-clock.js";
 import {
   createEmailSendLog,
   hasEmailSendLog,
 } from "./business-email-send-log.service.js";
 import { generateInvoicePDF } from "./pdf/invoice-pdf.service.js";
-import { getOrgBranding } from "../../lib/org-branding.js";
 
 export function invoiceDueTodayScopeKey(
   facturaId: number,
@@ -42,8 +39,6 @@ function clienteDisplayName(row: {
 
 export async function runInvoiceDueTodayReminders(): Promise<InvoiceDueTodayRunStats> {
   const dryRun = parseInvoiceDueTodayDryRun();
-  const now = new Date();
-  const todayStr = toDateStringInTimezone(now, BUSINESS_TZ);
 
   const stats: InvoiceDueTodayRunStats = {
     dryRun,
@@ -73,13 +68,21 @@ export async function runInvoiceDueTodayReminders(): Promise<InvoiceDueTodayRunS
   });
 
   // FGFechaVencimiento is a @db.Date (UTC midnight); compare civil day via toIsoDateOnly
-  // against "today" in the business timezone.
+  // against "today" of the invoice's organization.
+  const todayByOrganization = await getTodayByOrganization(
+    rows.map((r) => r.FGOrganizationId),
+  );
   const dueToday = rows.filter(
-    (r) => toIsoDateOnly(r.FGFechaVencimiento) === todayStr,
+    (r) =>
+      toIsoDateOnly(r.FGFechaVencimiento) ===
+      todayByOrganization.get(r.FGOrganizationId),
   );
 
   for (const r of dueToday) {
-    const scopeKey = invoiceDueTodayScopeKey(r.FGId, todayStr);
+    const scopeKey = invoiceDueTodayScopeKey(
+      r.FGId,
+      toIsoDateOnly(r.FGFechaVencimiento),
+    );
     if (await hasEmailSendLog(r.FGOrganizationId, scopeKey)) {
       stats.skippedAlreadySent += 1;
       continue;

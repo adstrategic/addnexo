@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import {
-  evaluateInventoryPeriodWrite,
-  periodOfIsoDate,
-} from "./inventory-period.guard.js";
+import { evaluateInventoryPeriodWrite } from "./inventory-period.guard.js";
+import { periodOfIsoDate } from "./period-dates.js";
 
 const JUNE = { ano: 26, mes: 6 };
 const JULY = { ano: 26, mes: 7 };
@@ -70,8 +68,8 @@ void describe("evaluateInventoryPeriodWrite", () => {
     });
   });
 
-  void it("uses the business-timezone date it is given at a month boundary", () => {
-    // 2026-08-01 02:00 UTC is still July 31 in Bogota: July is current.
+  void it("uses the organization's date it is given at a month boundary", () => {
+    // 2026-08-01 02:00 UTC is still July 31 in all of America: July is current.
     assert.deepEqual(
       evaluateInventoryPeriodWrite({
         ...base,

@@ -13,6 +13,7 @@ const branding: EmailBranding = {
   internalCopyEmails: [],
   logo: null,
   name: "Acme Foods",
+  timezone: "America/Bogota",
 };
 
 const summary: DispatchOrderEmailSummary = {

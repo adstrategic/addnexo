@@ -1,7 +1,6 @@
 import { Resend } from "resend";
 
 import { UpstreamServiceError } from "../errors/EntityErrors.js";
-import { BUSINESS_TZ } from "./business-dates.js";
 import { internalCopyBcc } from "./internal-email-copies.js";
 
 let resendClient: null | Resend = null;
@@ -278,6 +277,8 @@ export interface EmailBranding {
   logo: null | { buffer: Buffer; mimeType: string };
   /** Organization name: subject prefix, header and sign-off. */
   name: string;
+  /** Timezone of the dates written in the message. */
+  timezone: string;
 }
 
 export interface SendDocumentEmailOptions {
@@ -474,12 +475,12 @@ function pdfAttachment(buffer: Buffer, filename: string) {
 // STATEMENTS
 // ===============================================
 
-/** Calendar day the statement is sent (business timezone), same as the PDF statement date. */
-function formatStatementSendDate(sentAt: Date = new Date()): string {
+/** Calendar day the statement is sent, same as the PDF statement date. */
+function formatStatementSendDate(sentAt: Date, timeZone: string): string {
   return sentAt.toLocaleDateString("en-US", {
     day: "2-digit",
     month: "2-digit",
-    timeZone: BUSINESS_TZ,
+    timeZone,
     year: "numeric",
   });
 }
@@ -493,10 +494,10 @@ function formatStatementAmount(total: number): string {
 
 function statementPdfFilename(
   clientName: string,
-  sentAt: Date = new Date(),
+  sendDate: string,
 ): string {
   const safeName = clientName.replace(/[^a-zA-Z0-9]/g, "-");
-  const datePart = formatStatementSendDate(sentAt).replace(/\//g, "-");
+  const datePart = sendDate.replace(/\//g, "-");
   return `statement-${safeName}-${datePart}.pdf`;
 }
 
@@ -523,14 +524,13 @@ export async function sendStatementEmail(
     );
   }
 
-  const sentAt = new Date();
-  const date = formatStatementSendDate(sentAt);
+  const date = formatStatementSendDate(new Date(), branding.timezone);
   const name = clientName.trim() || "Customer";
   const balance = formatStatementAmount(amount);
 
   const result = await sendBrandedBatch({
     attachments: [
-      pdfAttachment(pdfBuffer, statementPdfFilename(clientName, sentAt)),
+      pdfAttachment(pdfBuffer, statementPdfFilename(clientName, date)),
     ],
     branding,
     emails: [toEmail.trim()],
@@ -904,7 +904,7 @@ export async function sendAdminInvoiceFailureNotification(
   }
 
   const timestamp = new Date().toLocaleString("en-US", {
-    timeZone: BUSINESS_TZ,
+    timeZone: branding.timezone,
   });
   const rows = failedEmails
     .map(

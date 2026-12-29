@@ -1,9 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 
-import {
-  currentPeriod,
-  getActivePeriod,
-} from "../api/period/period.service.js";
+import { getActivePeriod } from "../api/period/period.service.js";
 
 export interface RequestContext {
   ano: number;
@@ -23,27 +20,10 @@ declare global {
 }
 
 export function getContext(req: Request): RequestContext {
-  if (req.context) {
-    return req.context;
+  if (!req.context) {
+    throw new Error("Request context missing: contextMiddleware must run first");
   }
-
-  if (!req.auth) {
-    throw new Error("Unauthorized");
-  }
-
-  const organizationId = req.auth.session.activeOrganizationId;
-  if (!organizationId) {
-    throw new Error("Active organization required");
-  }
-
-  const fallback = currentPeriod();
-  return {
-    organizationId,
-    userId: req.auth.user.id,
-    userEmail: req.auth.user.email,
-    mes: fallback.mes,
-    ano: fallback.ano,
-  };
+  return req.context;
 }
 
 export async function contextMiddleware(
@@ -61,18 +41,9 @@ export async function contextMiddleware(
     const userId = req.auth.user.id;
     const userEmail = req.auth.user.email;
 
-    let mes: number;
-    let ano: number;
-
-    try {
-      const activePeriod = await getActivePeriod(userId, organizationId);
-      mes = activePeriod.mes;
-      ano = activePeriod.ano;
-    } catch {
-      const fallback = currentPeriod();
-      mes = fallback.mes;
-      ano = fallback.ano;
-    }
+    // A failed lookup must fail the request: guessing a month could file
+    // movements in the wrong accounting period.
+    const { ano, mes } = await getActivePeriod(userId, organizationId);
 
     req.context = {
       organizationId,

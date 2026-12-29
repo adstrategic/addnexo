@@ -12,6 +12,12 @@ import type {
 } from "./reservations.validator.js";
 
 import { EntityValidationError } from "../../errors/EntityErrors.js";
+import { addCalendarDays, toPrismaDateOnly } from "../../lib/civil-date.js";
+import {
+  getOrganizationToday,
+  getOrganizationTodayDateOnly,
+  getTodayByOrganization,
+} from "../../lib/organization-clock.js";
 import { buildPeriodLabel, type Period } from "../period/period.service.js";
 
 // Helper function to get or create reservation config
@@ -180,11 +186,7 @@ export async function createReservation(
     const siguienteSecuencial = (ultimoSecuencial?.IROrgSecuencia ?? 0) + 1;
 
     // 6. Calculate expiration date
-    const fechaReserva = new Date();
-    const fechaExpiracion = new Date(fechaReserva);
-    fechaExpiracion.setDate(
-      fechaExpiracion.getDate() + config.RCDiasExpiracion,
-    );
+    const hoy = await getOrganizationToday(organizationId, innerTx);
 
     // 7. Create reservation
     const reservation = await innerTx.inventoryReservation.create({
@@ -194,8 +196,10 @@ export async function createReservation(
         IRInvcaruniId: data.invcaruniId,
         IRKardexLoteId: data.kardexLoteId,
         IRCantidadReservada: data.cantidad,
-        IRFechaReserva: fechaReserva,
-        IRFechaExpiracion: fechaExpiracion,
+        IRFechaReserva: toPrismaDateOnly(hoy),
+        IRFechaExpiracion: toPrismaDateOnly(
+          addCalendarDays(hoy, config.RCDiasExpiracion),
+        ),
         IREstado: EstadoReserva.ACTIVE,
         IROrgSecuencia: siguienteSecuencial,
         usuario,
@@ -410,7 +414,10 @@ export async function releaseReservation(
       where: { IRId: id },
       data: {
         IREstado: EstadoReserva.RELEASED,
-        IRFechaLiberacion: new Date(),
+        IRFechaLiberacion: await getOrganizationTodayDateOnly(
+          organizationId,
+          innerTx,
+        ),
         IRMotivo: data.motivo ?? "Manual release",
       },
       include: {
@@ -456,12 +463,16 @@ export async function consumeReservationsForDispatchOrder(
   });
 
   // Mark all as consumed
+  const fechaLiberacion = await getOrganizationTodayDateOnly(
+    organizationId,
+    tx,
+  );
   for (const reservation of reservations) {
     await tx.inventoryReservation.update({
       where: { IRId: reservation.IRId },
       data: {
         IREstado: EstadoReserva.CONSUMED,
-        IRFechaLiberacion: new Date(),
+        IRFechaLiberacion: fechaLiberacion,
         IRMotivo: "Consumed on dispatch",
       },
     });
@@ -476,19 +487,30 @@ export async function consumeReservationsForDispatchOrder(
   return reservations.length;
 }
 
-// Release expired reservations (for cron job)
+// Release expired reservations (for cron job). Each organization's reservations
+// expire on its own calendar day.
 export async function releaseExpiredReservations(
   tx?: Prisma.TransactionClient,
 ) {
   const client = tx || prisma;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const holders = await client.inventoryReservation.findMany({
+    distinct: ["IROrganizationId"],
+    select: { IROrganizationId: true },
+    where: { IREstado: EstadoReserva.ACTIVE },
+  });
+  const todayByOrganization = await getTodayByOrganization(
+    holders.map((h) => h.IROrganizationId),
+    client,
+  );
 
   const expiredReservations = await client.inventoryReservation.findMany({
     where: {
       IREstado: EstadoReserva.ACTIVE,
-      IRFechaExpiracion: { lte: today },
+      OR: [...todayByOrganization].map(([organizationId, today]) => ({
+        IRFechaExpiracion: { lte: toPrismaDateOnly(today) },
+        IROrganizationId: organizationId,
+      })),
       // An EMITTED order holds its stock until it is dispatched or voided: only
       // DRAFT (opt-in) reservations expire.
       dispatchOrderU: {
@@ -503,11 +525,13 @@ export async function releaseExpiredReservations(
   let count = 0;
 
   for (const reservation of expiredReservations) {
+    const today = todayByOrganization.get(reservation.IROrganizationId);
+    if (!today) continue;
     await client.inventoryReservation.update({
       where: { IRId: reservation.IRId },
       data: {
         IREstado: EstadoReserva.EXPIRED,
-        IRFechaLiberacion: new Date(),
+        IRFechaLiberacion: toPrismaDateOnly(today),
         IRMotivo: "Automatic expiration by time",
       },
     });

@@ -1,7 +1,8 @@
 import { Router } from "express";
 
 import almacenesRoutes from "../api/almacenes/almacenes.routes.js";
-import analystRoutes from "../api/analyst/analyst.routes.js";
+// Conversational analyst paused (work in progress): uncomment with its route below.
+// import analystRoutes from "../api/analyst/analyst.routes.js";
 import balanceInvoicesRoutes from "../api/balance-invoices/balance-invoices.routes.js";
 import banksRoutes from "../api/banks/banks.routes.js";
 import catalogoGastosRoutes from "../api/catalogo-gastos/catalogo-gastos.routes.js";
@@ -61,7 +62,9 @@ apiRouter.use("/geography", requireRole(["admin"]), geographyRoutes);
 apiRouter.use("/movement-types", requireRole(["admin"]), movementTypesRoutes);
 apiRouter.use("/movements", requireRole(["admin"]), movkarRoutes);
 apiRouter.use("/dashboard", requireRole(["admin"]), dashboardRoutes);
-apiRouter.use("/analyst", requireRole(["admin"]), analystRoutes);
+// Conversational analyst paused (work in progress). To resume it, also uncomment
+// AnalystButton in the frontend's layout-wrapper.tsx and `analyst` in compose.dev.yml.
+// apiRouter.use("/analyst", requireRole(["admin"]), analystRoutes);
 apiRouter.use(
   "/period",
   requireRole(["admin", "warehouse_manager"]),
